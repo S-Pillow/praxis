@@ -85,7 +85,7 @@ These are starting requests, not blanket authorizations. The assistant must esta
 | Claude app / Cowork | Where custom plugin uploads are permitted, download the `.plugin` asset for a published release and import it through Customize → Plugins. |
 | ChatGPT | Where custom plugin uploads are permitted, use the ChatGPT ZIP asset from the published release. GitHub download alone does not install a plugin or grant host permissions. Otherwise use accessible repository resources. |
 | Repository-aware coding assistant | Make the repository readable and load the Praxis entry. Repository-local discovery is available where the host supports it. |
-| Cursor | Repository-based activation and separate Task-agent execution have been exercised. Native skill-picker discovery has not been established. |
+| Cursor | Repository-based activation and separate Task-agent execution have been exercised. A [native Cursor plugin candidate](docs/PLUGIN-CURSOR.md) is available in this integration branch; native discovery and execution remain to be qualified. |
 | Codex / other compatible assistants | Use the repository adapter or explicit entry file. Native Codex discovery has not been independently verified. |
 | Separate Builder | Provide the authorized payload and accessible implementation inputs. Access to Praxis or the governing documents is optional, not a prerequisite. |
 | Chat without file/command access | Provide accessible governing inputs; do not claim retrieval or tests that cannot be performed. Missing required governance blocks governed work. |
