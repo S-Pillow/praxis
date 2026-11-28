@@ -13,9 +13,7 @@ except ImportError:
 
 def build(root, ref):
     commit, tree, source = core.snapshot(root, ref)
-    version = json.loads(source['.claude-plugin/plugin.json'])['version']
-    if not core.VERSION.fullmatch(version):
-        raise ValueError('Invalid source version')
+    version = core.source_version(source)
     state = 'candidate'
     identity = core.source_identity(source, commit, tree, version, state)
     identity['distribution'] = 'Praxis portable Agent Skill / Copilot plugin candidate'

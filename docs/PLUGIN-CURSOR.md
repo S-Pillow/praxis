@@ -1,6 +1,6 @@
 # Praxis Cursor plugin candidate
 
-This native Cursor source adapter is part of the draft v1.5.0 integration workstream. Its manifest version matches the existing candidate source version (1.4.1); it is not a v1.5.0 release or a Marketplace listing. The canonical framework, five specialist guides, registry, catalog, notices and lookup scripts are unchanged. No separate service, MCP server, hook, token or dependency installation is supplied.
+This native Cursor source adapter is part of the draft v1.5.0 integration workstream. Its manifest version matches the v1.5.0 candidate source; it is not a published release or a Marketplace listing. See the [unified installation guide](PLUGIN-DISTRIBUTION.md). The canonical framework, five specialist guides, registry, catalog, notices and lookup scripts are unchanged. No separate service, MCP server, hook, token or dependency installation is supplied.
 
 ## Source validation
 
@@ -8,7 +8,7 @@ From the reviewed checkout, use Node.js to run `node scripts/validate-cursor-plu
 
 ## Local native qualification (not yet observed for this candidate)
 
-Use a pinned, reviewed, complete checkout or verified full source archive, not the overlay by itself. Copy the complete plugin directory into `~/.cursor/plugins/local/praxis/` (Windows: `%USERPROFILE%\.cursor\plugins\local\praxis\`). Do not overwrite an existing installation; keep a recovery copy and remove duplicate marketplace/local installations before the isolated test. Do not symlink to a checkout outside the local plugin directory. Reload Cursor and inspect Customize. Local import availability depends on the host and organization policy.
+Use a pinned, reviewed, complete checkout or the verified full Cursor archive from the consolidated builder, not the overlay by itself. Copy the complete plugin directory into `~/.cursor/plugins/local/praxis/` (Windows: `%USERPROFILE%\.cursor\plugins\local\praxis\`). Do not overwrite an existing installation; keep a recovery copy and remove duplicate marketplace/local installations before the isolated test. Do not symlink to a checkout outside the local plugin directory. Reload Cursor and inspect Customize. Local import availability depends on the host and organization policy.
 
 - Select `/praxis` explicitly and verify actual framework and registry reads from the installed root, then one authorized ranked design lookup. The manifest points to a dedicated explicit-only skill adapter; canonical specialist guides remain resources, not separately registered Cursor plugin skills. Do not infer native behavior from the static configuration.
 - Select `/builder-payload` for a distinct Builder handoff, or `/recommend-design` for an authorized read-only lookup. The lookup uses the actual mode and platform, omitting an unspecified platform. Python is optional for reading the framework but is needed for the ranked script.

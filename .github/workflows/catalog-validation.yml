@@ -2,9 +2,19 @@ name: Catalog validation
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main]
+    branches: [main, dev/plugin-distribution-v1.4.1]
     paths:
       - '.claude-plugin/**'
+      - '.cursor-plugin/**'
+      - 'commands/**'
+      - 'rules/**'
+      - 'assets/**'
+      - 'docs/PLUGIN-*.md'
+      - 'docs/AGENT-SKILLS.md'
+      - 'docs/VSCODE-MARKETPLACE.md'
+      - 'docs/releases/**'
+      - 'README.md'
+      - 'CHANGELOG.md'
       - 'packaging/**'
       - 'catalog/**'
       - 'ui/**'
@@ -21,6 +31,16 @@ on:
     branches: [main]
     paths:
       - '.claude-plugin/**'
+      - '.cursor-plugin/**'
+      - 'commands/**'
+      - 'rules/**'
+      - 'assets/**'
+      - 'docs/PLUGIN-*.md'
+      - 'docs/AGENT-SKILLS.md'
+      - 'docs/VSCODE-MARKETPLACE.md'
+      - 'docs/releases/**'
+      - 'README.md'
+      - 'CHANGELOG.md'
       - 'packaging/**'
       - 'catalog/**'
       - 'ui/**'
@@ -49,6 +69,24 @@ jobs:
           python-version: '3.12'
       - name: Validate imported catalog
         run: python -m unittest discover -s tests -v
+      - name: Record evaluated identity
+        run: |
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+      - name: Configure Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate Cursor adapter
+        run: node --test tests/cursor/validator.test.mjs
+      - name: Stage VS Code adapter
+        run: python scripts/package_vscode.py --ref HEAD --out ../praxis-vscode-test-stage
+      - name: Validate VS Code standalone handlers
+        env:
+          PRAXIS_TEST_STAGE: ../praxis-vscode-test-stage
+        run: node --test tests/vscode/runtime.test.cjs
+      - name: Verify tracked source unchanged
+        run: git diff --exit-code -- .
   validate-windows:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
@@ -65,3 +103,21 @@ jobs:
           python-version: '3.12'
       - name: Validate imported catalog and specialists
         run: python -m unittest discover -s tests -v
+      - name: Record evaluated identity
+        run: |
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+      - name: Configure Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate Cursor adapter
+        run: node --test tests/cursor/validator.test.mjs
+      - name: Stage VS Code adapter
+        run: python scripts/package_vscode.py --ref HEAD --out ../praxis-vscode-test-stage
+      - name: Validate VS Code standalone handlers
+        env:
+          PRAXIS_TEST_STAGE: ../praxis-vscode-test-stage
+        run: node --test tests/vscode/runtime.test.cjs
+      - name: Verify tracked source unchanged
+        run: git diff --exit-code -- .

@@ -1,6 +1,6 @@
 # Praxis for VS Code and GitHub Copilot — distribution candidate
 
-This is the first bounded v1.5.0 distribution workstream, based on the unmerged v1.4.1 packaging candidate. Packages retain the selected source version and carry candidate filenames; no v1.5.0 release or supported-host claim is made. AIPF v8.10.1, specialist bodies, registry, catalog, knowledge and notices are unchanged. No public marketplace approval, extension, server, API key or automatic activation is required by Praxis.
+This is part of the v1.5.0 distribution candidate, based on the unmerged v1.4.1 packaging work. See the [unified installation guide](PLUGIN-DISTRIBUTION.md). Packages retain the selected source version and carry candidate filenames; no v1.5.0 release or supported-host claim is made. AIPF v8.10.1, specialist bodies, registry, catalog, knowledge and notices are unchanged. No public marketplace approval, extension, server, API key or automatic activation is required by Praxis.
 
 ## Try the Copilot plugin
 
@@ -15,7 +15,7 @@ Use the Copilot Skill ZIP for VS Code/Copilot. Extract the full `praxis/` direct
 
 ## Build and GitHub distribution
 
-From the reviewed checkout, use `python scripts/package_agent_skills.py --ref HEAD --out ../praxis-skills-candidate`. This reuses the v1.4.1 raw Git blob and framework verification and deterministic archive primitives. It reads the exact committed source, preserves every source file in the skill directory, and includes no executable hook or MCP server. It does not install, update or remove anything. The selected source version is retained until the full distribution release is separately authorized. The portable plugin uses Agent Plugins 1.0, with one immediate skill directory.
+From the reviewed checkout, use `python scripts/package_agent_skills.py --ref HEAD --out ../praxis-skills-candidate`. This reuses the v1.4.1 raw Git blob and framework verification and deterministic archive primitives. It reads the exact committed source, preserves every source file in the skill directory, and includes no executable hook or MCP server. It does not install, update or remove anything. The candidate version is derived from the selected source; publication remains separately authorized. The portable plugin uses Agent Plugins 1.0, with one immediate skill directory.
 
 VS Code also documents direct Git repository installs and marketplace deep links. The existing Claude-format repository marketplace is a compatibility path to evaluate after its separate qualification and integration; it is not yet a verified VS Code install route. Do not publish a live install badge or advertise remote installation until exact native installation, update and uninstall are observed. A generated portable artifact or separately approved distribution ref can be selected after that evidence. No OpenAI publisher approval is involved.
 
