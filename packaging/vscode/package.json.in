@@ -1,0 +1,79 @@
+{
+  "name": "praxis",
+  "displayName": "Praxis",
+  "publisher": "ForgeForward",
+  "version": "@VERSION@",
+  "description": "AIPF governance, advisory engineering specialists and local design intelligence for VS Code and GitHub Copilot.",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "praxis",
+    "aipf",
+    "agent skills",
+    "copilot",
+    "governance",
+    "architecture",
+    "design",
+    "security",
+    "quality assurance",
+    "devops"
+  ],
+  "icon": "assets/praxis.png",
+  "galleryBanner": {
+    "color": "#111D2B",
+    "theme": "dark"
+  },
+  "homepage": "https://github.com/S-Pillow/praxis",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/S-Pillow/praxis.git"
+  },
+  "bugs": {
+    "url": "https://github.com/S-Pillow/praxis/issues"
+  },
+  "contributes": {
+    "chatSkills": [
+      {
+        "path": "./skills/praxis/SKILL.md"
+      }
+    ],
+    "commands": [
+      {
+        "command": "praxis.doctor",
+        "title": "Doctor",
+        "category": "Praxis"
+      },
+      {
+        "command": "praxis.verifyInstallation",
+        "title": "Verify Installation",
+        "category": "Praxis"
+      },
+      {
+        "command": "praxis.browseSpecialists",
+        "title": "Browse Specialists",
+        "category": "Praxis"
+      },
+      {
+        "command": "praxis.searchDesignCatalog",
+        "title": "Search Design Catalog",
+        "category": "Praxis"
+      }
+    ]
+  },
+  "main": "./native/extension.cjs",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onCommand:praxis.doctor",
+    "onCommand:praxis.verifyInstallation",
+    "onCommand:praxis.browseSpecialists",
+    "onCommand:praxis.searchDesignCatalog"
+  ]
+}
