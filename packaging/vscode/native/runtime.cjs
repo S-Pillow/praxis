@@ -34,7 +34,9 @@ async function loadVerified(extensionPath) {
   const bytes = await regular(path.join(refs, 'PACKAGE-IDENTITY.json'));
   if (sha(bytes) !== anchor.identitySha256) throw new Error('Package identity digest mismatch');
   const identity = parse(bytes, 'PACKAGE-IDENTITY.json');
-  if (identity.source_commit !== anchor.sourceCommit || identity.source_git_tree_sha1 !== anchor.sourceTree || identity.source_file_count !== anchor.sourceFileCount || identity.package_state !== 'candidate') throw new Error('Unexpected snapshot identity');
+  const validState = (identity.package_state === 'candidate' && identity.source_release === null) ||
+    (identity.package_state === 'tag-bound (publication not asserted)' && typeof identity.plugin_version === 'string' && /^\d+\.\d+\.\d+$/.test(identity.plugin_version) && identity.source_release === 'v' + identity.plugin_version);
+  if (identity.source_commit !== anchor.sourceCommit || identity.source_git_tree_sha1 !== anchor.sourceTree || identity.source_file_count !== anchor.sourceFileCount || !validState) throw new Error('Unexpected snapshot identity');
   const expected = new Map();
   for (const row of identity.source_files) {
     const rel = checkedPath(row.path);

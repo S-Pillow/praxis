@@ -1,7 +1,7 @@
 # Changelog
 
-## @VERSION@ — VS Code extension candidate
+## @VERSION@ — VS Code extension
 
 - Contribute the existing explicit-use Praxis Agent Skill through VS Code's native `chatSkills` extension contribution point.
 - Preserve the complete selected source, framework, specialists, catalog, shared knowledge and notices.
-- Add four explicitly activated, read-only desktop commands; no external dependencies, background service or tool permissions. Candidate qualification is not a published release.
+- Add four explicitly activated, read-only desktop commands; no external dependencies, background service or tool permissions. Build state: `@STATE@`; publication must be verified separately.

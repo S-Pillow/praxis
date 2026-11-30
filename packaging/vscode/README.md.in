@@ -25,14 +25,14 @@ Remove or disable the extension using the standard Extensions view. Avoid simult
 
 In the Command Palette (`Ctrl+Shift+P`), select **Praxis: Doctor**, **Praxis: Verify Installation**, **Praxis: Browse Specialists**, or **Praxis: Search Design Catalog**. These work in the desktop extension host without an AI connection or Python. Results appear in the Praxis Output channel. Specialist and catalog browsing check the snapshot before reading resources. Search is a bounded keyword/ID filter (up to 50 records), not the canonical ranked recommendation helper. All source fields are preserved. Unexpected, missing or modified source files cause verification to fail; Python-generated caches inside the installed snapshot count as unexpected files. Do not edit the installed snapshot. The identity check establishes internal byte consistency, not a digital signature.
 
-This native extension candidate preserves the original skill and exact committed source snapshot. The native adapter and the skill snapshot are staged from the same selected Git commit. No web or remote-host compatibility claim is made.
+This native extension preserves the original skill and exact committed source snapshot. The native adapter and the skill snapshot are staged from the same selected Git commit. No web or remote-host compatibility claim is made.
 
 ## Source and licensing
 
 - Source version: `@VERSION@`
 - Source commit: `@COMMIT@`
 - Source tree: `@TREE@`
-- Build state: `candidate` (not a publication claim)
+- Build state: `@STATE@` (not a publication claim)
 - Exact source snapshot: `skills/praxis/references/release/`; file hashes and framework identity: `skills/praxis/references/PACKAGE-IDENTITY.json`.
 
 Praxis project material is Apache-2.0; the incorporated resources retain their respective license notices and provenance. Catalog records are reference evidence, not permission to copy assets. See the bundled `LICENSE`, `NOTICE`, and `THIRD_PARTY_NOTICES.md`, plus the original source-specific notices in the snapshot. Report issues in the [GitHub repository](https://github.com/S-Pillow/praxis/issues).

@@ -6,10 +6,10 @@
   <strong>A unified AI-assisted development system: from requirements and engineering decisions to implementation and verified results.</strong>
 </p>
 
-**Start here:** [Obtain a published version](#quick-start), give your assistant access to the pinned checkout, and ask it to load [`skills/praxis/SKILL.md`](skills/praxis/SKILL.md). The v1.5.0 universal distribution candidate includes the same five specialists; publication status comes from the [release list](https://github.com/S-Pillow/praxis/releases).
+**Start here:** [Obtain a published version](#quick-start), give your assistant access to the pinned checkout, and ask it to load [`skills/praxis/SKILL.md`](skills/praxis/SKILL.md). Praxis v1.5.0 expands distribution of the same five specialists; publication status comes from the [release list](https://github.com/S-Pillow/praxis/releases).
 
 <p align="center">
-  <a href="https://github.com/S-Pillow/praxis/releases"><img alt="Praxis candidate v1.5.0" src="https://img.shields.io/badge/Praxis%20candidate-v1.5.0-18364a?style=flat-square" /></a>
+  <a href="https://github.com/S-Pillow/praxis/releases"><img alt="Praxis source v1.5.0" src="https://img.shields.io/badge/Praxis%20source-v1.5.0-18364a?style=flat-square" /></a>
   <a href="framework/README.md"><img alt="AIPF v8.10.1" src="https://img.shields.io/badge/AIPF-v8.10.1-006b59?style=flat-square" /></a>
   <a href="skills/README.md"><img alt="Five registered specialists" src="https://img.shields.io/badge/Specialists-5-18364a?style=flat-square" /></a>
   <a href="docs/releases/1.4.0.md"><img alt="192 tests passed per OS at the accepted v1.4.0 B4 candidate" src="https://img.shields.io/badge/B4%20regression-192%20per%20OS-28765e?style=flat-square" /></a>
@@ -33,7 +33,7 @@ AI coding assistants can generate code, but generating code is only one part of 
 
 **Praxis combines structured development governance, task-specific engineering expertise, source-linked knowledge and disciplined verification in one repository.** It is ForgeForward's approach to helping the AI assistant you already use work through those questions, rather than treating every request as an isolated coding prompt.
 
-Praxis is not a new model, IDE, hosted agent platform, or collection of mandatory autonomous agents. It is a repository-based system that a compatible assistant can read and apply to the project at hand. It supports planning, new development, existing-system changes, diagnosis and review. It does not require a Praxis API key, global installation or running service.
+Praxis is not a new model, IDE, hosted agent platform, or collection of mandatory autonomous agents. It is a portable agentic engineering system that a compatible assistant can read and apply to the project at hand. It supports planning, new development, existing-system changes, diagnosis and review. It does not require a Praxis API key, global installation or running service.
 
 ### What it brings together
 
@@ -53,7 +53,7 @@ Learn about the standalone framework at [stevenpillow.com/aipf](https://stevenpi
 
 ### 1. Obtain a pinned version
 
-Use the verified published release from the [release list](https://github.com/S-Pillow/praxis/releases). At this candidate stage, v1.4.0 is the published five-specialist recovery baseline; use an exact authorized candidate commit for v1.5.0 evaluation.
+Use the verified published release from the [release list](https://github.com/S-Pillow/praxis/releases). Use v1.4.0 as the known recovery baseline. Use the exact published v1.5.0 tag if available, otherwise an authorized candidate commit.
 
 ```bash
 git clone https://github.com/S-Pillow/praxis.git
@@ -81,14 +81,14 @@ These are starting requests, not blanket authorizations. The assistant must esta
 
 | Environment | Approach and limits |
 | --- | --- |
-| Claude Code | After marketplace integration, run `/plugin marketplace add S-Pillow/praxis`, then `/plugin install praxis@praxis`. This follows the marketplace repository; for a pinned version see [Plugin distribution](docs/PLUGIN-DISTRIBUTION.md). |
+| Claude Code | Claude Desktop Code shared-plugin use was exercised. Standalone CLI marketplace installation remains unqualified; see [Plugin distribution](docs/PLUGIN-DISTRIBUTION.md). |
 | Claude app / Cowork | Where custom plugin uploads are permitted, download the `.plugin` asset for a published release and import it through Customize → Plugins. |
-| OpenAI / ChatGPT | Where custom plugin uploads are permitted, use the verified OpenAI plugin ZIP for the selected candidate or published release. GitHub download alone does not install a plugin or grant host permissions. Otherwise use accessible repository resources. |
-| VS Code desktop | Candidate ForgeForward.praxis extension: verified official VSIX, explicit skill and four offline commands. Marketplace publication and final native qualification remain separate. See [VS Code details](docs/VSCODE-MARKETPLACE.md). |
-| GitHub Copilot | Self-contained plugin and skill candidates; see [installation and qualification](docs/AGENT-SKILLS.md). |
+| OpenAI / ChatGPT | Where custom plugin uploads are permitted, use the verified OpenAI plugin ZIP for the selected candidate or published release. GitHub download alone does not install a plugin or grant host permissions. ChatGPT skills access and fallback were observed; ranked retrieval was blocked in the tested session. Codex Desktop executed the synchronized plugin. |
+| VS Code desktop | ForgeForward.praxis extension: explicit skill and four offline commands; official candidate VSIX and native Windows tests passed on operator evidence. Marketplace publication is separate. See [VS Code details](docs/VSCODE-MARKETPLACE.md). |
+| GitHub Copilot | Self-contained plugin and standalone skill; local Agent-mode lookup was exercised in both; see [installation and qualification](docs/AGENT-SKILLS.md). |
 | Repository-aware coding assistant | Make the repository readable and load the Praxis entry. Repository-local discovery is available where the host supports it. |
-| Cursor | Repository-based activation and separate Task-agent execution have been exercised. A [native Cursor plugin candidate](docs/PLUGIN-CURSOR.md) is available in this integration branch; native discovery and execution remain to be qualified. |
-| Codex / other compatible assistants | Use the universal Agent Skill candidate in a supported discovery directory, or the pinned repository adapter or explicit entry file. Native Codex discovery has not been independently verified. |
+| Cursor | Repository-based activation and separate Task-agent execution have been exercised. The [native Cursor plugin](docs/PLUGIN-CURSOR.md) was exercised in local This PC mode; cloud execution remains unqualified. |
+| Codex / other compatible assistants | Use the universal Agent Skill in a supported discovery directory, or the pinned repository adapter or explicit entry file. Codex synchronized plugin execution was observed; exact standalone universal archive identity/discovery remains unverified. |
 | Separate Builder | Provide the authorized payload and accessible implementation inputs. Access to Praxis or the governing documents is optional, not a prerequisite. |
 | Chat without file/command access | Provide accessible governing inputs; do not claim retrieval or tests that cannot be performed. Missing required governance blocks governed work. |
 
@@ -347,13 +347,13 @@ No claim is made of universal security, WCAG conformance, guaranteed cost, all-h
 | Understand the underlying framework | [AIPF identity and projection](framework/README.md), [AIPF introduction](https://stevenpillow.com/aipf) |
 | Design a portable Builder handoff | [Context independence](docs/decisions/PRAXIS-DEC-002-builder-context-independence.md), [payload synthesis](skills/praxis/references/builder-payload.md) |
 | Verify work and evidence | [Testing strategy](docs/TESTING.md), [scenario regression decision](docs/decisions/PRAXIS-DEC-001-scenario-regression.md) |
-| Review release history | [Changelog](CHANGELOG.md), [v1.5.0 candidate](docs/releases/1.5.0.md), [v1.4.1](docs/releases/1.4.1.md), [v1.4.0](docs/releases/1.4.0.md), [v1.3.0](docs/releases/1.3.0.md), [v1.2.0](docs/releases/1.2.0.md), [v1.1.0](docs/releases/1.1.0.md), [v1.0.0](docs/releases/1.0.0.md) |
+| Review release history | [Changelog](CHANGELOG.md), [v1.5.0 qualification](docs/releases/1.5.0.md), [v1.4.1](docs/releases/1.4.1.md), [v1.4.0](docs/releases/1.4.0.md), [v1.3.0](docs/releases/1.3.0.md), [v1.2.0](docs/releases/1.2.0.md), [v1.1.0](docs/releases/1.1.0.md), [v1.0.0](docs/releases/1.0.0.md) |
 | Understand decisions and development history | [Development baseline](docs/DEVELOPMENT-BASELINE.md), [specialist expansion decision](docs/decisions/PRAXIS-DEC-004-specialist-expansion.md) |
 | Contribute or report a security issue | [Contributing](CONTRIBUTING.md), [Security reporting](SECURITY.md) |
 
 ## Roadmap
 
-The long-term direction is a multidisciplinary engineering capability available to the assistant you already use. The v1.4.0 release implements all five planned specialist disciplines; the v1.4.1 and v1.5.0 candidates add distribution support only.
+The long-term direction is a multidisciplinary engineering capability available to the assistant you already use. The v1.4.0 release implements all five planned specialist disciplines; the v1.4.1 and v1.5.0 workstreams add distribution support only.
 
 | Discipline or initiative | State |
 | --- | --- |

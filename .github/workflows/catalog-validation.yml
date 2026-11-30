@@ -67,16 +67,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Configure Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Validate imported catalog
         run: python -m unittest discover -s tests -v
       - name: Record evaluated identity
         run: |
           git rev-parse HEAD
           git rev-parse 'HEAD^{tree}'
-      - name: Configure Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Validate Cursor adapter
         run: node --test tests/cursor/validator.test.mjs
       - name: Stage VS Code adapter
@@ -101,16 +101,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Configure Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Validate imported catalog and specialists
         run: python -m unittest discover -s tests -v
       - name: Record evaluated identity
         run: |
           git rev-parse HEAD
           git rev-parse 'HEAD^{tree}'
-      - name: Configure Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Validate Cursor adapter
         run: node --test tests/cursor/validator.test.mjs
       - name: Stage VS Code adapter

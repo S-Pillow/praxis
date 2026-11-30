@@ -178,14 +178,18 @@ def archive_bytes(files):
     return payload
 
 
-def package(root, ref, candidate=False):
-    commit, tree, files = snapshot(root, ref)
-    version = source_version(files)
+def package_state(root, ref, commit, version, candidate):
     if not candidate:
         tag = 'refs/tags/v' + version
         if ref not in (tag, 'v' + version) or git(root, 'rev-parse', '--verify', tag + '^{commit}').decode().strip() != commit:
             raise ValueError('Release build requires the exact matching version tag; use --candidate for evaluation')
-    state = 'candidate' if candidate else 'tag-bound (publication not asserted)'
+    return 'candidate' if candidate else 'tag-bound (publication not asserted)'
+
+
+def package(root, ref, candidate=False):
+    commit, tree, files = snapshot(root, ref)
+    version = source_version(files)
+    state = package_state(root, ref, commit, version, candidate)
     identity = source_identity(files, commit, tree, version, state)
     chatgpt = {PREFIX + p: data for p, data in files.items()}
     replacements = {'@VERSION@': version, '@COMMIT@': commit, '@FILE_COUNT@': str(len(files)), '@STATE@': state}

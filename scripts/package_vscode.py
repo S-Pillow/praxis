@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage a native and skill-contributing VS Code extension from exact Git bytes; candidate VSIX only."""
+"""Stage a native and skill-contributing VS Code extension from exact Git bytes; candidate or exact-tag VSIX."""
 import argparse
 import json
 import mimetypes
@@ -30,13 +30,13 @@ def render(data, values):
     return text.encode('utf-8')
 
 
-def stage(root, ref):
+def stage(root, ref, release=False):
     commit, tree, source = core.snapshot(root, ref)
     version = core.source_version(source)
-    state = 'candidate'
+    state = core.package_state(root, ref, commit, version, not release)
     identity = core.source_identity(source, commit, tree, version, state)
-    identity.update(distribution='Praxis VS Code Marketplace extension candidate',
-                    extension_id=PUBLISHER + '.praxis', source_release=None)
+    identity.update(distribution='Praxis VS Code Marketplace extension ' + state,
+                    extension_id=PUBLISHER + '.praxis')
     values = dict(VERSION=version, COMMIT=commit, TREE=tree, STATE=state,
                   HOST_POLICY='disable-model-invocation: true\n')
     files = {SOURCE + path: data for path, data in source.items()}
@@ -191,10 +191,13 @@ def main():
     parser.add_argument('--out', type=Path, help='New staging directory')
     parser.add_argument('--local-test-vsix', type=Path, help='Optional unsigned local trial artifact (not vsce)')
     parser.add_argument('--verify-vsix', type=Path, help='Verify existing package against this committed source')
+    parser.add_argument('--release', action='store_true', help='Require exact version tag')
     args = parser.parse_args()
+    if args.release and args.local_test_vsix:
+        parser.error('Unsigned trial artifacts require candidate mode')
     if not (args.out or args.local_test_vsix or args.verify_vsix):
         parser.error('Select at least one output or verification action')
-    identity, files = stage(core.ROOT, args.ref)
+    identity, files = stage(core.ROOT, args.ref, release=args.release)
     if args.out:
         args.out.mkdir(parents=True, exist_ok=False)
         for p, b in files.items():
