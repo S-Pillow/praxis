@@ -105,6 +105,24 @@ def json_bytes(value):
     return (json.dumps(value, indent=2, ensure_ascii=True, sort_keys=True) + '\n').encode('utf-8')
 
 
+def source_version(files, require_cursor=False):
+    """Validate selected source manifests, not worktree or generated metadata."""
+    claude = json.loads(files['.claude-plugin/plugin.json'])
+    market = json.loads(files['.claude-plugin/marketplace.json'])
+    version = claude['version']
+    if (not isinstance(version, str) or not VERSION.fullmatch(version) or
+            claude['name'] != 'praxis' or market['name'] != 'praxis' or
+            len(market['plugins']) != 1 or any(market['plugins'][0].get(k) != v for k, v in
+            {'name': 'praxis', 'version': version, 'source': './'}.items())):
+        raise ValueError('Claude marketplace and plugin identity mismatch')
+    cursor_path = '.cursor-plugin/plugin.json'
+    if require_cursor or cursor_path in files:
+        cursor = json.loads(files[cursor_path])
+        if cursor.get('name') != 'praxis' or cursor.get('version') != version:
+            raise ValueError('Cursor and canonical plugin identity mismatch')
+    return version
+
+
 def source_identity(files, commit, tree, version, state):
     framework = json.loads(files['framework/projection-manifest.json'])
     full = hashlib.sha256()
@@ -129,7 +147,7 @@ def source_identity(files, commit, tree, version, state):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {
         'distribution': 'Praxis GitHub-distributed skills-only package',
-        'package_state': state, 'plugin_version': version, 'source_release': 'v' + version,
+        'package_state': state, 'plugin_version': version, 'source_release': None if state == 'candidate' else 'v' + version,
         'source_repository': 'https://github.com/S-Pillow/praxis',
         'source_commit': commit, 'source_git_tree_sha1': tree,
         'source_root': 'references/release/', 'source_file_count': len(files),
@@ -160,20 +178,18 @@ def archive_bytes(files):
     return payload
 
 
-def package(root, ref, candidate=False):
-    commit, tree, files = snapshot(root, ref)
-    claude = json.loads(files['.claude-plugin/plugin.json'])
-    market = json.loads(files['.claude-plugin/marketplace.json'])
-    version = claude['version']
-    if (not VERSION.fullmatch(version) or claude['name'] != 'praxis' or market['name'] != 'praxis' or
-            len(market['plugins']) != 1 or any(market['plugins'][0].get(k) != v for k, v in
-            {'name': 'praxis', 'version': version, 'source': './'}.items())):
-        raise ValueError('Claude marketplace and plugin identity mismatch')
+def package_state(root, ref, commit, version, candidate):
     if not candidate:
         tag = 'refs/tags/v' + version
         if ref not in (tag, 'v' + version) or git(root, 'rev-parse', '--verify', tag + '^{commit}').decode().strip() != commit:
             raise ValueError('Release build requires the exact matching version tag; use --candidate for evaluation')
-    state = 'candidate' if candidate else 'tag-bound (publication not asserted)'
+    return 'candidate' if candidate else 'tag-bound (publication not asserted)'
+
+
+def package(root, ref, candidate=False):
+    commit, tree, files = snapshot(root, ref)
+    version = source_version(files)
+    state = package_state(root, ref, commit, version, candidate)
     identity = source_identity(files, commit, tree, version, state)
     chatgpt = {PREFIX + p: data for p, data in files.items()}
     replacements = {'@VERSION@': version, '@COMMIT@': commit, '@FILE_COUNT@': str(len(files)), '@STATE@': state}

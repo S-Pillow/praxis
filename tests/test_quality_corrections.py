@@ -40,7 +40,8 @@ class QualityCorrectionTests(unittest.TestCase):
                     'scripts/**', 'framework/**', 'tests/**', '.github/workflows/catalog-validation.yml'}
         for event in ('pull_request', 'push'):
             section = re.search(rf'^  {event}:\n((?:    .*\n)+)', workflow, re.M).group(1)
-            self.assertIn('branches: [main]', section)
+            branches = 'branches: [main, dev/plugin-distribution-v1.4.1]' if event == 'pull_request' else 'branches: [main]'
+            self.assertIn(branches, section)
             self.assertTrue(expected <= set(re.findall(r"- '([^']+)'", section)))
 
     def test_q03_q04_ui_handler_contract(self):

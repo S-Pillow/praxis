@@ -1,0 +1,10 @@
+---
+description: Resolve Praxis resources only for a task that explicitly selects Praxis; never activate unrelated work.
+alwaysApply: false
+---
+
+Use this rule only after the user or an authorized controlling project selects Praxis. Loading this rule is not selection or authorization. Otherwise stop applying it.
+
+Identify the installed plugin root containing `.cursor-plugin/plugin.json`, `skills/praxis/SKILL.md`, `framework/`, `catalog/` and `scripts/`. Resolve source paths there, not against the target workspace. If the root or required resources cannot be verified, disclose the limitation rather than guessing.
+
+Follow the canonical entry, preserve specialist advisory status and Builder independence, and run optional helpers from the verified root only with actual authority. Do not install dependencies or activate governance merely because the plugin is present.

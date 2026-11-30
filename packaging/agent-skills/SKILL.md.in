@@ -1,0 +1,14 @@
+---
+name: praxis
+description: Apply Praxis when explicitly selected by the user or an authorized project for governed software development and engineering decisions. Do not govern unrelated tasks.
+@HOST_POLICY@---
+
+# Praxis v@VERSION@ — portable Agent Skill
+
+This is a distribution adapter, not another framework. The exact selected source is bundled at `references/release/` relative to this skill. Use that directory as the Praxis checkout root, separate from the target application. Source identity is in `references/PACKAGE-IDENTITY.json` (commit `@COMMIT@`, state `@STATE@`).
+
+Activate only when the user or a controlling authorized project artifact selects Praxis. Discovery, installation or automatic loading is not activation or permission to execute. If Praxis was not selected, stop using this guidance and continue the unrelated request normally. A distinct Builder follows its authorized payload; loading Praxis is not a Builder prerequisite.
+
+When activated, read [the canonical Praxis entry](references/release/skills/praxis/SKILL.md) and follow its actual framework-loading, routing, specialist, authorization, evidence and fallback instructions. Resolve checkout-relative paths against `references/release/`, not the workspace or the host's plugin directory. Do not assume a resource identifier is an operating-system path. If required canonical resources are inaccessible, report the missing dependency and stop affected governed work. Do not silently substitute a different revision or summarized framework.
+
+The canonical framework, registry, specialist guides, catalog, shared knowledge, original scripts and notices are in that exact snapshot. For material UI/UX retrieval, use only the canonical lookup procedure and budget when the required files and Python are accessible; otherwise disclose the actual limitation and use the canonical fallback. No new server, hook, permissions, tool grants or automatic execution is provided by this skill. Preserve licensing and provenance. Use the host's actual authorized tools and do not claim execution, independent verification or release without evidence.

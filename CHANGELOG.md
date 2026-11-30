@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.5.0 — Universal distribution
+
+- Align the distribution manifests and generated adapters to v1.5.0 while preserving AIPF, specialists, catalog, knowledge and notices.
+- Consolidate deterministic candidate and exact-tag release packaging for Claude, OpenAI, Cursor, Copilot and Agent Skills, plus VS Code staging, verified VSIX assembly and shared identity/checksums.
+- Add read-only Linux/Windows integration regression coverage, including the Cursor validator and VS Code standalone command tests.
+- [Unified installation guide](docs/PLUGIN-DISTRIBUTION.md) and [candidate qualification](docs/releases/1.5.0.md). Bounded native candidate evidence and accepted limitations are recorded in PR #21; final artifact reconciliation and owner publication authorization remain separate.
+
 ## v1.4.1 — Plugin distribution (source candidate)
 
 - Add Claude Code marketplace configuration and clarify source-root resolution in all six skill entry files. Framework, specialist capabilities, registry, guides, catalog and shared knowledge remain unchanged.

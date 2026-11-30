@@ -1,0 +1,14 @@
+{
+  "name": "praxis",
+  "version": "1.5.0",
+  "description": "Explicitly selected AIPF governance, five advisory specialists and source-linked design intelligence.",
+  "author": { "name": "Steven Pillow" },
+  "homepage": "https://github.com/S-Pillow/praxis",
+  "repository": "https://github.com/S-Pillow/praxis",
+  "license": "Apache-2.0",
+  "keywords": ["praxis", "aipf", "governance", "architecture", "security", "qa", "devops", "design"],
+  "logo": "assets/logo.svg",
+  "skills": "./packaging/cursor/skills/",
+  "commands": "./commands/",
+  "rules": "./rules/"
+}
