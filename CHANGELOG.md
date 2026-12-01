@@ -1,23 +1,23 @@
 # Changelog
 
-## v1.5.0 — Universal distribution
+## v1.5.0 — Universal distribution (published 2026-11-30)
 
 - Align the distribution manifests and generated adapters to v1.5.0 while preserving AIPF, specialists, catalog, knowledge and notices.
 - Consolidate deterministic candidate and exact-tag release packaging for Claude, OpenAI, Cursor, Copilot and Agent Skills, plus VS Code staging, verified VSIX assembly and shared identity/checksums.
 - Add read-only Linux/Windows integration regression coverage, including the Cursor validator and VS Code standalone command tests.
-- [Unified installation guide](docs/PLUGIN-DISTRIBUTION.md) and [candidate qualification](docs/releases/1.5.0.md). Bounded native candidate evidence and accepted limitations are recorded in PR #21; final artifact reconciliation and owner publication authorization remain separate.
+- [Unified installation guide](docs/PLUGIN-DISTRIBUTION.md), [qualification and release record](docs/releases/1.5.0.md), and [published GitHub release](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0). Finalization CI passed 260 test executions per OS (520 total); final VSIX payload and all nine published assets were verified in the authorized release runner. Native limitations remain documented; no Marketplace publication or new final native reinstall is asserted.
 
-## v1.4.1 — Plugin distribution (source candidate)
+## v1.4.1 — Plugin distribution (integrated into v1.5.0; not separately released)
 
 - Add Claude Code marketplace configuration and clarify source-root resolution in all six skill entry files. Framework, specialist capabilities, registry, guides, catalog and shared knowledge remain unchanged.
 - Add reproducible Git-snapshot builds for Claude and ChatGPT, package identity checks, installation guidance and package regression tests. Preserve all source and license notices in both archives.
-- [Approved distribution scope and qualification gates](docs/releases/1.4.1.md); publication and final release-asset reconciliation require separate authorization.
+- [Approved distribution scope and historical qualification gates](docs/releases/1.4.1.md). This foundation was integrated into v1.5.0 rather than published as a separate release.
 
-## v1.4.0 — DevOps & Reliability and Repository Quality (source candidate)
+## v1.4.0 — DevOps & Reliability and Repository Quality
 
 - DevOps v0.1: plan, diagnose and review; 12 guide families, 33 original decision cards; nine additional discovery records (39 total). Shared repository quality adds nine cards and two illustrative README profiles, not a sixth registered specialist.
 - Owner accepted corrected B4 `44749d2` PASS WITH NOTES: 192/192 on Linux and native Windows, separate Linux reproduction, corrected synthetic fixture and mutation checks, native GitHub rendering and bounded advisory observations. Same-model/scenario-overlap and settings-observation limits retained.
-- Consolidate 68 approved requirements and 28 acceptance criteria into [PRD v1.5](docs/PRD.md#15-devops--reliability-and-shared-documentation--repository-quality), preserve 55 source records and existing specialist/framework behavior; align repository documentation and release identity. [Preparation and qualification](docs/releases/1.4.0.md). Publication is separately authorized and verified; source changelog is not proof of publication.
+- Consolidate 68 approved requirements and 28 acceptance criteria into [PRD v1.5](docs/PRD.md#15-devops--reliability-and-shared-documentation--repository-quality), preserve 55 source records and existing specialist/framework behavior; align repository documentation and release identity. [Preparation and qualification](docs/releases/1.4.0.md). The [published v1.4.0 release](https://github.com/S-Pillow/praxis/releases/tag/v1.4.0) remains the previous recovery anchor; this qualification summary retains its original candidate evidence.
 
 ## v1.3.0 — QA & Engineering Quality
 
