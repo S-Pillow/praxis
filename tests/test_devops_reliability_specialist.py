@@ -177,7 +177,8 @@ class DevOpsKnowledge(unittest.TestCase):
         ids = re.findall(r"\[(CAP-[A-Z]\d{2}) —", index)
         self.assertEqual(len(ids), len(set(ids)))
         added = {f"CAP-R{i:02d}" for i in range(1, 10)}
-        self.assertEqual(set(ids), PRIOR_CAPS | added)
+        motion_additions = {f"CAP-G{i:02d}" for i in range(1, 11)}
+        self.assertEqual(set(ids), PRIOR_CAPS | added | motion_additions)
         self.assertEqual(set(re.findall(r"(?m)^## (CAP-[A-Z]\d{2})$", read(CAP / "operations.md"))), added)
 
 
