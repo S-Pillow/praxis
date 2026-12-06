@@ -1,6 +1,7 @@
 """Experimental retrieval behaviour (SPECIALIST-UIUX-02) against the real catalog."""
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -167,6 +168,33 @@ class RecommendConstraintTests(unittest.TestCase):
 
 
 class RecommendCliTests(unittest.TestCase):
+    def test_lumenfold_json_preserves_unicode_with_legacy_stdout(self):
+        query = (
+            'Build an expressive premium single-page fictional portable task light launch. '
+            'Inspect three nested hinged panels in closed, opening and deployed states; '
+            'fixed center, two rotating outer panels. Original code geometry, no assets or '
+            'dependencies, responsive keyboard accessible reduced motion.'
+        )
+        # Compare the entire wire object with the recommendation before serialization.
+        expected = json.loads(json.dumps(recommend(query, load_catalog(), mode='build',
+                                                   platform='web', limit=3)))
+        self.assertEqual(expected['catalog_records_searched'], 5500)
+        self.assertEqual([r['catalog_id'] for r in expected['references']], [
+            'uupm:styles:claymorphism-mobile', 'uupm:colors:33', 'uupm:typography:9',
+        ])
+        self.assertIn('\u2192', json.dumps(expected, ensure_ascii=False))
+        for encoding in ('cp1252', 'utf-8'):
+            with self.subTest(encoding=encoding):
+                proc = subprocess.run(
+                    [sys.executable, '-B', str(SCRIPT), query, '--mode', 'build',
+                     '--platform', 'web'],
+                    cwd=ROOT, env={**os.environ, 'PYTHONIOENCODING': encoding},
+                    capture_output=True, timeout=60,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertTrue(proc.stdout.isascii())
+                self.assertEqual(json.loads(proc.stdout), expected)
+
     def test_output_contract_is_a_superset_of_v02(self):
         reference = run_cli('financial dashboard', '--mode', 'build', '--platform', 'web',
                             script=REFERENCE / 'recommend_design.py')
