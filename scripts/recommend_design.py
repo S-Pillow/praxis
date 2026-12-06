@@ -518,7 +518,7 @@ def main():
         # An absent catalog must never look like an empty recommendation.
         parser.exit(1, 'error: catalog entries not found\n')
     print(json.dumps(recommend(args.task, entries, args.mode,
-                               args.platform, args.limit), ensure_ascii=False, indent=2))
+                               args.platform, args.limit), ensure_ascii=True, indent=2))
 
 
 if __name__ == '__main__':
