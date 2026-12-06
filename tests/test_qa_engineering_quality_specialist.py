@@ -135,7 +135,8 @@ class QAKnowledgeTests(unittest.TestCase):
         self.assertTrue(set(PRIOR_CAPS) <= set(ids))
         additions = {f'CAP-B{i:02d}' for i in range(3, 9)}
         devops_additions = {f'CAP-R{i:02d}' for i in range(1, 10)}
-        self.assertEqual(set(ids) - set(PRIOR_CAPS) - devops_additions, additions)
+        motion_additions = {f'CAP-G{i:02d}' for i in range(1, 11)}
+        self.assertEqual(set(ids) - set(PRIOR_CAPS) - devops_additions, additions | motion_additions)
         records = (CAP / 'engineering-quality.md').read_text(encoding='utf-8')
         self.assertTrue(additions <= set(re.findall(r'^## (CAP-[A-Z]\d{2})$', records, re.M)))
 

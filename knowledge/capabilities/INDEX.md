@@ -94,3 +94,17 @@ First alternatives: retain approved existing operations and native/local checks;
 - [CAP-R07 — Prometheus](operations.md#cap-r07)
 - [CAP-R08 — Argo CD](operations.md#cap-r08)
 - [CAP-R09 — Infracost](operations.md#cap-r09)
+
+## [Motion and interactive graphics](motion-graphics.md)
+First alternatives: compare no new motion, static/native media and the existing stack for the same intended design. Choose the medium, orchestration and authoring tools only when material.
+
+- [CAP-G01 — Native and platform motion](motion-graphics.md#cap-g01)
+- [CAP-G02 — GSAP](motion-graphics.md#cap-g02)
+- [CAP-G03 — Motion](motion-graphics.md#cap-g03)
+- [CAP-G04 — Vector and 2D canvas media](motion-graphics.md#cap-g04)
+- [CAP-G05 — three.js and React Three Fiber](motion-graphics.md#cap-g05)
+- [CAP-G06 — Theatre.js](motion-graphics.md#cap-g06)
+- [CAP-G07 — Rive](motion-graphics.md#cap-g07)
+- [CAP-G08 — Lottie](motion-graphics.md#cap-g08)
+- [CAP-G09 — Motion Canvas](motion-graphics.md#cap-g09)
+- [CAP-G10 — Remotion](motion-graphics.md#cap-g10)
