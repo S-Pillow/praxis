@@ -57,7 +57,7 @@ class DevOpsIntegration(unittest.TestCase):
         self.assertFalse(any("repository-quality" in s["id"] for s in registry["specialists"]))
 
     def test_modes_framework_and_no_lookup(self):
-        self.assertEqual(ctx.verify_framework(ROOT), "8.10.1")
+        self.assertEqual(ctx.verify_framework(ROOT), "8.11")
         with patch.object(ctx.subprocess, "run") as run:
             for mode in MODES:
                 for chapter in range(11, 22):
@@ -79,7 +79,7 @@ class DevOpsIntegration(unittest.TestCase):
             (root / "skills").mkdir()
             (root / "skills/specialists.json").write_text(
                 read(ROOT / "skills/specialists.json"), encoding="utf-8")
-            with patch.object(ctx, "verify_framework", return_value="8.10.1"):
+            with patch.object(ctx, "verify_framework", return_value="8.11"):
                 for mode in MODES:
                     task = "devops-" + mode
                     missing = ctx.resolve(task, [12], root)

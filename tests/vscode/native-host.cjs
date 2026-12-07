@@ -20,7 +20,7 @@ async function run(){
       return {id:ext.id,version:ext.packageJSON.version,extensionPath:actual};
     });
     await check('Explicit command activation and Doctor',async()=>{
-      const r=await vscode.commands.executeCommand('praxis.doctor');assert.ok(r&&r.ok,JSON.stringify(r));assert.equal(r.verifiedFiles,Number(process.env.PRAXIS_EXPECTED_FILE_COUNT));assert.equal(r.framework,'8.10.1');assert.equal(r.catalogRecords,5500);assert.equal(r.sourceCommit,process.env.PRAXIS_EXPECTED_SOURCE_COMMIT);assert.ok(ext.isActive);return r;
+      const r=await vscode.commands.executeCommand('praxis.doctor');assert.ok(r&&r.ok,JSON.stringify(r));assert.equal(r.verifiedFiles,Number(process.env.PRAXIS_EXPECTED_FILE_COUNT));assert.equal(r.framework,'8.11');assert.equal(r.catalogRecords,5500);assert.equal(r.sourceCommit,process.env.PRAXIS_EXPECTED_SOURCE_COMMIT);assert.ok(ext.isActive);return r;
     });
     await check('Verify Installation and command registration',async()=>{
       const ids=await vscode.commands.getCommands(true);for(const c of ext.packageJSON.contributes.commands)assert.ok(ids.includes(c.command),c.command);

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "praxis",
   "version": "@VERSION@",
-  "description": "Praxis v@VERSION@: integrated AIPF v8.10.1 governance, five specialist disciplines, shared engineering knowledge and the full design catalog. GitHub-distributed skills-only package; tool access is host-dependent.",
+  "description": "Praxis v@VERSION@: integrated AIPF v8.11 governance, five specialist disciplines, shared engineering knowledge and the full design catalog. GitHub-distributed skills-only package; tool access is host-dependent.",
   "author": {
     "name": "Steven Pillow"
   },

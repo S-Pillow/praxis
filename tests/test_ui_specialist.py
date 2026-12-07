@@ -22,7 +22,7 @@ class UISpecialistSmokeTests(unittest.TestCase):
         content = SKILL.read_text(encoding="utf-8")
         self.assertTrue(content.startswith("---\nname: aipf-ui-ux\n"))
         self.assertIn("description:", content.split("---", 2)[1])
-        self.assertIn("AIPF v8.10.1", content)
+        self.assertIn("AIPF v8.11", content)
         self.assertIn("not another development framework", content)
 
     def test_build_query_preserves_provenance_and_tokens(self):
