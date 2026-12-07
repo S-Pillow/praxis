@@ -60,5 +60,5 @@ class PraxisScenarioTests(unittest.TestCase):
             self.assertEqual(result['specialists'][0]['lookup_status'], 'unavailable')
             self.assertNotIn('lookup', result['specialists'][0])
             (root/'framework/references/paths/14-ui.md').unlink()
-            with self.assertRaises(OSError):
+            with self.assertRaisesRegex(ValueError, "Framework reference integrity failure"):
                 resolve('ui-build', [11,14], root)

@@ -11,7 +11,7 @@ description: Optional practical UI/UX specialist for designing, implementing, im
 
 ## Authority and scope
 
-This is optional specialist guidance, **not another development framework**. Where AIPF governs the project, AIPF v8.10.1 and the approved project requirements remain authoritative. Follow its current authorization boundary and Chapter 14 UI classification; do not invent new approvals, mandatory documents, handoffs, subagents, testing ceremonies, or a release process. Existing approved behavior, brand rules, design system, and accessibility expectations override catalog suggestions.
+This is optional specialist guidance, **not another development framework**. Where AIPF governs the project, AIPF v8.11 and the approved project requirements remain authoritative. Follow its current authorization boundary and Chapter 14 UI classification; do not invent new approvals, mandatory documents, handoffs, subagents, testing ceremonies, or a release process. Existing approved behavior, brand rules, design system, and accessibility expectations override catalog suggestions.
 
 Choose the smallest useful intervention: a tiny component polish should not trigger a site-wide redesign or an exhaustive catalog exercise.
 

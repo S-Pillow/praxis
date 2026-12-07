@@ -13,7 +13,7 @@ from scripts import package_plugins as p
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_TREES = {
-    'framework': '96a9afea7d74aee6157ab838fcb9255a65af99f3',
+    'framework': 'bd9d1b572f6da9343cdc36ca822dad40c38e7485',
     'catalog': '28386249deaf49a4877d1dd533d7a894426bb057',
     'knowledge': '08acb62f03ea4a1858e038218dffab8293966fd4',
     'research': 'e876719e2ddcd4666c37df4347eac5587a43a2a2',
@@ -24,7 +24,7 @@ BASE_SKILLS = {
     'aipf-ui-ux': '84a15c2dd5ed6ff0397ab36fcff404cc174711fa',
     'architecture': 'ff11535640d893eef5b90b27636b5de90b8fa117',
     'devops-reliability': '29fc332c369fb3278f8728c69736fcc85406f0d1',
-    'praxis': '2014914e9b68e6c8be2fc54421c3feb868f9cd0a',
+    'praxis': '2703e9fa6ccc901dcea1f437bf1ee06cc776d45e',
     'qa-engineering-quality': 'b96f8b14b524124b966267bf52a7ad7a0270ef33',
     'security-privacy': '18fcf3dc2073b3da74cf85dc1cf2e3e7af74236f',
 }
@@ -121,7 +121,12 @@ class CommittedPackageQualification(unittest.TestCase):
             self.assertEqual(len(notes), 1, skill)
             i = notes[0]
             self.assertEqual(lines[i+1], b'\n')
-            self.assertEqual(p.blob_sha(b''.join(lines[:i] + lines[i+2:])), sha, skill)
+            body = b''.join(lines[:i] + lines[i+2:])
+            if skill != 'praxis':
+                self.assertIn(b'8.11', body)
+                self.assertNotIn(b'8.10.1', body)
+                body = body.replace(b'8.11', b'8.10.1')
+            self.assertEqual(p.blob_sha(body), sha, skill)
 
     def test_exact_archive_inventory_and_identity(self):
         self.assertEqual(self.claude, self.source)
@@ -137,7 +142,7 @@ class CommittedPackageQualification(unittest.TestCase):
             self.assertEqual((row['bytes'], row['git_blob_sha1'], row['sha256']), (len(data), p.blob_sha(data), p.digest(data)))
         self.assertEqual(meta['catalog_unique_records'], 5500)
         self.assertEqual(meta['illustrative_starter_records'], 9)
-        self.assertEqual(meta['framework_version'], '8.10.1')
+        self.assertEqual(meta['framework_version'], '8.11')
         self.assertEqual(len(meta['specialists']), 5)
 
     def test_two_builds_match_and_checksums_verify(self):
@@ -182,7 +187,7 @@ class CommittedPackageQualification(unittest.TestCase):
                 checkout = root / prefix
                 result = subprocess.run([sys.executable, str(checkout / 'scripts/praxis_context.py'), '--task', 'ui-build', '--chapter', '14', '--request', 'Build a financial dashboard with clear data tables', '--platform', 'web'], cwd=checkout, capture_output=True, check=True, timeout=90)
                 payload = json.loads(result.stdout)
-                self.assertEqual(payload['framework_version'], '8.10.1')
+                self.assertEqual(payload['framework_version'], '8.11')
                 self.assertEqual(payload['status'], 'consult')
                 specialist = payload['specialists'][0]
                 self.assertEqual(specialist['lookup_status'], 'completed')

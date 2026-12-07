@@ -1,0 +1,958 @@
+{
+  "status": "research-prototype-not-approved",
+  "framework_version": "8.11",
+  "canonical_docx_sha256": "5dd85d892c9ad6725aacda763aa567b87b7681cd9c4806537424baa504ba09f6",
+  "projection_sha256": "b7fe3fc32e6c2efbeda68af9ca7119bfdf138d16395ad663fcd3c9ba5415e4ba",
+  "projection_command": "pandoc -f docx -t gfm --wrap=none",
+  "line_count": 1454,
+  "partitions": {
+    "overview": {
+      "first_line": 1,
+      "last_line": 10,
+      "sha256": "03c2ce9457c1ef718812b7c7bcde77f9aa109deee539260d38e2242624f71d36",
+      "bytes": 3532,
+      "path": "overview.md"
+    },
+    "operational-entry": {
+      "first_line": 11,
+      "last_line": 42,
+      "sha256": "750e5d05bbc8466b05e7edb352a92b928525d9fd638c74b527a7609865ee8c70",
+      "bytes": 11905,
+      "path": "operational-entry.md"
+    },
+    "maintenance": {
+      "first_line": 43,
+      "last_line": 58,
+      "sha256": "0724c0b68bc0b3264cd325968ffbe2b066e97a2750553e69df6c06698a13fd54",
+      "bytes": 7339,
+      "path": "maintenance.md"
+    },
+    "core/sections-1-4": {
+      "first_line": 59,
+      "last_line": 207,
+      "sha256": "60028e146b091165b309298efc984c27d35e423f9803ca4d0f96c2117eb12c82",
+      "bytes": 49564,
+      "path": "core/sections-1-4.md"
+    },
+    "core/sections-5-10": {
+      "first_line": 208,
+      "last_line": 589,
+      "sha256": "29c3465461495bc04da1040e542c811ca131195f3db7b46c27b540f617e81e20",
+      "bytes": 111539,
+      "path": "core/sections-5-10.md"
+    },
+    "paths/11-new-application": {
+      "first_line": 590,
+      "last_line": 613,
+      "sha256": "106aed898d1e4b87724ff232d45c4209436cdde4f3f080c51b59bf8cbcb76cb3",
+      "bytes": 4212,
+      "path": "paths/11-new-application.md"
+    },
+    "paths/12-existing-application": {
+      "first_line": 614,
+      "last_line": 639,
+      "sha256": "d8e08d7be5cfb85c944660b877052655de6b5f16de9473331becebbc3ed4aa4c",
+      "bytes": 5039,
+      "path": "paths/12-existing-application.md"
+    },
+    "paths/13-documentation": {
+      "first_line": 640,
+      "last_line": 694,
+      "sha256": "8ca7805356eb8a34b2f16b0447b656c1e24fcffd29f6b8a6687809bd87d76f48",
+      "bytes": 9007,
+      "path": "paths/13-documentation.md"
+    },
+    "paths/14-ui": {
+      "first_line": 695,
+      "last_line": 840,
+      "sha256": "2cc29dae4cb241d8a6cc4eec8a633d24aff3a962ca5011f786fb81ad7651dbb0",
+      "bytes": 33715,
+      "path": "paths/14-ui.md"
+    },
+    "paths/15-evidence-integrity": {
+      "first_line": 841,
+      "last_line": 899,
+      "sha256": "3d1e7427559a1aa993b0929669109bcec7f19347a7d615cfd51c59825ca96eb1",
+      "bytes": 13499,
+      "path": "paths/15-evidence-integrity.md"
+    },
+    "paths/16-desktop-packaged": {
+      "first_line": 900,
+      "last_line": 935,
+      "sha256": "2c1884be9573ebb3080b7c3ba2f0b089ccdc36fb50c97080deddd2801ecb20b4",
+      "bytes": 7230,
+      "path": "paths/16-desktop-packaged.md"
+    },
+    "paths/17-update-delivery": {
+      "first_line": 936,
+      "last_line": 970,
+      "sha256": "32f1f27b6f857304aa6e3cc2e5029f36dc369635d7bb6c9a9b24f088ea6af85c",
+      "bytes": 4239,
+      "path": "paths/17-update-delivery.md"
+    },
+    "paths/18-hosted-live": {
+      "first_line": 971,
+      "last_line": 1035,
+      "sha256": "9cb162235fb36be8eaf056e715c7a8246df06d5b4efd736e490d7cafa0054cf4",
+      "bytes": 9359,
+      "path": "paths/18-hosted-live.md"
+    },
+    "paths/19-executor-remote-build": {
+      "first_line": 1036,
+      "last_line": 1063,
+      "sha256": "fe410d646d5ceef4e13c60cb3aaf371f1feba125136f0ff5e91671f687688663",
+      "bytes": 6409,
+      "path": "paths/19-executor-remote-build.md"
+    },
+    "paths/20-release-reconciliation": {
+      "first_line": 1064,
+      "last_line": 1115,
+      "sha256": "15bf88779d013236abec2529456b9c617f6acda2b99ed0e8a0c958ab41689433",
+      "bytes": 6599,
+      "path": "paths/20-release-reconciliation.md"
+    },
+    "paths/21-orchestration-capability": {
+      "first_line": 1116,
+      "last_line": 1255,
+      "sha256": "1ad287892d1faa9ec25ab6db01f36b753142565d65cf8297ecf2a7e0105fb116",
+      "bytes": 30355,
+      "path": "paths/21-orchestration-capability.md"
+    },
+    "shared/preflight": {
+      "first_line": 1256,
+      "last_line": 1281,
+      "sha256": "8631baf2f4d3991a5ed36cabf410e30be95b2a292ef9eed5e95b57189d5f69d5",
+      "bytes": 8883,
+      "path": "shared/preflight.md"
+    },
+    "shared/project-control-record": {
+      "first_line": 1282,
+      "last_line": 1305,
+      "sha256": "3e47a4a0ce3d03b65697f9411bb74a06b41262dcaf6edda937862af5970746cb",
+      "bytes": 4660,
+      "path": "shared/project-control-record.md"
+    },
+    "shared/blocks-b1-b5": {
+      "first_line": 1306,
+      "last_line": 1346,
+      "sha256": "62aadc846c018d428c26d51b377df581e91e56fdd523ac173176a7ceea764734",
+      "bytes": 11924,
+      "path": "shared/blocks-b1-b5.md"
+    },
+    "shared/templates-t1-t8": {
+      "first_line": 1347,
+      "last_line": 1394,
+      "sha256": "085af08312d3403e632f60d2699b73c02b7b9df89931789a888f929bc44dcd0c",
+      "bytes": 9137,
+      "path": "shared/templates-t1-t8.md"
+    },
+    "bottom-line": {
+      "first_line": 1395,
+      "last_line": 1402,
+      "sha256": "43d54a8e4271e1c5afa4fe9ce8318f5d0bedfa53646825070ad75049dddbba52",
+      "bytes": 2737,
+      "path": "bottom-line.md"
+    },
+    "changelog": {
+      "first_line": 1403,
+      "last_line": 1454,
+      "sha256": "3cb05dbb4e581108180d36c9e57feaca35ae78d10025c2ccb0dd435c0af6f9f9",
+      "bytes": 75735,
+      "path": "changelog.md"
+    }
+  },
+  "views": {
+    "s2": {
+      "first_line": 84,
+      "last_line": 107,
+      "sha256": "dbd9d8d49e9181abc348841652e63b1feecfae876487f3526bd996b538851e1d",
+      "bytes": 15312
+    },
+    "s3": {
+      "first_line": 108,
+      "last_line": 137,
+      "sha256": "b2020302542d3663e7650fd4629ba64c640dd58145dd4703ddade1dd3994389f",
+      "bytes": 6838
+    },
+    "s4": {
+      "first_line": 138,
+      "last_line": 207,
+      "sha256": "8c0d1cf39484c3def641a2947418ddfb1efdb42bfe57412a23a9376ae93e83ae",
+      "bytes": 21314
+    },
+    "s4.2": {
+      "first_line": 190,
+      "last_line": 207,
+      "sha256": "fab7d2f943f6281a17fca6827bcbf7eda67859459adf0cdd47b2921a7fd8d23e",
+      "bytes": 3549
+    },
+    "s5-universal": {
+      "first_line": 208,
+      "last_line": 232,
+      "sha256": "1d0cfe3d055662ae2a76c3760dcabd9cb1d87204b208eb1d6c525aa5877b2d4c",
+      "bytes": 17397
+    },
+    "s5.1": {
+      "first_line": 233,
+      "last_line": 236,
+      "sha256": "d8ea8619012b0529044d94505f7c7f7ef248d5549f71725b0a3a21c63c7d63ab",
+      "bytes": 1037
+    },
+    "s5.2": {
+      "first_line": 237,
+      "last_line": 248,
+      "sha256": "54413f0fcc67602232749f7b0a7446f0b91c1071da6860733d78a37309b2b212",
+      "bytes": 6177
+    },
+    "s5.3": {
+      "first_line": 249,
+      "last_line": 302,
+      "sha256": "1b6eda5a91e775480cba5251f17b8d12c39ebfab3aa405cf03ef492f27e1d271",
+      "bytes": 11705
+    },
+    "s5.3-risk": {
+      "first_line": 251,
+      "last_line": 254,
+      "sha256": "fb539b8b1a81b9b3dba5dc1c128ea3cab8e9b956735a0d695f253737e9d1264d",
+      "bytes": 520
+    },
+    "s5.3-intent": {
+      "first_line": 255,
+      "last_line": 264,
+      "sha256": "c2ffcc0a2b9a50d3b2de95a479ef6210d205435b8d5f2c14e0c400103c0c5e68",
+      "bytes": 1459
+    },
+    "s5.3-correction": {
+      "first_line": 265,
+      "last_line": 268,
+      "sha256": "57252eef7b3305b84153c044f46be8ee3d69753ac171bd6993b8f3a512d725ce",
+      "bytes": 867
+    },
+    "s5.3-constraints": {
+      "first_line": 269,
+      "last_line": 272,
+      "sha256": "c019e7f0fc9295cd15f0586a7ad164ff17ee855c86605d9412809b07335ec632",
+      "bytes": 415
+    },
+    "s5.3-challenge": {
+      "first_line": 273,
+      "last_line": 276,
+      "sha256": "6b9eb91b4fa3e13f31af63a37addc0fd1d48c0cff485ba79f426c241bf5e6815",
+      "bytes": 594
+    },
+    "s5.3-recurrence": {
+      "first_line": 277,
+      "last_line": 280,
+      "sha256": "77fb7e8e55b4babf819b932587ffd0b7614b28fbea2b3edbed7b7f498a6e1c4a",
+      "bytes": 423
+    },
+    "s5.3-coherence": {
+      "first_line": 281,
+      "last_line": 284,
+      "sha256": "9771704e64744c23f438f8fe915ccfdda6b65387c6dff60fd8a4378498130e28",
+      "bytes": 1203
+    },
+    "s5.3-discretion": {
+      "first_line": 285,
+      "last_line": 302,
+      "sha256": "4b63dcefb2cfc50ece86e6e45be3e20aafffb251f12cfe5cca022d895cca7da5",
+      "bytes": 6183
+    },
+    "s5.4": {
+      "first_line": 303,
+      "last_line": 332,
+      "sha256": "5c7cabcd4615f29c3abe2836cb8dfcd62ddbbf5bd28f23fcff1e1e317ed113ec",
+      "bytes": 6237
+    },
+    "s6": {
+      "first_line": 333,
+      "last_line": 344,
+      "sha256": "86fdf41dc914f22edfa688ce0884c22ab7408a32e838a338c44acf3bc748beee",
+      "bytes": 6084
+    },
+    "s7": {
+      "first_line": 345,
+      "last_line": 371,
+      "sha256": "9f10e024c48795f5a8f008bbfac5ff780bca9c2bb66c035477cfba01ec17309f",
+      "bytes": 27124
+    },
+    "s7.1": {
+      "first_line": 372,
+      "last_line": 415,
+      "sha256": "75288daf92ef619d5c46c95602ca2522a120ba07ffd9cf52647a9d5065c29ff5",
+      "bytes": 5626
+    },
+    "s8": {
+      "first_line": 416,
+      "last_line": 458,
+      "sha256": "143eb954209216143f979f2d6cbbcba4c6f5c39d2f2e740438b3704c3cacef3a",
+      "bytes": 10467
+    },
+    "s9.1": {
+      "first_line": 463,
+      "last_line": 473,
+      "sha256": "25709d7d5b145344126585fa63b8f3544fae9f05196ecb56d3f11d372b482e0b",
+      "bytes": 4018
+    },
+    "s9.2": {
+      "first_line": 474,
+      "last_line": 499,
+      "sha256": "72a6ab6b2e1b340766b006613e0ada181e618b092530f846a991c6cbe7bc6743",
+      "bytes": 4301
+    },
+    "s9.3": {
+      "first_line": 500,
+      "last_line": 517,
+      "sha256": "c84341c3f2e0980b6f6b00e6dbd899a9c157363e5ef5392dee39be4f97c82017",
+      "bytes": 1863
+    },
+    "s9.4": {
+      "first_line": 518,
+      "last_line": 561,
+      "sha256": "4c352ac2de4c20d4719162caee4df6d447d4197b547c78f593a6cebea7cf39b9",
+      "bytes": 3301
+    },
+    "s10": {
+      "first_line": 562,
+      "last_line": 589,
+      "sha256": "917fe8b79d9bbde26b9a4a09f77c0e6099c4d4173cf35c3dcfcf8829c286a281",
+      "bytes": 5507
+    },
+    "ch21.1": {
+      "first_line": 1120,
+      "last_line": 1139,
+      "sha256": "5c78469322be6bf9984704305807a92ec3e143132e1c1bf8a48761d0fbed89ea",
+      "bytes": 6215
+    },
+    "ch21.2": {
+      "first_line": 1140,
+      "last_line": 1183,
+      "sha256": "eaa0d882109dcc8f06962cbde6c3fbe3f4f6a2ccc100f8bfb5b643536ddb8994",
+      "bytes": 9315
+    },
+    "ch21.2a": {
+      "first_line": 1184,
+      "last_line": 1187,
+      "sha256": "e9b718f04701439c59cc27c0937fc4c6038f0f88f9df9215dc3af7446c386a32",
+      "bytes": 2111
+    },
+    "ch21.2b": {
+      "first_line": 1188,
+      "last_line": 1215,
+      "sha256": "35480dcd87616264ca5851c8c803123af919bce86a31780f711fb70c15ba07ae",
+      "bytes": 4641
+    },
+    "ch21.3": {
+      "first_line": 1216,
+      "last_line": 1233,
+      "sha256": "2bcc9a72e04e9d94702dca0ccef12f6376bc93c203d42236319814dca0d8dc73",
+      "bytes": 4553
+    },
+    "ch21.4": {
+      "first_line": 1234,
+      "last_line": 1255,
+      "sha256": "33a0e370bdd58456bb56ebe297e3a3c9efe100a2d4a8c55fd62ce12f40f1ac91",
+      "bytes": 2560
+    },
+    "preflight": {
+      "first_line": 1260,
+      "last_line": 1281,
+      "sha256": "76ae2523ca4c87b5491ac72c137e3f786061e75705e4aad517cb8cdbc54b22de",
+      "bytes": 7792
+    },
+    "pcr": {
+      "first_line": 1282,
+      "last_line": 1305,
+      "sha256": "3e47a4a0ce3d03b65697f9411bb74a06b41262dcaf6edda937862af5970746cb",
+      "bytes": 4660
+    },
+    "b1": {
+      "first_line": 1306,
+      "last_line": 1309,
+      "sha256": "fabc55d38161c9e702a6e9717d1548fccf661e66b6ff779f14ec4a444c1891f4",
+      "bytes": 1796
+    },
+    "b2": {
+      "first_line": 1310,
+      "last_line": 1334,
+      "sha256": "c786e85ba018eb507640a505eb3362dd541ccb0651a8faaa2509dbd8d945c99c",
+      "bytes": 7904
+    },
+    "b3": {
+      "first_line": 1335,
+      "last_line": 1338,
+      "sha256": "35dbae3985c5d339ab41d35d52afc43b1a180ef0db3fe878ea464191410c4f1b",
+      "bytes": 1251
+    },
+    "b4": {
+      "first_line": 1339,
+      "last_line": 1342,
+      "sha256": "92eaf68f1a08c9e1e9ce29a862bb80875cd0ff232400887f683a9fdc1883db7d",
+      "bytes": 668
+    },
+    "b5": {
+      "first_line": 1343,
+      "last_line": 1346,
+      "sha256": "890baa36dcd5cf76d13bfcc54f6d3c7b8a1604e6e5764a7980d0a49294bf7bc0",
+      "bytes": 305
+    },
+    "t1": {
+      "first_line": 1347,
+      "last_line": 1362,
+      "sha256": "b7a1ab3cfb95952d0fd95575c806d4d50efa0fc914f7f471a97e806383ab53ce",
+      "bytes": 4499
+    },
+    "t2": {
+      "first_line": 1363,
+      "last_line": 1366,
+      "sha256": "aa2e32fef128ab0ab127c6871c92fa66aef77f9c677ee530b0568b5d8759ca89",
+      "bytes": 328
+    },
+    "t3": {
+      "first_line": 1367,
+      "last_line": 1370,
+      "sha256": "99f9a3d1436634a7a61044421fbe5fd46def6e41035654e42b8ae9d0f355cc18",
+      "bytes": 820
+    },
+    "t4": {
+      "first_line": 1371,
+      "last_line": 1374,
+      "sha256": "2d9521534b196422cacad7b9dc512e6189459dea106839ec99301bfa387374b5",
+      "bytes": 495
+    },
+    "t5": {
+      "first_line": 1375,
+      "last_line": 1378,
+      "sha256": "41e616e6424b4471c6633225b3ed934857a42c0902c1226ae508a0fc195d3dae",
+      "bytes": 372
+    },
+    "t6": {
+      "first_line": 1379,
+      "last_line": 1382,
+      "sha256": "7e2f2b49045561ec94a671cae39d8a4d232e9e37d1a274c697e672f9022173ad",
+      "bytes": 945
+    },
+    "t7": {
+      "first_line": 1383,
+      "last_line": 1390,
+      "sha256": "57392fce219f95fe60f3e1d76991208aebea840e8209ea8bf55b50ce8b850c1f",
+      "bytes": 1203
+    },
+    "t8": {
+      "first_line": 1391,
+      "last_line": 1394,
+      "sha256": "a970aa4a55d7afd61ac28195bdc204c740c044cac70c096bc43834b7b340e317",
+      "bytes": 475
+    },
+    "s2/row/Intent before output": {
+      "first_line": 92,
+      "last_line": 92,
+      "sha256": "594146fbe101c06dc606a6cc239778cd3fe4b3669dbbdeb2111777f54d905bd8",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Discovery before design": {
+      "first_line": 93,
+      "last_line": 93,
+      "sha256": "e1b4e749420d29ece6a2f19d00acc289d6e1a28f239ea644c35da8cb75741bdf",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Requirements before implementation": {
+      "first_line": 94,
+      "last_line": 94,
+      "sha256": "7b6dfea3b9019bab1e78fa3292eebcac09883ac5aeadf2970f7adc7055cf6621",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Corrections have explicit persistence scope": {
+      "first_line": 95,
+      "last_line": 95,
+      "sha256": "2de3cfff5397ef60e50b8bb4bcd5ce5d01871648c57bd624e9d461be16f36147",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Scope is a contract": {
+      "first_line": 96,
+      "last_line": 96,
+      "sha256": "b339a5a1772017c847c8e7354cf04eb4132dc6a0383b39eafa3430b58d9c47e2",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Frontend/backend/artifact parity": {
+      "first_line": 97,
+      "last_line": 97,
+      "sha256": "e613be401ad29e8ec98286b9348ef013e79567d33e0e66acdbd6aabb72f8750e",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Created records need an explicit lifecycle policy": {
+      "first_line": 98,
+      "last_line": 98,
+      "sha256": "27f7b233daa12a2bf905712da2bb0424178d57b7521531823a230b5e7eb6548b",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Reports are claims, not truth": {
+      "first_line": 99,
+      "last_line": 99,
+      "sha256": "96985c3d67291add1f2a77382148baad7fe2ca978620a2c4269dfb3ee3c1b9cc",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Stop condition is binding": {
+      "first_line": 100,
+      "last_line": 100,
+      "sha256": "26e757ec65a9a10bf193d1ca539b33c604f01a2f7e80a655e7c8703273e20aee",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Update model before updater": {
+      "first_line": 101,
+      "last_line": 101,
+      "sha256": "242e884451489f683c7067172c63afc355c643717782c2689fde3d0c614318b2",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Preview is not production": {
+      "first_line": 102,
+      "last_line": 102,
+      "sha256": "dc6c6ebde521181a0bd09803b220d7f2fbcda1efddd29a06e2ab55a5d2bee3c3",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Generated fixes must be source-durable": {
+      "first_line": 103,
+      "last_line": 103,
+      "sha256": "461df0812f322b346a65bae3d51f3cc81858dc0e91c94ea0ea9f9b16e6a950e9",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Control objective over ritual": {
+      "first_line": 104,
+      "last_line": 104,
+      "sha256": "a1ee920b0d014d413401032df5e2179546ecef1bba06b664a1ecd069f9bd9046",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Routing authority stays explicit": {
+      "first_line": 105,
+      "last_line": 105,
+      "sha256": "2f583b557f426d010fb23e5e29188596d051e677670f818930911ad8dbc6f01b",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s2/row/Reuse valid baselines": {
+      "first_line": 106,
+      "last_line": 106,
+      "sha256": "9b02d3d027bcb28d5c8173526c761156d6aaaa73c5d3eb0cad346e3c26158dc7",
+      "bytes": 863,
+      "context": "s2"
+    },
+    "s5-universal/row/Bounded authorization unit per prompt": {
+      "first_line": 214,
+      "last_line": 214,
+      "sha256": "f97ad3a03438e9eb030125c243668a439dde9857d2de11c3d281287c16199ee2",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Stop compliance": {
+      "first_line": 215,
+      "last_line": 215,
+      "sha256": "cb19259a572beba610f0fd3b4f416d1c702dae6d9654550deacb0d744e02d940",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Scope discipline": {
+      "first_line": 216,
+      "last_line": 216,
+      "sha256": "7307601d3a6db33ee7947ceefbc63c34334487067b8ff7f71afe1560d885409f",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Assumption labeling": {
+      "first_line": 217,
+      "last_line": 217,
+      "sha256": "696474e88a83ae1df1d1447a160bd28a1d55ce6ae74a6bd025ed1aa829bfc47e",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Risk carryover": {
+      "first_line": 218,
+      "last_line": 218,
+      "sha256": "bf9972ae2adc6d640a8723e4ed9089605e861949520fdf3008faa192db0ba4ca",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Correction carryover and scope": {
+      "first_line": 219,
+      "last_line": 219,
+      "sha256": "2f38f39d4edeb13dd301978c5413be253cd371aae295278082d8e910173347a4",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Good-enough exit": {
+      "first_line": 220,
+      "last_line": 220,
+      "sha256": "8d6022521375412d831205b8662b757f69e3758f8c0d24df1760d4ac6da5c2ad",
+      "bytes": 869,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Reports are claims": {
+      "first_line": 221,
+      "last_line": 221,
+      "sha256": "50fe04029495c07b0c032bb36c46c150c22b346cf9b9ed95bdaf405a2e96c4cb",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/No implicit updater": {
+      "first_line": 222,
+      "last_line": 222,
+      "sha256": "c7237969e1d0a67a53993c0d426d6c71cab92b545be65c5fd0956bf5c7bd6927",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Evidence ownership and feasibility": {
+      "first_line": 223,
+      "last_line": 223,
+      "sha256": "94670532d67ef47e3588469a7b010ad56aa00c6017ba159c0618eab8a9753b68",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Delta-only carry-forward": {
+      "first_line": 224,
+      "last_line": 224,
+      "sha256": "f0ac7fdb4b4c9132bf949fa631b68f4f29590af43e9f23774255c3942a953d83",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Correction delta discipline": {
+      "first_line": 225,
+      "last_line": 225,
+      "sha256": "be8e733556098d2f6ab9229c171173cd8a5a7c35fa03a26b5ec9d5d85937980c",
+      "bytes": 867,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Action-scoped authorization": {
+      "first_line": 226,
+      "last_line": 226,
+      "sha256": "7caf419b28d3f776c9e2692ecb45e7d799aa2928e7d491789bf6867233b5eb15",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Token-efficient continuity": {
+      "first_line": 227,
+      "last_line": 227,
+      "sha256": "173908efabfd7c3219fec9c3b325900bc2446996fd834b30e04c44b14bfde223",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Decision-changing work test": {
+      "first_line": 228,
+      "last_line": 228,
+      "sha256": "3e047901e9197cd550899b005d6d6bae892c6954d43cc24d9aaa0c6eb6d167b8",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Governance/product boundary": {
+      "first_line": 229,
+      "last_line": 229,
+      "sha256": "255f83a9e3b83ebaa6a29b1a807f05e3408a550ba2fe485cbb263df43a4281c5",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Scoped stopping": {
+      "first_line": 230,
+      "last_line": 230,
+      "sha256": "dd83ec5d71602e8b38a85edeff523582bfbc73598efc51aa7482e4e01c52cb45",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5-universal/row/Execution result assessment": {
+      "first_line": 231,
+      "last_line": 231,
+      "sha256": "306ad64ba35a3e3a93ceda3c4572742befe3ac8587b191763cb2c4a77910b5b6",
+      "bytes": 865,
+      "context": "s5-universal"
+    },
+    "s5.2/row/Ground-state first": {
+      "first_line": 241,
+      "last_line": 241,
+      "sha256": "08780ea88eecdbbb57fe1fd1251a1c66f3782b5a730f2a3fcfe1b27a84b4ff1a",
+      "bytes": 680,
+      "context": "s5.2"
+    },
+    "s5.2/row/Claim-to-code audit": {
+      "first_line": 242,
+      "last_line": 242,
+      "sha256": "7655ec58b2217471d4aafd979d52a79a6c1c978c20fa0e656163fdec7f1af934",
+      "bytes": 680,
+      "context": "s5.2"
+    },
+    "s5.2/row/Green-test rebuttal": {
+      "first_line": 243,
+      "last_line": 243,
+      "sha256": "0264418e85276d429759150f04037ecbd4ff043b282fb3c6a28c7e44cb183c1c",
+      "bytes": 680,
+      "context": "s5.2"
+    },
+    "s5.2/row/Risk/impact-triggered reconciliation": {
+      "first_line": 244,
+      "last_line": 244,
+      "sha256": "6f541a353631c85cbe3e677e4352988c9883d8e6246fddccd8487fb5637c74ca",
+      "bytes": 680,
+      "context": "s5.2"
+    },
+    "s5.2/row/Repeated-symptom path exhaustion": {
+      "first_line": 245,
+      "last_line": 245,
+      "sha256": "be256074610b4d06bb1413a967b0431f50ac62a030c462ccb5bb34821b3f1cc7",
+      "bytes": 680,
+      "context": "s5.2"
+    },
+    "s5.2/row/Operator symptom preservation": {
+      "first_line": 246,
+      "last_line": 246,
+      "sha256": "599ac911c3bdc1c4b66a8bccf959a0300bea46f97cd0496d9afb3c0ca537e86c",
+      "bytes": 680,
+      "context": "s5.2"
+    },
+    "s5.2/row/Diagnostic breakpoint": {
+      "first_line": 247,
+      "last_line": 247,
+      "sha256": "eaf421d8224452b9059aebe8285f475b614f486f003c89ba609a1ade08326ab3",
+      "bytes": 680,
+      "context": "s5.2"
+    },
+    "s7/row/Quota/cost-safe testing": {
+      "first_line": 349,
+      "last_line": 349,
+      "sha256": "e8c793ad3ec8355409a2f82588a6b3bd09bbbe32e642543bcb22d72ff8d7926a",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Quota/resource ownership": {
+      "first_line": 350,
+      "last_line": 350,
+      "sha256": "2a8fae38298ab44eeeb6cbee962dcbf7e922f3167b3ce1f3bdb62b9d55ee4930",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Runtime test isolation": {
+      "first_line": 351,
+      "last_line": 351,
+      "sha256": "57da6030b877146d759983a70b4e25bff9ca5ae4de14e0a17fdece6a83cfaa34",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Real sample artifact requirement": {
+      "first_line": 352,
+      "last_line": 352,
+      "sha256": "371bd89bcac452e03b5f06d0278b9c259ce3e105a97edf89f5e8a8355c6cf913",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Regression hardening": {
+      "first_line": 353,
+      "last_line": 353,
+      "sha256": "609d1e7cc88ccd44afe60450feac22c3be87722a3c93f6b485b898dfe6cec069",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Semantic gate verification": {
+      "first_line": 354,
+      "last_line": 354,
+      "sha256": "8401bd35190be273b5ae2267a461809d77bd32f0da126dec1367f97d7b2b001f",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Negative-action verification": {
+      "first_line": 355,
+      "last_line": 355,
+      "sha256": "1b65f03496b131b1740bdd14f29e704406fbcbaede82466d4a1b212705bccb5c",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Adversarial input requirement": {
+      "first_line": 356,
+      "last_line": 356,
+      "sha256": "9d70bd640bc10a824645bd63f0b74d44fe6a169ff6d413002bd65be8389e6f82",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Cheap representative verification": {
+      "first_line": 357,
+      "last_line": 357,
+      "sha256": "a416df20221edee06b45e3f9eb67166237303a0a0cc45f7c96de9b3f001d6a03",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Registered test baseline": {
+      "first_line": 358,
+      "last_line": 358,
+      "sha256": "c75977bcd6e5e011dbad21f6a134fa4c651963a937f978b92522177b088a7f2c",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Affected-surface baseline qualification": {
+      "first_line": 359,
+      "last_line": 359,
+      "sha256": "99983a2b0567e808df76a91f898af0ea48c94eefcce14d4d0ffdc7d75c88bddb",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Raw command status": {
+      "first_line": 360,
+      "last_line": 360,
+      "sha256": "40a8a4b817cf257fa213fb6754ee68c27afbaa654f234763a8723f17ae027d21",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Structural evidence": {
+      "first_line": 361,
+      "last_line": 361,
+      "sha256": "3e403f6b0d7f69832be43b3e081fa5b10b1a6489e5c2f93b65314aa86fad9b5a",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Observable-contract verification": {
+      "first_line": 362,
+      "last_line": 362,
+      "sha256": "0246e0e1edff4e55e3503a2819857059d03f51ee938d277e8bb9eb17a4968f40",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Condition-based synchronization": {
+      "first_line": 363,
+      "last_line": 363,
+      "sha256": "750e66ed8ae569f2864154ae2ba473c108f983be4f547375a7ce81b91c364901",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Verification independence proportional to consequence": {
+      "first_line": 364,
+      "last_line": 364,
+      "sha256": "39ae7cc76057aa741a03ad0c39b9077e6cff0096b22e8df14785f0a0592a9d0b",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Evidence purpose and sufficiency": {
+      "first_line": 365,
+      "last_line": 365,
+      "sha256": "4d2c5ce6e51b94300301893325de583ee6cff985b95b58578902fb1c01fb8ba7",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Verification during implementation": {
+      "first_line": 366,
+      "last_line": 366,
+      "sha256": "f62ff6342c197098bc4e01a75148efb44a6696e9e2e8b533db8c1babd2c29d78",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Verification escalation": {
+      "first_line": 367,
+      "last_line": 367,
+      "sha256": "b20fe37c3e9ecdb8d1bd447b36bf6647694b9c241090fc16aa0d049c2660930c",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Contract-change impact check": {
+      "first_line": 368,
+      "last_line": 368,
+      "sha256": "3be48d96d9006cfcc0c667e5a687d610a902d249b9695a24489e7325138918f1",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/Registered verification limitation": {
+      "first_line": 369,
+      "last_line": 369,
+      "sha256": "34cefe3f9966a0c4cc11089fd527b7b33596c3206fef87a8ef7b2b62447e70dd",
+      "bytes": 1128,
+      "context": "s7"
+    },
+    "s7/row/First-legitimate-use verification": {
+      "first_line": 370,
+      "last_line": 370,
+      "sha256": "a2db31ac7e05af675118d7736869c26fe4528efe5c76044464bbd64c2f01f327",
+      "bytes": 1128,
+      "context": "s7"
+    }
+  },
+  "entry_navigation_links": {
+    "step1": [
+      "s3",
+      "s8",
+      "s10"
+    ],
+    "step2": [
+      "s2",
+      "s5-universal",
+      "s5.4",
+      "s6",
+      "s7",
+      "s4",
+      "ch21.1",
+      "pcr",
+      "paths/11-new-application",
+      "paths/12-existing-application"
+    ],
+    "step3": [
+      "s9.1",
+      "s9.2",
+      "s9.3",
+      "s9.4",
+      "s5.3-intent",
+      "s6",
+      "preflight"
+    ],
+    "step4": [
+      "s2",
+      "s3",
+      "s4",
+      "s5-universal",
+      "s5.1",
+      "s5.2",
+      "s5.3",
+      "s5.4",
+      "s6",
+      "s7",
+      "s7.1",
+      "s10",
+      "preflight",
+      "pcr",
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5",
+      "t1",
+      "t2",
+      "t3",
+      "t4",
+      "t5",
+      "t6",
+      "t7",
+      "t8",
+      "paths/21-orchestration-capability",
+      "paths/20-release-reconciliation"
+    ],
+    "step5": [
+      "s5-universal",
+      "s5.4",
+      "s9.3",
+      "ch21.2b",
+      "b2"
+    ],
+    "reset": [
+      "pcr",
+      "s5.3-discretion",
+      "s5.4",
+      "s8",
+      "s9.2",
+      "preflight",
+      "paths/20-release-reconciliation"
+    ]
+  },
+  "limitations": "Curated entry navigation only; not exhaustive cross-reference or semantic dependency validation. Full canonical rules and fallback remain required."
+}
