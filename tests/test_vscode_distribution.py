@@ -26,14 +26,14 @@ class VSCodeDistribution(unittest.TestCase):
     def test_exact_snapshot_and_protected_core(self):
         _, _, source = core.snapshot(ROOT, 'HEAD')
         self.assertEqual({p[len(v.SOURCE):]: b for p, b in self.packaged.items() if p.startswith(v.SOURCE)}, source)
-        self.assertEqual(self.identity['framework_version'], '8.10.1')
+        self.assertEqual(self.identity['framework_version'], '8.11')
         self.assertEqual(len(self.identity['specialists']), 5)
         self.assertEqual(self.identity['catalog_unique_records'], 5500)
         self.assertEqual(self.identity['package_state'], 'candidate')
         self.assertIsNone(self.identity['source_release'])
-        for p, sha in {'framework': '96a9afea7d74aee6157ab838fcb9255a65af99f3',
+        for p, sha in {'framework': 'bd9d1b572f6da9343cdc36ca822dad40c38e7485',
                        'catalog': '28386249deaf49a4877d1dd533d7a894426bb057',
-                       'knowledge': 'bd2c603f7b0596e0d4041f3086c87057e538fdf8',
+                       'knowledge': 'b6d141ee130df8c6dfb584b007dcf8dc6df07359',
                        'skills/specialists.json': 'd612f41ca025915060acba0aa34410288bdc01de'}.items():
             self.assertEqual(core.git(ROOT, 'rev-parse', 'HEAD:' + p).decode().strip(), sha)
 
@@ -91,7 +91,7 @@ class VSCodeDistribution(unittest.TestCase):
                 '--task', 'ui-build', '--chapter', '14', '--request', 'Build a financial dashboard with clear data tables',
                 '--platform', 'web'], cwd=checkout, capture_output=True, check=True, timeout=90)
             obj = json.loads(result.stdout)
-            self.assertEqual(obj['framework_version'], '8.10.1')
+            self.assertEqual(obj['framework_version'], '8.11')
             specialist = obj['specialists'][0]
             self.assertEqual(specialist['lookup_status'], 'completed')
             ids = [r['catalog_id'] for r in specialist['lookup']['references']]

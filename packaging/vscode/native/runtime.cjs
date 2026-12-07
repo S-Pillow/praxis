@@ -58,7 +58,7 @@ async function loadVerified(extensionPath) {
   for (const s of registry) {
     if (!identity.specialists.some(x => x.id === s.id && x.version === s.version && x.skill === s.skill) || !files.has(s.skill)) throw new Error('Specialist identity mismatch: ' + s.id);
   }
-  for (const p of ['framework/references/overview.md','framework/references/how-to-use.md','knowledge/capabilities/INDEX.md','knowledge/repository-quality/INDEX.md']) if (!files.has(p)) throw new Error('Missing resource: ' + p);
+  for (const p of ['framework/references/overview.md','framework/references/operational-entry.md', 'framework/references/canonical.md', 'framework/references/manifest.json', 'scripts/framework_delivery.py', 'scripts/host_initialization.py','knowledge/capabilities/INDEX.md','knowledge/repository-quality/INDEX.md']) if (!files.has(p)) throw new Error('Missing resource: ' + p);
   if (sha(files.get('framework/projection-manifest.json')) !== identity.framework_projection_manifest_sha256_verified) throw new Error('Framework projection manifest mismatch');
   const catalog = [];
   for (const p of [...files.keys()].sort()) {

@@ -1,7 +1,7 @@
 {
   "name": "praxis",
   "version": "1.5.0",
-  "description": "Praxis: the AI Prompt-First Development Framework (AIPF v8.10.1) with five advisory specialists (UI/UX, Architecture, Security & Privacy, QA & Engineering Quality, DevOps & Reliability) for governed AI-assisted development.",
+  "description": "Praxis: the AI Prompt-First Development Framework (AIPF v8.11) with five advisory specialists (UI/UX, Architecture, Security & Privacy, QA & Engineering Quality, DevOps & Reliability) for governed AI-assisted development.",
   "author": { "name": "Steven Pillow", "url": "https://stevenpillow.com" },
   "homepage": "https://github.com/S-Pillow/praxis",
   "repository": "https://github.com/S-Pillow/praxis",

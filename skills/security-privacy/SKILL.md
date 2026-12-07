@@ -7,7 +7,7 @@ description: Advisory security and privacy expertise for material design, harden
 
 # Security & Privacy Specialist — v0.1
 
-After canonical AIPF v8.10.1 routing, consult this specialist only when material security/privacy intent or a trust/data boundary could affect the decision. It applies across canonical paths, but chapter presence alone does not activate it. Skip cosmetic and unrelated edits. AIPF, approved requirements and actual authorization govern. Consultation adds advice, not a scanner, workflow, persistence, telemetry, certification or execution permission.
+After canonical AIPF v8.11 routing, consult this specialist only when material security/privacy intent or a trust/data boundary could affect the decision. It applies across canonical paths, but chapter presence alone does not activate it. Skip cosmetic and unrelated edits. AIPF, approved requirements and actual authorization govern. Consultation adds advice, not a scanner, workflow, persistence, telemetry, certification or execution permission.
 
 ## Modes
 

@@ -13,20 +13,20 @@ from scripts import package_plugins as p
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_TREES = {
-    'framework': '96a9afea7d74aee6157ab838fcb9255a65af99f3',
+    'framework': 'bd9d1b572f6da9343cdc36ca822dad40c38e7485',
     'catalog': '28386249deaf49a4877d1dd533d7a894426bb057',
-    'knowledge': 'bd2c603f7b0596e0d4041f3086c87057e538fdf8',
+    'knowledge': 'b6d141ee130df8c6dfb584b007dcf8dc6df07359',
     'research': 'e876719e2ddcd4666c37df4347eac5587a43a2a2',
     'skills/specialists.json': 'd612f41ca025915060acba0aa34410288bdc01de',
     'docs/PRD.md': '36e7805c78d800e11220002d4e40002f66996a3c',
 }
 BASE_SKILLS = {
-    'aipf-ui-ux': '92d5b0c032bd9fd8bf63676545af70136f831b1d',
-    'architecture': 'ff11535640d893eef5b90b27636b5de90b8fa117',
-    'devops-reliability': '29fc332c369fb3278f8728c69736fcc85406f0d1',
-    'praxis': '0c6a0e1f41be2b2da94b5792710a66db2839b121',
-    'qa-engineering-quality': 'b96f8b14b524124b966267bf52a7ad7a0270ef33',
-    'security-privacy': 'b4a476ff138dd3a1dff83be8ccfdd650dea79129',
+    'aipf-ui-ux': 'd9b56402185f9ba7d05185213a0a60579ee04c0d',
+    'architecture': 'dfe33577a8895145eb7240b68863c68519c0e25f',
+    'devops-reliability': '6c28e66e9de84fbe07013dc1bc403cc9617bad64',
+    'praxis': '968b3bfea7e3a25744870b45e5e3c8362ee25d30',
+    'qa-engineering-quality': 'd5d72cf8e53cff5d87f3ff8447af9447dfcd9cb9',
+    'security-privacy': '54533e95d549e377ab7150f15eeefefa88a050e3',
 }
 
 
@@ -121,7 +121,11 @@ class CommittedPackageQualification(unittest.TestCase):
             self.assertEqual(len(notes), 1, skill)
             i = notes[0]
             self.assertEqual(lines[i+1], b'\n')
-            self.assertEqual(p.blob_sha(b''.join(lines[:i] + lines[i+2:])), sha, skill)
+            body = b''.join(lines[:i] + lines[i+2:])
+            if skill != 'praxis':
+                self.assertIn(b'8.11', body)
+                self.assertNotIn(b'8.10.1', body)
+            self.assertEqual(p.blob_sha(body), sha, skill)
 
     def test_exact_archive_inventory_and_identity(self):
         self.assertEqual(self.claude, self.source)
@@ -137,7 +141,7 @@ class CommittedPackageQualification(unittest.TestCase):
             self.assertEqual((row['bytes'], row['git_blob_sha1'], row['sha256']), (len(data), p.blob_sha(data), p.digest(data)))
         self.assertEqual(meta['catalog_unique_records'], 5500)
         self.assertEqual(meta['illustrative_starter_records'], 9)
-        self.assertEqual(meta['framework_version'], '8.10.1')
+        self.assertEqual(meta['framework_version'], '8.11')
         self.assertEqual(len(meta['specialists']), 5)
 
     def test_two_builds_match_and_checksums_verify(self):
@@ -182,7 +186,7 @@ class CommittedPackageQualification(unittest.TestCase):
                 checkout = root / prefix
                 result = subprocess.run([sys.executable, str(checkout / 'scripts/praxis_context.py'), '--task', 'ui-build', '--chapter', '14', '--request', 'Build a financial dashboard with clear data tables', '--platform', 'web'], cwd=checkout, capture_output=True, check=True, timeout=90)
                 payload = json.loads(result.stdout)
-                self.assertEqual(payload['framework_version'], '8.10.1')
+                self.assertEqual(payload['framework_version'], '8.11')
                 self.assertEqual(payload['status'], 'consult')
                 specialist = payload['specialists'][0]
                 self.assertEqual(specialist['lookup_status'], 'completed')

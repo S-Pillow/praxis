@@ -4,7 +4,7 @@ For integrated governed development, select [Praxis](praxis/SKILL.md). Its frame
 
 ## UI/UX specialist (v0.3)
 
-`aipf-ui-ux/SKILL.md` is an optional, single-file design specialist. It helps a coding AI **design while building**, then **critique and audit** meaningful results. It does not replace AIPF v8.10.1, install dependencies, create a second project state, or publish anything.
+`aipf-ui-ux/SKILL.md` is an optional, single-file design specialist. It helps a coding AI **design while building**, then **critique and audit** meaningful results. It does not replace AIPF v8.11, install dependencies, create a second project state, or publish anything.
 
 When a coding assistant supports `SKILL.md` skills, point it to this file through that assistant's normal skill-loading mechanism. When the assistant has access to the repository and can run commands, **it automatically calls** `python scripts/recommend_design.py "<normal user UI request>" --mode build` from the repository root. This performs a short read-only lookup of the full catalog. The user does **not** run Python, launch the Design Index, choose templates, or copy a prompt. The assistant interprets the retrieved candidates and does the authorized UI work; no independent skill execution or silent background service is implied.
 

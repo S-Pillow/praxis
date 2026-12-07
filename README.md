@@ -6,11 +6,13 @@
   <strong>A unified AI-assisted development system: from requirements and engineering decisions to implementation and verified results.</strong>
 </p>
 
+**Source branch:** AIPF v8.11 integration candidate; not the published v1.5.0 distribution.
+
 **Start here:** [Download Praxis v1.5.0](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0) · [Choose your installation](#quick-start). Install a plugin, VS Code extension or standalone Agent Skill for your existing AI assistant, or use a pinned repository checkout. All distributions include AIPF v8.10.1, the five specialists and their shared knowledge.
 
 <p align="center">
   <a href="https://github.com/S-Pillow/praxis/releases/tag/v1.5.0"><img alt="Praxis v1.5.0 published release" src="https://img.shields.io/badge/Praxis-v1.5.0-18364a?style=flat-square" /></a>
-  <a href="framework/README.md"><img alt="AIPF v8.10.1" src="https://img.shields.io/badge/AIPF-v8.10.1-006b59?style=flat-square" /></a>
+  <a href="framework/README.md"><img alt="AIPF v8.11" src="https://img.shields.io/badge/AIPF-v8.11-006b59?style=flat-square" /></a>
   <a href="skills/README.md"><img alt="Five registered specialists" src="https://img.shields.io/badge/Specialists-5-18364a?style=flat-square" /></a>
   <a href="https://github.com/S-Pillow/praxis/actions/runs/46455938187"><img alt="v1.5.0 qualified source: 260 test executions per OS on Linux and Windows" src="https://img.shields.io/badge/v1.5.0%20regression-260%20per%20OS-28765e?style=flat-square" /></a>
   <a href="LICENSE"><img alt="Apache 2.0 for original materials" src="https://img.shields.io/badge/Original%20materials-Apache--2.0-18364a?style=flat-square" /></a>
@@ -39,7 +41,7 @@ Praxis is not a new model, IDE, hosted agent platform, or collection of mandator
 
 | Layer | Contribution |
 | --- | --- |
-| **Governance** | The complete, unchanged [AI Prompt-First Development Framework (AIPF) v8.10.1](framework/README.md) establishes scope, authorization, applicable paths, verification and stop conditions. |
+| **Governance** | The complete, unchanged [AI Prompt-First Development Framework (AIPF) v8.11](framework/README.md) establishes scope, authorization, applicable paths, verification and stop conditions. |
 | **Specialist intelligence** | Five registered disciplines supply practical, conditional engineering judgment when their expertise can improve the current task. |
 | **Knowledge** | Original decision guides, source-linked design references and independent technology/service capability records support informed choices. |
 | **Execution** | Work directly with one agent, or have a Prompt Agent derive an operationally complete payload for a separate Builder. |
@@ -209,7 +211,7 @@ The agent synthesizes those decisions into one coherent strategy or authorized p
 ```mermaid
 flowchart TD
   U["Task + approved project context"] --> E["Praxis unified entry"]
-  E --> G["AIPF v8.10.1: applicable paths and scope"]
+  E --> G["AIPF v8.11: applicable paths and scope"]
   G --> M{"Material specialist decision?"}
   M -->|Yes| S["Consult relevant disciplines"]
   K["Decision guides + catalog + shared capabilities"] -.-> S
@@ -346,7 +348,7 @@ No claim is made of universal security, WCAG conformance, guaranteed cost, all-h
 | Path | Purpose |
 | --- | --- |
 | [`PRAXIS.md`](PRAXIS.md), [`AGENTS.md`](AGENTS.md) | Integrated usage and repository agent guidance |
-| [`framework/`](framework/README.md) | Complete AIPF v8.10.1 projection and identity manifest |
+| [`framework/`](framework/README.md) | Complete AIPF v8.11 projection and identity manifest |
 | [`skills/`](skills/README.md) | Unified entry, specialist guidance, registry and progressive references |
 | [`knowledge/capabilities/`](knowledge/capabilities/INDEX.md) | Independent capability discovery and qualification |
 | [`knowledge/repository-quality/`](knowledge/repository-quality/INDEX.md) | Shared documentation, first-use and repository-quality guidance |

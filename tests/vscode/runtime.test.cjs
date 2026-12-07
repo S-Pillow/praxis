@@ -14,7 +14,7 @@ test.before(async()=>{snapshot=await runtime.loadVerified(ROOT)});
 test('exact prior source identity, framework, 5 specialists and 5500 unique catalog records',()=>{
   const r=runtime.report(snapshot);
   assert.equal(r.sourceCommit,anchor.sourceCommit);
-  assert.equal(r.verifiedFiles,anchor.sourceFileCount);assert.equal(r.framework,'8.10.1');assert.equal(r.specialists.length,5);assert.equal(r.catalogRecords,5500);
+  assert.equal(r.verifiedFiles,anchor.sourceFileCount);assert.equal(r.framework,'8.11');assert.equal(r.specialists.length,5);assert.equal(r.catalogRecords,5500);
   assert.match(r.canonicalDocx,/not independently hashed/);
 });
 test('manual query returns real records including provenance and restrictions',()=>{

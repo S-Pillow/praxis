@@ -2,11 +2,11 @@
 
 **ForgeForward** · [Project repository](https://github.com/S-Pillow/praxis) · [Publisher website](https://forgeforward.biz)
 
-Praxis brings the AI Prompt-First Development Framework (AIPF v8.10.1) and five advisory engineering specialists into GitHub Copilot in Visual Studio Code. It helps the assistant choose appropriate development procedures, consult task-specific engineering knowledge, and distinguish implementation from verification and release.
+Praxis brings the AI Prompt-First Development Framework (AIPF v8.11) and five advisory engineering specialists into GitHub Copilot in Visual Studio Code. It helps the assistant choose appropriate development procedures, consult task-specific engineering knowledge, and distinguish implementation from verification and release.
 
 ## What is included
 
-- Canonical AIPF v8.10.1, including its path selector, authorization, evidence and release controls.
+- Canonical AIPF v8.11, including its path selector, authorization, evidence and release controls.
 - UI/UX & Design Intelligence, Architecture, Security & Privacy, QA & Engineering Quality, and DevOps & Reliability specialists.
 - Shared documentation and repository-quality knowledge, the 5,500-record design catalog, and existing Python retrieval helpers.
 - Complete pinned source snapshot, provenance, license and third-party notices.
