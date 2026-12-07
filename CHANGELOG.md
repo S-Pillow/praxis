@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — consolidated Praxis candidate (proposed v1.6.0)
+
+- Incorporate unchanged AIPF v8.11, with exact selective delivery, canonical fallback and optional explicitly selected Codex startup preparation.
+- Add conditional motion/graphics, mobile engineering, mobile AI and health, and writing-quality guidance. Strengthen QA evidence continuity, security assessment/remediation, dependency contracts and stale-source reconciliation.
+- Clarify instruction selection, literal argument transport, bounded retrieval and Builder payload readiness. Preserve the five specialist identities, 5,500 catalog records, existing authority boundaries and seven distribution formats.
+- Original combined PR #32 passed 274 Python, 20 Cursor and nine VS Code tests per OS (303 per OS); evidence is bound to its exact original tree. Empirical motion/P4/G10 qualification and release authorization remain outstanding. See [candidate record](docs/releases/next-candidate.md) and [release plan](docs/RELEASE-PLAN.md). No new published version or Marketplace listing is asserted.
+
+
 ## v1.5.0 — Universal distribution (published 2026-11-30)
 
 - Align the distribution manifests and generated adapters to v1.5.0 while preserving AIPF, specialists, catalog, knowledge and notices.

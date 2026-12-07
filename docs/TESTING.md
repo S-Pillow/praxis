@@ -1,5 +1,11 @@
 # Praxis regression strategy
 
+## Consolidated candidate qualification status
+
+The original combined [PR #32](https://github.com/S-Pillow/praxis/pull/32), commit `7d5c93572e5af3f59c1e32d22dbd6a53ce70e46e`, tree `5799ec21a551c462d457e73f021329ab51cef24a`, passed 274 Python, 20 Cursor and nine VS Code tests locally and per OS in [Linux/Windows CI](https://github.com/S-Pillow/praxis/actions/runs/47819372576). These are 303 checks per platform, not 303 independent semantic trials. The current documentation/release-preparation tree must receive its own required regression and packaging evidence. The existing source rollback verification is not a native installed-product rollback.
+
+Focused coverage now includes `test_framework_delivery.py`, startup tests, motion inventory, mobile guidance, review assurance, dependency contracts, writing quality and instruction effectiveness. Retain raw failure and correction records. Empirical motion E.3, matched P4 and G10 integrated later-unit/context-loss/affected-host ordering remain open; prior component results transfer only at their original scope. For practical qualification preserve the existing pre-registered task, observer, environment and comparison criteria. Do not re-run a successful experiment merely to collect another pass, or use a successful integrated task as automatic closure of a matched comparison. See [release plan](RELEASE-PLAN.md) and [candidate record](releases/next-candidate.md).
+
 [PRAXIS-DEC-001](decisions/PRAXIS-DEC-001-scenario-regression.md) is owner approved and applies permanently to Praxis, not the standalone AIPF standard.
 
 Run `python -m unittest discover -s tests -v` from the repository root. Run on supported Linux and Windows environments before release; do not treat a local pass as proof of cross-platform compatibility. No elevated symlink privileges should be required for pinned benchmark replay. Replay copies the catalog bytes into temporary isolated workspaces. The benchmark transport uses UTF-8, canonical LF stdout/stderr text and repository-relative POSIX judgment paths; no frozen fixture, retrieval script or comparison assertion is changed. Platform newline normalization is not a byte-identical claim about the original pipe. Raw failure logs remain separate evidence.

@@ -1,5 +1,7 @@
 # Praxis — Architecture
 
+**Current-source addendum:** the owner-approved logical architecture below remains the baseline. The consolidated candidate retains the five specialist registry identities and exact incorporated AIPF v8.11. The source navigation and delivery adapters implement the [Operational entry](../framework/references/operational-entry.md), not a second framework. No canonical rule text is modified. The numbered workflow below describes logical responsibilities, not a permission to inspect target state before v8.11 prerequisites. See [candidate record](releases/next-candidate.md).
+
 Version: 0.1 | Status: Owner-approved logical architecture (2026-11-24); v1.4.0 integration description reconciled 2026-11-27
 
 ## 1. Logical architecture
@@ -110,3 +112,9 @@ Retain working repository structure where practical. Do not move components mere
 ## 6. Verification
 
 Verify standalone framework loading, path-dependent activation, unrelated/minor task non-activation, single and distinct agent workflows (including a Builder without governing-context access and a Builder with optional access), portable payload completeness and protected scope, specialist unavailability, unchanged retrieval behavior and regression coverage. Distinguish static integration tests from observed real-world agent discovery and activation; the latter requires independent validation. The release criteria are maintained in [PRD.md](PRD.md).
+
+## Consolidated candidate integration (P2–P5)
+
+Required governance text is delivered from a verified canonical projection; the navigation index identifies exact ranges, not semantic dependency closure. Selected readers establish prerequisites before target observation, then screen and load applicable rule dependencies at each decision; recovery reconciles current authority and state. `scripts/framework_delivery.py` provides bounded pages and byte verification; `scripts/host_initialization.py` prepares an optional local startup packet in a new directory. Neither is an authority or evidence of model attention. Native startup is not assumed across hosts.
+
+The existing specialist layer now includes conditional motion, mobile, mobile AI/health and writing guidance, QA-D38, revised SD33–36, A07–09 and RQ-D04/D08. Reuse still-valid material advice; review actual public contracts, prerequisites and evidence before dependent execution. A distinct Builder needs the complete authorized payload and accessible inputs, not specialist reloads. The direct route has no synthetic handoff. No new service, dependency, specialist registry entry, catalog record, approval boundary or runtime is introduced by the capability changes. All seven host distributions must derive from the same accepted commit/tree and version. See [release preparation](RELEASE-PLAN.md).
