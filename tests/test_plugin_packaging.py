@@ -24,7 +24,7 @@ BASE_SKILLS = {
     'aipf-ui-ux': '92d5b0c032bd9fd8bf63676545af70136f831b1d',
     'architecture': 'ff11535640d893eef5b90b27636b5de90b8fa117',
     'devops-reliability': '29fc332c369fb3278f8728c69736fcc85406f0d1',
-    'praxis': '6c9a5c7ae4102e9f02ceb785db41298c655ba8ac',
+    'praxis': '0c6a0e1f41be2b2da94b5792710a66db2839b121',
     'qa-engineering-quality': 'b96f8b14b524124b966267bf52a7ad7a0270ef33',
     'security-privacy': 'b4a476ff138dd3a1dff83be8ccfdd650dea79129',
 }
