@@ -1,0 +1,32 @@
+# Documentation inventory and release freeze
+
+**Preparation record — December 7, 2026.** The input is the original combined PR #32 tree `5799ec21a551c462d457e73f021329ab51cef24a`. Inventory: 190 tracked Markdown or Markdown-template files. This pass identifies each documentation surface by its role and refreshes current descriptive and package-facing text, not the canonical standard or historical records. It is not a complete fresh independent semantic qualification of all knowledge cards or every external link.
+
+## Disposition by documentation area
+
+| Area | Baseline Markdown files | Updated in this pass | Remaining / preserved |
+|---|---:|---:|---|
+| Repository root | 7 | 5 | README, PRAXIS, CHANGELOG, CONTRIBUTING, SECURITY refreshed. AGENTS already reflects v8.11; THIRD_PARTY_NOTICES preserved. |
+| `docs/` | 24 | 7 | Architecture, testing, framework delivery and four host/distribution guides updated. Approved PRD, specialist planning, decisions, historical baseline and release receipts retained; add new release plan, candidate record and this inventory. |
+| `skills/` | 63 | 1 | Update overview; specialist bodies, indexes, source records, conditional navigation, QA-D38, existing versions and payload guidance are already consolidated. Do not perform another uncontrolled P4 rewrite. |
+| `framework/` | 24 | 0 | Exact canonical text, partitions, existing framework README and manifest remain protected. |
+| `knowledge/` | 26 | 0 | Already-consolidated motion/mobile/AI/health, writing and repository-quality resources, examples, sources and capability indexes. Preserve exact contents and scope. |
+| `packaging/` | 7 | 4 | ChatGPT README/resource map and VS Code README/changelog templates updated. Preserve actual host entry skills and wrapper layout; generated versions remain based on selected source. |
+| `catalog/` | 5 | 0 | Existing schema/field map, source and search documentation; no catalog or ranking change. Existing literal examples remain valid; the actual P4 specialist governs safe argv and lookup budget. |
+| `.agents/`, `commands/` | 4 | 0 | Preserve actual discovery and command adapters; canonical entry already defines v8.11, optional lookup and safe arguments. Recheck rendered/use behavior after release freeze. |
+| `ui/` | 1 | 0 | Local Design Index documentation remains scoped to its existing unaffected optional browser tool. |
+| `research/`, `licenses/`, `tests/` | 29 | 0 | Retain 26 research records, license notice and two historical/fixture Markdown files. No private evidence archives embedded. |
+| **Total** | **190** | **17** | **Three new current preparation documents**; all other existing Markdown unchanged. |
+
+Non-Markdown manifest JSON, YAML, Cursor rule, assets and code are outside this documentation-only mutation. They remain part of release identity and version freeze; do not blindly replace historical version numbers. The approved PRD is not revised or repurposed as a changelog. If product requirements must change, use a separate owner-approved revision with traceable requirement/acceptance IDs; update descriptive delivery status in the new release note now.
+
+## Before the final release tag
+
+- [ ] Confirm version and scope; align three manifest versions and generated package metadata.
+- [ ] Reconcile every current install/update/remove path and actual host capabilities, including the two Copilot forms, universal skill, local Claude/Cursor, OpenAI and official VSIX.
+- [ ] Finalize the versioned release note, source and published-state wording, badges, links and command examples; preserve v1.5.0 historical downloads and recovery. Verify that links describe their actual target. No future publication receipt in tagged source.
+- [ ] Verify current feature claims, card and source counts, exact AIPF identities, package-facing rendering and generated resource locations; preserve distinct Builder and optional retrieval/mandatory canonical fallback boundaries.
+- [ ] Fresh-reader first-use and actual rendered GitHub desktop/narrow and relevant host views where material; retain prior observations only where unchanged and sufficient. Static link/file checks are not visual acceptance.
+- [ ] Run standing cross-platform regression and tag-bound candidate/distribution tests, official VSIX and remaining affected native observations. Verify exact artifact inventory and notices, then complete publication/recovery under [release plan](RELEASE-PLAN.md).
+
+Evidence from prior source and releases is retained in its original scope. The combined candidate's existing pass predates this documentation change. No publication or final installed-host verification is asserted by this audit.

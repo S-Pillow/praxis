@@ -24,7 +24,7 @@ Search by product or style, choose one of the common category chips or the *Othe
 
 Open **Saved references**, describe your actual UI task, and click **Copy instructions for AI**. Paste the brief into an AI coding conversation with access to your application. The brief includes up to the first three saved catalog references, exact provenance and a small set of available source tokens; it retains redistribution limits and makes no changes automatically. If clipboard permission is unavailable, the same brief appears in a selectable text field for manual copy. This is a local export, **not** an AI connection, skill installation, or permission to reuse third-party assets.
 
-Records may be reference-only or metadata-only. Links to third-party sources and displayed token values are not permission to redistribute photographs, fonts, icon files, examples or branded assets. Art on cards is original CSS illustration, not copied upstream media. The optional UI/UX specialist remains subordinate to AIPF v8.10.1 and approved project scope.
+Records may be reference-only or metadata-only. Links to third-party sources and displayed token values are not permission to redistribute photographs, fonts, icon files, examples or branded assets. Art on cards is original CSS illustration, not copied upstream media. The optional UI/UX specialist remains subordinate to AIPF v8.11 and approved project scope.
 
 ## Tests and evidence
 

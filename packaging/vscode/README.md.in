@@ -2,13 +2,15 @@
 
 **ForgeForward** · [Project repository](https://github.com/S-Pillow/praxis) · [Publisher website](https://forgeforward.biz)
 
-Praxis brings the AI Prompt-First Development Framework (AIPF v8.10.1) and five advisory engineering specialists into GitHub Copilot in Visual Studio Code. It helps the assistant choose appropriate development procedures, consult task-specific engineering knowledge, and distinguish implementation from verification and release.
+Praxis brings the AI Prompt-First Development Framework (AIPF v8.11) and five advisory engineering specialists into GitHub Copilot in Visual Studio Code. It helps the assistant choose appropriate development procedures, consult task-specific engineering knowledge, and distinguish implementation from verification and release.
 
 ## What is included
 
-- Canonical AIPF v8.10.1, including its path selector, authorization, evidence and release controls.
+- Canonical AIPF v8.11, including its path selector, authorization, evidence and release controls.
 - UI/UX & Design Intelligence, Architecture, Security & Privacy, QA & Engineering Quality, and DevOps & Reliability specialists.
 - Shared documentation and repository-quality knowledge, the 5,500-record design catalog, and existing Python retrieval helpers.
+- Conditional motion and interactive graphics, mobile engineering, mobile AI/health and writing guidance, with strengthened QA, security, dependency and evidence decisions.
+- Exact v8.11 rule delivery and fallback for selected readers; native Codex startup is optional and not assumed in VS Code.
 - Complete pinned source snapshot, provenance, license and third-party notices.
 
 ## Use Praxis
@@ -17,7 +19,7 @@ Install the extension in VS Code (1.109 or later is the declared API floor). For
 
 Try: **Use Praxis to assess this software development task and identify the next authorized action.**
 
-Praxis governance activates only when selected by the user or an authorized project. The extension contributes one entry skill and four explicit local commands. It does not install dependencies, modify project settings, enable automatic governance, grant tool permissions, or perform background work. It uses the host's actual authorized tools. Python is optional for reading the resources but required for the ranked design-catalog helper. If the host cannot read a required resource or execute the helper, the assistant must report that limitation and follow the canonical fallback.
+Praxis governance activates only when selected by the user or an authorized project. The extension contributes one entry skill and four explicit local commands. It does not install dependencies, modify project settings, enable automatic governance, grant tool permissions, or perform background work. It uses the host's actual authorized tools. Python is optional for reading the resources but required for the ranked design-catalog helper. If required exact canonical resources are missing, use the verified canonical fallback or stop affected governed work. If the optional ranked lookup cannot execute, report that limitation and proceed only where approved context suffices. See the bundled `docs/FRAMEWORK-DELIVERY.md` under the exact source snapshot. A distinct Builder follows its authorized payload; no automatic agent initialization or new authority is implied.
 
 Remove or disable the extension using the standard Extensions view. Avoid simultaneously installing other copies of the Praxis skill in the same workspace to prevent ambiguous discovery. The extension does not create persistent user data.
 

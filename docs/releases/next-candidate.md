@@ -1,0 +1,30 @@
+# Praxis — consolidated next-release candidate
+
+**Unreleased; proposed v1.6.0.** The current product manifests remain 1.5.0 pending version approval. This record documents source capability changes and qualification progress, not a published release receipt. See [release plan](../RELEASE-PLAN.md). Published users still receive [v1.5.0](1.5.0.md) with AIPF v8.10.1.
+
+## What's new in the consolidated source
+
+| Area | Delivered change |
+|---|---|
+| Governance | Incorporate exact AIPF v8.11, Operational entry, verified progressive canonical delivery, fallback, later-unit/recovery guidance and optional Codex startup preparation. |
+| Motion and interactive graphics | 16 decision cards, 10 capability records and 12 original briefs; native/static alternatives, expressive motion, temporal evidence and accessible interaction. |
+| Mobile | General mobile engineering plus AI and health data; 49 research IDs, conditional selection, offline/device behavior, model rights/performance, HealthKit/Health Connect and privacy. |
+| QA and Security | QA-D38 for finding/evidence continuity (38 QA cards), refined SD33–36 for assessment, finding verification, remediation and reporting. |
+| Architecture and orchestration | Refined A07–09, RQ-D04/D08 for producer/consumer prerequisites, integration and stale-source reconciliation; no mandatory multi-agent work. |
+| Writing and voice | Five shared questions for audience, semantic fidelity, truthful interface copy, instruction comprehension and verification. |
+| Instruction effectiveness | Relevant specialist consultation, reuse of still-valid evidence, UI mode selection, literal argv, preserved retrieval allowance, complete portable Builder payload. |
+| Distribution | Existing seven forms remain; one exact committed source and version, no new runtime/dependency or publication mechanism. |
+
+Five registered specialist disciplines, 5,500 catalog records, approved PRD and historical source/rights evidence are retained. No new third-party code, asset, model or external service is adopted. No claim of universal semantic correctness, cost or quality improvement is made.
+
+## Original integration and evidence
+
+[PR #32](https://github.com/S-Pillow/praxis/pull/32) original head `7d5c93572e5af3f59c1e32d22dbd6a53ce70e46e`, tree `5799ec21a551c462d457e73f021329ab51cef24a`, 368 tracked files. Contains PR #23 (`56913e749932b799043c20582340f5f55f580a24`), PR #25 (`5cd031dc3890abf123a70228e56dd21baeb8f606`), PR #31 corrected (`295e8e73b9d41982e5ca2b122d6ce0ca960a0166`), with QUAL-04 retained. [CI run 47819372576](https://github.com/S-Pillow/praxis/actions/runs/47819372576): 274 Python, 20 Cursor and nine VS Code tests per OS, 303 per platform; local regression also passed. Exact isolated source rollback restored the accepted main tree. These observations attach to the original combined tree, not this subsequent documentation/version preparation tree, a future tag, package or installed product.
+
+Framework source SHA-256 `5dd85d892c9ad6725aacda763aa567b87b7681cd9c4806537424baa504ba09f6`; exact canonical Markdown SHA-256 `b7fe3fc32e6c2efbeda68af9ca7119bfdf138d16395ad663fcd3c9ba5415e4ba`; selective index `e1870c20431286edd212bfebd37a86ece71971e545165ab4aecd4f081e4c6cbb`; distribution manifest `6625dc148f66ff558778b570b57532d89a3d302813d88e18d57a4593897b7ae7`. Canonical rule text and PR25 loader preserved.
+
+## Acceptance boundaries
+
+Original motion E.3 positive threshold not met, matched P4 behavioral evidence and G10 integrated later-unit/context-loss/affected host ordering remain outstanding. Actual final package and host qualification, release/version decision, explicit merge/tag/publish and post-publication verification remain separate. Prior successful observations can carry forward only with identity/dependency rationale; earlier failed or blocked evidence is retained. Official VSIX and native artifact verification are not inferred from source CI. No public marketplace listing, automatic startup in every host, new AIPF standalone release or installed rollback claim.
+
+The final release note will be reconciled to the approved version and exact accepted candidate before tagging. Actual published metadata, asset hashes and receipt belong to the subsequent publication record; do not invent them now.

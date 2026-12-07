@@ -36,7 +36,7 @@ class CheckoutIntegrityTests(unittest.TestCase):
             control.unlink()
             git('checkout-index', '-a', '-f')
             self.assertEqual(control.read_bytes(), b'control\r\n')
-            self.assertEqual(verify_framework(repo), '8.10.1')
+            self.assertEqual(verify_framework(repo), '8.11')
             for source in paths[1:]:
                 with self.subTest(path=source.relative_to(ROOT)):
                     self.assertEqual((repo / source.relative_to(ROOT)).read_bytes(), source.read_bytes())

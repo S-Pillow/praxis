@@ -4,3 +4,5 @@ catalog/entries/*.json text eol=lf
 research/evaluations/retrieval-benchmark/** text eol=lf
 scripts/recommend_design.py text eol=lf
 scripts/search_catalog.py text eol=lf
+framework/projection-manifest.json text eol=lf
+tests/fixtures/core05-delivery/v810-core.fixture -text

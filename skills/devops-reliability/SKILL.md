@@ -7,7 +7,7 @@ description: Context-grounded operational design, diagnosis and review for mater
 
 # DevOps & Reliability v0.1
 
-Advisory expertise under AIPF v8.10.1; use when a material operational decision can change the work, not merely because a chapter or DevOps tool is present. Do not consult for trivial/unrelated edits or routine AIPF checks with no benefit. Shared [Documentation & Repository Quality](../../knowledge/repository-quality/INDEX.md) may apply independently.
+Advisory expertise under AIPF v8.11; use when a material operational decision can change the work, not merely because a chapter or DevOps tool is present. Do not consult for trivial/unrelated edits or routine AIPF checks with no benefit. Shared [Documentation & Repository Quality](../../knowledge/repository-quality/INDEX.md) may apply independently.
 
 ## Decide whether to consult
 
