@@ -1,6 +1,6 @@
 # Mobile engineering: platform, lifecycle and target evidence
 
-Original advisory guidance from the 2026-12-01 MOB-01–08 discovery and reconciliation. Use only the question groups that can change the current decision. Preserve the existing approved stack, product identity and authority. A mobile viewport alone is not a reason to adopt native code. This guide does not choose dependencies, grant permission to access a device, start builds, create accounts or publish an app. AI inference and health-data semantics belong to the separate planned P3b guidance, not this guide. See [sources](SOURCES.md#mobile-engineering-p3a) and [point-of-use qualification](QUALIFICATION.md). The M identifiers are research references, not new capability or governance IDs.
+Original advisory guidance from the 2026-12-01 MOB-01–08 discovery and reconciliation. Use only the question groups that can change the current decision. Preserve the existing approved stack, product identity and authority. A mobile viewport alone is not a reason to adopt native code. This guide does not choose dependencies, grant permission to access a device, start builds, create accounts or publish an app. For material AI inference or health-data semantics decisions, consult [mobile AI and health](mobile-ai-health.md); do not load it for an unrelated mobile change. See [sources](SOURCES.md#mobile-engineering-p3a) and [point-of-use qualification](QUALIFICATION.md). The M identifiers are research references, not new capability or governance IDs.
 
 ## Platform and actual build compatibility (MOB-C01–02)
 

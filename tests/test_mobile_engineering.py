@@ -34,7 +34,7 @@ class MobileEngineering(unittest.TestCase):
 
     def test_source_subset_preserves_original_ids(self):
         sources = (CAP / 'SOURCES.md').read_text(encoding='utf-8')
-        section = sources.split('## Mobile engineering P3a\n', 1)[1]
+        section = sources.split('## Mobile engineering P3a\n', 1)[1].split('\n## Mobile AI and health P3b\n', 1)[0]
         actual = re.findall(r'^\| (M\d\d) \|', section, re.M)
         expected = [f'M{i:02}' for i in (1, 2, 7, 8, 9, 10, 11, 12, 13, 14, 15,
                     17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 36, 40, 41, 42,

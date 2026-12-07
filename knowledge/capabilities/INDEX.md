@@ -104,3 +104,10 @@ First alternatives: retain the approved native or web stack, use the smallest su
 - [Signed distribution, upgrades and OTA](mobile-engineering.md#signed-distribution-upgrades-and-ota-mob-c10)
 - [Native interaction and accessible UX](mobile-engineering.md#native-interaction-and-accessible-ux-mob-c11)
 - [Target-specific verification](mobile-engineering.md#target-specific-verification-mob-c12)
+
+## [Mobile AI and health](mobile-ai-health.md)
+First alternatives: no AI, existing deterministic logic and no new health-data collection when sufficient. Consult only material inference, model, speech or health-data access/semantics decisions; a cosmetic health screen or ordinary calculation is not a reason to add AI or health integration.
+
+- [Inference placement](mobile-ai-health.md#inference-placement-mob-c06)
+- [Model, runtime and speech qualification](mobile-ai-health.md#model-runtime-and-speech-qualification-mob-c07)
+- [Health-data access and semantics](mobile-ai-health.md#health-data-access-and-semantics-mob-c09)

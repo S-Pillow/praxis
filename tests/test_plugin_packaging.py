@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_TREES = {
     'framework': '96a9afea7d74aee6157ab838fcb9255a65af99f3',
     'catalog': '28386249deaf49a4877d1dd533d7a894426bb057',
-    'knowledge': '7a5a4c86260f2c199a205020449df0806606d5da',
+    'knowledge': '31886dca1cadbd120cecfd83cb95b92fcc01ebad',
     'research': 'e876719e2ddcd4666c37df4347eac5587a43a2a2',
     'skills/specialists.json': 'd612f41ca025915060acba0aa34410288bdc01de',
     'docs/PRD.md': '36e7805c78d800e11220002d4e40002f66996a3c',
