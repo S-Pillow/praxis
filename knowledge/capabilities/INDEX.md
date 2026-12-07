@@ -94,3 +94,20 @@ First alternatives: retain approved existing operations and native/local checks;
 - [CAP-R07 — Prometheus](operations.md#cap-r07)
 - [CAP-R08 — Argo CD](operations.md#cap-r08)
 - [CAP-R09 — Infracost](operations.md#cap-r09)
+
+## [Mobile engineering](mobile-engineering.md)
+First alternatives: retain the approved native or web stack, use the smallest sufficient device capability and existing test/build path. Consult only material platform, lifecycle, device, distribution or native UX questions; a mobile viewport or unrelated cosmetic edit is not a trigger for a stack change or new dependency.
+
+- [Platform and build compatibility](mobile-engineering.md#platform-and-actual-build-compatibility-mob-c0102)
+- [Persistence and offline sync](mobile-engineering.md#persistence-process-termination-and-offline-sync-mob-c0304)
+- [Device capabilities, permissions and trust](mobile-engineering.md#device-capabilities-permissions-and-trust-mob-c05c08)
+- [Signed distribution, upgrades and OTA](mobile-engineering.md#signed-distribution-upgrades-and-ota-mob-c10)
+- [Native interaction and accessible UX](mobile-engineering.md#native-interaction-and-accessible-ux-mob-c11)
+- [Target-specific verification](mobile-engineering.md#target-specific-verification-mob-c12)
+
+## [Mobile AI and health](mobile-ai-health.md)
+First alternatives: no AI, existing deterministic logic and no new health-data collection when sufficient. Consult only material inference, model, speech or health-data access/semantics decisions; a cosmetic health screen or ordinary calculation is not a reason to add AI or health integration.
+
+- [Inference placement](mobile-ai-health.md#inference-placement-mob-c06)
+- [Model, runtime and speech qualification](mobile-ai-health.md#model-runtime-and-speech-qualification-mob-c07)
+- [Health-data access and semantics](mobile-ai-health.md#health-data-access-and-semantics-mob-c09)
