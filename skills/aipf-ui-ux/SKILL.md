@@ -13,7 +13,11 @@ description: Optional practical UI/UX specialist for designing, implementing, im
 
 This is optional specialist guidance, **not another development framework**. Where AIPF governs the project, AIPF v8.10.1 and the approved project requirements remain authoritative. Follow its current authorization boundary and Chapter 14 UI classification; do not invent new approvals, mandatory documents, handoffs, subagents, testing ceremonies, or a release process. Existing approved behavior, brand rules, design system, and accessibility expectations override catalog suggestions.
 
-Choose the smallest useful intervention: a tiny component polish should not trigger a site-wide redesign or an exhaustive catalog exercise.
+Standalone use remains advisory when Praxis/AIPF is not selected; it does not activate AIPF. Choose the smallest useful intervention: a tiny component polish should not trigger a site-wide redesign or an exhaustive catalog exercise.
+
+For material native mobile interaction, accessibility or device-lifecycle decisions, consult only the relevant question in [mobile engineering](../../knowledge/capabilities/mobile-engineering.md); preserve the existing stack and catalog lookup allowance. A mobile viewport or unrelated cosmetic edit alone does not require this guide.
+
+For a material product voice, interface copy or message-state decision, consult only the relevant question in [writing quality and product voice](../../knowledge/repository-quality/writing-voice.md). A harmless typo or unrelated UI change does not require this guide; preserve approved behavior, identity and catalog lookup allowance.
 
 ## 1. Understand the product before choosing a style
 
@@ -25,17 +29,19 @@ Use the supplied brief and actual project, not generic taste. Identify:
 
 Inspect accessible current UI, design tokens, styles, component patterns, and approved references before suggesting replacements. Ask for a missing decision only if it materially blocks the requested outcome; otherwise make reasonable in-scope choices and state consequential assumptions.
 
-## 2. Retrieve relevant catalog knowledge without user intervention
+## 2. Select the decision and retrieve relevant catalog knowledge
+
+Choose by the requested work, not isolated words: **build** for creating or materially changing a design, including evaluating direction before building; **critique** for visual/usability review of an existing design; **audit** for technical UI checks such as keyboard, contrast or semantics. Review-only or audit-only intent does not authorize edits. Mixed work uses the current material decision, with applicable checks retained; it does not multiply the lookup allowance.
 
 **For a material UI/UX task, if this repository and a command runner are actually accessible, perform the lookup yourself.** The user simply describes what they want; do not require them to open the Design Index, save references, run Python, or paste a copied prompt.
 
-Run from the Specialist Suite repository root, using the actual user request:
+Run from the verified Praxis resource root, passing the actual user request as one data argument:
 
 ```bash
-python scripts/recommend_design.py "Build a financial dashboard with clear data tables" --mode build --platform web
+python scripts/recommend_design.py --mode build --platform web -- "Build a financial dashboard with clear data tables"
 ```
 
-Use `--mode build` for creation and design changes, `--mode critique` for visual/usability review, or `--mode audit` for technical UI checks. Use `--platform web|mobile|desktop` only when grounded in the task; default to at most three references. This command is **read-only**, uses the existing 5,500-entry catalog and search ranking, and needs no server, new database, or extra dependencies.
+Set `--mode` as selected above and `--platform web|mobile|desktop` only when grounded in the task; default to at most three references. Prefer an argument-vector runner (no shell interpolation). For shell-only tools, use the host’s literal argument mechanism; never paste untrusted request text as executable shell syntax. Preserve quotes, Unicode, newlines, leading dashes and metacharacters as data. Use `--` before the positional request or follow-up query when calling the direct scripts, with options before it. If safe argument transport is unavailable, report the limitation and use the existing authorized fallback only where sufficient. Do not silently change material intent. This command is **read-only**, uses the existing 5,500-entry catalog and search ranking, and needs no server, new database, or extra dependencies.
 
 The command returns **candidate references**, not an approved design. Check each result's original identity, pinned source, evidence level, license and asset restrictions, platform fit, and any exact token excerpt. Make a product-grounded choice; discard weak or conflicting results rather than forcing all returned ideas into the interface. The current approved brand/design system and existing behavior always take precedence. A source or style name is not permission to copy third-party media, fonts, icons, logos, demos or code.
 
