@@ -43,6 +43,7 @@ Select only material questions after canonical AIPF routing. Cards are original 
 - [QA-D19 — How do I find the actual cause?](references/diagnosis-regression.md#qa-d19--how-do-i-find-the-actual-cause)
 - [QA-D20 — When is candidate comparison meaningful?](references/diagnosis-regression.md#qa-d20--when-is-candidate-comparison-meaningful)
 - [QA-D21 — What evidence establishes a correction?](references/diagnosis-regression.md#qa-d21--what-evidence-establishes-a-correction)
+- [QA-D38 — How do I preserve finding and evidence continuity?](references/diagnosis-regression.md#qa-d38--how-do-i-preserve-finding-and-evidence-continuity)
 
 ## Maintainability
 
