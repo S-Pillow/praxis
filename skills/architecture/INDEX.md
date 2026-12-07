@@ -17,7 +17,7 @@ Aliases: local app, monolith, modular monolith, client/server, microservices, ev
 - [A06 — Does event-driven processing improve the workflow?](references/system-shape.md#a06)
 
 ## [Module and interface design](references/modules-interfaces.md)
-Aliases: cohesion, coupling, dependency direction, abstraction, ports, adapters, public contract.
+Aliases: cohesion, coupling, dependency direction, abstraction, ports, adapters, public contract, requirement coverage, producer/consumer prerequisite, integration order, handoff contract.
 
 - [A07 — Where should responsibility and dependency boundaries sit?](references/modules-interfaces.md#a07)
 - [A08 — When is an abstraction worth introducing?](references/modules-interfaces.md#a08)

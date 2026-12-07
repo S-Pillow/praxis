@@ -19,3 +19,14 @@ All cards are independently authored conditional engineering guidance against th
 | Q42 | [arc42 quality model](https://quality.arc42.org/) | P1/P2 report CC BY-SA 4.0; reference only, no copied quality model or adaptation. |
 
 Maintenance: **stable** = revisit on changed project drivers or evidence; **version-sensitive** = verify relevant version/contract before reliance; **volatile-at-use** = current official plan/terms/feature/limit facts required if decision-sensitive. Unverified pointers are not factual verification. Distinguish general engineering reasoning, documented facts, observed behavior, assumptions and candidate advice. No claim of independent comparative effectiveness.
+
+## Orchestration research (reference only)
+
+ORC-01, observed 2026-12-01; upstream pin `fd5f1133e1f962c60483c53dd1470dfc71bd19ca`, Apache-2.0 root as recorded in research; component and third-party rights require separate qualification. The following are dated reference leads, not adopted implementation or current capability claims. No upstream code, text, schema, agent, runtime or dependency redistributed. The reported Ubuntu offline CI is not independent evidence of isolation, Windows compatibility or product benefit. The research reports lost updates, recurring settled findings and merge at a review cap with unresolved issues; no such automation is adopted.
+
+| Key | Pinned reference / blob | Recorded evidence scope |
+|---|---|---|
+| ORC-E02 | [resources/document_standards/handoff-standard.md](https://github.com/gsVAM/SuperEGM/blob/fd5f1133e1f962c60483c53dd1470dfc71bd19ca/resources/document_standards/handoff-standard.md); `00c05f65574df6514be2d30f54c3db9a942b7e17` | Bidirectional coverage, dependencies, readiness vs proportion; assumes spec range access; guidance, not independent runtime proof. |
+| ORC-E06 | [skills/plan/references/handoff_plan.md](https://github.com/gsVAM/SuperEGM/blob/fd5f1133e1f962c60483c53dd1470dfc71bd19ca/skills/plan/references/handoff_plan.md); `516ddf39b5058bcece53eb172bcc14250bbd7c56` | Pinned public contracts, build blockers vs merge order, scope and private choices; guidance, not independent runtime proof. |
+| ORC-E07 | [skills/plan/scripts/superegm/graph.py](https://github.com/gsVAM/SuperEGM/blob/fd5f1133e1f962c60483c53dd1470dfc71bd19ca/skills/plan/scripts/superegm/graph.py); `6ca6056c99f05f008b959e072e344c802fbcc384` | Graph renders body hashes and predecessors/merge_after in unit records; implementation excerpt, not independent runtime proof. |
+| ORC-E13 | [tests/unit/test_plan.py](https://github.com/gsVAM/SuperEGM/blob/fd5f1133e1f962c60483c53dd1470dfc71bd19ca/tests/unit/test_plan.py); `e8e12dd946fe7e49c93f1c7d4c50ce0c695601d3` | Approval identity, cycle/unknown reference/contradiction fixture checks; test source, not independent runtime proof. |

@@ -15,6 +15,10 @@ This is optional specialist guidance, **not another development framework**. Whe
 
 Choose the smallest useful intervention: a tiny component polish should not trigger a site-wide redesign or an exhaustive catalog exercise.
 
+For material native mobile interaction, accessibility or device-lifecycle decisions, consult only the relevant question in [mobile engineering](../../knowledge/capabilities/mobile-engineering.md); preserve the existing stack and catalog lookup allowance. A mobile viewport or unrelated cosmetic edit alone does not require this guide.
+
+For a material product voice, interface copy or message-state decision, consult only the relevant question in [writing quality and product voice](../../knowledge/repository-quality/writing-voice.md). A harmless typo or unrelated UI change does not require this guide; preserve approved behavior, identity and catalog lookup allowance.
+
 ## 1. Understand the product before choosing a style
 
 Use the supplied brief and actual project, not generic taste. Identify:

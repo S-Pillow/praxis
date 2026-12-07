@@ -15,13 +15,13 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_TREES = {
     'framework': '96a9afea7d74aee6157ab838fcb9255a65af99f3',
     'catalog': '28386249deaf49a4877d1dd533d7a894426bb057',
-    'knowledge': '08acb62f03ea4a1858e038218dffab8293966fd4',
+    'knowledge': 'bd2c603f7b0596e0d4041f3086c87057e538fdf8',
     'research': 'e876719e2ddcd4666c37df4347eac5587a43a2a2',
     'skills/specialists.json': 'd612f41ca025915060acba0aa34410288bdc01de',
     'docs/PRD.md': '36e7805c78d800e11220002d4e40002f66996a3c',
 }
 BASE_SKILLS = {
-    'aipf-ui-ux': '84a15c2dd5ed6ff0397ab36fcff404cc174711fa',
+    'aipf-ui-ux': '7ebff5d2e5f0564654fe8da98b91cf4657aef64a',
     'architecture': 'ff11535640d893eef5b90b27636b5de90b8fa117',
     'devops-reliability': '29fc332c369fb3278f8728c69736fcc85406f0d1',
     'praxis': '2014914e9b68e6c8be2fc54421c3feb868f9cd0a',
