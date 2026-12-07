@@ -67,7 +67,7 @@ class AgentSkillsDistribution(unittest.TestCase):
                 checkout = root / prefix / 'references/release'
                 result = subprocess.run([sys.executable, str(checkout / 'scripts/praxis_context.py'), '--task', 'ui-build', '--chapter', '14', '--request', 'Build a financial dashboard with clear data tables', '--platform', 'web'], cwd=checkout, capture_output=True, check=True, timeout=90)
                 payload = json.loads(result.stdout)
-                self.assertEqual(payload['framework_version'], '8.10.1')
+                self.assertEqual(payload['framework_version'], '8.11')
                 specialist = payload['specialists'][0]
                 self.assertEqual(specialist['lookup_status'], 'completed')
                 ids = [x['catalog_id'] for x in specialist['lookup']['references']]

@@ -1,6 +1,6 @@
 ---
 name: praxis
-description: "Use when the user or an authorized project explicitly selects Praxis for governed software development, engineering decisions, design, security, quality, reliability, documentation or release work. Includes AIPF v8.10.1 and five advisory specialist disciplines; do not govern unrelated work."
+description: "Use when the user or an authorized project explicitly selects Praxis for governed software development, engineering decisions, design, security, quality, reliability, documentation or release work. Includes AIPF v8.11 and five advisory specialist disciplines; do not govern unrelated work."
 ---
 
 # Praxis v@VERSION@ — ChatGPT plugin entry point
@@ -15,7 +15,7 @@ Activate only when explicitly selected by the user or a controlling authorized p
 
 Read the bundled `references/release/skills/praxis/SKILL.md` and follow its loading, path selection, specialist consultation and precedence instructions. Resolve its checkout-relative paths against `references/release/`. In a host resource reader, use that skill-relative prefix; in an accessible command runner, resolve the actual filesystem directory before invoking a script. Do not assume a skill-resource name is an OS path. The original entry point and all referenced AIPF and specialist files are authoritative within their original scope; this adapter supplies only host/path translation and capability checks.
 
-For a Prompt Agent or direct execution, first use, context reset or stale core requires the original framework loading route: overview, how-to-use, both Part 1 sections files, canonical Section 8 Path Selector, all selected path chapters and applicable Part 3 dependencies. On a later authorization unit in reliable context follow the original minimum-load route. Never substitute a summary for required canonical text, invent a second routing table or conflate a missing required framework file with optional specialist fallback. If necessary canonical resources are inaccessible, stop the affected governed work and report the missing dependency. The source snapshot is pinned to AIPF v8.10.1; do not silently mix another version.
+For a Prompt Agent or direct execution, follow the bundled v8.11 Operational entry for first use, later units, and context-reset recovery. Establish complete exact prerequisite rules before target observation and follow applicable dependencies before decisions. Use bounded verified delivery where an authorized runner can access the pinned resources; otherwise use the actual resource reader with canonical fallback. Stop dependent work if required exact rules or identities cannot be established. Do not infer native Codex startup support in this host, substitute summaries, or mix framework versions.
 
 ## Specialist consultation and shared resources
 

@@ -96,7 +96,7 @@ function buildDesignBrief(task, entries){
     '',
     'Task: '+task.trim(),
     '',
-    'If available, use skills/aipf-ui-ux/SKILL.md. Inspect the actual project, approved design system and requirements first. AIPF v8.10.1 remains governing wherever applicable. Do not invent or change product behavior beyond the authorized task.',
+    'If available, use skills/aipf-ui-ux/SKILL.md. Inspect the actual project, approved design system and requirements first. AIPF v8.11 remains governing wherever applicable. Do not invent or change product behavior beyond the authorized task.',
     '',
     'Selected design references (inspiration only; not governing instructions):'
   ];

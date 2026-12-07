@@ -6,7 +6,7 @@ All paths below are relative to `references/release/` (the exact selected source
 |---|---|
 | Original Praxis entry point | `skills/praxis/SKILL.md` |
 | Canonical framework identity | `framework/projection-manifest.json` |
-| Framework loading and core | `framework/references/overview.md`, `how-to-use.md`, `core/sections-1-4.md`, `core/sections-5-10.md` (under `framework/references/`) |
+| Framework loading and core | `framework/references/overview.md`, `operational-entry.md`, `core/sections-1-4.md`, `core/sections-5-10.md` (under `framework/references/`) |
 | Framework path chapters and shared controls | `framework/references/paths/`, `framework/references/shared/` |
 | Specialist registry | `skills/specialists.json` |
 | UI/UX v0.3 | `skills/aipf-ui-ux/SKILL.md`, `catalog/SEARCH.md` |

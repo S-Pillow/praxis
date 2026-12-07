@@ -1,6 +1,6 @@
 # Praxis — ChatGPT skills-only plugin
 
-Praxis v@VERSION@ with AIPF v8.10.1, five specialist disciplines, and complete selected engineering knowledge and design catalog. If your ChatGPT environment permits custom plugin installation, import the ZIP and explicitly select Praxis, then ask it to work on a concrete software development task. The single discoverable skill progressively loads the canonical framework, registered specialists and relevant guidance. It does not make five autonomous agents or introduce new approval authority.
+Praxis v@VERSION@ with AIPF v8.11, five specialist disciplines, and complete selected engineering knowledge and design catalog. If your ChatGPT environment permits custom plugin installation, import the ZIP and explicitly select Praxis, then ask it to work on a concrete software development task. The single discoverable skill progressively loads the canonical framework, registered specialists and relevant guidance. It does not make five autonomous agents or introduce new approval authority.
 
 - Release list (verify publication separately): https://github.com/S-Pillow/praxis/releases
 - Package state: `@STATE@` (a candidate is not a published release).

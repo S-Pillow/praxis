@@ -5,7 +5,7 @@ description: "Use for material UI/UX tasks in this repository: create, improve, 
 
 # Repository-discoverable AIPF UI/UX specialist (v0.3)
 
-This is a **discovery adapter** for coding agents; the full, single source of truth is `skills/aipf-ui-ux/SKILL.md` at the repository root. **Read that file and follow it before designing or editing a UI.** Do not treat this loader as a separate rule set or a replacement for AIPF v8.10.1.
+This is a **discovery adapter** for coding agents; the full, single source of truth is `skills/aipf-ui-ux/SKILL.md` at the repository root. **Read that file and follow it before designing or editing a UI.** Do not treat this loader as a separate rule set or a replacement for AIPF v8.11.
 
 When material catalog knowledge would help and the repository's command runner is accessible, **run the lookup yourself** from this repository root, with the user's actual UI request:
 

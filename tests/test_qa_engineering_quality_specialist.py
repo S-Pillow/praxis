@@ -46,7 +46,7 @@ class QAMechanismTests(unittest.TestCase):
             root = Path(folder)
             (root / 'skills').mkdir()
             (root / 'skills/specialists.json').write_text(registry, encoding='utf-8')
-            with patch.object(ctx, 'verify_framework', return_value='8.10.1'):
+            with patch.object(ctx, 'verify_framework', return_value='8.11'):
                 for mode in MODES:
                     missing = ctx.resolve('qa-' + mode, [12], root)
                     self.assertEqual(missing['status'], 'specialist_unavailable')
@@ -79,7 +79,7 @@ class QAMechanismTests(unittest.TestCase):
                 if 'retrieval_script' in legacy:
                     expected['retrieval_script'] = legacy['retrieval_script']
                 self.assertEqual(ctx.resolve(task, [chapter], ROOT)['specialists'], [expected])
-        self.assertEqual(ctx.verify_framework(ROOT), '8.10.1')
+        self.assertEqual(ctx.verify_framework(ROOT), '8.11')
 
 
 class QAKnowledgeTests(unittest.TestCase):
@@ -135,7 +135,8 @@ class QAKnowledgeTests(unittest.TestCase):
         self.assertTrue(set(PRIOR_CAPS) <= set(ids))
         additions = {f'CAP-B{i:02d}' for i in range(3, 9)}
         devops_additions = {f'CAP-R{i:02d}' for i in range(1, 10)}
-        self.assertEqual(set(ids) - set(PRIOR_CAPS) - devops_additions, additions)
+        motion_additions = {f'CAP-G{i:02d}' for i in range(1, 11)}
+        self.assertEqual(set(ids) - set(PRIOR_CAPS) - devops_additions, additions | motion_additions)
         records = (CAP / 'engineering-quality.md').read_text(encoding='utf-8')
         self.assertTrue(additions <= set(re.findall(r'^## (CAP-[A-Z]\d{2})$', records, re.M)))
 

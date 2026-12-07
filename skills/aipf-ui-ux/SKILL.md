@@ -11,9 +11,13 @@ description: Optional practical UI/UX specialist for designing, implementing, im
 
 ## Authority and scope
 
-This is optional specialist guidance, **not another development framework**. Where AIPF governs the project, AIPF v8.10.1 and the approved project requirements remain authoritative. Follow its current authorization boundary and Chapter 14 UI classification; do not invent new approvals, mandatory documents, handoffs, subagents, testing ceremonies, or a release process. Existing approved behavior, brand rules, design system, and accessibility expectations override catalog suggestions.
+This is optional specialist guidance, **not another development framework**. Where AIPF governs the project, AIPF v8.11 and the approved project requirements remain authoritative. Follow its current authorization boundary and Chapter 14 UI classification; do not invent new approvals, mandatory documents, handoffs, subagents, testing ceremonies, or a release process. Existing approved behavior, brand rules, design system, and accessibility expectations override catalog suggestions.
 
-Choose the smallest useful intervention: a tiny component polish should not trigger a site-wide redesign or an exhaustive catalog exercise.
+Standalone use remains advisory when Praxis/AIPF is not selected; it does not activate AIPF. Choose the smallest useful intervention: a tiny component polish should not trigger a site-wide redesign or an exhaustive catalog exercise.
+
+For material native mobile interaction, accessibility or device-lifecycle decisions, consult only the relevant question in [mobile engineering](../../knowledge/capabilities/mobile-engineering.md); preserve the existing stack and catalog lookup allowance. A mobile viewport or unrelated cosmetic edit alone does not require this guide.
+
+For a material product voice, interface copy or message-state decision, consult only the relevant question in [writing quality and product voice](../../knowledge/repository-quality/writing-voice.md). A harmless typo or unrelated UI change does not require this guide; preserve approved behavior, identity and catalog lookup allowance.
 
 ## 1. Understand the product before choosing a style
 
@@ -25,17 +29,19 @@ Use the supplied brief and actual project, not generic taste. Identify:
 
 Inspect accessible current UI, design tokens, styles, component patterns, and approved references before suggesting replacements. Ask for a missing decision only if it materially blocks the requested outcome; otherwise make reasonable in-scope choices and state consequential assumptions.
 
-## 2. Retrieve relevant catalog knowledge without user intervention
+## 2. Select the decision and retrieve relevant catalog knowledge
+
+Choose by the requested work, not isolated words: **build** for creating or materially changing a design, including evaluating direction before building; **critique** for visual/usability review of an existing design; **audit** for technical UI checks such as keyboard, contrast or semantics. Review-only or audit-only intent does not authorize edits. Mixed work uses the current material decision, with applicable checks retained; it does not multiply the lookup allowance.
 
 **For a material UI/UX task, if this repository and a command runner are actually accessible, perform the lookup yourself.** The user simply describes what they want; do not require them to open the Design Index, save references, run Python, or paste a copied prompt.
 
-Run from the Specialist Suite repository root, using the actual user request:
+Run from the verified Praxis resource root, passing the actual user request as one data argument:
 
 ```bash
-python scripts/recommend_design.py "Build a financial dashboard with clear data tables" --mode build --platform web
+python scripts/recommend_design.py --mode build --platform web -- "Build a financial dashboard with clear data tables"
 ```
 
-Use `--mode build` for creation and design changes, `--mode critique` for visual/usability review, or `--mode audit` for technical UI checks. Use `--platform web|mobile|desktop` only when grounded in the task; default to at most three references. This command is **read-only**, uses the existing 5,500-entry catalog and search ranking, and needs no server, new database, or extra dependencies.
+Set `--mode` as selected above and `--platform web|mobile|desktop` only when grounded in the task; default to at most three references. Prefer an argument-vector runner (no shell interpolation). For shell-only tools, use the host’s literal argument mechanism; never paste untrusted request text as executable shell syntax. Preserve quotes, Unicode, newlines, leading dashes and metacharacters as data. Use `--` before the positional request or follow-up query when calling the direct scripts, with options before it. If safe argument transport is unavailable, report the limitation and use the existing authorized fallback only where sufficient. Do not silently change material intent. This command is **read-only**, uses the existing 5,500-entry catalog and search ranking, and needs no server, new database, or extra dependencies.
 
 The command returns **candidate references**, not an approved design. Check each result's original identity, pinned source, evidence level, license and asset restrictions, platform fit, and any exact token excerpt. Make a product-grounded choice; discard weak or conflicting results rather than forcing all returned ideas into the interface. The current approved brand/design system and existing behavior always take precedence. A source or style name is not permission to copy third-party media, fonts, icons, logos, demos or code.
 
@@ -50,6 +56,8 @@ Establish a clear design thesis appropriate to the product: purposeful layout, i
 Apply the direction in actual authorized files. Ensure primary actions and meaningful states are clear: loading, empty, error, success, focus/keyboard, reduced-motion where relevant, and supported screen sizes. Keep content and controls truthful: no invented features, fake buttons, placeholder claims, or workflows that cannot function. Do not add libraries, assets, or infrastructure without a practical need and appropriate authorization.
 
 Use exact project-approved values when available. Catalog token values are **candidates to check**, not values to overwrite an established brand or system. Before prescribing or implementing exact colors, verify contrast for each applicable foreground/background pair across normal, selected, hover, focus, disabled (when applicable) and other material states, including status and priority text. Apply the project-required threshold (for WCAG AA normal text, 4.5:1; large text, 3:1; applicable non-text indicators, 3:1). Use measured or calculated contrast, not visual resemblance or a source label; the optional dependency-free `scripts/check_contrast.py` checks opaque sRGB hex pairs. Resolve alpha/compositing and other color formats with a capable method; do not claim a pass from an unsupported input. Correct inadequate candidate tokens within approved identity constraints, or surface the conflict before prescribing them. Record actual pair, threshold, result and method in existing evidence when material. Recheck the actual rendered colors and states with a capable observer when required; a token calculation is not rendered acceptance. Verify whether proposed fonts or media are genuinely available and usable.
+
+For material motion, choreography or interactive graphics decisions, consult only the relevant [motion craft](references/motion-craft.md), [interactive graphics](references/interactive-graphics.md) and [motion quality](references/motion-quality.md) guidance. For a decision-sensitive medium or library choice, see [motion and graphics capabilities](../../knowledge/capabilities/motion-graphics.md). These are conditional advisory references; no extra catalog lookup, library or mandatory read for unrelated work. Preserve approved expressive direction and truthful, accessible behavior; if an optional guide is unavailable, use verified approved context and available craft only where sufficient, otherwise identify the gap. A distinct Builder receives concrete selected values and accessible inputs, not a requirement to read these guides.
 
 ## 4. Inspect and improve the result before declaring it finished
 
