@@ -30,3 +30,7 @@ Non-Markdown manifest JSON, YAML, Cursor rule, assets and code are outside this 
 - [ ] Run standing cross-platform regression and tag-bound candidate/distribution tests, official VSIX and remaining affected native observations. Verify exact artifact inventory and notices, then complete publication/recovery under [release plan](RELEASE-PLAN.md).
 
 Evidence from prior source and releases is retained in its original scope. The combined candidate's existing pass predates this documentation change. No publication or final installed-host verification is asserted by this audit.
+
+## 14 December — qualification policy update
+
+Active [R02 revision 0.2](R02-QUALIFICATION.md), release plan, testing guide, candidate record and unreleased changelog reconciled with the owner's scope decision. Original protocol and results retained separately; canonical framework, product PRD, runtime code, tests, packaging and historical releases unchanged. Requalify final documentation/first use and exact final distribution. No release approval implied.
