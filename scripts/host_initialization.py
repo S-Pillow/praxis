@@ -37,7 +37,8 @@ def build(projection, *, selected, role, baseline, chapter21, budget=BUDGET, res
         'Preliminary selection is not confirmed routing. Do not rely on previous delivery records after context loss. '
         'Additional rules remain available through framework_delivery.py (rules stage or full canonical fallback); '
         'no target observation while required rules, identity or authority are unresolved. '
-        'A footer alone does not prove complete delivery or consultation.\n\n'
+        'A footer alone does not prove complete delivery or consultation. '
+        "If startup delivery is incomplete, resolve the selected Praxis resource root, retrieve the current prerequisite plan, and reconcile actual visible pages in order before reading the PCR or observing the target. Request one page per model-visible tool response; never batch pages. Check the expected plan ID, page number, complete ranges and content, and any host truncation warning; recover the specific incomplete or missing page before proceeding. If the host cannot deliver a whole page, use a smaller supported cap and restart verification against the new plan, or use verified bounded canonical fallback. If required text remains unavailable, stop. Do not use locally regenerated output as a receipt for what the model received.\n\n"
         f'Canonical DOCX SHA256: {d.SOURCE_SHA}\n'
         f'Canonical projection SHA256: {d.CANONICAL_SHA}\n'
         f'Prerequisite plan: {plan.id}\n'

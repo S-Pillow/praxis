@@ -35,6 +35,16 @@ class StartupTests(unittest.TestCase):
         self.assertEqual(meta['body_sha256'], '5eec71725768750a78f659bcf844ba205b7738f5b694a63ba6e717fbc43a85b2')
         self.assertEqual(meta['plan_id'], 'cd829ae8a4d5e71f9f21c2c53ef5b5cf2d80955da586f7813990ac2820bfff25')
         self.assertFalse(meta['actual_host_delivery_verified']); self.assertFalse(meta['authority_or_attention_established'])
+    def test_recovery_guidance_precedes_canonical_body(self):
+        text, _ = self.build()
+        header = text.split(b'BEGIN STARTUP CANONICAL TEXT\n', 1)[0]
+        for phrase in (b'one page per model-visible tool response', b'never batch pages',
+                       b'before reading the PCR or observing the target',
+                       b'recover the specific incomplete or missing page',
+                       b'Do not use locally regenerated output'):
+            self.assertIn(phrase, header)
+        self.assertIn(b'If required text remains unavailable, stop.', header)
+
     def test_default_cap_rejected(self):
         with self.assertRaises(ValueError): self.build(budget=32768,reserve=0)
     def test_boundary(self):

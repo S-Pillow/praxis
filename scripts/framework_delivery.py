@@ -152,6 +152,15 @@ class Plan:
                 'max_output_bytes': self.max_output, 'ranges': self.ranges,
                 'delivery_only': True, 'authority_or_read_receipt': False}
 
+    def check_page(self, page, observed):
+        """Compare one actual captured page, not regenerated stdout or a footer alone."""
+        expected = self.output(page)
+        if observed != expected:
+            raise ValueError('Incomplete, changed, or unexpected page delivery')
+        return {'transport_page_complete': True, 'plan_id': self.id, 'page': page,
+                'pages': len(self.pages), 'bytes': len(observed),
+                'model_attention_or_authority_established': False}
+
     def check(self, transcript):
         """Exact raw tool stdout, in order; no normalized or reconstructed receipts."""
         expected = b''.join(self.output(i) for i in range(1, len(self.pages)+1))
@@ -210,7 +219,7 @@ def make_plan(projection, stage, *, baseline=None, chapter21=None, bypass=False,
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['plan', 'page', 'check'])
+    parser.add_argument('command', choices=['plan', 'page', 'check', 'check-page'])
     parser.add_argument('--projection', type=Path, required=True)
     parser.add_argument('--stage', choices=['prerequisites', 'rules', 'full'], required=True)
     parser.add_argument('--baseline', choices=['11', '12', 'unknown'])
@@ -234,6 +243,9 @@ def main(argv=None):
                 raise ValueError('Plan identity changed or missing; stop and reconcile')
             if args.command == 'page':
                 sys.stdout.buffer.write(plan.output(args.page))
+            elif args.command == 'check-page':
+                expected = plan.output(args.page)
+                print(json.dumps(plan.check_page(args.page, sys.stdin.buffer.read(len(expected)+1))))
             else:
                 if args.page is not None:
                     raise ValueError('Check command takes complete transcript, not page')

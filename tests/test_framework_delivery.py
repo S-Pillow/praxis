@@ -183,6 +183,41 @@ class DeliveryTests(unittest.TestCase):
                     p.check(bad)
         self.assertTrue(p.check(complete)['transport_complete'])
 
+    def test_individual_page_contract_and_aggregate_rejection(self):
+        p = self.plan()
+        pages = self.frames(p)
+        self.assertGreaterEqual(len(pages), 10)
+        for i, raw in enumerate(pages, 1):
+            result = p.check_page(i, raw)
+            self.assertTrue(result['transport_page_complete'])
+            self.assertFalse(result['model_attention_or_authority_established'])
+        for bad in (b'', pages[9][:-1], pages[9][100:], pages[8],
+                    pages[9]+pages[10], pages[9][:100]+pages[9][-100:],
+                    pages[9].replace(p.id.encode(), b'0'*64)):
+            with self.subTest(length=len(bad)), self.assertRaises(ValueError):
+                p.check_page(10, bad)
+        for missing in (pages[:9]+pages[10:], pages[:9]+[pages[8]]+pages[10:]):
+            with self.assertRaises(ValueError):
+                p.check(b''.join(missing))
+        self.assertTrue(p.check(b''.join(pages))['transport_complete'])
+
+    def test_actual_cli_page_check(self):
+        p = self.plan()
+        args = (*self.args(), '--plan-id', p.id, '--page', '10')
+        raw = p.output(10)
+        for observed, expected in ((raw, 0), (raw[:-1], 2),
+                                   (p.output(9), 2), (raw+p.output(11), 2)):
+            r = self.cli('check-page', *args, input=observed)
+            self.assertEqual(r.returncode, expected, r.stderr)
+            if expected == 0:
+                self.assertTrue(json.loads(r.stdout)['transport_page_complete'])
+            else:
+                self.assertEqual(r.stdout, b'')
+        smaller = self.plan(max_output=4096)
+        self.assertNotEqual(smaller.id, p.id)
+        with self.assertRaises(ValueError):
+            smaller.check_page(1, p.output(1))
+
     def test_changed_projection_mode_blocks_prior_plan(self):
         p = self.plan()
         (self.root / 'core/sections-5-10.md').unlink()
