@@ -1,0 +1,74 @@
+name: Candidate distribution rehearsal
+on:
+  pull_request:
+    branches: [dev/r02-delivery-reliability]
+    paths: ['.github/workflows/candidate-distribution-rehearsal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    name: Package ${{ matrix.label }} on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        label: [integrated, mobile]
+        include:
+          - label: integrated
+            ref: 6a549396f1e51ba79cdca340f9ccb1c773b2659c
+            tree: ac303ea6a1692f52ef18b3834510aedef2bfdd5d
+          - label: mobile
+            ref: c754558f4c403ff9dd1121c0426f41903f1c4e03
+            tree: ff1860670b21f27ebbb304b640b54f9ed161a73c
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm exact source
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ matrix.ref }}"
+          test "$(git rev-parse 'HEAD^{tree}')" = "${{ matrix.tree }}"
+          git --version
+          python --version
+          node --version
+      - name: Build and repeat candidate distributions
+        shell: bash
+        run: |
+          python scripts/package_distributions.py --ref "${{ matrix.ref }}" --out ../candidate-one
+          python scripts/package_distributions.py --ref "${{ matrix.ref }}" --out ../candidate-two
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          a,b=Path('../candidate-one'),Path('../candidate-two')
+          def index(p):return {f.relative_to(p).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in p.rglob('*') if f.is_file()}
+          x,y=index(a),index(b)
+          assert x==y, 'non-deterministic candidate rebuild'
+          rows=dict((p,h) for h,p in (line.split('  ',1) for line in (a/'SHA256SUMS.txt').read_text().splitlines() if not line.startswith('#')))
+          assert rows=={p:h for p,h in x.items() if p!='SHA256SUMS.txt'}
+          assert sum(p.endswith(('.zip','.plugin')) and '/' not in p for p in x)==6
+          ident=json.loads((a/'DISTRIBUTION-IDENTITY.json').read_text())
+          assert ident['package_state']=='candidate' and ident['source_release'] is None
+          print(json.dumps({'identity':{k:ident[k] for k in ('source_commit','source_git_tree_sha1','source_file_count','plugin_version','framework_version','package_state')},'archive_sha256':{p:h for p,h in x.items() if p.endswith(('.zip','.plugin'))},'checksummed_files':len(rows),'deterministic':True},indent=2))
+          PY
+      - name: Official VSCE candidate build and byte verification
+        shell: bash
+        run: |
+          cd ../candidate-one/vscode-stage
+          npx --yes @vscode/vsce@4.1.1 --version
+          npx --yes @vscode/vsce@4.1.1 package --no-dependencies --no-rewrite-relative-links --out ../../candidate-official.vsix
+          cd ../../praxis
+          python scripts/package_vscode.py --ref "${{ matrix.ref }}" --verify-vsix ../candidate-official.vsix
+      - name: Verify source untouched
+        shell: bash
+        run: git diff --exit-code -- .
