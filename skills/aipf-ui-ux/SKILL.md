@@ -51,6 +51,8 @@ Apply the direction in actual authorized files. Ensure primary actions and meani
 
 Use exact project-approved values when available. Catalog token values are **candidates to check**, not values to overwrite an established brand or system. Before prescribing or implementing exact colors, verify contrast for each applicable foreground/background pair across normal, selected, hover, focus, disabled (when applicable) and other material states, including status and priority text. Apply the project-required threshold (for WCAG AA normal text, 4.5:1; large text, 3:1; applicable non-text indicators, 3:1). Use measured or calculated contrast, not visual resemblance or a source label; the optional dependency-free `scripts/check_contrast.py` checks opaque sRGB hex pairs. Resolve alpha/compositing and other color formats with a capable method; do not claim a pass from an unsupported input. Correct inadequate candidate tokens within approved identity constraints, or surface the conflict before prescribing them. Record actual pair, threshold, result and method in existing evidence when material. Recheck the actual rendered colors and states with a capable observer when required; a token calculation is not rendered acceptance. Verify whether proposed fonts or media are genuinely available and usable.
 
+For material native mobile interaction, accessibility or device-lifecycle decisions, consult only the relevant question in [mobile engineering](../../knowledge/capabilities/mobile-engineering.md); preserve the existing stack and catalog lookup allowance. A mobile viewport or unrelated cosmetic edit alone does not require this guide.
+
 ## 4. Inspect and improve the result before declaring it finished
 
 Keep two different judgments separate:
