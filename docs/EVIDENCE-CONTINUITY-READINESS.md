@@ -1,0 +1,7 @@
+# Security, QA and evidence-continuity readiness
+
+15 December 2026. Isolated parallel qualification branch, not a second release authorization. Source baseline main 023699e9152047fb8e0df7e6018f0438367af779 (AIPF v8.10.1); unchanged framework, skill entry bodies, catalog, PRD, product version and packagers. Seven scoped guide/index/source-register changes port the integrated candidate's QA-D38, SD33–36 and repository stale-claim controls. Repository source register adds only the ORC-E09–11 reference block, not unrelated writing research. Exact guide content copied from PR #34 at 6a549396f1e51ba79cdca340f9ccb1c773b2659c; two protected knowledge pins reflect the verified tree. New deterministic wiring tests are not independent behavior evidence.
+
+Q7: original frozen synthetic guard.py, same-region access and unknown-ID semantics preserved, cross-region failure must reproduce before repair and deny without side effects afterward. Retain original finding, exact source identities, meaningful negative and positive results, stale evidence disposition. Use current staged integrated Q7 only after required prerequisites, or separately stage exact v8.10.1 entry if testing this branch; do not mix startup packets or automatically add sessions. No real systems, data or network probes.
+
+CI pending; actual agent observation, moved finding/allowance/reset gaps and final G5 reconciliation remain separate. No merge, tag, publish or risk acceptance. Integrated qualification remains PR #34; mobile early access remains PR #35.
