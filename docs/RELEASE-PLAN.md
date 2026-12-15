@@ -2,7 +2,7 @@
 
 **Status: preparation only — December 7, 2026. Proposed product version: v1.6.0.** The owner requested documentation refresh and a plan for issuing the next release and all plugins. This plan does not itself approve a version, change governed requirements, authorize a merge/tag/publish, or establish product acceptance. Current source manifests remain at 1.5.0 until version selection. Latest published release is [v1.5.0](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0) (AIPF v8.10.1); the combined development candidate incorporates AIPF v8.11.
 
-**Current qualification policy (14 December 2026):** [R02 revision 0.2](R02-QUALIFICATION.md). The corrected runtime anchor is PR #34 `f3558413bd694998ffc6b1645e59d44f0dee8c2c`; G10 and release remain held. Eleven sessions consumed. No new historical comparison arms are scheduled.
+**Current qualification policy and checkpoint (15 December 2026):** [R02 revision 0.4](R02-QUALIFICATION.md#15-december--execution-checkpoint-status-reconciliation-resource-policy-unchanged). The corrected runtime anchor is PR #34 `f3558413bd694998ffc6b1645e59d44f0dee8c2c`; G10 and release remain held. Thirteen sessions consumed; 6–9 further at most. Q1 functional PASS / qualification FAIL; Q2 evidence complete with findings; Q3 next. No new historical comparison arms are scheduled.
 
 ## 1. Release intent and source of truth
 
@@ -11,7 +11,7 @@ Release one coherent Praxis product with all P2–P5 improvements and all seven 
 - Combined source: [draft PR #32](https://github.com/S-Pillow/praxis/pull/32), original head `7d5c93572e5af3f59c1e32d22dbd6a53ce70e46e`, tree `5799ec21a551c462d457e73f021329ab51cef24a`, 368 tracked files. Its component PRs #23, #25 and #31 are parents. Do not independently merge those PRs on top of the combined tree.
 - Published v1.5.0 source: `7eb4d4d5d96301a13e10e21e77a68516ad04722f`; tag and assets remain the primary recovery anchor; retain v1.4.0 as the older anchor.
 - Approved requirements remain in [PRD](PRD.md), the owner's consolidated implementation plan v0.4 and subsequent scoped decisions. The [candidate record](releases/next-candidate.md) reconciles status without rewriting historical requirements. Review P1 maintenance and deferred items; do not silently claim the entire roadmap closed.
-- Qualification follows the owner-approved [release-focused R02 protocol revision 0.2](R02-QUALIFICATION.md), preserving G1–G10, approved product requirements and canonical AIPF. The former unexecuted experimental schedule is superseded; original observations and outcomes remain historical evidence.
+- Qualification follows the owner-approved [release-focused R02 protocol revision 0.4](R02-QUALIFICATION.md), preserving G1–G10, approved product requirements and canonical AIPF. The former unexecuted experimental schedule is superseded; original observations and outcomes remain historical evidence.
 
 ## 2. Execution sequence and decision gates
 
@@ -44,7 +44,7 @@ R02–R04 can be prepared together, but evidence must bind the actual affected f
 | G10 / v8.11 | Exact projection, startup text, bounded delivery, native isolated Codex startup, functional recovery/Builder evidence with deviations | Actual independent integrated later-unit and context-loss recovery, current state/authority, required rule ranges before decisions and affected host reads; retain missing/truncated/mixed/stale/ended negative cases. Automatic compaction hooks are not mandatory; verified procedural reload is acceptable. |
 | G9 / release | Original combined tree: 303 checks per OS, prior candidate package/native history, source-only inverse rollback | Required CI on accepted exact tree; final official VSIX, all seven package identities/checksums, relevant native discovery/reads/lookup/fallback/removal, published byte receipt, installed recovery where claimed. Source, staged, mocked, native and marketplace evidence are distinct. |
 
-Use [R02 revision 0.2](R02-QUALIFICATION.md) for pre-registration: exact identities, task, tools, observer, scope, budget, expected/negative effects and every result including blocked. Combine practical probes and reuse valid evidence; 8–11 additional sessions is a ceiling, not a quota. The original E.3 result remains NOT MET and the original matched P4 result is not established. No comparative superiority, universal accessibility/security, device compatibility or measured context-saving marketing claim without evidence. Record per-host limitations and owner dispositions without turning unresolved required gates into a pass.
+Use [R02 revision 0.4](R02-QUALIFICATION.md) for pre-registration: exact identities, task, tools, observer, scope, budget, expected/negative effects and every result including blocked. Combine practical probes and reuse valid evidence; 6–9 further sessions is a ceiling, not a quota. The original E.3 result remains NOT MET and the original matched P4 result is not established. No comparative superiority, universal accessibility/security, device compatibility or measured context-saving marketing claim without evidence. Record per-host limitations and owner dispositions without turning unresolved required gates into a pass.
 
 ## 4. Documentation and version freeze
 

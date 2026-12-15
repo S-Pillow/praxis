@@ -34,3 +34,7 @@ Evidence from prior source and releases is retained in its original scope. The c
 ## 14 December — qualification policy update
 
 Active [R02 revision 0.2](R02-QUALIFICATION.md), release plan, testing guide, candidate record and unreleased changelog reconciled with the owner's scope decision. Original protocol and results retained separately; canonical framework, product PRD, runtime code, tests, packaging and historical releases unchanged. Requalify final documentation/first use and exact final distribution. No release approval implied.
+
+## 15 December — qualification checkpoint
+
+Current status references reconciled across the release plan, testing guide, candidate record, unreleased changelog and [R02 revision 0.4](R02-QUALIFICATION.md). Historical 14 December record remains intact. 13 fresh sessions consumed; Q1/Q2 retained at recorded evidence strength; Q3 prepared, not run. Previous exact documentation head CI passed; verify this checkpoint head separately. No canonical, PRD, runtime, packaging or test changes; no private raw evidence added.
