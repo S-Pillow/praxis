@@ -15,7 +15,7 @@ class EvidenceContinuity(unittest.TestCase):
             self.assertIn("qa-d38--how-do-i-preserve-finding-and-evidence-continuity", text)
         for phrase in ("risk acceptance", "stale or unknown state", "self-review is not independent"):
             self.assertIn(phrase.lower(), qa.lower())
-        for phrase in ("actual decision point", "same criterion", "accepted risk is not a correction"):
+        for phrase in ("real decision point", "same criterion", "accepted risk is not a correction"):
             self.assertIn(phrase, sec)
     def test_source_boundaries(self):
         sec = (ROOT / "skills/security-privacy/SOURCES.md").read_text(encoding="utf-8")
