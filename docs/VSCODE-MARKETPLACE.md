@@ -1,5 +1,7 @@
 # Praxis VS Code extension — installation and verification
 
+**Current-source note:** the download links and prior host observations below describe the published v1.5.0 distribution. The consolidated candidate uses AIPF v8.11 and expanded guidance. Use [framework delivery](FRAMEWORK-DELIVERY.md) for selected candidate readers and the [release plan](RELEASE-PLAN.md) for the next package and host qualification. Do not infer fresh native execution, installation, marketplace approval or release from the updated source.
+
 ForgeForward.praxis contributes one explicitly selected Agent Skill and four read-only desktop commands (Doctor, Verify Installation, Browse Specialists, Search Design Catalog). It does not run a server, activate governance automatically, install dependencies, or modify the workspace. Offline keyword/ID filtering is distinct from the ranked Python helper. The supported API floor is VS Code 1.109; actual target-host coverage is recorded separately.
 
 ## Install the published VSIX

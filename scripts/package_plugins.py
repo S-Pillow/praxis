@@ -125,6 +125,10 @@ def source_version(files, require_cursor=False):
 
 def source_identity(files, commit, tree, version, state):
     framework = json.loads(files['framework/projection-manifest.json'])
+    if digest(files['framework/projection-manifest.json']) != '6625dc148f66ff558778b570b57532d89a3d302813d88e18d57a4593897b7ae7':
+        raise ValueError('Framework distribution manifest identity mismatch')
+    if digest(files['framework/references/canonical.md']) != 'b7fe3fc32e6c2efbeda68af9ca7119bfdf138d16395ad663fcd3c9ba5415e4ba' or digest(files['framework/references/manifest.json']) != 'e1870c20431286edd212bfebd37a86ece71971e545165ab4aecd4f081e4c6cbb':
+        raise ValueError('Framework canonical or selective-index identity mismatch')
     full = hashlib.sha256()
     for part in framework['files']:
         data = files['framework/references/' + part['path']]
@@ -143,7 +147,7 @@ def source_identity(files, commit, tree, version, state):
     starter = json.loads(files['catalog/entries/starter.json'])
     if len(set(catalog)) != len(catalog):
         raise ValueError('Duplicate production catalog IDs')
-    if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.10.1', 5, 5500, 9):
+    if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, 5500, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {
         'distribution': 'Praxis GitHub-distributed skills-only package',

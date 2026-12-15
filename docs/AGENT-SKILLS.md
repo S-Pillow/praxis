@@ -1,6 +1,8 @@
 # Praxis Agent Skills and GitHub Copilot installation
 
-These self-contained distributions are available in the [published Praxis v1.5.0 release](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0), building on v1.4.1 packaging work. See the [unified installation guide](PLUGIN-DISTRIBUTION.md) and [SHA-256 checksums](https://github.com/S-Pillow/praxis/releases/download/v1.5.0/SHA256SUMS.txt). Candidate filenames are distinct from published release assets. AIPF v8.10.1, specialist bodies, registry, catalog, knowledge and notices are unchanged. No public marketplace approval, extension, server, API key or automatic activation is required by Praxis.
+**Current-source note:** the download links and prior host observations below describe the published v1.5.0 distribution. The consolidated candidate uses AIPF v8.11 and expanded guidance. Use [framework delivery](FRAMEWORK-DELIVERY.md) for selected candidate readers and the [release plan](RELEASE-PLAN.md) for the next package and host qualification. Do not infer fresh native execution, installation, marketplace approval or release from the updated source.
+
+These self-contained distributions are available in the [published Praxis v1.5.0 release](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0), building on v1.4.1 packaging work. See the [unified installation guide](PLUGIN-DISTRIBUTION.md) and [SHA-256 checksums](https://github.com/S-Pillow/praxis/releases/download/v1.5.0/SHA256SUMS.txt). Candidate filenames are distinct from published release assets. The published v1.5.0 source retains AIPF v8.10.1 and its original specialist/knowledge scope; the consolidated candidate is different and not yet published. No public marketplace approval, extension, server, API key or automatic activation is required by Praxis.
 
 ## Install the Copilot plugin
 

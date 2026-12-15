@@ -7,3 +7,5 @@ Report suspected vulnerabilities or unintended authority expansion privately. Us
 Include the affected version or commit, affected component, minimal reproduction, expected and observed behavior, and any relevant execution or access conditions. Use sanitized evidence and a disposable target where possible. Do not test against third-party or production systems without appropriate permission.
 
 Historical releases are retained as evidence, not a promise of continuing support. No response or remediation SLA is established by this document.
+
+For a candidate or installed package, include the exact source commit/tree, package checksum, host and scope when available; distinguish a source finding from actual native execution. Do not upload private health data, model inputs, transcripts or credentials as part of a report. See [release qualification](docs/RELEASE-PLAN.md) for the distinction between advisory guidance, verified package integrity and security evidence.
