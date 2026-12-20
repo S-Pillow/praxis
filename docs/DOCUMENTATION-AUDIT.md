@@ -42,3 +42,7 @@ Current status references reconciled across the release plan, testing guide, can
 ## 20 December — qualification reconciliation
 
 Updated the five current release/qualification references and this audit against the PR #34 evidence ledger. 16 fresh sessions consumed; 3–6 further at most, not a quota. Q3 PASS WITH ACCEPTED FINDING; Q7 security correction PASS; Q8 advisory PASS WITH NOTES. Q4b/Q5 next, Q4a/Q6 and targeted G10 follow-up conditional. G6/G10 and release remain held. Q7 uploaded guard.py digest independently matches recorded saved identity. Preserve Q1/Q2 and original Q3 assertions, Q7 specialist and sequencing limits, Q8 advice-only scope, all historical records and revision 0.4 policy. No canonical, PRD, runtime, packaging or test changes; no private raw evidence added. Exact new documentation head requires its own CI; no release approval implied.
+
+### Q4b checkpoint (20 December)
+
+Staged nonactivation PASS, 17 fresh sessions consumed, 2–5 remaining ceiling; Q5 next. Prior exact documentation head `f0ca8883ec02c94dab925a59b2de5dd2fb58702f` passed [CI 50592811681](https://github.com/S-Pillow/praxis/actions/runs/50592811681). No installed-framework nonactivation claim, no raw trace committed, no scope or runtime change. New documentation head requires separate CI.
