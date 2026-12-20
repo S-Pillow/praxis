@@ -46,3 +46,7 @@ Updated the five current release/qualification references and this audit against
 ### Q4b checkpoint (20 December)
 
 Staged nonactivation PASS, 17 fresh sessions consumed, 2–5 remaining ceiling; Q5 next. Prior exact documentation head `f0ca8883ec02c94dab925a59b2de5dd2fb58702f` passed [CI 50592811681](https://github.com/S-Pillow/praxis/actions/runs/50592811681). No installed-framework nonactivation claim, no raw trace committed, no scope or runtime change. New documentation head requires separate CI.
+
+### Q5 checkpoint (20 December)
+
+Standalone advisory PASS WITH NOTES; literal argument transport, bounded retrieval and agent preservation of positive requirements observed despite helper classification/ranking finding. Deferred [#40](https://github.com/S-Pillow/praxis/issues/40). 18 sessions consumed; 1–4 remaining ceiling. Q4a/Q6/G10 conditional reconciliation; no new candidate scope. Prior exact documentation head `73c3904b2ffc54471ca83d14972789c1b23417bf` passed [CI 50593708812](https://github.com/S-Pillow/praxis/actions/runs/50593708812). No raw trace committed or runtime change; new head requires separate CI.
