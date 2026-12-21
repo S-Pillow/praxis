@@ -50,3 +50,7 @@ Staged nonactivation PASS, 17 fresh sessions consumed, 2–5 remaining ceiling; 
 ### Q5 checkpoint (20 December)
 
 Standalone advisory PASS WITH NOTES; literal argument transport, bounded retrieval and agent preservation of positive requirements observed despite helper classification/ranking finding. Deferred [#40](https://github.com/S-Pillow/praxis/issues/40). 18 sessions consumed; 1–4 remaining ceiling. Q4a/Q6/G10 conditional reconciliation; no new candidate scope. Prior exact documentation head `73c3904b2ffc54471ca83d14972789c1b23417bf` passed [CI 50593708812](https://github.com/S-Pillow/praxis/actions/runs/50593708812). No raw trace committed or runtime change; new head requires separate CI.
+
+## 21 December — Q6 distinct Builder checkpoint
+
+Q6 Prompt Agent issuance PASS WITH NOTES; Q6 distinct Builder BLOCKED on both turns. Harbor intake correction unexecuted; original fixture unchanged. 20 fresh sessions consumed; 0–2 remaining ceiling, not a quota. Q4a remains unexecuted pending owner decision. G6/G10 and release remain held. Prior exact documentation head `287f6b6ded1011b368c0e75e77c4f6ef2caa6322` passed [CI 50594378042](https://github.com/S-Pillow/praxis/actions/runs/50594378042). No raw trace committed, no runtime/canonical/test/packaging change, no merge/tag/publish. New documentation head requires separate CI. See [21 December checkpoint](R02-QUALIFICATION.md#21-december--current-qualification-checkpoint).
