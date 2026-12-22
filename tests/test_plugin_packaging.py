@@ -22,9 +22,9 @@ BASE_TREES = {
 }
 BASE_SKILLS = {
     'aipf-ui-ux': 'd9b56402185f9ba7d05185213a0a60579ee04c0d',
-    'architecture': 'dfe33577a8895145eb7240b68863c68519c0e25f',
+    'architecture': '89cbb3cfbed9785f0a8f363a0bbb72630a7894b4',
     'devops-reliability': '6c28e66e9de84fbe07013dc1bc403cc9617bad64',
-    'praxis': 'e04f357a5dfb841c31c49b380b1c9b04054dd514',
+    'praxis': 'ce05033f28ead5c87a41acc99ee92419001ff7ae',
     'qa-engineering-quality': 'd5d72cf8e53cff5d87f3ff8447af9447dfcd9cb9',
     'security-privacy': '54533e95d549e377ab7150f15eeefefa88a050e3',
 }
