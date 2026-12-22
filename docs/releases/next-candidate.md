@@ -1,5 +1,7 @@
 # Praxis — consolidated next-release candidate
 
+Proposed consolidated v1.6 candidate: V16-01–03 (Best Means, decision-led specialist consultation, canonical T1-first synthesis) plus a narrowly scoped Part 1 navigation aid generated from the unchanged verified canonical projection. Three bounded practical sessions proposed (direct rule applicability, Prompt Agent planning and payload issuance, independent Builder execution). Preserve all previous adverse results; do not infer semantic compliance from static tests, successful outputs or locator inclusion. Version remains 1.5.0 until freeze approval. No publication authorization.
+
 **Unreleased; proposed v1.6.0.** The current product manifests remain 1.5.0 pending version approval. This record documents source capability changes and qualification progress, not a published release receipt. See [release plan](../RELEASE-PLAN.md). Published users still receive [v1.5.0](1.5.0.md) with AIPF v8.10.1.
 
 ## What's new in the consolidated source

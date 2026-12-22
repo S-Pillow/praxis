@@ -382,6 +382,8 @@ No claim is made of universal security, WCAG conformance, guaranteed cost, all-h
 
 ## Roadmap
 
+See the [current release and development roadmap](docs/ROADMAP.md) and [detailed v1.6–v1.7 implementation plan](docs/IMPLEMENTATION-PLAN-v1.6-v1.7.md). The integrated candidate is PR #34; release remains HOLD pending mandatory qualification. Praxis supports and amplifies model intelligence; practical competence, judgment and adaptability—not competitive superiority—guide validation.
+
 The long-term direction is a multidisciplinary engineering capability available to the assistant you already use. The v1.4.0 release implements all five planned specialist disciplines. The v1.5.0 release incorporates the v1.4.1 distribution foundation and delivers universal distribution without changing the underlying framework or specialist capabilities.
 
 | Discipline or initiative | State |

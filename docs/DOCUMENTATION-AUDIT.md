@@ -1,5 +1,7 @@
 # Documentation inventory and release freeze
 
+**22 December 2026 planning update:** The [current roadmap](ROADMAP.md) and [implementation plan](IMPLEMENTATION-PLAN-v1.6-v1.7.md) describe the proposed bounded judgment delta and future work. The [latest R02 checkpoint](R02-QUALIFICATION.md#2026-12-22--owner-dispositions-and-g10-session-21-checkpoint) supersedes earlier scheduling/status below: Historical Session 21 checkpoint; superseded by final 23/23 empirical lifecycle checkpoint in R02. Release HOLD. Planning is not runtime change or release authority.
+
 **Preparation record — December 7, 2026.** The input is the original combined PR #32 tree `5799ec21a551c462d457e73f021329ab51cef24a`. Inventory: 190 tracked Markdown or Markdown-template files. This pass identifies each documentation surface by its role and refreshes current descriptive and package-facing text, not the canonical standard or historical records. It is not a complete fresh independent semantic qualification of all knowledge cards or every external link.
 
 ## Disposition by documentation area
