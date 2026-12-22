@@ -1,5 +1,7 @@
 # Praxis — consolidated next-release candidate
 
+**22 December 2026 planning update:** The [current roadmap](../ROADMAP.md) and [implementation plan](../IMPLEMENTATION-PLAN-v1.6-v1.7.md) describe the proposed bounded judgment delta and future work. The [latest R02 checkpoint](../R02-QUALIFICATION.md#2026-12-22--owner-dispositions-and-g10-session-21-checkpoint) supersedes earlier scheduling/status below: 21/22 sessions consumed; Q4a OMITTED; Q6 BLOCKED without retry; G6 PASS WITH ACCEPTED FINDINGS; G10 NOT MET; release HOLD. Planning is not runtime change or release authority.
+
 **Unreleased; proposed v1.6.0.** The current product manifests remain 1.5.0 pending version approval. This record documents source capability changes and qualification progress, not a published release receipt. See [release plan](../RELEASE-PLAN.md). Published users still receive [v1.5.0](1.5.0.md) with AIPF v8.10.1.
 
 ## What's new in the consolidated source

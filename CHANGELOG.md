@@ -2,6 +2,8 @@
 
 ## Unreleased — consolidated Praxis candidate (proposed v1.6.0)
 
+**22 December 2026 planning update:** The [current roadmap](docs/ROADMAP.md) and [implementation plan](docs/IMPLEMENTATION-PLAN-v1.6-v1.7.md) describe the proposed bounded judgment delta and future work. The [latest R02 checkpoint](docs/R02-QUALIFICATION.md#2026-12-22--owner-dispositions-and-g10-session-21-checkpoint) supersedes earlier scheduling/status below: 21/22 sessions consumed; Q4a OMITTED; Q6 BLOCKED without retry; G6 PASS WITH ACCEPTED FINDINGS; G10 NOT MET; release HOLD. Planning is not runtime change or release authority.
+
 - Incorporate unchanged AIPF v8.11, with exact selective delivery, canonical fallback and optional explicitly selected Codex startup preparation.
 - Add conditional motion/graphics, mobile engineering, mobile AI and health, and writing-quality guidance. Strengthen QA evidence continuity, security assessment/remediation, dependency contracts and stale-source reconciliation.
 - Clarify instruction selection, literal argument transport, bounded retrieval and Builder payload readiness. Preserve the five specialist identities, 5,500 catalog records, existing authority boundaries and seven distribution formats.

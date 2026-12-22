@@ -1,5 +1,7 @@
 # Praxis regression strategy
 
+**22 December 2026 planning update:** The [current roadmap](ROADMAP.md) and [implementation plan](IMPLEMENTATION-PLAN-v1.6-v1.7.md) describe the proposed bounded judgment delta and future work. The [latest R02 checkpoint](R02-QUALIFICATION.md#2026-12-22--owner-dispositions-and-g10-session-21-checkpoint) supersedes earlier scheduling/status below: 21/22 sessions consumed; Q4a OMITTED; Q6 BLOCKED without retry; G6 PASS WITH ACCEPTED FINDINGS; G10 NOT MET; release HOLD. Planning is not runtime change or release authority.
+
 ## Consolidated candidate qualification status
 
 The original combined [PR #32](https://github.com/S-Pillow/praxis/pull/32), commit `7d5c93572e5af3f59c1e32d22dbd6a53ce70e46e`, tree `5799ec21a551c462d457e73f021329ab51cef24a`, passed 274 Python, 20 Cursor and nine VS Code tests locally and per OS in [Linux/Windows CI](https://github.com/S-Pillow/praxis/actions/runs/47819372576). These are 303 checks per platform, not 303 independent semantic trials. The current documentation/release-preparation tree must receive its own required regression and packaging evidence. The existing source rollback verification is not a native installed-product rollback.
