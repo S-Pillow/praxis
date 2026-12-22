@@ -78,7 +78,7 @@ class ConsolidatedDistribution(unittest.TestCase):
                 target.write_bytes(data)
             result = subprocess.run([sys.executable, str(root / 'scripts/praxis_context.py'), '--task', 'ui-build', '--chapter', '14', '--request', 'Build a financial dashboard with clear data tables', '--platform', 'web'], cwd=root, capture_output=True, check=True, timeout=90)
             payload = json.loads(result.stdout)
-            self.assertEqual(payload['framework_version'], '8.10.1')
+            self.assertEqual(payload['framework_version'], '8.11')
             self.assertEqual(payload['specialists'][0]['lookup_status'], 'completed')
             self.assertTrue(0 < len(payload['specialists'][0]['lookup']['references']) <= 3)
 

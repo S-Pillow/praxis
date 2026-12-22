@@ -9,7 +9,7 @@ from scripts.praxis_context import ROOT, resolve, retrieve, verify_framework
 
 class PraxisIntegrationTests(unittest.TestCase):
     def test_complete_canonical_projection(self):
-        self.assertEqual(verify_framework(), '8.10.1')
+        self.assertEqual(verify_framework(), '8.11')
         manifest = json.loads((ROOT/'framework/projection-manifest.json').read_text(encoding="utf-8"))
         self.assertEqual(len(manifest['files']), 22)
         self.assertEqual([e['first_line'] for e in manifest['files']][0], 1)
@@ -69,7 +69,7 @@ class PraxisIntegrationTests(unittest.TestCase):
         entry=(ROOT/'skills/praxis/SKILL.md').read_text(encoding="utf-8")
         adapter=(ROOT/'.agents/skills/praxis/SKILL.md').read_text(encoding="utf-8")
         self.assertIn('skills/praxis/SKILL.md',adapter)
-        for path in ('overview.md','how-to-use.md','core/sections-1-4.md','core/sections-5-10.md'):
+        for path in ('overview.md','operational-entry.md','core/sections-1-4.md','core/sections-5-10.md'):
             self.assertIn('framework/references/'+path,entry)
         self.assertIn('transport only the authorized Builder Payload',entry)
         self.assertIn('no artificial transport',entry)

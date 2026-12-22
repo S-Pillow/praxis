@@ -2,6 +2,6 @@
 
 ## @VERSION@ — VS Code extension
 
-- Contribute the existing explicit-use Praxis Agent Skill through VS Code's native `chatSkills` extension contribution point.
-- Preserve the complete selected source, framework, specialists, catalog, shared knowledge and notices.
-- Add four explicitly activated, read-only desktop commands; no external dependencies, background service or tool permissions. Build state: `@STATE@`; publication must be verified separately.
+- Include AIPF v8.11 and the consolidated motion, mobile, mobile AI/health, QA/security, architecture/orchestration, writing and instruction improvements.
+- Retain the existing explicit-use `chatSkills` contribution, five specialist identities and four read-only desktop commands; preserve the complete selected source, catalog and notices.
+- No new external dependencies, background service or tool permissions. Build state: `@STATE@`; publication and native host behavior must be verified separately.

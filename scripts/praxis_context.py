@@ -14,17 +14,17 @@ NON_SPECIALIST_TASKS = frozenset({"non-ui", "minor-ui"})
 
 def verify_framework(root=ROOT):
     """Validate the complete canonical projection before consulting specialists."""
-    manifest = json.loads((root / 'framework/projection-manifest.json').read_text(encoding="utf-8"))
-    if manifest['framework_version'] != '8.10.1':
-        raise ValueError('Unexpected framework version')
-    full = hashlib.sha256()
-    for entry in manifest['files']:
-        data = (root / 'framework/references' / entry['path']).read_bytes()
-        if hashlib.sha256(data).hexdigest() != entry['sha256']:
-            raise ValueError('Framework reference integrity failure: ' + entry['path'])
-        full.update(data)
-    if full.hexdigest() != 'b11dfa2c12deb4d5b90833af4f10a02b5daf5e26d143469560b896fe9c85e0fd':
-        raise ValueError('Canonical projection integrity failure')
+    try:
+        from . import framework_delivery as delivery
+    except ImportError:
+        import framework_delivery as delivery
+    manifest_bytes = (root / 'framework/projection-manifest.json').read_bytes()
+    if hashlib.sha256(manifest_bytes).hexdigest() != '6625dc148f66ff558778b570b57532d89a3d302813d88e18d57a4593897b7ae7':
+        raise ValueError('Framework distribution manifest identity mismatch')
+    manifest = json.loads(manifest_bytes)
+    projection = delivery.Projection.load(root / 'framework/references')
+    if projection.mode != 'selective-verified':
+        raise ValueError('Framework reference integrity failure; use verified canonical delivery for rule recovery')
     return manifest['framework_version']
 
 

@@ -25,7 +25,7 @@ class SecurityMechanismTests(unittest.TestCase):
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text('test double', encoding='utf-8')
         shutil.copy(REG, self.root / 'skills/specialists.json')
-        mock = patch.object(ctx, 'verify_framework', return_value='8.10.1')
+        mock = patch.object(ctx, 'verify_framework', return_value='8.11')
         mock.start()
         self.addCleanup(mock.stop)
 
@@ -135,7 +135,7 @@ class SecurityKnowledgeTests(unittest.TestCase):
                     self.assertIn(frag, [re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-') for h in heads])
 
     def test_actual_framework_and_no_lookup(self):
-        self.assertEqual(ctx.verify_framework(ROOT), '8.10.1')
+        self.assertEqual(ctx.verify_framework(ROOT), '8.11')
         with patch.object(ctx.subprocess, 'run') as run:
             for mode in ('design', 'harden', 'review'):
                 r = ctx.resolve('security-' + mode, [12, 15], ROOT)

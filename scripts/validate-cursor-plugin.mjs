@@ -79,7 +79,7 @@ export async function validate(root) {
   assert(!/--platform\s+(web|mobile|desktop)\b/.test(lookup), 'Hardcoded platform');
   assert.match(lookup, /otherwise omit it/);
   await frontmatter(RULE, {alwaysApply: 'false'});
-  for (const rel of ['README.md', 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'docs/PLUGIN-CURSOR.md', 'skills/praxis/SKILL.md', 'skills/praxis/references/builder-payload.md', 'framework/projection-manifest.json', 'framework/references/overview.md', 'framework/references/how-to-use.md', 'catalog/SEARCH.md', 'scripts/recommend_design.py', 'knowledge/capabilities/INDEX.md', 'knowledge/repository-quality/INDEX.md']) await entry(rel);
+  for (const rel of ['README.md', 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'docs/PLUGIN-CURSOR.md', 'skills/praxis/SKILL.md', 'skills/praxis/references/builder-payload.md', 'framework/projection-manifest.json', 'framework/references/overview.md', 'framework/references/operational-entry.md', 'framework/references/canonical.md', 'framework/references/manifest.json', 'scripts/framework_delivery.py', 'scripts/host_initialization.py', 'catalog/SEARCH.md', 'scripts/recommend_design.py', 'knowledge/capabilities/INDEX.md', 'knowledge/repository-quality/INDEX.md']) await entry(rel);
   await entry('catalog/entries', true);
   const registry = (await json('skills/specialists.json')).specialists;
   assert(Array.isArray(registry) && registry.length === 5 && new Set(registry.map(s => s.id)).size === 5, 'Specialist registry mismatch');

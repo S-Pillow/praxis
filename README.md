@@ -6,11 +6,13 @@
   <strong>A unified AI-assisted development system: from requirements and engineering decisions to implementation and verified results.</strong>
 </p>
 
-**Start here:** [Download Praxis v1.5.0](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0) · [Choose your installation](#quick-start). Install a plugin, VS Code extension or standalone Agent Skill for your existing AI assistant, or use a pinned repository checkout. All distributions include AIPF v8.10.1, the five specialists and their shared knowledge.
+**Source branch:** Consolidated Praxis development candidate (AIPF v8.11, motion, mobile, strengthened engineering guidance and instruction improvements). The published v1.5.0 distribution remains on AIPF v8.10.1. See [candidate status and release plan](docs/RELEASE-PLAN.md).
+
+**Start here:** [Download Praxis v1.5.0](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0) · [Choose your installation](#quick-start). Install a plugin, VS Code extension or standalone Agent Skill for your existing AI assistant, or use a pinned repository checkout. The published v1.5.0 packages include AIPF v8.10.1; this candidate checkout contains v8.11. Both retain the five registered specialist disciplines.
 
 <p align="center">
   <a href="https://github.com/S-Pillow/praxis/releases/tag/v1.5.0"><img alt="Praxis v1.5.0 published release" src="https://img.shields.io/badge/Praxis-v1.5.0-18364a?style=flat-square" /></a>
-  <a href="framework/README.md"><img alt="AIPF v8.10.1" src="https://img.shields.io/badge/AIPF-v8.10.1-006b59?style=flat-square" /></a>
+  <a href="framework/README.md"><img alt="AIPF v8.11" src="https://img.shields.io/badge/AIPF-v8.11-006b59?style=flat-square" /></a>
   <a href="skills/README.md"><img alt="Five registered specialists" src="https://img.shields.io/badge/Specialists-5-18364a?style=flat-square" /></a>
   <a href="https://github.com/S-Pillow/praxis/actions/runs/46455938187"><img alt="v1.5.0 qualified source: 260 test executions per OS on Linux and Windows" src="https://img.shields.io/badge/v1.5.0%20regression-260%20per%20OS-28765e?style=flat-square" /></a>
   <a href="LICENSE"><img alt="Apache 2.0 for original materials" src="https://img.shields.io/badge/Original%20materials-Apache--2.0-18364a?style=flat-square" /></a>
@@ -39,7 +41,7 @@ Praxis is not a new model, IDE, hosted agent platform, or collection of mandator
 
 | Layer | Contribution |
 | --- | --- |
-| **Governance** | The complete, unchanged [AI Prompt-First Development Framework (AIPF) v8.10.1](framework/README.md) establishes scope, authorization, applicable paths, verification and stop conditions. |
+| **Governance** | The complete, unchanged [AI Prompt-First Development Framework (AIPF) v8.11](framework/README.md) establishes scope, authorization, applicable paths, verification and stop conditions. |
 | **Specialist intelligence** | Five registered disciplines supply practical, conditional engineering judgment when their expertise can improve the current task. |
 | **Knowledge** | Original decision guides, source-linked design references and independent technology/service capability records support informed choices. |
 | **Execution** | Work directly with one agent, or have a Prompt Agent derive an operationally complete payload for a separate Builder. |
@@ -101,7 +103,7 @@ A separate Builder receiving an authorized payload does not need its own install
 
 ### 3. Understand host capabilities
 
-The release includes all seven packages, but host capabilities are not identical. Candidate host qualification and final release artifact verification are separate:
+The published v1.5.0 release includes all seven packages, but host capabilities are not identical. The observations below are historical, not fresh qualification of the consolidated v8.11 candidate. Candidate host qualification and final release artifact verification are separate:
 
 - VS Code desktop: native Windows candidate qualification passed; the final tagged VSIX was built with VSCE 4.1.1 and verified, including offline runtime tests. A final native reinstall was not performed.
 - GitHub Copilot: local Agent-mode ranked retrieval was exercised through the plugin and standalone skill. Ask mode lacked a runner.
@@ -113,7 +115,7 @@ Python is not required to read the framework and guides. The optional ranked ret
 
 ## Specialists
 
-Praxis has **five registered specialists**, unchanged from v1.4.0. They are complementary disciplines, not five independent agents, mandatory phases, or additional approval authorities. A single task may need one, several, or none.
+Praxis has **five registered specialist disciplines**, retaining their established registry identities. The consolidated candidate expands their guidance without adding a sixth specialist. They are complementary disciplines, not five independent agents, mandatory phases, or additional approval authorities. A single task may need one, several, or none.
 
 | Specialist | Version | Consultation modes | Main question |
 | --- | --- | --- | --- |
@@ -131,6 +133,8 @@ Consult for material user-facing design, interface improvement, visual/usability
 - Usability, keyboard/focus, contrast and accessible interaction.
 - Source-linked recommendations and design tokens from the catalog; reject unsuitable references instead of copying them blindly.
 - Verify applicable contrast pairs before issuing design instructions; inspect actual rendered behavior where required.
+- Conditional [motion craft](skills/aipf-ui-ux/references/motion-craft.md), [interactive graphics](skills/aipf-ui-ux/references/interactive-graphics.md) and [motion quality](skills/aipf-ui-ux/references/motion-quality.md), preserving expressive design, accessible alternatives and truthful state.
+- Native mobile interaction, product voice and interface copy where material; consult shared guidance below.
 
 **Knowledge:** 5,500 source-linked catalog records. The specialist can also be used independently; a material UI request triggers the bounded read-only lookup when the catalog and runner are available.
 
@@ -144,6 +148,7 @@ Consult for material new-system design, existing-system evolution and structural
 - Technology/service selection, quality attributes, workload and maintainability tradeoffs.
 - Preserve accepted behavior during evolution; compare retaining, extending, refactoring and replacing only where justified.
 - Consider failure behavior, migration, recovery and verification implications before implementation.
+- Reconcile requirement coverage, producer/consumer contracts, functional dependencies and integration order without assuming multiple agents or parallel work.
 
 **Knowledge:** 11 progressive guides, 33 original decision cards.
 
@@ -156,7 +161,7 @@ Consult for material secure design, hardening and source assessment. Derive cont
 - Authentication, authorization, ownership, tenant boundaries and least privilege.
 - Input handling, secrets, cryptography, supply-chain and agent/tool trust.
 - Data minimization, collection, retention, deletion, logging and disclosure.
-- Positive and negative control checks, source-bound findings, counterevidence and appropriate corrections.
+- Positive and negative control checks, source-bound findings, counterevidence, verified remediation and explicit reporting of unresolved risk.
 
 **Knowledge:** Nine progressive guides, 36 original decision cards. Source review is not authority to probe live systems, install scanners, disclose data or accept risk.
 
@@ -171,7 +176,7 @@ Consult for material test strategy, diagnosis, regression and engineering-qualit
 - Causal diagnosis, comparable baseline/candidate checks, targeted mutation and regression.
 - Data integrity, maintainability, AI/agent outcomes, tool constraints, evaluation validity and appropriate abstention.
 
-**Knowledge:** Twelve progressive guide families, 37 original decision cards. Different valid agent execution paths are acceptable; an unauthorized action is not. Actual verification requires suitable tools, observers and authority. No mandatory runner or evaluation service.
+**Knowledge:** Twelve progressive guide families, 38 original decision cards, including finding and evidence continuity. Different valid agent execution paths are acceptable; an unauthorized action is not. Actual verification requires suitable tools, observers and authority. No mandatory runner or evaluation service.
 
 [Skill](skills/qa-engineering-quality/SKILL.md) · [Decision index](skills/qa-engineering-quality/INDEX.md) · [Sources](skills/qa-engineering-quality/SOURCES.md) · [Requirements](docs/PRD.md#14-qa--engineering-quality-specialist)
 
@@ -187,7 +192,7 @@ Consult for material operating-model choices, release and CI evidence, infrastru
 
 ### Shared Documentation & Repository Quality
 
-Use [shared guidance](knowledge/repository-quality/INDEX.md) across the relevant disciplines for audience-appropriate README and onboarding, repository health, security reporting, operational documentation, truthful claims, link semantics and actual rendering. Nine decision cards and two original runnable illustrative profiles; not a sixth specialist, a mandatory template or a new approval process.
+Use [shared guidance](knowledge/repository-quality/INDEX.md) across the relevant disciplines for audience-appropriate README and onboarding, repository health, security reporting, operational documentation, truthful claims, link semantics and actual rendering. Nine decision cards and two original runnable illustrative profiles, plus [writing quality and product voice](knowledge/repository-quality/writing-voice.md) and stale-source reconciliation; not a sixth specialist, a mandatory template or a new approval process.
 
 ### How the disciplines work together
 
@@ -209,7 +214,7 @@ The agent synthesizes those decisions into one coherent strategy or authorized p
 ```mermaid
 flowchart TD
   U["Task + approved project context"] --> E["Praxis unified entry"]
-  E --> G["AIPF v8.10.1: applicable paths and scope"]
+  E --> G["AIPF v8.11: applicable paths and scope"]
   G --> M{"Material specialist decision?"}
   M -->|Yes| S["Consult relevant disciplines"]
   K["Decision guides + catalog + shared capabilities"] -.-> S
@@ -229,7 +234,7 @@ flowchart TD
   O -. "separate authority where applicable" .-> R["Release and verify"]
 ```
 
-This is an explanatory overview, not an alternative to the canonical AIPF Path Selector or issuance rules.
+This is an explanatory overview, not an alternative to the canonical AIPF Path Selector or issuance rules. For this source candidate, the [v8.11 Operational entry](framework/references/operational-entry.md) establishes required exact prerequisites before target observation, and applicable rules before each decision. Follow [framework delivery](docs/FRAMEWORK-DELIVERY.md) for selective delivery, fallback, later units and recovery; do not mix versions or infer that startup context confers authority.
 
 ### Direct or separate-agent execution
 
@@ -258,12 +263,14 @@ See [integrated workflow](PRAXIS.md), [Builder context independence](docs/decisi
 
 ## Knowledge and capabilities
 
-| Resource | Scope (unchanged from v1.4.0) |
+| Resource | Consolidated candidate scope |
 | --- | --- |
 | Design catalog | 5,500 source-linked records, plus a separate starter file |
-| Architecture, Security, QA and DevOps decision knowledge | 44 progressive guide families and 139 original decision cards (11/33, 9/36, 12/37 and 12/33 respectively) |
-| Shared Documentation & Repository Quality | 9 decision cards and 2 original illustrative README profiles |
-| Shared technology/service capability index | 39 discovery records, usable independently of a specialist |
+| Architecture, Security, QA and DevOps decision knowledge | 44 progressive guide families and 140 original decision cards (11/33, 9/36, 12/38 and 12/33 respectively) |
+| UI/UX motion and interactive graphics | 16 motion decision cards and 12 original illustrative briefs |
+| Shared Documentation & Repository Quality | 9 decision cards, 2 original illustrative README profiles and 5 writing-quality questions |
+| Shared technology/service capability index | 49 numbered CAP records, including 10 motion/graphics records |
+| Shared mobile engineering and AI/health | [Mobile engineering](knowledge/capabilities/mobile-engineering.md) and [mobile AI and health](knowledge/capabilities/mobile-ai-health.md); 49 mobile research source IDs (distinct from CAP record count) |
 | Cross-specialist research | 14 retained leads for future decisions, not approved implementations |
 
 Guidance is progressively loaded from question-led indexes rather than sending the entire corpus to every agent. Decision cards describe context, alternatives (including no change), tradeoffs, counterexamples, verification and source limitations. Shared capability records describe candidates, not a required stack. Verify material version, rights, access, data flow, pricing, limits and exhaustion behavior at point of use; a free-tier pointer is not a cost guarantee.
@@ -292,8 +299,8 @@ The optional Design Index uses Python's standard library and binds to loopback. 
 Run from a pinned Praxis checkout. These are independent examples, not mandatory steps:
 
 ```bash
-python scripts/recommend_design.py "Build a financial dashboard with readable tables" --mode build --platform web
-python scripts/search_catalog.py "keyboard focus" --limit 3
+python scripts/recommend_design.py --mode build --platform web -- "Build a financial dashboard with readable tables"
+python scripts/search_catalog.py --limit 3 -- "keyboard focus"
 python scripts/check_contrast.py "#7F1D1D" "#FEE2E2" --minimum 4.5
 python scripts/praxis_context.py --task architecture-design --chapter 11
 python scripts/praxis_context.py --task security-design --chapter 12
@@ -346,7 +353,7 @@ No claim is made of universal security, WCAG conformance, guaranteed cost, all-h
 | Path | Purpose |
 | --- | --- |
 | [`PRAXIS.md`](PRAXIS.md), [`AGENTS.md`](AGENTS.md) | Integrated usage and repository agent guidance |
-| [`framework/`](framework/README.md) | Complete AIPF v8.10.1 projection and identity manifest |
+| [`framework/`](framework/README.md) | Complete AIPF v8.11 projection and identity manifest |
 | [`skills/`](skills/README.md) | Unified entry, specialist guidance, registry and progressive references |
 | [`knowledge/capabilities/`](knowledge/capabilities/INDEX.md) | Independent capability discovery and qualification |
 | [`knowledge/repository-quality/`](knowledge/repository-quality/INDEX.md) | Shared documentation, first-use and repository-quality guidance |
@@ -368,6 +375,7 @@ No claim is made of universal security, WCAG conformance, guaranteed cost, all-h
 | Understand the underlying framework | [AIPF identity and projection](framework/README.md), [AIPF introduction](https://stevenpillow.com/aipf) |
 | Design a portable Builder handoff | [Context independence](docs/decisions/PRAXIS-DEC-002-builder-context-independence.md), [payload synthesis](skills/praxis/references/builder-payload.md) |
 | Verify work and evidence | [Testing strategy](docs/TESTING.md), [scenario regression decision](docs/decisions/PRAXIS-DEC-001-scenario-regression.md) |
+| Prepare or verify the next release | [Release plan](docs/RELEASE-PLAN.md), [consolidated candidate record](docs/releases/next-candidate.md) |
 | Review release history | [Changelog](CHANGELOG.md), [v1.5.0 release](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0), [qualification record](docs/releases/1.5.0.md), [v1.4.1](docs/releases/1.4.1.md), [v1.4.0](docs/releases/1.4.0.md), [v1.3.0](docs/releases/1.3.0.md), [v1.2.0](docs/releases/1.2.0.md), [v1.1.0](docs/releases/1.1.0.md), [v1.0.0](docs/releases/1.0.0.md) |
 | Understand decisions and development history | [Development baseline](docs/DEVELOPMENT-BASELINE.md), [specialist expansion decision](docs/decisions/PRAXIS-DEC-004-specialist-expansion.md) |
 | Contribute or report a security issue | [Contributing](CONTRIBUTING.md), [Security reporting](SECURITY.md) |
@@ -386,6 +394,7 @@ The long-term direction is a multidisciplinary engineering capability available 
 | Shared Documentation & Repository Quality | Available since v1.4.0; shared knowledge, not a registered specialist |
 | Review Parity | Deferred cross-cutting assurance research, not a sixth domain specialist or implemented approval runtime |
 | Universal distribution | [Released in v1.5.0](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0): six archives and a VS Code extension; repository use remains available |
+| Consolidated P2–P5 candidate | Implemented in [draft PR #32](https://github.com/S-Pillow/praxis/pull/32); 303 regression checks per OS on the original combined tree; empirical and publication gates remain open. |
 | Host qualification and Marketplace distribution | Further host-specific validation and Marketplace publication are separate future decisions; see [release limitations](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7286302368) |
 
 The [product roadmap](docs/PRD.md#6-specialist-expansion-roadmap) establishes direction, not delivery commitments. Future requirements, implementation and publication require separate decisions. Research leads are retained in the [cross-specialist register](research/CROSS-SPECIALIST-RESEARCH-REGISTER.md). Neither a larger catalog nor more process is an objective in itself.

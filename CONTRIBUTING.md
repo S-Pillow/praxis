@@ -28,6 +28,6 @@ The four enrichment workflows are manually dispatched verification jobs. They ch
 
 ## Documentation and history
 
-Update the appropriate in-repository guide when behavior changes. Keep approved historical requirements, decisions and release evidence identifiable; distinguish current state from historical checkpoints. Do not invent future specialists, native host support, or release status. See [release preparation](docs/releases/1.0.0.md).
+Update the appropriate in-repository guide when behavior changes. Keep approved historical requirements, decisions and release evidence identifiable; distinguish current state from historical checkpoints. Do not invent future specialists, native host support, or release status. See [current release preparation](docs/RELEASE-PLAN.md) and [historical v1.0.0 evidence](docs/releases/1.0.0.md).
 
 For suspected security issues, see [SECURITY.md](SECURITY.md). This guide does not create new access, publication or licensing permission.
