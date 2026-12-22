@@ -45,6 +45,33 @@ class StartupTests(unittest.TestCase):
             self.assertIn(phrase, header)
         self.assertIn(b'If required text remains unavailable, stop.', header)
 
+    def test_part1_locator_covers_all_rows_and_headings(self):
+        packet, meta = self.build()
+        locator = h.part1_locator(d.Projection.load(P))
+        self.assertIn(locator, packet)
+        self.assertEqual(d.sha(locator), meta['locator_sha256'])
+        self.assertEqual(len(locator), meta['locator_bytes'])
+        canonical = (P/'canonical.md').read_text(encoding='utf-8').splitlines()
+        import re
+        expected = [i for i in range(59, 590)
+                    if canonical[i-1].strip() and
+                    not re.fullmatch(r'[|:\- ]+', canonical[i-1].strip())]
+        observed = [int(line.split(': ', 1)[0]) for line in locator.decode().splitlines()]
+        self.assertEqual(observed, expected)
+        for label in ('355: Negative-action verification',
+                      '357: Cheap representative verification',
+                      '369: Registered verification limitation'):
+            self.assertIn(label, locator.decode())
+        self.assertIn(b'navigation only; not canonical rule text', packet)
+        self.assertLess(len(locator), 20000)
+
+    def test_locator_is_not_canonical_frame_or_authority(self):
+        packet, meta = self.build()
+        body = packet.split(b'BEGIN STARTUP CANONICAL TEXT\n', 1)[1]
+        self.assertNotIn(b'BEGIN PART 1 LOCATOR', body)
+        self.assertFalse(meta['authority_or_attention_established'])
+        self.assertIn(b'screen all Section 7 rows', packet)
+
     def test_default_cap_rejected(self):
         with self.assertRaises(ValueError): self.build(budget=32768,reserve=0)
     def test_boundary(self):
