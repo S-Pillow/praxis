@@ -53,6 +53,19 @@ class InstructionEffectiveness(unittest.TestCase):
                      'shared/templates-t1-t8.md'):
             self.assertTrue((ROOT / 'framework/references' / name).is_file())
 
+    def test_result_first_judgment_contract(self):
+        architecture = read('skills/architecture/SKILL.md')
+        self.assertIn('Choose the approach that best achieves the intended result within the actual constraints.', architecture)
+        self.assertIn('Prefer simplicity among comparably effective options; challenge familiar defaults when they could limit the result.', architecture)
+        self.assertNotIn('Choose the simplest suitable approach', architecture)
+        self.assertIn('Preserve implementation discretion', architecture)
+        entry = read('skills/praxis/SKILL.md')
+        for phrase in ('Select expertise by the intended result and decision that can change',
+                       'Consider material uncertainty, risk and choices driven by habit',
+                       'consult the smallest relevant guidance that improves the decision',
+                       'Screen consequential decisions (such as authorization, personal data, deletion or publication) even when familiar'):
+            self.assertIn(phrase, entry)
+
     def test_ui_mode_budget_and_existing_conditional_guidance(self):
         ui = read('skills/aipf-ui-ux/SKILL.md')
         for phrase in ('Standalone use remains advisory',

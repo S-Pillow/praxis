@@ -21,6 +21,19 @@ class PayloadContractTests(unittest.TestCase):
         self.assertIn('canonical issuance gate', guidance)
         self.assertIn('not as a mandatory additional report', guidance)
 
+    def test_t1_first_dependency_and_nonissuance(self):
+        guidance = read('skills/praxis/references/builder-payload.md')
+        path = 'framework/references/shared/templates-t1-t8.md'
+        self.assertIn('Open the applicable canonical T1 form in `' + path + '` before drafting', guidance)
+        self.assertIn('use its required fields with the current Project Control Record, selected path/treatment and passed Preflight', guidance)
+        self.assertIn('If the required form or authority is unavailable, do not issue', guidance)
+        self.assertIn('any incomplete draft is NOT ISSUED and must not be transported as authorization', guidance)
+        self.assertIn('Use the Compact form only when every canonical eligibility condition passes', guidance)
+        form = read(path)
+        self.assertIn('Full Packet - managed change', form)
+        self.assertIn('Compact Packet - compact known-pattern unit', form)
+        self.assertIn('Builder Payload - TRANSPORT TO BUILDER', form)
+
     def test_role_contract_across_active_surfaces(self):
         for path in ('skills/praxis/SKILL.md', '.agents/skills/praxis/SKILL.md',
                      'AGENTS.md', 'PRAXIS.md', 'docs/ARCHITECTURE.md', 'docs/PRD.md', 'README.md'):
