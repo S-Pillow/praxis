@@ -1,16 +1,12 @@
 # Changelog
 
-Proposed consolidated v1.6 candidate: V16-01–03 (Best Means, decision-led specialist consultation, canonical T1-first synthesis) plus a narrowly scoped Part 1 navigation aid generated from the unchanged verified canonical projection. Three bounded practical sessions proposed (direct rule applicability, Prompt Agent planning and payload issuance, independent Builder execution). Preserve all previous adverse results; do not infer semantic compliance from static tests, successful outputs or locator inclusion. Version remains 1.5.0 until freeze approval. No publication authorization.
+## v1.6.0 — Release candidate (not yet published)
 
-## Unreleased — consolidated Praxis candidate (proposed v1.6.0)
-
-- Incorporate unchanged AIPF v8.11, with exact selective delivery, canonical fallback and optional explicitly selected Codex startup preparation.
-- Add conditional motion/graphics, mobile engineering, mobile AI and health, and writing-quality guidance. Strengthen QA evidence continuity, security assessment/remediation, dependency contracts and stale-source reconciliation.
-- Clarify instruction selection, literal argument transport, bounded retrieval and Builder payload readiness. Preserve the five specialist identities, 5,500 catalog records, existing authority boundaries and seven distribution formats.
-- Original combined PR #32 passed 274 Python, 20 Cursor and nine VS Code tests per OS (303 per OS); evidence is bound to its exact original tree. Practical motion/P4 qualification, required G10 rule closure and affected-host verification, final distribution and release authorization remain outstanding under [R02 revision 0.4](docs/R02-QUALIFICATION.md). Original comparative results are preserved; no improvement claim is inferred. See [candidate record](docs/releases/next-candidate.md) and [release plan](docs/RELEASE-PLAN.md). Q1 functional success with qualification failure and Q2 practical observations with findings remain recorded. Q3 PASS WITH ACCEPTED FINDING (31/33 original browser checks); Q4b staged nonactivation PASS (no installed-framework claim); Q5 standalone advisory PASS WITH NOTES (catalog finding [#40](https://github.com/S-Pillow/praxis/issues/40) deferred); Q7 representative security correction PASS; Q8 representative mobile advisory PASS WITH NOTES. Q6 Prompt Agent issuance PASS WITH NOTES; Q6 distinct Builder BLOCKED, Harbor intake correction unexecuted. See [21 December checkpoint](docs/R02-QUALIFICATION.md#21-december--current-qualification-checkpoint); G6/G10 remain pending. No new published version or Marketplace listing is asserted.
-
-
-- 22 December qualification update: U1/U2/U3 exact functional lifecycle and task inventories verified; 23/23 empirical sessions consumed. Q4a OMITTED, Q6 Builder BLOCKED, G6 PASS WITH ACCEPTED FINDINGS; G10 remains NOT MET (applicable-rule closure and affected-host evidence). See [current checkpoint](docs/R02-QUALIFICATION.md#2026-12-22--final-empirical-lifecycle-checkpoint-sessions-2223). The prior paragraph is historical; no release or additional empirical session authorized.
+- Incorporate AIPF v8.11, exact selective delivery, canonical fallback and optional explicitly selected Codex startup preparation.
+- Add conditional motion and graphics, mobile engineering, mobile AI and health, writing-quality guidance, stronger QA evidence continuity, security remediation, dependency contracts and stale-source reconciliation.
+- Best Means, decision-led Knowledge Funnel and canonical T1-first synthesis; narrow Part 1 navigation aid; five specialists and existing catalog retained.
+- Qualification closed at 26 fresh sessions. Candidate runtime regression 622/622; positive planning and distinct Builder practical evidence with documented issuance/transport and canonical closure limitations. Owner accepted the residual qualification risk without changing normative requirements or historical failures. See [v1.6.0 release record](docs/releases/1.6.0.md) and [full ledger](docs/R02-QUALIFICATION.md).
+- Seven distribution forms, GitHub-only; final deterministic verification and publication still pending.
 
 ## v1.5.0 — Universal distribution (published 2026-11-30)
 
