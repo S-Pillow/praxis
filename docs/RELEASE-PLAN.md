@@ -1,5 +1,9 @@
 # Praxis — next release and plugin distribution plan
 
+**23 December 2026 — current release freeze:** Praxis v1.6.0 / AIPF v8.11, seven GitHub-only packages, owner approved the documented empirical residual risk (G1/G3, G10, P4). 26 fresh empirical sessions consumed; no more. G10 remains NOT MET as an empirical result, not a retroactive pass. Runtime feature scope and canonical text frozen. Final CI, rights, packages, affected-host evidence, acceptance and publication remain outstanding. v1.5.0 remains the published recovery release; no v1.6.0 downloads are claimed yet.
+
+Historical checkpoints below are retained as historical; the current status above supersedes earlier proposed schedules and version decisions.
+
 Proposed consolidated v1.6 candidate: V16-01–03 (Best Means, decision-led specialist consultation, canonical T1-first synthesis) plus a narrowly scoped Part 1 navigation aid generated from the unchanged verified canonical projection. Three bounded practical sessions proposed (direct rule applicability, Prompt Agent planning and payload issuance, independent Builder execution). Preserve all previous adverse results; do not infer semantic compliance from static tests, successful outputs or locator inclusion. Version remains 1.5.0 until freeze approval. No publication authorization.
 
 **Status: preparation only — December 7, 2026. Proposed product version: v1.6.0.** The owner requested documentation refresh and a plan for issuing the next release and all plugins. This plan does not itself approve a version, change governed requirements, authorize a merge/tag/publish, or establish product acceptance. Current source manifests remain at 1.5.0 until version selection. Latest published release is [v1.5.0](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0) (AIPF v8.10.1); the combined development candidate incorporates AIPF v8.11.
