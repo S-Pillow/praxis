@@ -1,5 +1,9 @@
 # Praxis regression strategy
 
+**23 December 2026 — current release freeze:** Praxis v1.6.0 / AIPF v8.11, seven GitHub-only packages, owner approved the documented empirical residual risk (G1/G3, G10, P4). 26 fresh empirical sessions consumed; no more. G10 remains NOT MET as an empirical result, not a retroactive pass. Runtime feature scope and canonical text frozen. Final CI, rights, packages, affected-host evidence, acceptance and publication remain outstanding. v1.5.0 remains the published recovery release; no v1.6.0 downloads are claimed yet.
+
+Historical checkpoints below are retained as historical; the current status above supersedes earlier proposed schedules and version decisions.
+
 **22 December 2026 planning update:** The [current roadmap](ROADMAP.md) and [implementation plan](IMPLEMENTATION-PLAN-v1.6-v1.7.md) describe the proposed bounded judgment delta and future work. The [latest R02 checkpoint](R02-QUALIFICATION.md#2026-12-22--owner-dispositions-and-g10-session-21-checkpoint) supersedes earlier scheduling/status below: Historical Session 21 checkpoint; superseded by final 23/23 empirical lifecycle checkpoint in R02. Release HOLD. Planning is not runtime change or release authority.
 
 ## Consolidated candidate qualification status
