@@ -1,13 +1,15 @@
 # Praxis development roadmap
 
+**23 December 2026 — current release freeze:** Praxis v1.6.0 / AIPF v8.11, seven GitHub-only packages, owner approved the documented empirical residual risk (G1/G3, G10, P4). 26 fresh empirical sessions consumed; no more. G10 remains NOT MET as an empirical result, not a retroactive pass. Runtime feature scope and canonical text frozen. Final CI, rights, packages, affected-host evidence, acceptance and publication remain outstanding. v1.5.0 remains the published recovery release; no v1.6.0 downloads are claimed yet.
+
 Updated 22 December 2026. This is planning direction, not an implementation, qualification or publication authorization. Approved requirements remain in [PRD](PRD.md); see the [detailed implementation plan](IMPLEMENTATION-PLAN-v1.6-v1.7.md), [R02 evidence ledger](R02-QUALIFICATION.md) and [release plan](RELEASE-PLAN.md).
 
 | Horizon | Work | State |
 | --- | --- | --- |
 | Published v1.5.0 | Five specialist disciplines, shared repository quality, universal distribution | Released; preserve recovery anchor |
-| v1.6.0 | Consolidated P2–P5, AIPF v8.11, motion, mobile, evidence and portable instructions | Integrated PR #34; HOLD; G10 not met |
-| v1.6.0 conditional final delta | V16-01 Best Means, V16-02 Knowledge Funnel, V16-03 T1-first; focused regression | Implemented on draft PR #42; standing CI PASS; practical qualification and cutoff disposition pending |
-| v1.6.0 release closure | Environment readiness, reserved Session 22, exact candidate gate reconciliation, R03–R09 | Mandatory; no automatic retry/waiver |
+| v1.6.0 | Consolidated P2–P5, AIPF v8.11, motion, mobile, evidence and portable instructions | PR #44 runtime frozen; owner-approved empirical residual risk; final release mechanics pending |
+| v1.6.0 final delta | Best Means, Knowledge Funnel, T1-first | Integrated in PR #44; positive practical evidence with findings |
+| v1.6.0 release closure | R03–R09 | 26 sessions consumed; empirical work closed; deterministic release verification only |
 | v1.7 | V17-01 release enforcement, V17-02 proportionate execution, V17-03 authority/evidence continuity, V17-04 context/failure integrity (#38), V17-05 classifier correction (#40) | Prioritized backlog; possible intervening maintenance release by decision |
 | Research | V17-06 motion gap research (#39), Review Parity, external capabilities and remaining P1 leads | Deferred; no adoption or new specialist implied |
 
