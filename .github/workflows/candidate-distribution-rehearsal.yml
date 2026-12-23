@@ -13,14 +13,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        label: [integrated, mobile]
+        label: [v16-final]
         include:
-          - label: integrated
-            ref: 6a549396f1e51ba79cdca340f9ccb1c773b2659c
-            tree: ac303ea6a1692f52ef18b3834510aedef2bfdd5d
-          - label: mobile
-            ref: c754558f4c403ff9dd1121c0426f41903f1c4e03
-            tree: ff1860670b21f27ebbb304b640b54f9ed161a73c
+          - label: v16-final
+            ref: 187b00031a1b05d68f45f199c75e360b099c4591
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
@@ -28,6 +24,7 @@ jobs:
         with:
           ref: ${{ matrix.ref }}
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -38,10 +35,35 @@ jobs:
         shell: bash
         run: |
           test "$(git rev-parse HEAD)" = "${{ matrix.ref }}"
-          test "$(git rev-parse 'HEAD^{tree}')" = "${{ matrix.tree }}"
+          git rev-parse 'HEAD^{tree}'
           git --version
           python --version
           node --version
+      - name: Audit tracked source and notice continuity
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, subprocess, json
+          from scripts import package_plugins as core
+          root=core.ROOT
+          anchor='758a4407d118727e315d791bd0da339ae17c90d6'
+          prior='7eb4d4d5d96301a13e10e21e77a68516ad04722f'
+          _,_,src=core.snapshot(root,'HEAD')
+          _,_,old=core.snapshot(root,anchor)
+          _,_,release=core.snapshot(root,prior)
+          changed={p for p in src.keys()|old.keys() if src.get(p)!=old.get(p)}
+          allowed={'.claude-plugin/plugin.json','.claude-plugin/marketplace.json','.cursor-plugin/plugin.json','README.md','CHANGELOG.md','docs/DOCUMENTATION-AUDIT.md','docs/PLUGIN-DISTRIBUTION.md','docs/R02-QUALIFICATION.md','docs/RELEASE-PLAN.md','docs/ROADMAP.md','docs/TESTING.md','docs/releases/1.6.0.md','docs/releases/next-candidate.md'}
+          assert changed==allowed, sorted(changed)
+          assert core.source_version(src,require_cursor=True)=='1.6.0'
+          assert all(src.get(p)==old.get(p) for p in old if p.startswith(('framework/','skills/','knowledge/','catalog/','licenses/','scripts/','packaging/','tests/')) or p in ('LICENSE','NOTICE','THIRD_PARTY_NOTICES.md'))
+          for p in release:
+              if p.startswith(('licenses/','catalog/entries/')) or p in ('LICENSE','THIRD_PARTY_NOTICES.md'):
+                  assert src.get(p)==release[p],p
+          added=sorted(src.keys()-release.keys())
+          assert all(p.endswith(('.md','.json','.py','.fixture')) for p in added),added
+          assert not any(p.lower().endswith(('.jsonl','.zip','.vsix','.plugin','.env','.pem','.key','.onnx','.safetensors','.ttf','.woff','.woff2')) for p in src if p not in release)
+          print(json.dumps({'tracked_files':len(src),'added_since_previous_release':added,'allowed_freeze_delta':sorted(changed),'notice_sha256':{p:hashlib.sha256(src[p]).hexdigest() for p in ('LICENSE','NOTICE','THIRD_PARTY_NOTICES.md')},'note':'Inventory and license-file continuity only; no new legal clearance.'},indent=2))
+          PY
       - name: Build and repeat candidate distributions
         shell: bash
         run: |
@@ -69,6 +91,26 @@ jobs:
           npx --yes @vscode/vsce@4.1.1 package --no-dependencies --no-rewrite-relative-links --out ../../candidate-official.vsix
           cd ../../praxis
           python scripts/package_vscode.py --ref "${{ matrix.ref }}" --verify-vsix ../candidate-official.vsix
+      - name: Record verified candidate VSIX digest
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path('../candidate-official.vsix')
+          print('Verified official candidate VSIX SHA256:',hashlib.sha256(p.read_bytes()).hexdigest())
+          PY
       - name: Verify source untouched
         shell: bash
         run: git diff --exit-code -- .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v16-candidate-${{ runner.os }}
+          path: |
+            ../candidate-one/*.zip
+            ../candidate-one/*.plugin
+            ../candidate-one/DISTRIBUTION-IDENTITY.json
+            ../candidate-one/SHA256SUMS.txt
+            ../candidate-official.vsix
+          if-no-files-found: error
+          retention-days: 7
