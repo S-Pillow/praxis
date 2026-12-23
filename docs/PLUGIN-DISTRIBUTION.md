@@ -1,6 +1,6 @@
 # Praxis distribution and installation
 
-**Version boundary:** the installation links and exact-tag example below are for the last published v1.5.0 release. The consolidated source candidate includes AIPF v8.11 and new advisory capabilities, while the development manifest remains 1.5.0 until the next version is approved. Do not install an old package and expect the candidate features. For the proposed next release, all seven artifacts, version alignment, host checks and publication sequence are in the [release plan](RELEASE-PLAN.md).
+**Version boundary:** links and exact-tag examples below refer to the last published v1.5.0 release. Source manifests now target approved v1.6.0 / AIPF v8.11, not yet published. Do not expect candidate features from the older packages. See [v1.6.0 release record](releases/1.6.0.md) and [release plan](RELEASE-PLAN.md).
 
 Praxis is maintained in one Git repository and distributed through host-specific plugins, standalone Agent Skills and a VS Code extension. [Praxis v1.5.0](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0) was published on November 30, 2026, without changing AIPF v8.10.1, the five registered specialists, shared knowledge or the 5,500-record design catalog. All seven packages and two verification files are available from that GitHub release. Marketplace publication is separate and was not part of this release. A manifest version, draft PR or passing test alone does not establish publication.
 
