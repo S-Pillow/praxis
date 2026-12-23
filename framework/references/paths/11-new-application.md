@@ -1,6 +1,6 @@
 # **PART 2 — PATH CHAPTERS**
 
-Each chapter contains its path-specific activation, rules, playbook, and template or template references. For copying and use, apply the portable path package definition in How to Use This Document. Universal rules from Part 1 apply everywhere. Shared blocks B1-B5, templates T1-T8, Preflight Templates, and Project Control Record Templates are defined in Part 3.
+Each chapter contains its path-specific activation, rules, playbook, and template or template references. For copying and use, apply the portable path package definition and the minimum-load/dependency rules in How to Use This Document. Universal rules from Part 1 apply everywhere. Shared blocks B1-B5, templates T1-T8, Preflight Templates, and Project Control Record Templates are defined in Part 3.
 
 # **Chapter 11 — New Application Path**
 

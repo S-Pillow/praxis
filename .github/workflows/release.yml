@@ -1,0 +1,126 @@
+name: Praxis release
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/release.yml', 'scripts/release_guard.py', 'tests/test_release_guard.py', 'docs/RELEASING.md']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing approved version tag; no overwrite or draft resume
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: praxis-release-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact source and release prerequisites
+        shell: bash
+        run: |
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            python scripts/release_guard.py preflight "$RELEASE_TAG"
+          fi
+      - name: Standing regression
+        shell: bash
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/cursor/validator.test.mjs
+          python scripts/package_vscode.py --ref HEAD --out ../release-test-stage
+          PRAXIS_TEST_STAGE=../release-test-stage node --test tests/vscode/runtime.test.cjs
+      - name: Candidate or exact-tag build and official VSIX
+        shell: bash
+        run: |
+          ref=HEAD
+          flags=()
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            ref="$RELEASE_TAG"
+            flags=(--release)
+          fi
+          python scripts/package_distributions.py --ref "$ref" "${flags[@]}" --out ../release-stage
+          python scripts/package_distributions.py --ref "$ref" "${flags[@]}" --out ../release-repeat
+          python scripts/release_guard.py compare ../release-stage ../release-repeat
+          export VSIX_PATH="$(cd .. && pwd)/official.vsix"
+          cd ../release-stage/vscode-stage
+          npx --yes @vscode/vsce@4.1.1 --version
+          npx --yes @vscode/vsce@4.1.1 package --no-dependencies --no-rewrite-relative-links --out "$VSIX_PATH"
+          cd "$GITHUB_WORKSPACE"
+          python scripts/package_vscode.py --ref "$ref" "${flags[@]}" --verify-vsix "$VSIX_PATH"
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            PRAXIS_TEST_STAGE=../release-stage/vscode-stage node --test tests/vscode/runtime.test.cjs
+            python scripts/package_distributions.py --ref "$ref" --release --vsix "$VSIX_PATH" --out ../release-assets
+            python scripts/release_guard.py assets "$RELEASE_TAG" ../release-assets
+            mkdir release-artifacts
+            cp ../release-assets/* release-artifacts/
+          fi
+          git diff --exit-code -- .
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: release-${{ runner.os }}
+          path: release-artifacts/
+          if-no-files-found: error
+          retention-days: 30
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ format('refs/tags/{0}', github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name) }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-Linux
+          path: release-linux
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-Windows
+          path: release-windows
+      - name: Verify both builds, publish new release and read back all nine assets
+        run: |
+          python scripts/release_guard.py publish "$RELEASE_TAG" release-linux release-windows receipt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-receipt
+          path: receipt/
+          if-no-files-found: warn
+          retention-days: 90

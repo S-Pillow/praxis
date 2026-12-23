@@ -19,7 +19,7 @@ class CodexDiscoveryTests(unittest.TestCase):
         self.assertTrue(loader.startswith("---\nname: aipf-ui-ux\ndescription:"))
         self.assertIn("skills/aipf-ui-ux/SKILL.md", loader)
         self.assertTrue(SKILL.is_file())
-        self.assertIn("AIPF v8.10.1", SKILL.read_text(encoding="utf-8"))
+        self.assertIn("AIPF v8.11", SKILL.read_text(encoding="utf-8"))
         self.assertLess(len(loader), len(SKILL.read_text(encoding="utf-8")))
 
     def test_specialist_version_is_consistent(self):

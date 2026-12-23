@@ -23,7 +23,7 @@ class ArchitectureMechanismTests(unittest.TestCase):
             p=self.root/rel; p.parent.mkdir(parents=True,exist_ok=True); p.write_text('test double')
         shutil.copy(REGISTRY,self.root/'skills/specialists.json')
         self.addCleanup(patch.stopall)
-        patch.object(ctx,'verify_framework',return_value='8.10.1').start()
+        patch.object(ctx,'verify_framework',return_value='8.11').start()
 
     def resolve(self,task,chapters): return ctx.resolve(task,chapters,self.root)
 
@@ -150,7 +150,7 @@ class ArchitectureIntegratedTests(unittest.TestCase):
         checker.check_links(CAP,local_only=False)
 
     def test_actual_framework_and_registered_architecture(self):
-        self.assertEqual(ctx.verify_framework(ROOT),'8.10.1')
+        self.assertEqual(ctx.verify_framework(ROOT),'8.11')
         for chapter in (11,12):
             r=ctx.resolve('architecture-design',[chapter],ROOT)
             self.assertEqual(r['status'],'consult')

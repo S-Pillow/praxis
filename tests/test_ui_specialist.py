@@ -22,7 +22,7 @@ class UISpecialistSmokeTests(unittest.TestCase):
         content = SKILL.read_text(encoding="utf-8")
         self.assertTrue(content.startswith("---\nname: aipf-ui-ux\n"))
         self.assertIn("description:", content.split("---", 2)[1])
-        self.assertIn("AIPF v8.10.1", content)
+        self.assertIn("AIPF v8.11", content)
         self.assertIn("not another development framework", content)
 
     def test_build_query_preserves_provenance_and_tokens(self):
@@ -42,6 +42,32 @@ class UISpecialistSmokeTests(unittest.TestCase):
         self.assertTrue(data["results"])
         self.assertTrue(all(x["specialist_use"] in {"audit", "multiple"} for x in data["results"]))
         self.assertTrue(all("design_tokens" not in x for x in data["results"]))
+
+
+    def test_motion_reference_inventory(self):
+        import re
+        refs = SKILL.parent / "references"
+        guides = {"motion-craft.md": range(1, 7),
+                  "interactive-graphics.md": range(7, 13),
+                  "motion-quality.md": range(13, 17)}
+        skill = SKILL.read_text(encoding="utf-8")
+        for name, expected in guides.items():
+            text = (refs / name).read_text(encoding="utf-8")
+            self.assertIn(f"(references/{name})", skill)
+            self.assertEqual(re.findall(r"(?m)^## (UX-M\d{2}) —", text),
+                             [f"UX-M{i:02d}" for i in expected])
+        cap = ROOT / "knowledge/capabilities/motion-graphics.md"
+        self.assertIn("(../../knowledge/capabilities/motion-graphics.md)", skill)
+        text = cap.read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"(?m)^## (CAP-G\d{2})$", text),
+                         [f"CAP-G{i:02d}" for i in range(1, 11)])
+        source_text = (cap.parent / "SOURCES.md").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"(?m)^### MOT-01 ([GP]\d{2})$", source_text),
+                         [f"G{i:02d}" for i in range(1, 25)] +
+                         [f"P{i:02d}" for i in range(1, 12)])
+        briefs = "\n".join((refs / name).read_text(encoding="utf-8") for name in guides)
+        self.assertCountEqual(re.findall(r"(?m)^\| (B\d{2}) ", briefs),
+                              [f"B{i:02d}" for i in range(1, 13)])
 
 
 if __name__ == "__main__":
