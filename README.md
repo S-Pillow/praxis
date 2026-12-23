@@ -6,17 +6,17 @@
   <strong>A unified AI-assisted development system: from requirements and engineering decisions to implementation and verified results.</strong>
 </p>
 
-**Source branch:** Praxis v1.6.0 release candidate (AIPF v8.11), owner-approved scope; not yet published. The published v1.5.0 distribution remains on AIPF v8.10.1. See [release plan](docs/RELEASE-PLAN.md) and [qualification and limitations](docs/releases/1.6.0.md).
+**Current release:** [Praxis v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) · AIPF v8.11 · all seven distributions published 23 December 2026. See [verified release evidence and limitations](docs/releases/1.6.0.md). The next planned release is [Intelligent Autonomy](docs/ROADMAP.md).
 
 **Maintainers and AI assistants:** For every new release, start with [Releasing Praxis](docs/RELEASING.md). The repository-owned runbook documents tag-triggered automation, required checks, exact GitHub CLI fallback and release readback; it does not depend on earlier chat context.
 
-**Start here:** [Download Praxis v1.5.0](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0) · [Choose your installation](#quick-start). Install a plugin, VS Code extension or standalone Agent Skill for your existing AI assistant, or use a pinned repository checkout. The published v1.5.0 packages include AIPF v8.10.1; this candidate checkout contains v8.11. Both retain the five registered specialist disciplines.
+**Start here:** [Download Praxis v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) · [Choose your installation](#quick-start). Install a plugin, VS Code extension or standalone Agent Skill for your existing AI assistant, or use a pinned repository checkout. The v1.6.0 packages include AIPF v8.11 and five registered specialist disciplines.
 
 <p align="center">
-  <a href="https://github.com/S-Pillow/praxis/releases/tag/v1.5.0"><img alt="Praxis v1.5.0 published release" src="https://img.shields.io/badge/Praxis-v1.5.0-18364a?style=flat-square" /></a>
+  <a href="https://github.com/S-Pillow/praxis/releases/tag/v1.6.0"><img alt="Praxis v1.6.0 published release" src="https://img.shields.io/badge/Praxis-v1.6.0-18364a?style=flat-square" /></a>
   <a href="framework/README.md"><img alt="AIPF v8.11" src="https://img.shields.io/badge/AIPF-v8.11-006b59?style=flat-square" /></a>
   <a href="skills/README.md"><img alt="Five registered specialists" src="https://img.shields.io/badge/Specialists-5-18364a?style=flat-square" /></a>
-  <a href="https://github.com/S-Pillow/praxis/actions/runs/46455938187"><img alt="v1.5.0 qualified source: 260 test executions per OS on Linux and Windows" src="https://img.shields.io/badge/v1.5.0%20regression-260%20per%20OS-28765e?style=flat-square" /></a>
+  <a href="https://github.com/S-Pillow/praxis/actions/runs/51301230064"><img alt="v1.6.0 release verified on Linux and Windows" src="https://img.shields.io/badge/v1.6.0%20release-verified-28765e?style=flat-square" /></a>
   <a href="LICENSE"><img alt="Apache 2.0 for original materials" src="https://img.shields.io/badge/Original%20materials-Apache--2.0-18364a?style=flat-square" /></a>
 </p>
 
@@ -57,20 +57,20 @@ Learn about the standalone framework at [stevenpillow.com/aipf](https://stevenpi
 
 ### 1. Choose your installation
 
-Praxis v1.5.0 was published on November 30, 2026. Choose **one installation per host and scope**. The packaged distributions include their own Praxis resources; a separate repository checkout is not required for these routes.
+Praxis v1.6.0 was published on December 23, 2026. Choose **one installation per host and scope**. The packaged distributions include their own Praxis resources; a separate repository checkout is not required for these routes.
 
-[Release notes and all downloads](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0) · [SHA-256 checksums](https://github.com/S-Pillow/praxis/releases/download/v1.5.0/SHA256SUMS.txt) · [Distribution identity](https://github.com/S-Pillow/praxis/releases/download/v1.5.0/DISTRIBUTION-IDENTITY.json)
+[Release notes and all downloads](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) · [SHA-256 checksums](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/SHA256SUMS.txt) · [Distribution identity](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/DISTRIBUTION-IDENTITY.json)
 
 | Environment | Download | Getting started |
 | --- | --- | --- |
-| Claude Desktop Code / Cowork | [Claude plugin](https://github.com/S-Pillow/praxis/releases/download/v1.5.0/Praxis_Claude_v1.5.0.plugin) | Import through the host's plugin management interface where custom imports are permitted. See [distribution guide](docs/PLUGIN-DISTRIBUTION.md). |
-| ChatGPT / Codex | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.5.0/Praxis_OpenAI_Plugin_v1.5.0.zip) | Import where custom plugins are supported; explicitly select Praxis. The synchronized plugin was exercised in Codex Desktop. See [distribution guide](docs/PLUGIN-DISTRIBUTION.md). |
-| VS Code desktop | [VSIX extension](https://github.com/S-Pillow/praxis/releases/download/v1.5.0/Praxis_ForgeForward_v1.5.0.vsix) | Use Extensions → Install from VSIX. Four offline commands work without Copilot or Python. See [VS Code guide](docs/VSCODE-MARKETPLACE.md). |
-| GitHub Copilot | [Copilot plugin](https://github.com/S-Pillow/praxis/releases/download/v1.5.0/Praxis_Copilot_Plugin_v1.5.0.zip) or [standalone skill](https://github.com/S-Pillow/praxis/releases/download/v1.5.0/Praxis_Copilot_Skill_v1.5.0.zip) | Install the extracted plugin from source, or place the standalone skill in a supported skills directory. See [Agent Skills guide](docs/AGENT-SKILLS.md). |
-| Cursor | [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.5.0/Praxis_Cursor_Plugin_v1.5.0.zip) | Install into the local plugin directory and use This PC mode. See [Cursor guide](docs/PLUGIN-CURSOR.md). |
-| Agent Skill-compatible hosts | [Universal Agent Skill](https://github.com/S-Pillow/praxis/releases/download/v1.5.0/Praxis_Agent_Skill_v1.5.0.zip) | Extract the complete `praxis/` skill folder into a host-supported discovery directory. See [Agent Skills guide](docs/AGENT-SKILLS.md). |
+| Claude Desktop Code / Cowork | [Claude plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Claude_v1.6.0.plugin) | Import through the host's plugin management interface where custom imports are permitted. See [distribution guide](docs/PLUGIN-DISTRIBUTION.md). |
+| ChatGPT / Codex | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_OpenAI_Plugin_v1.6.0.zip) | Import where custom plugins are supported; explicitly select Praxis. The synchronized plugin was exercised in Codex Desktop. See [distribution guide](docs/PLUGIN-DISTRIBUTION.md). |
+| VS Code desktop | [VSIX extension](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_ForgeForward_v1.6.0.vsix) | Use Extensions → Install from VSIX. Four offline commands work without Copilot or Python. See [VS Code guide](docs/VSCODE-MARKETPLACE.md). |
+| GitHub Copilot | [Copilot plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Plugin_v1.6.0.zip) or [standalone skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Skill_v1.6.0.zip) | Install the extracted plugin from source, or place the standalone skill in a supported skills directory. See [Agent Skills guide](docs/AGENT-SKILLS.md). |
+| Cursor | [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) | Install into the local plugin directory and use This PC mode. See [Cursor guide](docs/PLUGIN-CURSOR.md). |
+| Agent Skill-compatible hosts | [Universal Agent Skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Agent_Skill_v1.6.0.zip) | Extract the complete `praxis/` skill folder into a host-supported discovery directory. See [Agent Skills guide](docs/AGENT-SKILLS.md). |
 
-Verify the chosen download against the published checksum index before installing. On Windows, extract archives to a short directory such as `C:\PX` to avoid path-length problems. Host version, account and organization policy determine available installation routes. Marketplace listings are separate from the GitHub release and have not been published as part of v1.5.0.
+Verify the chosen download against the published checksum index before installing. On Windows, extract archives to a short directory such as `C:\PX` to avoid path-length problems. Host version, account and organization policy determine available installation routes. Marketplace listings are separate from the GitHub release and have not been published as part of v1.6.0.
 
 <details>
 <summary><strong>Alternative: use a pinned repository checkout</strong></summary>
@@ -80,10 +80,10 @@ For a repository-aware assistant, or when a host does not support packaged impor
 ```bash
 git clone https://github.com/S-Pillow/praxis.git
 cd praxis
-git checkout v1.5.0
+git checkout v1.6.0
 ```
 
-For an existing checkout, run `git fetch --tags` first. Give the assistant access to this checkout and ask it to load [`skills/praxis/SKILL.md`](skills/praxis/SKILL.md). [`AGENTS.md`](AGENTS.md) and the [repository discovery adapter](.agents/skills/praxis/SKILL.md) help compatible hosts. Opening another repository does not install Praxis globally. Pinning the published tag makes guidance and evidence reproducible; v1.4.0 remains the previous recovery baseline.
+For an existing checkout, run `git fetch --tags` first. Give the assistant access to this checkout and ask it to load [`skills/praxis/SKILL.md`](skills/praxis/SKILL.md). [`AGENTS.md`](AGENTS.md) and the [repository discovery adapter](.agents/skills/praxis/SKILL.md) help compatible hosts. Opening another repository does not install Praxis globally. Pinning the published tag makes guidance and evidence reproducible; v1.5.0 remains the previous recovery baseline.
 
 </details>
 
@@ -105,7 +105,7 @@ A separate Builder receiving an authorized payload does not need its own install
 
 ### 3. Understand host capabilities
 
-The published v1.5.0 release includes all seven packages, but host capabilities are not identical. The observations below are historical, not fresh qualification of the consolidated v8.11 candidate. Candidate host qualification and final release artifact verification are separate:
+The published v1.6.0 release includes all seven packages, but host capabilities are not identical. The observations below include historical v1.5.0 host evidence; no fresh final native reinstall is asserted for v1.6.0. Candidate host qualification and final release artifact verification are separate:
 
 - VS Code desktop: native Windows candidate qualification passed; the final tagged VSIX was built with VSCE 4.1.1 and verified, including offline runtime tests. A final native reinstall was not performed.
 - GitHub Copilot: local Agent-mode ranked retrieval was exercised through the plugin and standalone skill. Ask mode lacked a runner.
@@ -117,7 +117,7 @@ Python is not required to read the framework and guides. The optional ranked ret
 
 ## Specialists
 
-Praxis has **five registered specialist disciplines**, retaining their established registry identities. The consolidated candidate expands their guidance without adding a sixth specialist. They are complementary disciplines, not five independent agents, mandatory phases, or additional approval authorities. A single task may need one, several, or none.
+Praxis has **five registered specialist disciplines**, retaining their established registry identities. The v1.6.0 release expands their guidance without adding a sixth specialist. They are complementary disciplines, not five independent agents, mandatory phases, or additional approval authorities. A single task may need one, several, or none.
 
 | Specialist | Version | Consultation modes | Main question |
 | --- | --- | --- | --- |
@@ -144,7 +144,7 @@ Consult for material user-facing design, interface improvement, visual/usability
 
 ### Architecture specialist (v0.1) — Engineering Design
 
-Consult for material new-system design, existing-system evolution and structural critique. Select the simplest suitable approach rather than imposing a preferred framework or pattern.
+Consult for material new-system design, existing-system evolution and structural critique. Choose the approach that best achieves the intended result within actual constraints; prefer simplicity among comparably effective options.
 
 - System boundaries, responsibilities, data models, interfaces and integration contracts.
 - Technology/service selection, quality attributes, workload and maintainability tradeoffs.
@@ -326,6 +326,7 @@ The project retains standing regressions, source-bound observations, disposable 
 | Praxis v1.3.0 / QA | 173/173 Linux and native Windows at accepted B4 commit `b36e6f5` | [B4 CI](https://github.com/S-Pillow/praxis/actions/runs/45847126856) · [v1.3.0 record](docs/releases/1.3.0.md) |
 | Praxis v1.4.0 / DevOps and repository quality | 192/192 Linux and native Windows at owner-accepted B4 commit `44749d2` | [B4 CI](https://github.com/S-Pillow/praxis/actions/runs/46098432220) · [v1.4.0 record](docs/releases/1.4.0.md) |
 | Praxis v1.5.0 / universal distribution | 260/260 test executions per OS (520 total), including nested release-mode tests, against the qualified source tree | [Linux and Windows CI](https://github.com/S-Pillow/praxis/actions/runs/46455938187) · [Release closure](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7286302368) |
+| Praxis v1.6.0 / AIPF v8.11 | 317 standing checks per OS plus 9 tag-bound VS Code checks per OS; seven verified packages and two verification files | [Release workflow](https://github.com/S-Pillow/praxis/actions/runs/51301230064) · [Receipt](docs/releases/1.6.0.md) |
 
 The v1.5.0 release was built from the exact tagged source (346 files). Final verification recorded 367 staging checksums, nine tag-bound runtime checks, official VSIX payload verification, and byte-identical readback of all nine published assets. Historical candidate host qualification remains bound to its tested artifacts; it does not establish a new final native installation. See [release evidence](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7286302368) for the verified identity and accepted limitations.
 
@@ -348,7 +349,7 @@ python -m unittest discover -s tests -v
 
 The test suite verifies repository mechanisms and relevant standing behavior. Actual browser behavior, provider integrations, semantic agent decisions and independent execution require appropriate separate observations. Historical catalog-browser checks used isolated Chromium documents with synthetic API responses, not a full Windows browser/HTTP integration. Host-specific discovery and execution observations are summarized in [Quick start](#quick-start); unresolved routes remain explicitly limited. Manual enrichment workflow dispatch remains unverified. Residual disposable-dashboard focus/selection observations are recorded in earlier release evidence.
 
-No claim is made of universal security, WCAG conformance, guaranteed cost, all-host activation or comparative superiority over AIPF alone. The [testing strategy](docs/TESTING.md) and [release records](docs/releases/1.5.0.md) distinguish scope, environment, observer and limitations. Published version identity comes from the [GitHub releases](https://github.com/S-Pillow/praxis/releases), not a badge or source version label. The [v1.5.0 release](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0) includes all seven distribution packages and two verification files.
+No claim is made of universal security, WCAG conformance, guaranteed cost, all-host activation or comparative superiority over AIPF alone. The [testing strategy](docs/TESTING.md) and [release records](docs/releases/1.6.0.md) distinguish scope, environment, observer and limitations. Published version identity comes from the [GitHub releases](https://github.com/S-Pillow/praxis/releases), not a badge or source version label. The [v1.6.0 release](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) includes all seven distribution packages and two verification files.
 
 ## Repository layout
 
@@ -378,7 +379,7 @@ No claim is made of universal security, WCAG conformance, guaranteed cost, all-h
 | Design a portable Builder handoff | [Context independence](docs/decisions/PRAXIS-DEC-002-builder-context-independence.md), [payload synthesis](skills/praxis/references/builder-payload.md) |
 | Verify work and evidence | [Testing strategy](docs/TESTING.md), [scenario regression decision](docs/decisions/PRAXIS-DEC-001-scenario-regression.md) |
 | Prepare or verify the next release | [Release plan](docs/RELEASE-PLAN.md), [consolidated candidate record](docs/releases/next-candidate.md) |
-| Review release history | [Changelog](CHANGELOG.md), [v1.5.0 release](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0), [qualification record](docs/releases/1.5.0.md), [v1.4.1](docs/releases/1.4.1.md), [v1.4.0](docs/releases/1.4.0.md), [v1.3.0](docs/releases/1.3.0.md), [v1.2.0](docs/releases/1.2.0.md), [v1.1.0](docs/releases/1.1.0.md), [v1.0.0](docs/releases/1.0.0.md) |
+| Review release history | [Changelog](CHANGELOG.md), [v1.6.0 release](docs/releases/1.6.0.md), [v1.5.0 release](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0), [qualification record](docs/releases/1.5.0.md), [v1.4.1](docs/releases/1.4.1.md), [v1.4.0](docs/releases/1.4.0.md), [v1.3.0](docs/releases/1.3.0.md), [v1.2.0](docs/releases/1.2.0.md), [v1.1.0](docs/releases/1.1.0.md), [v1.0.0](docs/releases/1.0.0.md) |
 | Understand decisions and development history | [Development baseline](docs/DEVELOPMENT-BASELINE.md), [specialist expansion decision](docs/decisions/PRAXIS-DEC-004-specialist-expansion.md) |
 | Contribute or report a security issue | [Contributing](CONTRIBUTING.md), [Security reporting](SECURITY.md) |
 
@@ -412,3 +413,7 @@ See [NOTICE](NOTICE), [third-party notices](THIRD_PARTY_NOTICES.md) and the [sou
 ---
 
 **Praxis — Intelligence into action.** Govern the work, apply the expertise that matters, and establish what the evidence actually supports.
+
+### Next: Intelligent Autonomy (v1.7)
+
+Less friction. Better judgment. Reliable execution. Meaningful governance. See the [roadmap](docs/ROADMAP.md) and [implementation plan](docs/IMPLEMENTATION-PLAN-v1.6-v1.7.md). No v1.7 feature or publication is asserted yet.
