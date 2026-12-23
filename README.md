@@ -8,6 +8,8 @@
 
 **Source branch:** Praxis v1.6.0 release candidate (AIPF v8.11), owner-approved scope; not yet published. The published v1.5.0 distribution remains on AIPF v8.10.1. See [release plan](docs/RELEASE-PLAN.md) and [qualification and limitations](docs/releases/1.6.0.md).
 
+**Maintainers and AI assistants:** For every new release, start with [Releasing Praxis](docs/RELEASING.md). The repository-owned runbook documents tag-triggered automation, required checks, exact GitHub CLI fallback and release readback; it does not depend on earlier chat context.
+
 **Start here:** [Download Praxis v1.5.0](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0) · [Choose your installation](#quick-start). Install a plugin, VS Code extension or standalone Agent Skill for your existing AI assistant, or use a pinned repository checkout. The published v1.5.0 packages include AIPF v8.10.1; this candidate checkout contains v8.11. Both retain the five registered specialist disciplines.
 
 <p align="center">
