@@ -1,5 +1,7 @@
 # Praxis — next release and plugin distribution plan
 
+**Operational release entry:** [Releasing Praxis](RELEASING.md) is the permanent maintainer/assistant runbook for the approved tag-triggered workflow. Use it for current execution; retain this plan's historical evidence and acceptance boundaries. The manual operator procedure below remains fallback.
+
 **23 December 2026 — current release freeze:** Praxis v1.6.0 / AIPF v8.11, seven GitHub-only packages, owner approved the documented empirical residual risk (G1/G3, G10, P4). 26 fresh empirical sessions consumed; no more. G10 remains NOT MET as an empirical result, not a retroactive pass. Runtime feature scope and canonical text frozen. Final CI, rights, packages, affected-host evidence, acceptance and publication remain outstanding. v1.5.0 remains the published recovery release; no v1.6.0 downloads are claimed yet.
 
 Historical checkpoints below are retained as historical; the current status above supersedes earlier proposed schedules and version decisions.
