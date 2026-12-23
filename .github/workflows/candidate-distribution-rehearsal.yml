@@ -103,14 +103,15 @@ jobs:
       - name: Verify source untouched
         shell: bash
         run: git diff --exit-code -- .
+      - name: Copy only verified outputs to artifact staging
+        shell: bash
+        run: |
+          mkdir -p candidate-artifacts
+          cp ../candidate-one/*.zip ../candidate-one/*.plugin ../candidate-one/DISTRIBUTION-IDENTITY.json ../candidate-one/SHA256SUMS.txt ../candidate-official.vsix candidate-artifacts/
+          test "$(find candidate-artifacts -maxdepth 1 -type f | wc -l)" -eq 9
       - uses: actions/upload-artifact@v4
         with:
           name: v16-candidate-${{ runner.os }}
-          path: |
-            ../candidate-one/*.zip
-            ../candidate-one/*.plugin
-            ../candidate-one/DISTRIBUTION-IDENTITY.json
-            ../candidate-one/SHA256SUMS.txt
-            ../candidate-official.vsix
+          path: candidate-artifacts/
           if-no-files-found: error
           retention-days: 7
