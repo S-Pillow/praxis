@@ -1,0 +1,117 @@
+name: Candidate distribution rehearsal
+on:
+  pull_request:
+    branches: [dev/r02-delivery-reliability]
+    paths: ['.github/workflows/candidate-distribution-rehearsal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    name: Package ${{ matrix.label }} on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        label: [v16-final]
+        include:
+          - label: v16-final
+            ref: 187b00031a1b05d68f45f199c75e360b099c4591
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm exact source
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ matrix.ref }}"
+          git rev-parse 'HEAD^{tree}'
+          git --version
+          python --version
+          node --version
+      - name: Audit tracked source and notice continuity
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, subprocess, json
+          from scripts import package_plugins as core
+          root=core.ROOT
+          anchor='758a4407d118727e315d791bd0da339ae17c90d6'
+          prior='7eb4d4d5d96301a13e10e21e77a68516ad04722f'
+          _,_,src=core.snapshot(root,'HEAD')
+          _,_,old=core.snapshot(root,anchor)
+          _,_,release=core.snapshot(root,prior)
+          changed={p for p in src.keys()|old.keys() if src.get(p)!=old.get(p)}
+          allowed={'.claude-plugin/plugin.json','.claude-plugin/marketplace.json','.cursor-plugin/plugin.json','README.md','CHANGELOG.md','docs/DOCUMENTATION-AUDIT.md','docs/PLUGIN-DISTRIBUTION.md','docs/R02-QUALIFICATION.md','docs/RELEASE-PLAN.md','docs/ROADMAP.md','docs/TESTING.md','docs/releases/1.6.0.md','docs/releases/next-candidate.md'}
+          assert changed==allowed, sorted(changed)
+          assert core.source_version(src,require_cursor=True)=='1.6.0'
+          assert all(src.get(p)==old.get(p) for p in old if p.startswith(('framework/','skills/','knowledge/','catalog/','licenses/','scripts/','packaging/','tests/')) or p in ('LICENSE','NOTICE','THIRD_PARTY_NOTICES.md'))
+          for p in release:
+              if p.startswith(('licenses/','catalog/entries/')) or p in ('LICENSE','THIRD_PARTY_NOTICES.md'):
+                  assert src.get(p)==release[p],p
+          added=sorted(src.keys()-release.keys())
+          assert all(p.endswith(('.md','.json','.py','.fixture')) for p in added),added
+          assert not any(p.lower().endswith(('.jsonl','.zip','.vsix','.plugin','.env','.pem','.key','.onnx','.safetensors','.ttf','.woff','.woff2')) for p in src if p not in release)
+          print(json.dumps({'tracked_files':len(src),'added_since_previous_release':added,'allowed_freeze_delta':sorted(changed),'notice_sha256':{p:hashlib.sha256(src[p]).hexdigest() for p in ('LICENSE','NOTICE','THIRD_PARTY_NOTICES.md')},'note':'Inventory and license-file continuity only; no new legal clearance.'},indent=2))
+          PY
+      - name: Build and repeat candidate distributions
+        shell: bash
+        run: |
+          python scripts/package_distributions.py --ref "${{ matrix.ref }}" --out ../candidate-one
+          python scripts/package_distributions.py --ref "${{ matrix.ref }}" --out ../candidate-two
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          a,b=Path('../candidate-one'),Path('../candidate-two')
+          def index(p):return {f.relative_to(p).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in p.rglob('*') if f.is_file()}
+          x,y=index(a),index(b)
+          assert x==y, 'non-deterministic candidate rebuild'
+          rows=dict((p,h) for h,p in (line.split('  ',1) for line in (a/'SHA256SUMS.txt').read_text().splitlines() if not line.startswith('#')))
+          assert rows=={p:h for p,h in x.items() if p!='SHA256SUMS.txt'}
+          assert sum(p.endswith(('.zip','.plugin')) and '/' not in p for p in x)==6
+          ident=json.loads((a/'DISTRIBUTION-IDENTITY.json').read_text())
+          assert ident['package_state']=='candidate' and ident['source_release'] is None
+          print(json.dumps({'identity':{k:ident[k] for k in ('source_commit','source_git_tree_sha1','source_file_count','plugin_version','framework_version','package_state')},'archive_sha256':{p:h for p,h in x.items() if p.endswith(('.zip','.plugin'))},'checksummed_files':len(rows),'deterministic':True},indent=2))
+          PY
+      - name: Official VSCE candidate build and byte verification
+        shell: bash
+        run: |
+          cd ../candidate-one/vscode-stage
+          npx --yes @vscode/vsce@4.1.1 --version
+          npx --yes @vscode/vsce@4.1.1 package --no-dependencies --no-rewrite-relative-links --out ../../candidate-official.vsix
+          cd ../../praxis
+          python scripts/package_vscode.py --ref "${{ matrix.ref }}" --verify-vsix ../candidate-official.vsix
+      - name: Record verified candidate VSIX digest
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path('../candidate-official.vsix')
+          print('Verified official candidate VSIX SHA256:',hashlib.sha256(p.read_bytes()).hexdigest())
+          PY
+      - name: Verify source untouched
+        shell: bash
+        run: git diff --exit-code -- .
+      - name: Copy only verified outputs to artifact staging
+        shell: bash
+        run: |
+          mkdir -p candidate-artifacts
+          cp ../candidate-one/*.zip ../candidate-one/*.plugin ../candidate-one/DISTRIBUTION-IDENTITY.json ../candidate-one/SHA256SUMS.txt ../candidate-official.vsix candidate-artifacts/
+          test "$(find candidate-artifacts -maxdepth 1 -type f | wc -l)" -eq 9
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v16-candidate-${{ runner.os }}
+          path: candidate-artifacts/
+          if-no-files-found: error
+          retention-days: 7
