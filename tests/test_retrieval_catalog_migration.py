@@ -39,6 +39,11 @@ class RetrievalCatalogMigrationTests(unittest.TestCase):
                 self.assertEqual(after, {**before, 'description': item['recovered_description']})
                 changed.add(cid)
         self.assertEqual(changed, set(recovered))
+        self.assertEqual(len(changed), 242)
+        for filename, expected in (('open-design-templates.json', 107), ('open-design-skills.json', 135)):
+            current = json.loads((ROOT / 'catalog' / 'entries' / filename).read_bytes())
+            self.assertFalse([e['catalog_id'] for e in current if e['description'].strip() in ('|', '>')])
+            self.assertEqual(sum(e['catalog_id'] in changed for e in current), expected)
 
     def test_default_current_and_explicit_historical_working_tree(self):
         live = catalog_identity(ROOT)

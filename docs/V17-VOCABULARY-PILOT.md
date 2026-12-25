@@ -20,3 +20,7 @@ Preserve original example dataset byte-for-byte in historical fixture, alongside
 Four additive regression methods test exact metadata delta, links, technical/plain-language queries on actual production corpus, focused template link exposure and direct search. These are new assertions, not observed runtime results; exact-head CI required. No additional empirical agent sessions.
 
 Next: verify candidate CI, recover remaining 179 descriptions, extend evidence-backed vocabulary to actual template implementations and more interaction/animation techniques, including true hover reveal, text masks and animated gradients. Investigate source path 404 rather than guessing. Continue independent route integration. Do not add another retrieval engine or change canonical AIPF.
+
+## CI closure
+
+Exact pilot commit `6cdf1495b3c5f0c7ea1861527121e2ca8ffe171d` passed [CI 51794959111](https://github.com/S-Pillow/praxis/actions/runs/51794959111). Technical/plain-language paired queries, direct search, related template exposure and exact metadata delta passed. This is mechanical evidence, not practical agent or rendered visual acceptance. The next description recovery is a separate corpus change and must re-run these tests.

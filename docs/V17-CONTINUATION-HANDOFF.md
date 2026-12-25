@@ -69,3 +69,7 @@ Decision-aware retrieval passed exact corrective commit CI 51793564659; all focu
 ## V17-07 vocabulary pilot increment 1
 
 Parent CI 51793981832 passed. Read [pilot record](V17-VOCABULARY-PILOT.md) and [exact source evidence](V17-VOCABULARY-PILOT.json). Six existing examples tagged from inspected HTML, 30 phrases, seven directed links. Historical original example dataset retained. New tests and exact catalog pin reconciliation; verify actual HEAD/tree/CI. 179 descriptions remain. Direct gradient template CSS path returned 404; label actual example only, related template link not independent template verification. Continue recovery and broaden source-backed vocabulary; no new empirical sessions or release.
+
+## V17-05/07 description recovery completed
+
+Vocabulary pilot exact-head CI 51794959111 passed. Remaining 179 descriptions restored from exact pinned source files; all 242 identified defects now accounted for in [manifest](V17-DESCRIPTION-RECOVERY-MANIFEST.json) and [migration record](V17-DESCRIPTION-MIGRATION.md). No markers remain in the affected datasets. Historical corpus and vocabulary pilot unchanged. Verify new HEAD/tree/CI, then prioritize actual template implementation evidence, technique aliases, relationships and stack-fit/ordinary-mode issue #40. Continue independent route delivery. No empirical allowance increase or release authority.
