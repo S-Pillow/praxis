@@ -18,6 +18,14 @@ V17-07 owner priorities: design judgment, genre vocabulary, complete examples; t
 - docs/decisions/PRAXIS-DEC-006-v17-research-tree-pins.md (previous CI failure and exact reviewed correction)
 - catalog/SEARCH.md, catalog/schema/entry.schema.json, scripts/search_catalog.py, scripts/recommend_design.py, existing tests and frozen retrieval benchmark
 
+## Review checkpoint and current work order
+
+Read [review reconciliation](V17-REVIEW-RECONCILIATION.md) before selecting the next unit. Review baseline 7926c578f172d209cafd4b93acad1c13084c7dff; exact-head CI 51770007039 success. This is a later documentation checkpoint; verify live HEAD/tree/CI. The previous 05eb222 and its CI remain historical. Reconcile any concurrent work rather than repeat completed steps.
+
+Elevate #40 mixed positive/negative clause correction and decision-aware retrieval audit; independently reproduce Claude's example, eligibility counts and metadata statistics before relying on them. Pilot a small representative enrichment on existing records; use the minimal compatible schema/roles, preserve evidence, rights, budget and baseline regression oracles. Complete V17-02/03 entry integration independently after readiness review. Prioritize design judgment, genre composition and complete examples; review remaining Trickle/Motion Primitives/UI Layouts/Hyperiux/Cursify candidates by differentiated value rather than finishing inventories as an objective. Continue other authorized work packages as dependencies permit. The detailed sequence below remains historical context where it conflicts with this priority update. Do not discard existing source inspections or owner priorities.
+
+This handoff is roadmap and current-state context, not a T1 or a single seven-package authorization unit. Confirm effective authority for the selected coherent objective or eligible batch and its stop condition; if a boundary is not established, limit work to authorized read-only review/preparation. Do not reopen ended authority, demand a new approval for ordinary delegated choices, or stop independently authorized work merely because another workstream is blocked.
+
 ## Workstream state and immediate work
 
 V17-02/03: opt-in route-aware delivery, common dependencies, conditional groups, bounded Part 1 locator and captured-page recovery implemented; mechanically verified, not practical continuity qualification. Four practical scenario specifications exist, not registered executable fixtures. Preserve startup/golden delivery, canonical v8.11 and actual evidence boundaries. V17-04 failure containment (#38), V17-01 consequential release enforcement and V17-05 mixed constraint/classifier corrections (#40) remain planned; V17-06 motion source research (#39) coordinated with V17-07. Continue independent engineering when possible, not block all work on design research.
@@ -28,7 +36,7 @@ Build minimal metadata prototype using existing IDs/keywords/related_entry_ids w
 
 ## Regression and delivery mechanics
 
-Latest successful CI 51766316485. Prior failed run 51763122225 caught catalog and research tree changes from documentation only; fixed in 97146cd after independent exact tree comparison; CI 51764390914 passed both OS. Tests/test_plugin_packaging.py and tests/test_vscode_distribution.py pin protected trees and catalog count. If intentionally changing protected trees, compare complete exact delta, preserve assertions, update only authorized pins with decision record; never blindly relax tests. This checkpoint keeps new review docs under docs/ to avoid unrelated protected-tree changes. No production catalog changes yet. Existing source and distribution tests remain applicable. Check latest CI and rectify failures before claiming success.
+At review baseline, latest successful CI 51770007039; earlier successful CI 51766316485 retained. Prior failed run 51763122225 caught catalog and research tree changes from documentation only; fixed in 97146cd after independent exact tree comparison; CI 51764390914 passed both OS. Tests/test_plugin_packaging.py and tests/test_vscode_distribution.py pin protected trees and catalog count. If intentionally changing protected trees, compare complete exact delta, preserve assertions, update only authorized pins with decision record; never blindly relax tests. This checkpoint keeps new review docs under docs/ to avoid unrelated protected-tree changes. No production catalog changes yet. Existing source and distribution tests remain applicable. Check latest CI and rectify failures before claiming success.
 
 ## Next deliverables
 

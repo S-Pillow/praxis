@@ -28,3 +28,7 @@ Owner endorsed the theme and authorized isolated development. Start with V17-02 
 V17-07 includes owner-approved vocabulary-linked resource discovery: connect inspected templates, sections, components and examples to shared design concepts and aliases through existing retrieval. See [source and gap register](../research/v17-design-vocabulary/SOURCE-AND-GAP-REGISTER.md). Research gates precede adoption.
 
 **V17-07 progress (25 December 2026):** [Design Taste review](V17-DESIGN-TASTE-REVIEW.md) and [Trickle text-animation register](V17-TRICKLE-REVIEW.md) recorded; research in progress, no production imports. See [development continuation handoff](V17-CONTINUATION-HANDOFF.md) for current engineering and research sequence.
+
+## 25 December 2026 — review-driven sequencing and constraint placement
+
+Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval jointly with V17-07 before broad production enrichment; prototype evidence-backed metadata on existing records, then validate useful discovery and complete examples. Continue V17-02/03 entry integration independently when ready. Retain owner research priorities; no quota, indiscriminate ranking, automatic source import or new work package. See [review reconciliation](V17-REVIEW-RECONCILIATION.md) for evidence distinctions, revised sequence and limits. [Continuation handoff](V17-CONTINUATION-HANDOFF.md) reconciles next work; this is not blanket implementation authority.
