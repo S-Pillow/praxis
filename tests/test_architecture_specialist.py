@@ -84,7 +84,9 @@ class ArchitectureMechanismTests(unittest.TestCase):
             with self.subTest(want=want,out=out),patch.object(ctx.subprocess,'run',return_value=Mock(returncode=code,stdout=out)) as run:
                 r=ctx.retrieve(self.resolve('ui-audit',[14]),'task','web',self.root)['specialists'][0]
                 self.assertEqual(r['lookup_status'],want)
-                self.assertEqual(run.call_args.args[0],[ctx.sys.executable,str(self.root/'scripts/recommend_design.py'),'task','--mode','audit','--platform','web'])
+                self.assertEqual(run.call_args.args[0],[ctx.sys.executable,str(self.root/'scripts/recommend_design.py'),'--mode','audit','--platform','web','--','task'])
+                run.assert_called_once()
+                self.assertNotIn('shell', run.call_args.kwargs)
                 self.assertEqual(run.call_args.kwargs['cwd'],self.root)
                 self.assertEqual('lookup' in r,want!='unavailable')
 
