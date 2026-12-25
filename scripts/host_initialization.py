@@ -5,7 +5,6 @@ No global configuration, existing target access, activation, routing or acceptan
 from pathlib import Path
 import argparse
 import json
-import re
 import sys
 try:
     from . import framework_delivery as d
@@ -21,21 +20,7 @@ def part1_locator(projection):
     Exact heading/first table cell and bounded prose prefixes. The verified
     canonical bytes, not these locators, govern decisions and actions.
     """
-    entries = []
-    first, last = d.CORE
-    for number, raw in enumerate(projection.lines[first-1:last], first):
-        text = raw.decode('utf-8').strip()
-        if not text or (text.startswith('|') and set(text) <= set('|-: ')):
-            continue
-        if text.startswith('|'):
-            label = re.split(r'(?<!\\)\|', text)[1].strip()
-        elif text.startswith('#') or len(text) <= 72:
-            label = text
-        else:
-            label = text[:72] + '…'
-        entries.append(f'{number}: {label}')
-    return ('\n'.join(entries) + '\n').encode('utf-8')
-
+    return ('\n'.join(d.locator_entries(projection)) + '\n').encode('utf-8')
 
 def build(projection, *, selected, role, baseline, chapter21, budget=BUDGET, reserve=16384):
     if not selected or role == 'builder':

@@ -88,6 +88,60 @@ class RouteTests(unittest.TestCase):
                                 capture_output=True,check=True)
         self.assertEqual(json.loads(result.stdout)['next_page'],2)
 
+    def test_common_controls_and_conditional_dependencies(self):
+        p = self.route(change_verification=True, conditions=['semantic-negative','artifact-deployment','rollback','correction'])
+        seen = set(self.lines(p))
+        for a,b in [(108,137),(208,232),(251,264),(281,332),(562,589),
+                    (362,362),(365,366),(1335,1346),(265,268)]:
+            self.assertTrue(set(range(a,b+1)) <= seen, (a,b))
+        self.assertNotIn(355,seen)  # reader must select task-sensitive rows
+        self.assertNotIn(357,seen)
+        self.assertNotIn(369,seen)
+        q = self.route(views=['s7/row/Negative-action verification',
+                              's7/row/Cheap representative verification',
+                              's7/row/Registered verification limitation'])
+        self.assertTrue({355,357,369} <= set(self.lines(q)))
+        self.assertEqual(len(self.lines(q)),len(set(self.lines(q))))
+
+    def test_conditional_validation(self):
+        for kw in ({'conditions':['unknown']},{'conditions':['rollback','rollback']},
+                   {'conditions':['stop-conflict']}):
+            with self.subTest(kw=kw), self.assertRaises(ValueError):
+                self.route(**kw)
+        p = self.route(chapters=['20'],conditions=['stop-conflict'])
+        self.assertTrue(set(range(233,249)) <= set(self.lines(p)))
+        self.assertTrue(set(range(1064,1116)) <= set(self.lines(p)))
+
+    def test_locator_complete_and_bounded(self):
+        from scripts import host_initialization as h
+        expected = h.part1_locator(self.p)
+        ident,pages = d.locator_pages(self.p,4096)
+        body = b''.join(p.split(b'\n',1)[1].removesuffix(b'END LOCATOR\n') for p in pages)
+        self.assertEqual(body,expected)
+        for n in (355,357,369):
+            self.assertIn(f'{n}: '.encode(),body)
+        self.assertTrue(all(len(p)<=4096 for p in pages))
+        self.assertNotEqual(ident,d.locator_pages(self.p,8192)[0])
+        # Independent oracle: every meaningful canonical Part 1 line.
+        numbers = [int(x.split(b':',1)[0]) for x in body.splitlines()]
+        actual=[]
+        for n in range(59,590):
+            line=self.p.lines[n-1].decode('utf-8').strip()
+            if line and not (line.startswith('|') and set(line)<=set('|-: ')):
+                actual.append(n)
+        self.assertEqual(numbers,actual)
+
+    def test_locator_cli(self):
+        args=[sys.executable,str(ROOT/'scripts/framework_delivery.py'),'locator',
+              '--projection',str(ROOT/'framework/references')]
+        summary=json.loads(subprocess.run(args,capture_output=True,check=True).stdout)
+        self.assertTrue(summary['navigation_only'])
+        raw=subprocess.run(args+['--plan-id',summary['locator_id'],'--page','1'],
+                           capture_output=True,check=True).stdout
+        self.assertTrue(raw.startswith(b'LOCATOR ONLY'))
+        self.assertEqual(subprocess.run(args+['--plan-id','0'*64,'--page','1'],
+                                       capture_output=True).returncode,2)
+
 
 if __name__ == '__main__':
     unittest.main()
