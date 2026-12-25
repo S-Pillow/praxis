@@ -57,6 +57,33 @@ class VocabularyPilotTests(unittest.TestCase):
                     self.assertTrue(all(e['evidence_status'] == 'source_inspected'
                                         for e in result['references']))
 
+    def test_second_increment_plain_language_discovery(self):
+        for decision, query, name in (
+            ('motion', 'moving highlight across letters', 'frame-logo-outro'),
+            ('motion', 'RGB split text', 'frame-glitch-title'),
+            ('graphics', 'cursor bends liquid flow', 'webgl-liquid-iridescence'),
+            ('graphics', 'molten chrome effect', 'webgl-liquid-metal'),
+            ('graphics', 'spiraling glowing stars', 'webgl-particle-galaxy'),
+            ('graphics', 'merging liquid blobs', 'webgl-raymarched-hero'),
+        ):
+            with self.subTest(query=query):
+                result = recommend(query, self.rows, decision=decision, platform='web')
+                self.assertIn('open-design:examples:' + name,
+                              [e['catalog_id'] for e in result['references']])
+                self.assertLessEqual(len(result['references']), 3)
+
+    def test_advisory_cross_references_resolve_to_existing_cards(self):
+        motion = (ROOT / 'skills/aipf-ui-ux/references/motion-craft.md').read_text(encoding='utf-8')
+        capabilities = (ROOT / 'knowledge/capabilities/motion-graphics.md').read_text(encoding='utf-8')
+        linked = [e for e in self.manifest['records'] if 'advisory_cross_references' in e]
+        self.assertEqual(len(linked), 6)
+        for entry in linked:
+            refs = entry['advisory_cross_references']
+            for card in refs['motion_cards']:
+                self.assertIn('## ' + card + ' ', motion)
+            for card in refs['capability_cards']:
+                self.assertIn('## ' + card + '\n', capabilities)
+
     def test_related_template_is_returned_without_extra_lookup(self):
         result = recommend('gradient filled letters', self.rows, decision='composition', platform='web')
         row = next(e for e in result['references']

@@ -23,3 +23,5 @@ Next: verify exact HEAD CI and any parent failures, broaden source-backed templa
 ## CI reconciliation
 
 Exact commit 3866877b63f1337ca466b7034d40ed4c31dcf27a, CI [51797011085](https://github.com/S-Pillow/praxis/actions/runs/51797011085): Linux passed; Windows ran 336 tests with one error, a subprocess UTF-8 decode failure on CP1252 byte 0x97 while following the WebGL template ID. Exhaustive 5,500-record resolution passed on both hosts; native runtime suite passed. Exact-ID JSON now escapes non-ASCII characters so the wire is ASCII and decoding restores original Unicode, independent of host codepage. Ordinary keyword output remains unchanged. Add explicit CP1252 transport regression and update only the reviewed search-source hash override (1276170fa0f00147df1efb22c094b231edb5ca304a2c79df70ab4825e9904903 -> 693eabe38c1e2483c56d33b2733948e5feb69c535f7395b8a21f8b4c01b43efb); frozen outputs remain intact. Follow-up CI pending. No catalog mutation or new empirical session.
+
+Exact corrective commit 3b9212eb861dfe6d6b50ce1b2d1786514d8b1850 passed CI 51797460734 on both hosts. Cross-platform exact-ID CLI and codepage regression verified.

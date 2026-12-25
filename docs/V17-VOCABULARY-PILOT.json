@@ -1,7 +1,7 @@
 {
   "parent": "cfbe274a01a9fb19a23184c323697c7f8d2ca663",
   "upstream_commit": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
-  "scope": "example implementation source inspection, not rendered or rights validation",
+  "scope": "cumulative example implementation source inspection, not rendered or rights validation",
   "records": [
     {
       "catalog_id": "open-design:examples:html-ppt-obsidian-claude-gradient",
@@ -164,6 +164,228 @@
           "open-design:skills:shader-dev"
         ]
       }
+    },
+    {
+      "catalog_id": "open-design:examples:frame-logo-outro",
+      "source_path": "packages/content/assets/open-design/examples/frame-logo-outro/example.html",
+      "source_blob_sha1": "b4a7d3826cb6cce5a98a7188af874ac75d1383b1",
+      "line_ranges": "19–39, 45–65",
+      "finding": "CSS animated background-position on clipped headline text; staggered SVG pieces, glow and tagline entrance.",
+      "limits": "No reduced-motion override observed; verify text remains readable after highlight exits; no asset clearance.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "animated gradient text",
+          "text shimmer sweep",
+          "moving highlight across letters",
+          "logo assembly animation",
+          "staggered logo pieces"
+        ],
+        "related_entry_ids": []
+      },
+      "advisory_cross_references": {
+        "motion_cards": [
+          "UX-M02",
+          "UX-M05"
+        ],
+        "capability_cards": [
+          "CAP-G01"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:frame-glitch-title",
+      "source_path": "packages/content/assets/open-design/examples/frame-glitch-title/example.html",
+      "source_blob_sha1": "f8880f58281b3195bec123cc3a0fc2dc36b247a0",
+      "line_ranges": "26–40, 45–53",
+      "finding": "Repeating displacement and RGB filter, offset color layers; explicit reduced-motion override for glitch host.",
+      "limits": "Verify flash thresholds, semantic text and actual media dependencies; override alone is not compliance.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "glitch typography",
+          "RGB split text",
+          "chromatic offset animation",
+          "digital distortion title"
+        ],
+        "related_entry_ids": []
+      },
+      "advisory_cross_references": {
+        "motion_cards": [
+          "UX-M02",
+          "UX-M05"
+        ],
+        "capability_cards": [
+          "CAP-G01"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-liquid-iridescence",
+      "source_path": "packages/content/assets/open-design/examples/webgl-liquid-iridescence/example.html",
+      "source_blob_sha1": "8ef9a0ec97342a3c38ac26aaa83bd1a637d4996e",
+      "line_ranges": "109–114, 143–166",
+      "finding": "Procedural iridescent cosine palette and ridge highlights; pointer targets drive flowing shader.",
+      "limits": "No measured performance or reduced-motion qualification.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "iridescent flow shader",
+          "oil on water effect",
+          "cursor bends liquid flow",
+          "chromatic liquid field"
+        ],
+        "related_entry_ids": [
+          "open-design:skills:shader-dev",
+          "open-design:templates:webgl-experience"
+        ]
+      },
+      "advisory_cross_references": {
+        "motion_cards": [
+          "UX-M01",
+          "UX-M05"
+        ],
+        "capability_cards": [
+          "CAP-G05"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-liquid-metal",
+      "source_path": "packages/content/assets/open-design/examples/webgl-liquid-metal/example.html",
+      "source_blob_sha1": "085c4d6db65d6e227221d25acda890a227949829",
+      "line_ranges": "67–89, 132–137",
+      "finding": "Procedural height field with specular and iridescent shading; continuous draw loop.",
+      "limits": "Not physical fluid simulation or observed 60fps; verify target GPU and fallback.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "liquid metal shader",
+          "molten chrome effect",
+          "moving specular highlights",
+          "iridescent metal surface"
+        ],
+        "related_entry_ids": [
+          "open-design:skills:shader-dev",
+          "open-design:templates:webgl-experience"
+        ]
+      },
+      "advisory_cross_references": {
+        "motion_cards": [
+          "UX-M01",
+          "UX-M05"
+        ],
+        "capability_cards": [
+          "CAP-G05"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-particle-galaxy",
+      "source_path": "packages/content/assets/open-design/examples/webgl-particle-galaxy/example.html",
+      "source_blob_sha1": "c91e318e2606535e03b0d4c5d622ce56b8361fc4",
+      "line_ranges": "46–108, 126, 148–153",
+      "finding": "Vertex-ID based particle orbits, Gaussian point sprites, additive blending and continuous GPU drawing.",
+      "limits": "50,000 configured points, not measured performance; verify GPU cost and alternate presentation.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "GPU particle system",
+          "additive particle blending",
+          "spiraling glowing stars",
+          "procedural galaxy"
+        ],
+        "related_entry_ids": [
+          "open-design:skills:shader-dev",
+          "open-design:templates:webgl-experience"
+        ]
+      },
+      "advisory_cross_references": {
+        "motion_cards": [
+          "UX-M01",
+          "UX-M05"
+        ],
+        "capability_cards": [
+          "CAP-G05"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-raymarched-hero",
+      "source_path": "packages/content/assets/open-design/examples/webgl-raymarched-hero/example.html",
+      "source_blob_sha1": "150559079d37f826627f04fcfa315fd29610bafb",
+      "line_ranges": "50–118, 146–167",
+      "finding": "Smooth union of animated distance fields, sphere tracing, shadows and Fresnel lighting.",
+      "limits": "No mesh or physical fluid simulation claim; verify actual device performance and fallback.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "SDF ray marching",
+          "morphing metaballs",
+          "merging liquid blobs",
+          "procedural 3D shader",
+          "Fresnel rim lighting"
+        ],
+        "related_entry_ids": [
+          "open-design:skills:shader-dev",
+          "open-design:templates:webgl-experience"
+        ]
+      },
+      "advisory_cross_references": {
+        "motion_cards": [
+          "UX-M01",
+          "UX-M05"
+        ],
+        "capability_cards": [
+          "CAP-G05"
+        ]
+      }
+    }
+  ],
+  "increments": [
+    {
+      "parent": "cfbe274a01a9fb19a23184c323697c7f8d2ca663",
+      "count": 6
+    },
+    {
+      "parent": "3b9212eb861dfe6d6b50ce1b2d1786514d8b1850",
+      "count": 6
     }
   ]
 }
