@@ -262,13 +262,13 @@ class RetrievalBenchmarkBaselineTests(unittest.TestCase):
         run = json.loads(self.run_cli("--catalog", "historical", "--judgments", str(EXPERIMENT_JUDGMENTS),
                                       "--judgments", str(REFINEMENT_JUDGMENTS)))
         expected = load_json(RELEASE_RESULT)
-        # QUALITY-01 and V17-05 intentionally change recommender source. Pin
+        # QUALITY-01, V17-05 and V17-07 intentionally change recommender source. Pin
         # the reviewed replacement identity explicitly; retain every original
         # behavioral comparison, including raw stdout, to check compatibility.
         self.assertEqual(expected["environment"]["retrieval_scripts_sha256"]["recommend"],
                          "c054c1adf6fa24be6723c8f344942ef0157df00fe42d86a3daef736bc288ab53")
         expected["environment"]["retrieval_scripts_sha256"]["recommend"] = (
-            "448f7ae739fbb3144636e7bec37495e79fc171f3ebf7199394dd85fd72dfb8b6")
+            "1f7fe41308b8d0d0d6fdf6948f059868266bab2daff7dca4ecb7ceac2a1fa58f")
         self.assertEqual(reproduction_differences(expected, run), [])
 
     def test_reproduction_check_detects_changed_results(self):

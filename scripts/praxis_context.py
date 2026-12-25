@@ -72,8 +72,8 @@ def resolve(task, chapters, root=ROOT):
     return dict(result, status='consult' if all(s['status']=='available' for s in result['specialists']) else 'specialist_unavailable')
 
 
-def retrieve(result, request, platform=None, root=ROOT):
-    """Run a declared legacy lookup unchanged; report absent lookup without execution."""
+def retrieve(result, request, platform=None, root=ROOT, decision=None):
+    """Run a declared lookup once; optionally focus the UI material decision."""
     if not request.strip():
         raise ValueError('A nonblank actual task is required')
     if result['status'] != 'consult':
@@ -82,9 +82,12 @@ def retrieve(result, request, platform=None, root=ROOT):
         if 'retrieval_script' not in s:
             s['lookup_status'] = 'not_applicable'
             continue
-        command = [sys.executable, str(root / s['retrieval_script']), request, '--mode', s['mode']]
+        command = [sys.executable, str(root / s['retrieval_script']), '--mode', s['mode']]
         if platform:
             command.extend(['--platform', platform])
+        if decision is not None and s['id'] == 'aipf-ui-ux':
+            command.extend(['--decision', decision])
+        command.extend(['--', request])
         try:
             proc = subprocess.run(command, cwd=root, capture_output=True, encoding="utf-8", timeout=45,
                                   env={**os.environ, "PYTHONIOENCODING": "utf-8"})
@@ -107,11 +110,12 @@ def main():
     parser.add_argument('--chapter', type=int, action='append', required=True, choices=range(11,22))
     parser.add_argument('--request', help='Actual task; omit to resolve only. Read the selected skill before retrieval.')
     parser.add_argument('--platform', choices=['web','mobile','desktop'])
+    parser.add_argument('--decision', help='Optional agent-selected UI lookup focus')
     args = parser.parse_args()
     try:
         result = resolve(args.task, args.chapter)
         if args.request is not None:
-            result = retrieve(result, args.request, args.platform)
+            result = retrieve(result, args.request, args.platform, decision=args.decision)
     except (OSError, ValueError, KeyError) as exc:
         parser.exit(2, f'Praxis context unavailable: {exc}\n')
     print(json.dumps(result, indent=2, ensure_ascii=True))

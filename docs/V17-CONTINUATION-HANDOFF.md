@@ -57,3 +57,7 @@ Read [description migration and historical catalog isolation](V17-DESCRIPTION-MI
 ### Migration CI follow-up
 
 Run 51786845322 failed on both hosts (319/320 Python tests passed each): the pinned replay portability test still compared historical bytes to the mutable live catalog. Corrected test covers both variants with exact identities, no symlink privileges and cleanup. See [CI reconciliation](V17-DESCRIPTION-MIGRATION.md#ci-reconciliation--25-december-2026). New candidate CI pending; preserve failure, no production catalog change. After verification, continue remaining description recovery and decision-aware retrieval.
+
+## V17-05/07 decision-aware retrieval increment 1
+
+Read [decision-aware recommendation](V17-DECISION-AWARE-RETRIEVAL.md). Migration portability passed exact-head Linux/Windows CI 51787263373. Optional agent-selected decision focus implemented in existing recommendation and context helpers, with specialist guidance and eight new regression methods. No new lookup allowance or search engine. Obtain current HEAD/tree/CI, reconcile failures, continue 224 remaining description recoveries and evidence-backed vocabulary linking. The focused route is not automatic intent classification; ordinary legacy behavior and historical outputs remain protected. No new empirical session or release authority.
