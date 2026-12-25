@@ -79,7 +79,16 @@ IDENTITY_TYPES = frozenset({'theme', 'style', 'design_system', 'palette', 'font_
                             'font_family', 'motion_preset'})
 NEGATION = re.compile(
     r"\b(?:do not|don't|does not|must not|should not|never|avoid|avoiding|without|no|not)\b"
-    r"(?P<scope>[^.;:!?]*?)(?=[.;:!?]|\b(?:but|while|instead|because|prioriti[sz]e)\b|$)")
+    r"(?P<scope>[^.;:!?]*?)(?=[.;:!?]|\b(?:but|while|instead|because|prioriti[sz]e)\b"
+    # A new explicit affirmative requirement ends the negative scope. Keep
+    # the separator unconsumed so later independent prohibitions can match.
+    r"|(?:,|\band\b)\s*(?:(?:must|should|needs? to|has to|have to)\s+"
+    r"(?!\s*(?:not|never|avoid|avoiding|without)\b)\w|ensure\b)"
+    # A comma-delimited affirmative requirement can also end in "required"
+    # (e.g. "keyboard navigation and reduced motion required"). Do not
+    # interpret an explicitly negated requirement as a positive boundary.
+    r"|,\s*(?![^,.;:!?]*\b(?:no|not|never|avoid|avoiding|without)\b)"
+    r"(?=[a-z][a-z0-9 -]*\s+required\s*(?:[,.;:!?]|$))|$)")
 NEGATED_FILLER = frozenset('''use using introduce introducing add adding any change changing
 apply applying include including rely relying want new more extra'''.split())
 # A generic head noun stands for its modifier: "dark mode" prohibits dark grounds.

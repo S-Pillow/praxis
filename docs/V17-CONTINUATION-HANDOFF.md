@@ -41,3 +41,7 @@ At review baseline, latest successful CI 51770007039; earlier successful CI 5176
 ## Next deliverables
 
 Persist detailed per-source candidate dispositions, actual source locations and rights, targeted semantic overlap and differentiated example shortlists. Implement and test minimal vocabulary-linked retrieval once enough actual candidates establish the contract; adopt valuable templates/components only after review and actual verification. Prepare human-dependent fixtures and evidence capture without launching unapproved empirical sessions. Report exact commit/tree, changes, validation results and blockers. No background promises.
+
+## V17-05 increment 1 — development checkpoint
+
+See [constraint correction](V17-CONSTRAINT-CORRECTION.md) for the exact parent, change, isolated Python reproduction, source hash reconciliation and qualification limits. Obtain live HEAD/tree/CI and reconcile any regression before expanding this work. Issue #40 remains open; next bounded work is catalog reachability and decision-aware retrieval audit (5,500 production vs nine illustrative), with unresolved ambiguous fragments and unknown-stack behavior tracked separately. No full checkout was possible in the runtime used for the isolated parser check. Preserve current retrieval allowance and historical evidence.
