@@ -65,3 +65,7 @@ Read [decision-aware recommendation](V17-DECISION-AWARE-RETRIEVAL.md). Migration
 ## V17-05/07 continuation — retrieval CI and recovery increment 3
 
 Decision-aware retrieval passed exact corrective commit CI 51793564659; all focused retrieval tests also passed in the prior run, whose only failures were stale legacy argv assertions. Recovery now 63/242 (27 templates, 36 design knowledge); 179 remain (80/99). See [migration record](V17-DESCRIPTION-MIGRATION.md) and [cumulative source manifest](V17-DESCRIPTION-RECOVERY-MANIFEST.json). New exact-head CI pending. Continue bounded recovery and source-backed vocabulary/relationship pilot; verify actual techniques rather than deriving tags from filenames. Keep stack-fit limitations explicit, historical evidence, lookup allowance and independent route integration. No new empirical sessions, canonical AIPF mutation or release authority.
+
+## V17-07 vocabulary pilot increment 1
+
+Parent CI 51793981832 passed. Read [pilot record](V17-VOCABULARY-PILOT.md) and [exact source evidence](V17-VOCABULARY-PILOT.json). Six existing examples tagged from inspected HTML, 30 phrases, seven directed links. Historical original example dataset retained. New tests and exact catalog pin reconciliation; verify actual HEAD/tree/CI. 179 descriptions remain. Direct gradient template CSS path returned 404; label actual example only, related template link not independent template verification. Continue recovery and broaden source-backed vocabulary; no new empirical sessions or release.

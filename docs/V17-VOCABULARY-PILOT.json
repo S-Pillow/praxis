@@ -1,0 +1,169 @@
+{
+  "parent": "cfbe274a01a9fb19a23184c323697c7f8d2ca663",
+  "upstream_commit": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+  "scope": "example implementation source inspection, not rendered or rights validation",
+  "records": [
+    {
+      "catalog_id": "open-design:examples:html-ppt-obsidian-claude-gradient",
+      "source_path": "packages/content/assets/open-design/examples/html-ppt-obsidian-claude-gradient/example.html",
+      "source_blob_sha1": "b55d35af6c9f6f1ff66a93cfba8a9d024f086e68",
+      "line_ranges": "201, 232–242, 261, 276, 286",
+      "finding": "Gradient-clipped foreground applied to actual headline spans; staggered opacity/translate entrances with reduced-motion override. Matching deck skill explicitly identifies this visual identity and gallery example; template implementation itself not separately fetched.",
+      "limits": "Static gradient, not animated gradient; no rendered contrast or whole-deck accessibility verification.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "gradient text",
+          "gradient filled letters",
+          "background clip text",
+          "staggered entrance",
+          "fade up entrance"
+        ],
+        "related_entry_ids": [
+          "open-design:templates:html-ppt-obsidian-claude-gradient"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:velar-luxury-real-estate",
+      "source_path": "packages/content/assets/open-design/examples/velar-luxury-real-estate/example.html",
+      "source_blob_sha1": "ff1829ac27dfa7dd3747804db8bd724054aca61f",
+      "line_ranges": "147–160, 257–280, 319–353",
+      "finding": "Character spans revealed on scheduled intervals; hover flex expansion of video gallery panels; scroll-position image scale and translation.",
+      "limits": "Hover expansion is not hidden-content reveal. No explicit reduced-motion override observed; keyboard equivalent and media rights unverified.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "typewriter animation",
+          "letters appear one by one",
+          "hover expand gallery",
+          "gallery panels expand on hover",
+          "scroll driven image scale"
+        ],
+        "related_entry_ids": []
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-pixel-reveal-gallery",
+      "source_path": "packages/content/assets/open-design/examples/webgl-pixel-reveal-gallery/example.html",
+      "source_blob_sha1": "4bc9c351eb6d993c6fdda8df9581dbb1629ef8d7",
+      "line_ranges": "94–97, 140–165, 179–182, 199–222",
+      "finding": "Three.js shader progress animated on viewport entry, SplitText line translation with stagger, and FLIP transition from grid image to fullscreen detail; pinned GSAP plugin descriptions cover Flip, SplitText and ScrollTrigger.",
+      "limits": "Requires actual external library and image availability; no explicit reduced-motion override observed; keyboard/focus/close behavior not qualified.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "pixel dissolve reveal",
+          "scroll triggered image reveal",
+          "split line text animation",
+          "staggered line reveal",
+          "shared element transition",
+          "image expands from grid to fullscreen",
+          "FLIP layout animation"
+        ],
+        "related_entry_ids": [
+          "open-design:skills:gsap-plugins",
+          "open-design:skills:gsap-scrolltrigger"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:motion-frames",
+      "source_path": "packages/content/assets/open-design/examples/motion-frames/example.html",
+      "source_blob_sha1": "36edc0ae6fdc2d66a61089407c6c41740c8e0f69",
+      "line_ranges": "119–141, 206–211",
+      "finding": "Headline animates opacity and letter spacing. Corresponding template declares type-in animation at its line 59.",
+      "limits": "Not a typewriter or character reveal; no explicit reduced-motion override observed.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "kinetic typography",
+          "animated letter spacing",
+          "headline tracking animation",
+          "fade in text"
+        ],
+        "related_entry_ids": [
+          "open-design:templates:motion-frames"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:sprite-animation",
+      "source_path": "packages/content/assets/open-design/examples/sprite-animation/example.html",
+      "source_blob_sha1": "238340ac2007d70662372bafeee1044d009491dc",
+      "line_ranges": "119–128",
+      "finding": "Kana spans receive staggered looping opacity and vertical motion; corresponding template declares kinetic kana at line 62.",
+      "limits": "No explicit reduced-motion override observed; looping text and reading order require verification.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "kinetic typography",
+          "staggered character animation",
+          "animated Japanese lettering",
+          "fade slide characters"
+        ],
+        "related_entry_ids": [
+          "open-design:templates:sprite-animation"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-caustic-pool",
+      "source_path": "packages/content/assets/open-design/examples/webgl-caustic-pool/example.html",
+      "source_blob_sha1": "d21ec527c76949d03a4f97192c5a8cbef6fa2432",
+      "line_ranges": "43–49, 55–79, 86–99",
+      "finding": "WebGL2 shader generates caustic network; pointerdown updates ripple uniform; render loop draws each frame. Related generic WebGL template and shader development knowledge describe relevant GPU techniques, not the same implementation.",
+      "limits": "No explicit reduced-motion override observed; pointer interaction and WebGL fallback require review.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "water caustics",
+          "shimmering underwater light",
+          "interactive water ripples",
+          "pointer reactive shader",
+          "procedural refraction"
+        ],
+        "related_entry_ids": [
+          "open-design:templates:webgl-experience",
+          "open-design:skills:shader-dev"
+        ]
+      }
+    }
+  ]
+}
