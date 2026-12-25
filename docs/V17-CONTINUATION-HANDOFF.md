@@ -73,3 +73,7 @@ Parent CI 51793981832 passed. Read [pilot record](V17-VOCABULARY-PILOT.md) and [
 ## V17-05/07 description recovery completed
 
 Vocabulary pilot exact-head CI 51794959111 passed. Remaining 179 descriptions restored from exact pinned source files; all 242 identified defects now accounted for in [manifest](V17-DESCRIPTION-RECOVERY-MANIFEST.json) and [migration record](V17-DESCRIPTION-MIGRATION.md). No markers remain in the affected datasets. Historical corpus and vocabulary pilot unchanged. Verify new HEAD/tree/CI, then prioritize actual template implementation evidence, technique aliases, relationships and stack-fit/ordinary-mode issue #40. Continue independent route delivery. No empirical allowance increase or release authority.
+
+### Complete migration CI reconciliation
+
+Run 51796153106 had one Python wrapper failure per host: two native Node assertions expected five financial-dashboard keyword matches. Recovered trading template is a legitimate sixth result, confirmed by applying actual runtime predicate to changed datasets. Updated exact count and strengthened native parity/provenance checks; no data or runtime mutation. Follow-up CI pending. Continue vocabulary expansion and exact-ID reachability.

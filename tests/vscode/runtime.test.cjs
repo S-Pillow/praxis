@@ -19,7 +19,12 @@ test('exact prior source identity, framework, 5 specialists and 5500 unique cata
 });
 test('manual query returns real records including provenance and restrictions',()=>{
   const r=runtime.search(snapshot,'financial dashboard');
-  assert.equal(r.total,5); assert.ok(r.records.some(x=>x.catalog_id==='uupm:colors:6'));
+  // The recovered trading dashboard description adds one genuine match.
+  assert.equal(r.total,6);
+  assert.ok(r.records.some(x=>x.catalog_id==='uupm:colors:6'));
+  assert.ok(r.records.some(x=>x.catalog_id==='open-design:templates:trading-analysis-dashboard-template'));
+  assert.equal(r.records.length,r.total);
+  assert.equal(new Set(r.records.map(x=>x.catalog_id)).size,r.total);
   for(const x of r.records){assert.ok(x.source_url);assert.ok(x.source_ref);assert.ok(x.redistribution_status);assert.ok(Array.isArray(x.compatibility_restrictions));assert.deepEqual(x,snapshot.catalog.find(y=>y.catalog_id===x.catalog_id));}
   assert.match(r.scope,/not ranked/);
 });
@@ -61,7 +66,9 @@ test('command registration and handlers via mocked VS Code surface; cancellation
   assert.equal((await registered.get('praxis.doctor')()).verifiedFiles,anchor.sourceFileCount);assert.match(lines.join('\n'),/installation verification/);
   assert.equal((await registered.get('praxis.verifyInstallation')()).catalogRecords,5500);
   const browse=await registered.get('praxis.browseSpecialists')('aipf-architecture');assert.equal(browse.specialist.id,'aipf-architecture');assert.ok(browse.guide.includes('Architecture'));assert.ok(lines.join('\n').includes(browse.guide));
-  const search=await registered.get('praxis.searchDesignCatalog')();assert.equal(search.total,5);assert.match(lines.join('\n'),/source_url/);
+  const search=await registered.get('praxis.searchDesignCatalog')();
+  assert.deepEqual(search,runtime.search(snapshot,input));
+  assert.equal(search.total,6);assert.match(lines.join('\n'),/source_url/);
   pickMode='cancel';assert.equal((await registered.get('praxis.browseSpecialists')()).cancelled,true);
   input=undefined;assert.equal((await registered.get('praxis.searchDesignCatalog')()).cancelled,true);
   const failure=await registered.get('praxis.browseSpecialists')('unknown');assert.equal(failure.ok,false);assert.match(lines.join('\n'),/Unknown specialist/);
