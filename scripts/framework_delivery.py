@@ -171,11 +171,149 @@ class Plan:
                 'model_attention_or_authority_established': False}
 
 
+
+# V17-02/03: explicit route navigation, never an eligibility or authority engine.
+PATH_VIEWS = {
+    '11': 'paths/11-new-application', '12': 'paths/12-existing-application',
+    '13': 'paths/13-documentation', '14': 'paths/14-ui',
+    '15': 'paths/15-evidence-integrity', '16': 'paths/16-desktop-packaged',
+    '17': 'paths/17-update-delivery', '18': 'paths/18-hosted-live',
+    '19': 'paths/19-executor-remote-build', '20': 'paths/20-release-reconciliation',
+}
+
+
+def unique_ranges(ranges):
+    """Stable first-occurrence order, preserving whole canonical lines."""
+    seen = set()
+    result = []
+    for first, last in ranges:
+        start = None
+        for n in range(first, last + 1):
+            if n in seen:
+                if start is not None:
+                    result.append((start, n - 1))
+                    start = None
+            else:
+                seen.add(n)
+                if start is None:
+                    start = n
+        if start is not None:
+            result.append((start, last))
+    return tuple(result)
+
+
+def route_ranges(projection, *, baseline, role, groups, treatment=None,
+                 chapters=(), views=(), batch=False, visual=False):
+    """Known entry dependencies for an explicitly selected route.
+
+    No selection of applicable rules or confirmation of Compact eligibility.
+    The caller must screen Part 1 and select task-sensitive dependencies.
+    """
+    if projection.mode != 'selective-verified':
+        raise ValueError('Route index unavailable; use canonical full-load fallback')
+    if baseline not in ('11', '12') or role not in ('direct', 'prompt-agent'):
+        raise ValueError('Explicit confirmed baseline and procedural reader required')
+    groups, chapters, views = tuple(groups), tuple(chapters), tuple(views)
+    if len(groups) != len(set(groups)) or set(groups) - {'platform', 'orchestration'}:
+        raise ValueError('Unknown or duplicate Chapter 21 group')
+    if ('orchestration' in groups) != (role == 'prompt-agent'):
+        raise ValueError('Reader role and orchestration group conflict')
+    if len(chapters) != len(set(chapters)) or set(chapters) - set('13 14 15 16 17 18 19 20'.split()):
+        raise ValueError('Unknown or duplicate companion chapter')
+    if visual and ('14' not in chapters or not groups):
+        raise ValueError('Explicit Chapter 14 and Chapter 21 activation required for visual controls')
+    if len(views) != len(set(views)):
+        raise ValueError('Duplicate explicit view')
+    if treatment not in (None, 'compact', 'managed'):
+        raise ValueError('Unknown treatment')
+    if treatment is None:
+        if chapters or views or visual:
+            raise ValueError('Treatment-selection plan accepts no execution dependencies')
+        ids = ['s9.1', 's9.2'] + (['s9.4'] if batch else [])
+        return projection.ranges('rules', views=ids)
+    # Operational entry steps 3/4; selected full path(s), applicable groups,
+    # shared definitions and explicit task-sensitive dependencies. Never infer
+    # that this list completes the semantic applicability screen.
+    ids = ['s9.1', 's9.2']
+    if batch:
+        ids.append('s9.4')
+    if treatment == 'compact':
+        ids.append('s9.3')
+    ids += [PATH_VIEWS[baseline]] + [PATH_VIEWS[c] for c in chapters]
+    ranges = list(projection.ranges('rules', views=ids))
+    if groups:
+        ranges.append((1116, 1119))
+        ranges.append(CAPABILITY)
+        if 'orchestration' in groups:
+            ranges.extend(projection.ranges('rules', views=['ch21.2', 'ch21.2a', 'ch21.2b']))
+        ranges.append((1216, 1221))
+        if 'platform' in groups:
+            ranges.append((1222, 1225))
+        if 'orchestration' in groups:
+            ranges.append((1226, 1229) if treatment == 'managed' else (1230, 1233))
+        if visual:
+            ranges.extend(projection.ranges('rules', views=['ch21.4']))
+    # Explicitly chosen Part 1 rules and other dependencies precede forms.
+    # Reject alternate baseline or inactive Chapter 21 material via --view.
+    # Full fallback remains the separate legacy command.
+    for view in views:
+        r = projection.ranges('rules', views=[view])[0]
+        if r[0] < 59 or r[1] > 1394 or (r[0] <= 1255 and r[1] >= 1116):
+            raise ValueError('Use route controls for Chapter 21; explicit views must be rule/form dependencies')
+        if r[0] <= 1115 and r[1] >= 590:
+            raise ValueError('Use baseline/companion chapter arguments for path selection')
+        ranges.append(r)
+    ranges.append((1256, 1259))
+    ranges.extend(projection.ranges('rules', views=['preflight', 'pcr', 'b1', 'b2', 't1']))
+    return unique_ranges(ranges)
+
+
+def diagnose_pages(plan, observations):
+    """Ordered captured frames, with no inference about attention or authority.
+
+    observations: iterable of (declared page number, actual raw bytes).
+    Accept only the contiguous valid prefix; report all invalid/duplicate/order
+    errors. Recovery requires reconciling actual sequence, not replaying a
+    fabricated transcript.
+    """
+    prefix = 0
+    seen = set()
+    issues = []
+    for number, raw in observations:
+        if type(number) is not int or not 1 <= number <= len(plan.pages):
+            issues.append({'page': number, 'reason': 'out_of_bounds'})
+            continue
+        if number in seen:
+            issues.append({'page': number, 'reason': 'duplicate'})
+        seen.add(number)
+        if raw != plan.output(number):
+            issues.append({'page': number, 'reason': 'invalid_bytes'})
+            continue
+        if number != prefix + 1:
+            issues.append({'page': number, 'reason': 'out_of_order'})
+            continue
+        prefix += 1
+    return {'plan_id': plan.id, 'verified_ordered_prefix': prefix,
+            'remaining_pages': list(range(prefix + 1, len(plan.pages) + 1)),
+            'next_page': prefix + 1 if prefix < len(plan.pages) else None,
+            'issues': issues, 'transport_complete': prefix == len(plan.pages) and not issues,
+            'model_attention_or_authority_established': False}
+
 def make_plan(projection, stage, *, baseline=None, chapter21=None, bypass=False,
-              views=(), max_output=MAX_OUTPUT):
+              views=(), max_output=MAX_OUTPUT, role=None, groups=(), treatment=None,
+              chapters=(), batch=False, visual=False):
     if type(max_output) is not int or not MIN_OUTPUT <= max_output <= MAX_OUTPUT:
         raise ValueError('Output cap must be between 4096 and 8192 bytes')
-    ranges = projection.ranges(stage, baseline, chapter21, bypass, views)
+    if stage in ('treatment', 'route'):
+        if chapter21 is not None or bypass or (stage == 'route') != (treatment is not None):
+            raise ValueError('Use explicit route arguments; prerequisites are a separate stage')
+        ranges = route_ranges(projection, baseline=baseline, role=role, groups=groups,
+                              treatment=treatment, chapters=chapters, views=views,
+                              batch=batch, visual=visual)
+    else:
+        if role or groups or treatment or chapters or batch or visual:
+            raise ValueError('Route arguments belong to treatment/route stages')
+        ranges = projection.ranges(stage, baseline, chapter21, bypass, views)
     # Reserve envelope space including maximum possible page numbers. No UTF-8,
     # line or table row is cut. A large canonical family can span several pages.
     reserve = len(frame('0'*64, projection.mode, 999999, 999999, b''))
@@ -211,6 +349,11 @@ def make_plan(projection, stage, *, baseline=None, chapter21=None, bypass=False,
                            'stage': stage, 'ranges': ranges, 'cap': max_output,
                            'pages': [sha(p) for p in pages]}, separators=(',', ':'),
                           sort_keys=True).encode('ascii')
+    if stage in ('treatment', 'route'):
+        identity += json.dumps({'baseline': baseline, 'role': role, 'groups': list(groups),
+                                'treatment': treatment, 'chapters': list(chapters),
+                                'views': list(views), 'batch': batch, 'visual': visual},
+                               sort_keys=True, ensure_ascii=True).encode('ascii')
     plan = Plan(sha(identity), projection.mode, stage, ranges, tuple(pages), max_output)
     if any(len(plan.output(i)) > max_output for i in range(1, len(pages)+1)):
         raise ValueError('Output bound exceeded')
@@ -219,21 +362,29 @@ def make_plan(projection, stage, *, baseline=None, chapter21=None, bypass=False,
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['plan', 'page', 'check', 'check-page'])
+    parser.add_argument('command', choices=['plan', 'page', 'check', 'check-page', 'recover'])
     parser.add_argument('--projection', type=Path, required=True)
-    parser.add_argument('--stage', choices=['prerequisites', 'rules', 'full'], required=True)
+    parser.add_argument('--stage', choices=['prerequisites', 'rules', 'full', 'treatment', 'route'], required=True)
     parser.add_argument('--baseline', choices=['11', '12', 'unknown'])
     parser.add_argument('--chapter21', choices=['active', 'inactive', 'unknown'])
     parser.add_argument('--bypass', action='store_true')
     parser.add_argument('--view', action='append', default=[])
     parser.add_argument('--max-output', type=int, default=MAX_OUTPUT)
+    parser.add_argument('--role', choices=['direct', 'prompt-agent'])
+    parser.add_argument('--group', action='append', choices=['platform', 'orchestration'], default=[])
+    parser.add_argument('--treatment', choices=['compact', 'managed'])
+    parser.add_argument('--chapter', action='append', default=[])
+    parser.add_argument('--batch', action='store_true')
+    parser.add_argument('--visual', action='store_true')
     parser.add_argument('--plan-id')
     parser.add_argument('--page', type=int)
     args = parser.parse_args(argv)
     try:
         plan = make_plan(Projection.load(args.projection), args.stage,
                          baseline=args.baseline, chapter21=args.chapter21, bypass=args.bypass,
-                         views=args.view, max_output=args.max_output)
+                         views=args.view, max_output=args.max_output, role=args.role, groups=args.group,
+                         treatment=args.treatment, chapters=args.chapter, batch=args.batch,
+                         visual=args.visual)
         if args.command == 'plan':
             if args.plan_id or args.page is not None:
                 raise ValueError('Plan command takes no plan ID or page')
@@ -246,6 +397,23 @@ def main(argv=None):
             elif args.command == 'check-page':
                 expected = plan.output(args.page)
                 print(json.dumps(plan.check_page(args.page, sys.stdin.buffer.read(len(expected)+1))))
+            elif args.command == 'recover':
+                if args.page is not None:
+                    raise ValueError('Recovery takes ordered JSON page observations on stdin')
+                # Bounded JSON input; raw frame bytes encoded as hex, no file reads.
+                limit = 4 * (2 * plan.max_output + 128) * len(plan.pages) + 1024
+                raw = sys.stdin.buffer.read(limit + 1)
+                if len(raw) > limit:
+                    raise ValueError('Observation input exceeds bounded recovery limit')
+                records = json.loads(raw)
+                if not isinstance(records, list):
+                    raise ValueError('Expected observation list')
+                observations = []
+                for rec in records:
+                    if not isinstance(rec, dict) or set(rec) != {'page', 'raw_hex'} or type(rec['page']) is not int or not isinstance(rec['raw_hex'], str):
+                        raise ValueError('Invalid observation record')
+                    observations.append((rec['page'], bytes.fromhex(rec['raw_hex'])))
+                print(json.dumps(diagnose_pages(plan, observations)))
             else:
                 if args.page is not None:
                     raise ValueError('Check command takes complete transcript, not page')

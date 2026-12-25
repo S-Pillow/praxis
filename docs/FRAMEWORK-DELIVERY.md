@@ -27,3 +27,19 @@ Cursor, VS Code, portable Agent Skills and ChatGPT use their canonical Praxis en
 ## Part 1 applicability navigation
 
 The optional startup producer includes a line-numbered Part 1 locator derived from the verified canonical projection, including headings, first table-cell labels and abbreviated prose prefixes. It is navigation only, separate from the exact framed canonical text. Screen all relevant rows, retrieve complete applicable rules and dependencies, and reconcile visible coverage before Preflight. For non-native readers use verified canonical locators and actual rule text. This aid is not a rule selector, an attention receipt, or a substitute for the canonical Step 4 applicability decision. Startup cap, fallback and explicit role exclusion remain unchanged.
+
+## v1.7 experimental route navigation (V17-02/03)
+
+Use the existing prerequisite plan before target observation. After authorized observation and route confirmation, the optional treatment plan supplies Sections 9.1/9.2 (and 9.4 for a batch):
+
+`python -B scripts/framework_delivery.py plan --projection framework/references --stage treatment --baseline 12 --role direct`
+
+After actual eligibility and applicability decisions, an explicitly selected route plan locates known dependencies:
+
+`python -B scripts/framework_delivery.py plan --projection framework/references --stage route --baseline 12 --role direct --treatment compact --view s7 --view s5.4`
+
+These are examples, not a recommendation to use Compact or only these views. Add each applicable companion using `--chapter 13` through `--chapter 20`; select `--group platform` only when active, and `--role prompt-agent --group orchestration` for a distinct Builder workflow. Select both groups when both apply. Use `--visual` only when Chapter 14 and the applicable Chapter 21 visual controls are active, and `--batch` for a proposed/eligible batch. Supply task-sensitive Part 1 and shared dependencies using repeated `--view`. The complete applicability screen and all referenced dependencies remain the reader's responsibility. The helper does not determine eligibility, authority, retained context, semantic closure or readiness. A distinct Builder does not use this route.
+
+Use identical selection arguments and returned plan ID for each page. Overlapping selected canonical ranges are deduplicated in first-occurrence order; existing prerequisite, rules and full stages and startup identities are unchanged. If selective verification fails, use the canonical full-load fallback. Do not use a partial route plan in place of required fallback.
+
+Optional `recover` with the same selection arguments and plan ID accepts an ordered JSON list on stdin containing `{"page":1,"raw_hex":"..."}` entries (actual captured frame bytes encoded as hex). It reports the verified ordered prefix, remaining pages, next page and issues. Do not supply regenerated output or assume a successful check proves model-visible attention. Reconcile errors and real context before continuing; no new mandatory receipt, state database or report. After context loss recover current authority and actual available rule text under the Operational entry. Existing check and check-page commands remain strict.
