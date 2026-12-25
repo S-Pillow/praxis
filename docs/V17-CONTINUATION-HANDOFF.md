@@ -1,0 +1,35 @@
+# Praxis v1.7 — development continuation handoff
+
+25 December 2026. Active branch dev/v17-intelligent-autonomy, draft PR #46 (https://github.com/S-Pillow/praxis/pull/46). Last verified pre-checkpoint head 05eb22290582fb258a59ef80816dcfbb5cf7d657, tree b27d35afd1d6f21ab2e7e2e372e95d9457ac764b; CI run 51766316485 successful. This document is included in a subsequent documentation checkpoint; obtain actual live HEAD/tree/CI before acting, never assume the pre-checkpoint SHA is latest. Main and v1.6 release remain unchanged.
+
+## Owner direction and boundaries
+
+Intelligent Autonomy: less friction, better judgment, reliable execution, meaningful governance. Amplify model intelligence rather than compete with it. Owner authorized isolated v1.7 implementation and proportionate testing/preparation; continue useful work without repeated permission/status stops, document decisions and limitations. No canonical AIPF change, main merge, publication, release-gate waiver, new empirical session allowance or external account/service installation implied. Preserve historical failures and evidence. Use actual live branch CAS, exact diffs, regression and recorded decision basis. If uncertainty affects an action, scope the blocker and continue independent safe work.
+
+V17-07 owner priorities: design judgment, genre vocabulary, complete examples; text animation, interaction patterns and animation components, expressive components, advanced graphics and immersive experiences. Useful whole templates welcome. Multi-label evidence-backed vocabulary links across templates, sections, components, techniques and capabilities; no separate search engine, new specialist, template quota, mandatory vocabulary consultation, aesthetic bans or forced complexity. Best Means remains agent discretion. Check existing 5500 production + nine illustrative records, UX-M01–16, B01–12 and CAP-G01–10 before adoption; all 31 catalog arrays parsed and lexically screened, not exhaustive semantic equivalence. Require pinned item evidence, rights, actual quality and suitability before adoption. Reference-only valid.
+
+## Read these documents first
+
+- docs/ROADMAP.md and docs/IMPLEMENTATION-PLAN-v1.6-v1.7.md (all seven work packages)
+- docs/FRAMEWORK-DELIVERY.md, docs/decisions/PRAXIS-DEC-005-route-navigation.md and docs/V17-PRACTICAL-VALIDATION.md
+- research/v17-design-vocabulary/SOURCE-AND-GAP-REGISTER.md (six upstream pins, 2586 blobs, initial overlap)
+- docs/V17-DESIGN-TASTE-REVIEW.md (24 skills, 11 HTML source examples, contextual composition, preliminary dispositions)
+- docs/V17-TRICKLE-REVIEW.md (49 registry items, 18 TSX inspected, static findings, CC0 scope correction)
+- docs/decisions/PRAXIS-DEC-006-v17-research-tree-pins.md (previous CI failure and exact reviewed correction)
+- catalog/SEARCH.md, catalog/schema/entry.schema.json, scripts/search_catalog.py, scripts/recommend_design.py, existing tests and frozen retrieval benchmark
+
+## Workstream state and immediate work
+
+V17-02/03: opt-in route-aware delivery, common dependencies, conditional groups, bounded Part 1 locator and captured-page recovery implemented; mechanically verified, not practical continuity qualification. Four practical scenario specifications exist, not registered executable fixtures. Preserve startup/golden delivery, canonical v8.11 and actual evidence boundaries. V17-04 failure containment (#38), V17-01 consequential release enforcement and V17-05 mixed constraint/classifier corrections (#40) remain planned; V17-06 motion source research (#39) coordinated with V17-07. Continue independent engineering when possible, not block all work on design research.
+
+V17-07: Design Taste review recorded, 10 genre treatments + one comparison HTML inspected, not rendered or cleared for production; avoid importing its fixed style rules. Trickle pinned source review now has 49 manifest items, 17 visual TSX + text-root inspected; 31 visual TSX remain. Important correction: pinned tree has no registry/examples/ files despite CC0 dedication; actual site demos are outside CC0 scope. Review actual demo sources and remaining components, compare against full relevant cards/capabilities and baseline entries, distinguish source inspection from rendered behavior. Trickle static issues include visible no-JS fallback, word rotation preference gating, grapheme splitting, timer cleanup, marquee focus/pause/clipping, hover shimmer selector and glitch color claims; do not blindly import. Choose differentiated candidates and record original explanations, aliases, source paths and rights. Motion Primitives next, then UI Layouts, Hyperiux, Cursify reference-only; pins in source register. Inspect complete templates as well as components. Preserve licensing distinctions including Hyperiux MPL registry/MIT tooling/proprietary Pro. No automatic dependency installation.
+
+Build minimal metadata prototype using existing IDs/keywords/related_entry_ids where sufficient; investigate schema validation, actual ranking, Design Index, VS Code/native distribution consumers before extension. Use synthetic fixtures for evidence-backed multi-tag discovery, aliases, explicit technique/plain language, mixed positive/negative clauses, stack unknown, unavailable retrieval, rights and no match; coordinate #40. No manifest-only claims as confirmed positive labels. Preserve lookup budget and frozen benchmark outputs until reviewed changes, no fabricated quality results. Stage adoption incrementally after item-level gap/rights/quality review.
+
+## Regression and delivery mechanics
+
+Latest successful CI 51766316485. Prior failed run 51763122225 caught catalog and research tree changes from documentation only; fixed in 97146cd after independent exact tree comparison; CI 51764390914 passed both OS. Tests/test_plugin_packaging.py and tests/test_vscode_distribution.py pin protected trees and catalog count. If intentionally changing protected trees, compare complete exact delta, preserve assertions, update only authorized pins with decision record; never blindly relax tests. This checkpoint keeps new review docs under docs/ to avoid unrelated protected-tree changes. No production catalog changes yet. Existing source and distribution tests remain applicable. Check latest CI and rectify failures before claiming success.
+
+## Next deliverables
+
+Persist detailed per-source candidate dispositions, actual source locations and rights, targeted semantic overlap and differentiated example shortlists. Implement and test minimal vocabulary-linked retrieval once enough actual candidates establish the contract; adopt valuable templates/components only after review and actual verification. Prepare human-dependent fixtures and evidence capture without launching unapproved empirical sessions. Report exact commit/tree, changes, validation results and blockers. No background promises.
