@@ -385,7 +385,7 @@ No claim is made of universal security, WCAG conformance, guaranteed cost, all-h
 
 ## Roadmap
 
-See the [current release and development roadmap](docs/ROADMAP.md) and [detailed v1.6–v1.7 implementation plan](docs/IMPLEMENTATION-PLAN-v1.6-v1.7.md). Praxis v1.6.0 is published; v1.7 development is underway in [draft PR #46](https://github.com/S-Pillow/praxis/pull/46). Praxis supports and amplifies model intelligence; practical competence, judgment and adaptability—not competitive superiority—guide validation.
+See the [current release and development roadmap](docs/ROADMAP.md) and [detailed v1.6–v1.7 implementation plan](docs/IMPLEMENTATION-PLAN-v1.6-v1.7.md). [Praxis v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) was published on 23 December 2026 with [documented qualification limitations](docs/releases/1.6.0.md); v1.7, Intelligent Autonomy, is under development in [draft PR #46](https://github.com/S-Pillow/praxis/pull/46). Praxis supports and amplifies model intelligence; practical competence, judgment and adaptability—not competitive superiority—guide validation.
 
 The long-term direction is a multidisciplinary engineering capability available to the assistant you already use. The v1.4.0 release implements all five planned specialist disciplines. The v1.5.0 release incorporates the v1.4.1 distribution foundation and delivers universal distribution without changing the underlying framework or specialist capabilities.
 
@@ -400,7 +400,7 @@ The long-term direction is a multidisciplinary engineering capability available 
 | Design vocabulary and pattern intelligence (V17-07) | Planned for v1.7; enrich existing design knowledge, intent recognition and technique discovery without prescribing aesthetics or adding a specialist |
 | Review Parity | Deferred cross-cutting assurance research, not a sixth domain specialist or implemented approval runtime |
 | Universal distribution | [Released in v1.5.0](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0): six archives and a VS Code extension; repository use remains available |
-| Consolidated P2–P5 candidate | Implemented in [draft PR #32](https://github.com/S-Pillow/praxis/pull/32); 303 regression checks per OS on the original combined tree; empirical and publication gates remain open. |
+| Consolidated P2–P5 work | [Released in v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) through [PR #45](https://github.com/S-Pillow/praxis/pull/45); see the [release record](docs/releases/1.6.0.md) for owner-accepted residual risks. |
 | Host qualification and Marketplace distribution | Further host-specific validation and Marketplace publication are separate future decisions; see [release limitations](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7286302368) |
 
 The [product roadmap](docs/PRD.md#6-specialist-expansion-roadmap) establishes direction, not delivery commitments. Future requirements, implementation and publication require separate decisions. Research leads are retained in the [cross-specialist register](research/CROSS-SPECIALIST-RESEARCH-REGISTER.md). Neither a larger catalog nor more process is an objective in itself.
