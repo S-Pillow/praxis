@@ -92,6 +92,17 @@ def rank_entries(query, entries, limit=5, entry_type=None, source=None, speciali
     ranked.sort(key=lambda pair: (-pair[0], pair[1]["catalog_id"]))
     return ranked[:max(0, limit)]
 
+def lookup_id(query, entries, entry_type=None, source=None, specialist_use=None):
+    """Resolve one exact ID, without ranking or upgrading its evidence status."""
+    target = str(query).strip().casefold()
+    return next((e for e in entries
+                 if e["catalog_id"].casefold() == target
+                 and (entry_type is None or e["entry_type"] == entry_type)
+                 and (source is None or e["source_repo"].casefold() == source.casefold())
+                 and (specialist_use is None or e["specialist_use"] in
+                      SPECIALIST_USE_FILTER.get(specialist_use, {specialist_use, "multiple"}))), None)
+
+
 def reference(entry, score, include_tokens=False):
     """Operational summary for a Prompt Agent; never implies Builder access."""
     fields = [
@@ -110,6 +121,7 @@ def reference(entry, score, include_tokens=False):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("query", help="Search for a product, visual style, palette, font, pattern, etc.")
+    ap.add_argument("--id", action="store_true", help="Resolve the positional query as an exact catalog ID; no keyword fallback")
     ap.add_argument("--limit", type=int, default=5)
     ap.add_argument("--type", choices=[
         "theme", "style", "template", "palette", "font_pairing",
@@ -124,13 +136,25 @@ def main():
     entries = load_catalog()
     if not entries:
         ap.exit(1, "error: catalog entries not found\n")
-    matches = rank_entries(
-        args.query, entries, limit=args.limit,
-        entry_type=args.type, source=args.source, specialist_use=args.specialist_use
-    )
+    if args.id:
+        item = lookup_id(args.query, entries, args.type, args.source, args.specialist_use)
+        results = []
+        if item is not None and args.limit > 0:
+            result = reference(item, None, args.include_tokens)
+            result["keywords"] = item.get("keywords", [])
+            result["related_entry_ids"] = item.get("related_entry_ids", [])
+            result["review_notes"] = item.get("review_notes")
+            results.append(result)
+    else:
+        matches = rank_entries(
+            args.query, entries, limit=args.limit,
+            entry_type=args.type, source=args.source, specialist_use=args.specialist_use
+        )
+        results = [reference(item, score, args.include_tokens) for score, item in matches]
     output = {
+        **({"selection_method": "exact catalog ID; not ranked or approved"} if args.id else {}),
         "query": args.query,
-        "results": [reference(item, score, args.include_tokens) for score, item in matches],
+        "results": results,
         "scope_note": (
             "Catalog results are non-authoritative references. Prompt Agent must verify "
             "approved requirements, source provenance, Builder accessibility, license "

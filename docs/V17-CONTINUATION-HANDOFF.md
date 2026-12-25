@@ -77,3 +77,7 @@ Vocabulary pilot exact-head CI 51794959111 passed. Remaining 179 descriptions re
 ### Complete migration CI reconciliation
 
 Run 51796153106 had one Python wrapper failure per host: two native Node assertions expected five financial-dashboard keyword matches. Recovered trading template is a legitimate sixth result, confirmed by applying actual runtime predicate to changed datasets. Updated exact count and strengthened native parity/provenance checks; no data or runtime mutation. Follow-up CI pending. Continue vocabulary expansion and exact-ID reachability.
+
+## V17-07 exact-ID reachability
+
+Read [exact-ID navigation](V17-EXACT-ID-REACHABILITY.md). Completed metadata recovery native count regression corrected in 872d142b768f2a17fefdff76da28979f1df5359d (CI 51796703602 in progress at preparation). Opt-in `search_catalog.py --id` now resolves related IDs exactly; four new methods include every production ID and real CLI relationship navigation. Search docs updated, only documentation changes catalog tree; corpus and historical evidence preserved. Obtain actual HEAD/tree/CI; continue evidence-backed vocabulary and meaningful discovery, issue #40 and independent route integration. No new empirical sessions or release authority.

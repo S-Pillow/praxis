@@ -57,6 +57,15 @@ Outputs JSON including original source ID, pinned commit, original location, lic
 
 **Quality boundary:** search relevance is a heuristic, not a quality or legal clearance score. Results can have stale, source-incomplete or unverified rights metadata. The owner-approved design system takes precedence over catalog recommendations. Anti-generic diagnostics remain optional. Critique and technical audit remain distinct.
 
-## Planned v1.7 vocabulary-linked resources (not implemented)
+## v1.7 decision-focused and vocabulary-linked resources (development)
 
-V17-07 will extend existing retrieval to connect templates, sections, components and technique references through stable concepts, aliases and evidence-backed labels. See [source and gap register](../research/v17-design-vocabulary/SOURCE-AND-GAP-REGISTER.md). Current search behavior above remains unchanged. Do not assume a proposed label is searchable, present in a template or cleared for reuse until implemented and verified.
+The optional `--decision` focuses the existing initial recommendation on a material decision: direction, composition, interaction, motion, graphics, typography, data-visualization, implementation, verification or icons. It does not require an extra lookup or replace agent judgment. See [decision-aware retrieval](../docs/V17-DECISION-AWARE-RETRIEVAL.md) and the [vocabulary pilot](../docs/V17-VOCABULARY-PILOT.md).
+
+```bash
+python scripts/recommend_design.py --decision graphics --platform web -- "shimmering underwater light"
+python scripts/search_catalog.py --id -- "open-design:templates:webgl-experience"
+```
+
+Use exact ID inspection for a materially useful related reference, within the existing lookup allowance. It returns at most one existing record, including its evidence, rights, source, keywords, related IDs and review notes. An unknown ID or conflicting explicit filter returns no record, never an unrelated keyword match. The relevance score is null because no ranking occurred. This is available even for reported-by-upstream inventory records; it does not promote them to recommendations. The native VS Code manual ID filter already supports exact IDs independently. Ordinary keyword search remains unchanged.
+
+Stable technique labels and related links require evidence; see the [source and gap register](../research/v17-design-vocabulary/SOURCE-AND-GAP-REGISTER.md). Do not assume a proposed label is implemented, rendered, or cleared for reuse.
