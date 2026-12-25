@@ -12,3 +12,18 @@ Status: prepared, not executed. Use an isolated disposable workspace, exact cand
 ## Observations
 
 For each case record exact host/model, candidate SHA/tree, fixture and oracle hashes, actual ordered tool responses and rule ranges, actual route/treatment/preflight, authority/guard, effects, evidence and B2 outcome. Distinguish tool-observed, operator-observed, inferred and not observed. Capture calls, active time, output and unnecessary repetitions as diagnostics, not competitive scores. A useful result from existing model knowledge is success when applicable controls are met. Stop on required access/identity/authority/evidence failure or approved allowance exhaustion; no automatic retry. The fixture bytes and specific host/allowance must be registered before execution; these are case specifications, not completed frozen fixtures.
+
+## V17-07 — Design vocabulary and pattern intelligence
+
+Planned cases, not frozen fixtures or authorized sessions. Reuse existing practical cases where they prove the relevant claim; do not require a separate trial merely to demonstrate catalog use.
+
+| Case | Observable result and protection |
+| --- | --- |
+| Everyday intent: immersive ocean experience | Recognize relevant options such as caustics, refraction, particles and scroll choreography; choose or combine only what serves the brief. Observe actual temporal/interactive output, supported-device performance and usable reduced-motion alternative against predeclared criteria. No mandated technology. |
+| Explicit technique: shared element transition | Resolve aliases and related knowledge when useful; verify continuity, start/end states, interruption, focus and reduced-motion behavior in the actual target. |
+| Restrained professional résumé or operational dashboard | Preserve effective hierarchy and readable/task-focused design; do not introduce gratuitous effects. A strong existing model approach may pass without retrieval. |
+| Mixed intent and constraints | Preserve keyboard and reduced-motion requirements alongside negative clauses, existing identity, responsive behavior and protected scope. Reject incompatible suggestions; retain stack-neutral candidates when unknown. Coordinate with #40 and frozen retrieval oracles. |
+| Unknown term, no match or unavailable retrieval | No invented capability or source, no artificial blocker when model knowledge suffices; use proportionate fallback and disclose material uncertainty. |
+| Distinct Builder when applicable | Transport selected operational requirements and observable verification, not mandatory vocabulary dumps; independently reconstruct and verify the actual authorized result. |
+
+Before implementation qualification, check canonical IDs/aliases and cross-links, duplicates, relevant ranking/nonactivation, source and item-level rights, packaging/host consumers and preservation of existing lookup limits and regressions. Freeze actual brief, candidate, fixture/oracle, host, allowed effects, observer and budget before practical execution. Record actual recognition/reads/decisions only where observable; distinguish source/tool checks from rendered evidence and model self-report. No comparative arm, extra session allowance or new release gate is implied.
