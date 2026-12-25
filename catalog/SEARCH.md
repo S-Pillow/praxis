@@ -56,3 +56,7 @@ Outputs JSON including original source ID, pinned commit, original location, lic
 - For direct single-agent execution, distinct Builder transport is N/A; the same bounded authorization/evidence intent applies.
 
 **Quality boundary:** search relevance is a heuristic, not a quality or legal clearance score. Results can have stale, source-incomplete or unverified rights metadata. The owner-approved design system takes precedence over catalog recommendations. Anti-generic diagnostics remain optional. Critique and technical audit remain distinct.
+
+## Planned v1.7 vocabulary-linked resources (not implemented)
+
+V17-07 will extend existing retrieval to connect templates, sections, components and technique references through stable concepts, aliases and evidence-backed labels. See [source and gap register](../research/v17-design-vocabulary/SOURCE-AND-GAP-REGISTER.md). Current search behavior above remains unchanged. Do not assume a proposed label is searchable, present in a template or cleared for reuse until implemented and verified.

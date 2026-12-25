@@ -27,3 +27,7 @@ Planned cases, not frozen fixtures or authorized sessions. Reuse existing practi
 | Distinct Builder when applicable | Transport selected operational requirements and observable verification, not mandatory vocabulary dumps; independently reconstruct and verify the actual authorized result. |
 
 Before implementation qualification, check canonical IDs/aliases and cross-links, duplicates, relevant ranking/nonactivation, source and item-level rights, packaging/host consumers and preservation of existing lookup limits and regressions. Freeze actual brief, candidate, fixture/oracle, host, allowed effects, observer and budget before practical execution. Record actual recognition/reads/decisions only where observable; distinguish source/tool checks from rendered evidence and model self-report. No comparative arm, extra session allowance or new release gate is implied.
+
+### Vocabulary-linked template discovery
+
+Add deterministic cases for gradient text, hover reveal and plain-language equivalents: discover inspected matching resources across unrelated template titles/industries, preserve prohibitions and keyboard/touch alternatives, distinguish observed technique from declared-only claims, respect rights and stack constraints, and return truthful no-match when appropriate. Include a multi-technique template, composable section and component; confirm that using an entire template, adapting a portion or independent implementation remain valid. No new mandatory lookup or practical session. Actual quality and behavior require rendered observation where claimed.
