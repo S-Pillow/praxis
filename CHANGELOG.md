@@ -1,12 +1,12 @@
 # Changelog
 
-## v1.6.0 — Release candidate (not yet published)
+## v1.6.0 — Published 2026-12-23
 
 - Incorporate AIPF v8.11, exact selective delivery, canonical fallback and optional explicitly selected Codex startup preparation.
 - Add conditional motion and graphics, mobile engineering, mobile AI and health, writing-quality guidance, stronger QA evidence continuity, security remediation, dependency contracts and stale-source reconciliation.
 - Best Means, decision-led Knowledge Funnel and canonical T1-first synthesis; narrow Part 1 navigation aid; five specialists and existing catalog retained.
 - Qualification closed at 26 fresh sessions. Candidate runtime regression 622/622; positive planning and distinct Builder practical evidence with documented issuance/transport and canonical closure limitations. Owner accepted the residual qualification risk without changing normative requirements or historical failures. See [v1.6.0 release record](docs/releases/1.6.0.md) and [full ledger](docs/R02-QUALIFICATION.md).
-- Seven distribution forms, GitHub-only; final deterministic verification and publication still pending.
+- Seven distribution forms, GitHub-only; [published and verified](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0). Permanent tag-triggered release automation and [runbook](docs/RELEASING.md); final tag-bound Linux/Windows CI and all nine asset readbacks passed. Native-host limitations remain documented.
 
 ## v1.5.0 — Universal distribution (published 2026-11-30)
 

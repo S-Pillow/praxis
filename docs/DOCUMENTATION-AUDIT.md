@@ -1,6 +1,6 @@
 # Documentation inventory and release freeze
 
-**23 December 2026 — current release freeze:** Praxis v1.6.0 / AIPF v8.11, seven GitHub-only packages, owner approved the documented empirical residual risk (G1/G3, G10, P4). 26 fresh empirical sessions consumed; no more. G10 remains NOT MET as an empirical result, not a retroactive pass. Runtime feature scope and canonical text frozen. Final CI, rights, packages, affected-host evidence, acceptance and publication remain outstanding. v1.5.0 remains the published recovery release; no v1.6.0 downloads are claimed yet.
+**Current status (25 December 2026):** [Praxis v1.6.0 published and verified](releases/1.6.0.md) on 23 December, AIPF v8.11, all seven GitHub-only distributions. 26 empirical sessions closed; G10 remains NOT MET as historical qualification evidence with owner-accepted residual risk. Release workflow passed and all nine assets verified. v1.5.0 retained for recovery. v1.7 Intelligent Autonomy is the next development horizon, not a published release.
 
 Historical checkpoints below are retained as historical; the current status above supersedes earlier proposed schedules and version decisions.
 

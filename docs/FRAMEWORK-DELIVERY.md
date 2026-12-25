@@ -1,8 +1,8 @@
-# Framework delivery — integration candidate
+# Framework delivery — Praxis v1.6.0
 
 For the full consolidated release-preparation sequence and host-specific evidence, see [release plan](RELEASE-PLAN.md). The optional startup stage is a project-local preparation, not a new plugin or a requirement for every host.
 
-The v8.11 Operational entry is authoritative. Delivery, activation, consultation, permission and preflight are distinct. The independent Builder receives only its payload. The helper does not inspect target state, decide a path, install anything, or grant authority. Current published Praxis v1.5.0 remains v8.10.1.
+The v8.11 Operational entry is authoritative. Delivery, activation, consultation, permission and preflight are distinct. The independent Builder receives only its payload. The helper does not inspect target state, decide a path, install anything, or grant authority. Published Praxis v1.6.0 incorporates v8.11; v1.5.0 remains the v8.10.1 recovery anchor.
 
 ## Explicit Codex startup preparation
 

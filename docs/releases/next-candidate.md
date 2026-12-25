@@ -1,12 +1,12 @@
-# Praxis — consolidated next-release candidate
+# Praxis — historical v1.6 candidate record
 
-**23 December 2026 — current release freeze:** Praxis v1.6.0 / AIPF v8.11, seven GitHub-only packages, owner approved the documented empirical residual risk (G1/G3, G10, P4). 26 fresh empirical sessions consumed; no more. G10 remains NOT MET as an empirical result, not a retroactive pass. Runtime feature scope and canonical text frozen. Final CI, rights, packages, affected-host evidence, acceptance and publication remain outstanding. v1.5.0 remains the published recovery release; no v1.6.0 downloads are claimed yet.
+**Current status (25 December 2026):** [Praxis v1.6.0 published and verified](1.6.0.md) on 23 December, AIPF v8.11, all seven GitHub-only distributions. 26 empirical sessions closed; G10 remains NOT MET as historical qualification evidence with owner-accepted residual risk. Release workflow passed and all nine assets verified. v1.5.0 retained for recovery. v1.7 Intelligent Autonomy is the next development horizon, not a published release.
 
 Historical checkpoints below are retained as historical; the current status above supersedes earlier proposed schedules and version decisions.
 
 Proposed consolidated v1.6 candidate: V16-01–03 (Best Means, decision-led specialist consultation, canonical T1-first synthesis) plus a narrowly scoped Part 1 navigation aid generated from the unchanged verified canonical projection. Three bounded practical sessions proposed (direct rule applicability, Prompt Agent planning and payload issuance, independent Builder execution). Preserve all previous adverse results; do not infer semantic compliance from static tests, successful outputs or locator inclusion. Version remains 1.5.0 until freeze approval. No publication authorization.
 
-**Unreleased; proposed v1.6.0.** The current product manifests remain 1.5.0 pending version approval. This record documents source capability changes and qualification progress, not a published release receipt. See [release plan](../RELEASE-PLAN.md). Published users still receive [v1.5.0](1.5.0.md) with AIPF v8.10.1.
+**Historical pre-release checkpoint (superseded by publication).** The current product manifests remain 1.5.0 pending version approval. This record documents source capability changes and qualification progress, not a published release receipt. See [release plan](../RELEASE-PLAN.md). Published users still receive [v1.5.0](1.5.0.md) with AIPF v8.10.1.
 
 ## What's new in the consolidated source
 
