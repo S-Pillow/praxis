@@ -47,6 +47,19 @@ class ExactCatalogIdTests(unittest.TestCase):
         self.assertEqual(font['evidence_status'], 'reported_by_upstream')
         self.assertNotIn('design_tokens', font)
 
+    def test_exact_transport_preserves_unicode_under_legacy_codepage(self):
+        import os
+        cid = 'open-design:templates:webgl-experience'
+        result = subprocess.run([sys.executable, str(ROOT / 'scripts/search_catalog.py'),
+                                 '--id', cid], cwd=ROOT, capture_output=True,
+                                env={**os.environ, 'PYTHONIOENCODING': 'cp1252'},
+                                timeout=45)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        item = json.loads(result.stdout.decode('ascii'))['results'][0]
+        original = lookup_id(cid, self.rows)
+        self.assertFalse(original['description'].isascii())
+        self.assertEqual(item['description'], original['description'])
+
     def test_cli_missing_id_never_falls_back_to_keywords(self):
         self.assertEqual(self.run_exact('financial dashboard')['results'], [])
         self.assertEqual(self.run_exact('--type', 'template', 'uupm:colors:6')['results'], [])

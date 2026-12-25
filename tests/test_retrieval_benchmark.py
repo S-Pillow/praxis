@@ -271,7 +271,7 @@ class RetrievalBenchmarkBaselineTests(unittest.TestCase):
             "1f7fe41308b8d0d0d6fdf6948f059868266bab2daff7dca4ecb7ceac2a1fa58f")
         # V17-07 exact-ID lookup is opt-in; ordinary search outputs remain frozen.
         self.assertEqual(expected["environment"]["retrieval_scripts_sha256"]["search"], "f3a5c885cb510f55769d94999f93a2c0a7752bf45f52050aa3c2397808a0c128")
-        expected["environment"]["retrieval_scripts_sha256"]["search"] = "1276170fa0f00147df1efb22c094b231edb5ca304a2c79df70ab4825e9904903"
+        expected["environment"]["retrieval_scripts_sha256"]["search"] = "693eabe38c1e2483c56d33b2733948e5feb69c535f7395b8a21f8b4c01b43efb"
         self.assertEqual(reproduction_differences(expected, run), [])
 
     def test_reproduction_check_detects_changed_results(self):

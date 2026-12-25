@@ -162,7 +162,9 @@ def main():
             "no build, deployment, asset bundling or visual validation."
         ),
     }
-    print(json.dumps(output, ensure_ascii=False, indent=2))
+    # Exact-ID transport is ASCII JSON on every host; decoding restores Unicode.
+    # Preserve historical keyword-search wire output for existing consumers.
+    print(json.dumps(output, ensure_ascii=args.id, indent=2))
 
 if __name__ == "__main__":
     main()

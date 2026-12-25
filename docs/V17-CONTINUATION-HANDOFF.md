@@ -81,3 +81,5 @@ Run 51796153106 had one Python wrapper failure per host: two native Node asserti
 ## V17-07 exact-ID reachability
 
 Read [exact-ID navigation](V17-EXACT-ID-REACHABILITY.md). Completed metadata recovery native count regression corrected in 872d142b768f2a17fefdff76da28979f1df5359d (CI 51796703602 in progress at preparation). Opt-in `search_catalog.py --id` now resolves related IDs exactly; four new methods include every production ID and real CLI relationship navigation. Search docs updated, only documentation changes catalog tree; corpus and historical evidence preserved. Obtain actual HEAD/tree/CI; continue evidence-backed vocabulary and meaningful discovery, issue #40 and independent route integration. No new empirical sessions or release authority.
+
+Exact-ID CI 51797011085 passed Linux and exhaustive resolution on both hosts; Windows failed decoding CP1252 output. Exact-ID ASCII JSON transport corrected, legacy keyword wire preserved, explicit codepage test added. Verify follow-up CI before claiming full cross-platform CLI acceptance.
