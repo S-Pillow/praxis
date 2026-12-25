@@ -53,3 +53,7 @@ Read [knowledge reachability and recovery](V17-KNOWLEDGE-REACHABILITY.md). Paren
 ## V17-05/07 description migration increment 2
 
 Read [description migration and historical catalog isolation](V17-DESCRIPTION-MIGRATION.md) and [recovery manifest](V17-DESCRIPTION-RECOVERY-MANIFEST.json). Parent extraction correction CI passed. Nine template and nine design-knowledge descriptions restored; 224 remain. Pinned original catalog corpus can now be replayed independently of live metadata; exact SHA/row deltas and protected-tree pin update recorded. Obtain actual live HEAD/tree/CI, reconcile failures, then continue targeted/full description recovery and decision-aware retrieval prototype. Do not claim full knowledge recovery or new empirical validation. No release or canonical AIPF changes.
+
+### Migration CI follow-up
+
+Run 51786845322 failed on both hosts (319/320 Python tests passed each): the pinned replay portability test still compared historical bytes to the mutable live catalog. Corrected test covers both variants with exact identities, no symlink privileges and cleanup. See [CI reconciliation](V17-DESCRIPTION-MIGRATION.md#ci-reconciliation--25-december-2026). New candidate CI pending; preserve failure, no production catalog change. After verification, continue remaining description recovery and decision-aware retrieval.
