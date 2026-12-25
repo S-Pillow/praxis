@@ -8,8 +8,9 @@ catalog, the retrieval scripts or any project.
 Implementations: ``working-tree`` (scripts/ in this checkout), ``v0.2`` (the
 pinned copies in research/evaluations/retrieval-benchmark/reference-v0.2),
 ``specialist-uiux-02`` or ``specialist-uiux-03`` (the pinned experiment copies
-in reference-specialist-uiux-02 and reference-specialist-uiux-03), each run
-against this checkout's catalog.
+in reference-specialist-uiux-02 and reference-specialist-uiux-03). Pinned
+implementations use the verified historical catalog by default; working-tree
+uses the current catalog unless explicitly told to replay the historical one.
 """
 import argparse
 import hashlib
@@ -45,6 +46,9 @@ TOOLS = {
 SPLITS = ("historical", "development", "held_out")
 IMPLEMENTATIONS = ("working-tree", *PINNED)
 REPRODUCTION_IGNORED = {("environment", "repository"), ("environment", "python")}
+HISTORICAL_CATALOG = pathlib.Path("tests/fixtures/retrieval-catalog-v16")
+HISTORICAL_CATALOG_IDENTITY = {"files":30,"records":5500,"sha256":"e3ae82ff0e08c9f77e58dced6e5645a7d6f2eabb818206bb4a853d963ab933d4"}
+HISTORICAL_CATALOG_SOURCE = "237ba9f171e7f81653c07c1c4c69f945137938c9"
 
 
 def sha256_file(path):
@@ -67,6 +71,36 @@ def catalog_identity(root=ROOT):
     return {"files": len(files), "records": records, "sha256": digest.hexdigest()}
 
 
+def stage_historical_catalog(root, work):
+    """Reconstruct the original production bytes, failing closed on any drift.
+
+    Retained originals override changed live files. Unchanged files may be
+    reused only after matching the pinned Git blob. New live datasets never
+    enter the historical catalog. No network or Git history is required.
+    """
+    fixture = root / HISTORICAL_CATALOG
+    manifest = load_json(fixture / "manifest.json")
+    if (manifest["catalog_identity"] != HISTORICAL_CATALOG_IDENTITY
+            or manifest["source_commit"] != HISTORICAL_CATALOG_SOURCE
+            or len(manifest["files"]) != HISTORICAL_CATALOG_IDENTITY["files"]):
+        raise ValueError("Historical catalog manifest identity mismatch")
+    destination = work / "catalog" / "entries"
+    destination.mkdir(parents=True)
+    for name, expected in sorted(manifest["files"].items()):
+        if (not re.fullmatch(r"[a-z0-9-]+\.json", name)
+                or name == "starter.json" or not re.fullmatch(r"[0-9a-f]{40}", expected)):
+            raise ValueError(f"Invalid historical catalog manifest entry: {name}")
+        retained = fixture / "entries" / name
+        source = retained if retained.is_file() else root / "catalog" / "entries" / name
+        data = source.read_bytes()
+        actual = hashlib.sha1(f"blob {len(data)}\0".encode("ascii") + data).hexdigest()
+        if actual != expected:
+            raise ValueError(f"Historical catalog blob mismatch: {name}")
+        (destination / name).write_bytes(data)
+    if catalog_identity(work) != HISTORICAL_CATALOG_IDENTITY:
+        raise ValueError("Historical catalog aggregate identity mismatch")
+
+
 def catalog_index(root=ROOT):
     return {entry["catalog_id"]: entry for entry in load_catalog(root / "catalog" / "entries")}
 
@@ -86,24 +120,30 @@ def git_revision(root=ROOT):
 class Implementation:
     """A directory containing scripts/ and catalog/ that commands run from."""
 
-    def __init__(self, name, root=ROOT, scripts_dir=None):
+    def __init__(self, name, root=ROOT, scripts_dir=None, catalog_variant=None):
         if name not in IMPLEMENTATIONS and scripts_dir is None:
             raise ValueError(f"unknown implementation {name!r}")
         self.name, self.root, self._tmp = name, root, None
         self.source = pathlib.Path(scripts_dir) if scripts_dir else PINNED.get(name)
+        self.catalog_variant = catalog_variant or ("historical" if name in PINNED and scripts_dir is None else "current")
+        if self.catalog_variant not in ("current", "historical"):
+            raise ValueError(f"Unknown catalog variant: {self.catalog_variant}")
         self.workdir = root
 
     def __enter__(self):
-        if self.source is not None:
+        if self.source is not None or self.catalog_variant == "historical":
             self._tmp = tempfile.TemporaryDirectory(prefix="retrieval-impl-")
             work = pathlib.Path(self._tmp.name)
             try:
                 (work / "scripts").mkdir()
                 for script, _ in TOOLS.values():
-                    shutil.copyfile(self.source / pathlib.Path(script).name, work / script)
-                # Copy the same catalog bytes into the isolated replay workspace.
-                # Directory symlinks require additional privileges on some Windows hosts.
-                shutil.copytree(self.root / "catalog", work / "catalog")
+                    source = self.source / pathlib.Path(script).name if self.source is not None else self.root / script
+                    shutil.copyfile(source, work / script)
+                if self.catalog_variant == "historical":
+                    stage_historical_catalog(self.root, work)
+                else:
+                    # Copy the live catalog into the isolated workspace (no symlinks).
+                    shutil.copytree(self.root / "catalog", work / "catalog")
             except BaseException:
                 self._tmp.cleanup()
                 self._tmp = None
@@ -345,13 +385,16 @@ def summarize(scored):
 
 
 def run_benchmark(cases_path=CASES, post_hoc_path=POST_HOC, splits=SPLITS, runner=None, root=ROOT,
-                  implementation="working-tree", extra_judgments=(), raw_stdout=False, scripts_dir=None):
+                  implementation="working-tree", extra_judgments=(), raw_stdout=False, scripts_dir=None,
+                  catalog_variant=None):
     fixture = load_json(cases_path)
     judgment_sets = load_judgment_sets(post_hoc_path, extra_judgments)
-    index = catalog_index(root)
     cases = [c for c in fixture["cases"] if c["split"] in splits]
     raws = {}
-    with Implementation(implementation, root, scripts_dir) as impl:
+    with Implementation(implementation, root, scripts_dir, catalog_variant) as impl:
+        index = catalog_index(impl.workdir)
+        catalog = catalog_identity(impl.workdir)
+        selected_catalog = impl.catalog_variant
         run = runner or (lambda case: run_command(case, impl.workdir))
         scored = []
         for case in cases:
@@ -365,7 +408,8 @@ def run_benchmark(cases_path=CASES, post_hoc_path=POST_HOC, splits=SPLITS, runne
         "post_hoc_sha256": sha256_file(post_hoc_path) if post_hoc_path and pathlib.Path(post_hoc_path).exists() else None,
         "environment": {
             "repository": git_revision(root),
-            "catalog": catalog_identity(root),
+            "catalog": catalog,
+            "catalog_variant": selected_catalog,
             "python": platform.python_version(),
             "retrieval_scripts_sha256": scripts,
             "implementation": implementation,
@@ -507,6 +551,8 @@ def main():
     ap.add_argument("--implementation", default="working-tree",
                     help="working-tree, a pinned implementation (" + ", ".join(PINNED) + "), or a label for --scripts-dir")
     ap.add_argument("--scripts-dir", help="Run recommend_design.py and search_catalog.py copied from this directory")
+    ap.add_argument("--catalog", choices=("current", "historical"),
+                    help="Catalog to use; defaults to historical for pinned implementations, current otherwise")
     ap.add_argument("--split", action="append", choices=SPLITS,
                     help="Restrict to a split (repeatable). Default: all splits.")
     ap.add_argument("--output", help="Write full results JSON to this path")
@@ -525,7 +571,7 @@ def main():
         return 0
     result = run_benchmark(args.cases, args.post_hoc, tuple(args.split or SPLITS),
                            implementation=args.implementation, extra_judgments=args.judgments,
-                           raw_stdout=args.raw, scripts_dir=args.scripts_dir)
+                           raw_stdout=args.raw, scripts_dir=args.scripts_dir, catalog_variant=args.catalog)
     text = json.dumps(result, ensure_ascii=False, indent=2, sort_keys=False) + "\n"
     if args.output:
         pathlib.Path(args.output).write_text(text, encoding="utf-8")

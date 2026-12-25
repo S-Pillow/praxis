@@ -134,7 +134,8 @@ class RetrievalBenchmarkFixtureTests(unittest.TestCase):
 
     def test_catalog_and_pinned_v02_scripts_match_baseline(self):
         env = self.baseline["environment"]
-        self.assertEqual(catalog_identity(), env["catalog"])
+        with Implementation("v0.2") as impl:
+            self.assertEqual(catalog_identity(impl.workdir), env["catalog"])
         for name, (path, _) in TOOLS.items():
             self.assertEqual(sha256_file(REFERENCE_V02 / pathlib.Path(path).name), env["retrieval_scripts_sha256"][name])
 
@@ -258,7 +259,7 @@ class RetrievalBenchmarkBaselineTests(unittest.TestCase):
         self.assertEqual(reproduction_differences(expected, run), [])
 
     def test_working_tree_reproduces_release_results(self):
-        run = json.loads(self.run_cli("--judgments", str(EXPERIMENT_JUDGMENTS),
+        run = json.loads(self.run_cli("--catalog", "historical", "--judgments", str(EXPERIMENT_JUDGMENTS),
                                       "--judgments", str(REFINEMENT_JUDGMENTS)))
         expected = load_json(RELEASE_RESULT)
         # QUALITY-01 and V17-05 intentionally change recommender source. Pin
