@@ -13,7 +13,7 @@ class ExactCatalogIdTests(unittest.TestCase):
         cls.rows = load_catalog()
 
     def test_all_production_records_resolve_to_exact_original(self):
-        self.assertEqual(len(self.rows), 5503)
+        self.assertEqual(len(self.rows), 5506)
         for row in self.rows:
             self.assertIs(lookup_id(row['catalog_id'], self.rows), row, row['catalog_id'])
 

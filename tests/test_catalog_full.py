@@ -21,6 +21,7 @@ PINNED = {
     "MengTo/Skills": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
 }
 EXPECTED_DATASET_COUNTS = {
+    "praxis-expressive-examples.json": 3,
     "praxis-interaction-examples.json": 3,
     "hallmark-themes.json": 50,
     "uupm-styles.json": 89,
@@ -72,12 +73,18 @@ class PopulatedCatalogTests(unittest.TestCase):
 
     def test_source_inventory_count(self):
         self.assertEqual(len(self.entries), sum(EXPECTED_DATASET_COUNTS.values()))
-        self.assertEqual(len(self.entries), 5503)
+        self.assertEqual(len(self.entries), 5506)
 
     def test_unique_ids_and_pinned_sources(self):
         self.assertEqual(len(self.by_id), len(self.entries))
+        expressive_ids = {'praxis:examples:text-scramble', 'praxis:examples:directional-reveal',
+                          'praxis:examples:expanding-gallery'}
         for x in self.entries:
-            self.assertEqual(x["source_ref"], PINNED[x["source_repo"]], x["catalog_id"])
+            expected = ('2dedab045709bd68cb465f3bfc9df6f9ac81f332' if x["catalog_id"] in expressive_ids
+                        else PINNED[x["source_repo"]])
+            if x["catalog_id"] in expressive_ids:
+                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
+            self.assertEqual(x["source_ref"], expected, x["catalog_id"])
             self.assertIn(x["source_ref"], x["source_url"], x["catalog_id"])
 
     def test_required_fields_and_values(self):

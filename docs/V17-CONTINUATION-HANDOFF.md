@@ -111,3 +111,7 @@ Template increment 2 CI 51895023868 passed. Full 30-dataset audit, exact blob id
 ## P1 interaction studies
 
 Baseline parity CI 51898469972 passed. Original source commit f89e8134f7b0d3c4d8bbd644d8ec4735df730f96, HTML blob a2a68b9137745fe86ec53177b117cef33e5f8f2d; three first-party reference examples and five motion aliases; local Chromium checks passed. See P1 evidence and implementation record. Current 5,503 records vs frozen 5,500; package guard and current tests reconciled. Verify latest HEAD/tree/CI, run current/focused diagnostic, retain misses and distinguish local browser evidence from AT/device/agent acceptance. No new empirical session or release authority.
+
+## Expressive reference increment 2
+
+P1 CI 51902280327 passed. Three original native examples, 18 vocabulary phrases and six related IDs. Current 5,506 records, historical 5,500 unchanged. Source 2dedab045709bd68cb465f3bfc9df6f9ac81f332, HTML blob 946aaa83dc5a5241505574b7752101a6bc3e6a51. See expressive evidence and implementation record. Verify candidate CI and actual coverage results; next prioritize coherent complete product/portfolio compositions and scroll choreography. No release authority.

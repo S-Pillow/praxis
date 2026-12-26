@@ -20,7 +20,10 @@ class P1InteractionTests(unittest.TestCase):
         self.assertEqual(hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest(),
                          evidence['source_blob_sha1'])
         ids = {row['catalog_id'] for row in self.rows}
-        self.assertEqual(set(evidence['new_ids']), {i for i in ids if i.startswith('praxis:examples:')})
+        expressive = json.loads((ROOT / 'docs/V17-EXPRESSIVE-EVIDENCE.json').read_text(encoding='utf-8'))
+        self.assertTrue(set(evidence['new_ids']).isdisjoint(expressive['new_ids']))
+        self.assertEqual(set(evidence['new_ids']) | set(expressive['new_ids']),
+                         {i for i in ids if i.startswith('praxis:examples:')})
         for cid in evidence['new_ids']:
             row = lookup_id(cid, self.rows)
             self.assertEqual(row['source_ref'], evidence['source_commit'])
