@@ -123,3 +123,7 @@ Expressive CI 51907490426 passed. Atmospheric Botanical Editorial is now a first
 ## LUMEN complete composition
 
 Art direction CI 51909423329 passed. LUMEN original full-page product reference, source e67528d589e52625443dee7e5120efe75dc76784, HTML 079c262fb2fe65cc710f537c81be8d4e0ff6d54f, local Chromium checks passed. One new example and four related IDs, 5,508 records. Verify current HEAD/tree/CI. Next complete expressive portfolio and scroll storytelling, measure actual coverage; no new empirical sessions or release authority.
+
+## OFFSET complete portfolio
+
+LUMEN CI 51910667162 failed one broad focused-known-item assertion per host; retain result and explicit test scope decision, no ranker change. OFFSET source 46e01e7415bf69425c591b7a32efb4342fcf702b, HTML 6ecf24e3dd15abdd7ff07cd852ddcd2f1a53fa1d. One new example, 5,509 production records, local Chromium checks passed. Verify current head/tree/CI and run current/focused coverage, retain misses. No release or empirical allowance change.

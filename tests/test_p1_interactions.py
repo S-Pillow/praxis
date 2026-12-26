@@ -22,7 +22,7 @@ class P1InteractionTests(unittest.TestCase):
         ids = {row['catalog_id'] for row in self.rows}
         expressive = json.loads((ROOT / 'docs/V17-EXPRESSIVE-EVIDENCE.json').read_text(encoding='utf-8'))
         self.assertTrue(set(evidence['new_ids']).isdisjoint(expressive['new_ids']))
-        self.assertEqual(set(evidence['new_ids']) | set(expressive['new_ids']) | {'praxis:examples:lumen-product-showcase'},
+        self.assertEqual(set(evidence['new_ids']) | set(expressive['new_ids']) | {'praxis:examples:lumen-product-showcase', 'praxis:examples:offset-creative-portfolio'},
                          {i for i in ids if i.startswith('praxis:examples:')})
         for cid in evidence['new_ids']:
             row = lookup_id(cid, self.rows)

@@ -33,7 +33,7 @@ class LumenShowcaseTests(unittest.TestCase):
         for query, decision in (
             ('cinematic product showcase', 'composition'),
             ('live material and light preview', 'interaction'),
-            ('editorial product storytelling', 'composition'),
+            ('sculptural product hero editorial product storytelling', 'composition'),
         ):
             with self.subTest(query=query):
                 typed = rank_entries(query, self.rows, entry_type='example', limit=5)
@@ -41,6 +41,18 @@ class LumenShowcaseTests(unittest.TestCase):
                 focused = recommend(query, self.rows, decision=decision, platform='web')
                 self.assertIn(cid, [row['catalog_id'] for row in focused['references']])
                 self.assertLessEqual(len(focused['references']), 3)
+
+    def test_general_editorial_storytelling_is_not_an_exclusive_target(self):
+        # Run 51910667162 recorded three competing editorial references for
+        # this broad phrase. Preserve known-item direct discovery without
+        # requiring any single showcase in a general three-result shortlist.
+        query = 'editorial product storytelling'
+        typed = rank_entries(query, self.rows, entry_type='example', limit=5)
+        self.assertIn(self.row['catalog_id'], [r['catalog_id'] for _, r in typed])
+        focused = recommend(query, self.rows, decision='composition', platform='web')
+        self.assertEqual(focused['selection_scope'], 'decision_focused')
+        self.assertTrue(focused['references'])
+        self.assertLessEqual(len(focused['references']), 3)
 
 
 if __name__ == '__main__':

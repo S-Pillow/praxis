@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "parent": "eb5ba5eebabf738d75018a43e632de1abd5f28e5",
+  "source_commit": "46e01e7415bf69425c591b7a32efb4342fcf702b",
+  "source_path": "catalog/examples/offset-creative-portfolio.html",
+  "source_blob_sha1": "6ecf24e3dd15abdd7ff07cd852ddcd2f1a53fa1d",
+  "new_ids": [
+    "praxis:examples:offset-creative-portfolio"
+  ],
+  "scope": "One original complete composition; no duplicate records for reused effects or new third-party code/assets.",
+  "overlap_review": [
+    {
+      "existing": "praxis:examples:lumen-product-showcase",
+      "difference": "Portfolio/project narrative and distinctive light Swiss-editorial direction instead of product configuration."
+    },
+    {
+      "existing": "praxis:examples:expanding-gallery",
+      "difference": "Reuses modal opening geometry within a filterable portfolio."
+    },
+    {
+      "existing": "open-design:templates:web-prototype-taste-brutalist",
+      "difference": "Complete original studio page with authored project art and functional filtering instead of recipe/gallery reference."
+    },
+    {
+      "existing": "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+      "difference": "Actual scroll-linked bounded decorative parallax, not masked word reveal or pinned storytelling."
+    }
+  ],
+  "browser_check": {
+    "engine": "Local Chromium via Playwright set_content",
+    "result": "PASS",
+    "checks": [
+      "scroll progress and nonzero parallax variable",
+      "identity filter and result status",
+      "keyboard modal activation and opening animation",
+      "live reduced motion neutralizes parallax and cancels modal motion",
+      "Escape focus return",
+      "390px touch digital filter and modal close",
+      "no horizontal overflow",
+      "no-JS summaries and disabled project controls",
+      "no desktop page errors"
+    ],
+    "limits": "No AT, real-device, cross-browser or performance qualification. Desktop screenshot inspected. Opening-only modal geometry."
+  }
+}

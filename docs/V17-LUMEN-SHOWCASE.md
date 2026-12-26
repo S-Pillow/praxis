@@ -13,3 +13,7 @@ Source commit e67528d589e52625443dee7e5120efe75dc76784, blob 079c262fb2fe65cc710
 One new example, ten vocabulary phrases and four outgoing links to existing art direction, gallery and relevant templates. Do not duplicate earlier techniques as separate records. The first-party original is reference-only. [Evidence](V17-LUMEN-SHOWCASE-EVIDENCE.json). Current catalog 5,508, historical 5,500 unchanged. Existing package guards preserved and extended only for this explicit source identity. Added source and typed/focused discovery tests. Candidate CI pending; no canonical AIPF changes, empirical agent sessions or release.
 
 Next: verify CI, then extend complete compositions toward expressive portfolio and immersive/scroll-driven storytelling, measuring coverage against the retained baseline. Avoid importing redundant variants or forcing effects.
+
+## Candidate CI observation
+
+CI 51910667162 failed on both hosts only for focused query `editorial product storytelling`; typed top-five and two more specific focused queries passed. Actual focused IDs were MengTo cinematic scroll storytelling and Open Design field notes/after hours editorial recipes. This is a retained known-target miss; broad phrasing is not an exclusive product showcase request. The next increment retains typed and bounded focused assertions and adds the more specific product hero query as the focused known-target criterion. This is test-scope reconciliation, not a fix to the broad ranking. Candidate CI pending.

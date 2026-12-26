@@ -205,6 +205,18 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/lumen-product-showcase.html']) != '079c262fb2fe65cc710f537c81be8d4e0ff6d54f'):
             raise ValueError('LUMEN showcase inventory or source identity mismatch')
         expected_count += 1
+    portfolio_path = 'catalog/entries/praxis-portfolio-examples.json'
+    if portfolio_path in files:
+        portfolio = json.loads(files[portfolio_path])
+        if (showcase_path not in files or len(portfolio) != 1
+                or portfolio[0]['catalog_id'] != 'praxis:examples:offset-creative-portfolio'
+                or portfolio[0]['entry_type'] != 'example'
+                or portfolio[0]['source_repo'] != 'S-Pillow/praxis'
+                or portfolio[0]['source_ref'] != '46e01e7415bf69425c591b7a32efb4342fcf702b'
+                or portfolio[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/offset-creative-portfolio.html']) != '6ecf24e3dd15abdd7ff07cd852ddcd2f1a53fa1d'):
+            raise ValueError('OFFSET portfolio inventory or source identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

@@ -70,3 +70,5 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 **V17-07 art direction reference:** expressive studies CI 51907490426 passed. Owner-approved Atmospheric Botanical Editorial added as an optional first-party style; corrected gallery and modal color labels, no CSS change. Exact palette, composition and related working examples preserved. Current inventory 5,507. Candidate CI pending.
 
 **V17-07 complete composition:** art direction CI 51909423329 passed. LUMEN original product showcase combines SVG product hero, live synchronized finish/glow preview, editorial narrative and optional modal geometry. One new catalog example, 5,508 records. Local Chromium checks passed; candidate CI pending. See [LUMEN showcase](V17-LUMEN-SHOWCASE.md).
+
+**V17-07 OFFSET:** LUMEN CI 51910667162 exposed one broad focused-retrieval miss (retained); test scope reconciled explicitly. Original OFFSET creative portfolio adds scroll-linked decoration, project filtering and complete composition; local Chromium checks passed. One new example, 5,509 records. Candidate CI pending. See [OFFSET](V17-OFFSET-PORTFOLIO.md).
