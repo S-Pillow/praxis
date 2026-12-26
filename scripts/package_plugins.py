@@ -193,6 +193,18 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/art-direction/atmospheric-botanical-editorial.md']) != '9c4d93d68f6d1b75c198810a79369eefb2ac842a'):
             raise ValueError('Art direction reference inventory or source identity mismatch')
         expected_count += 1
+    showcase_path = 'catalog/entries/praxis-showcase-examples.json'
+    if showcase_path in files:
+        showcase = json.loads(files[showcase_path])
+        if (art_path not in files or len(showcase) != 1
+                or showcase[0]['catalog_id'] != 'praxis:examples:lumen-product-showcase'
+                or showcase[0]['entry_type'] != 'example'
+                or showcase[0]['source_repo'] != 'S-Pillow/praxis'
+                or showcase[0]['source_ref'] != 'e67528d589e52625443dee7e5120efe75dc76784'
+                or showcase[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/lumen-product-showcase.html']) != '079c262fb2fe65cc710f537c81be8d4e0ff6d54f'):
+            raise ValueError('LUMEN showcase inventory or source identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

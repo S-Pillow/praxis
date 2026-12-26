@@ -119,3 +119,7 @@ P1 CI 51902280327 passed. Three original native examples, 18 vocabulary phrases 
 ## Owner-approved art direction
 
 Expressive CI 51907490426 passed. Atmospheric Botanical Editorial is now a first-party style with exact palette and complete interactive preview, linked to all three expressive examples. Corrected caption and modal terminology; source ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7, HTML d7013ed46d9ab5ab2301cf2e66636b11863842f2. Original evidence retained. Local computed-style/interaction check passed. Verify candidate CI; next prioritize complete cinematic product showcase and expressive compositions without prescribing this aesthetic. No release or extra empirical sessions.
+
+## LUMEN complete composition
+
+Art direction CI 51909423329 passed. LUMEN original full-page product reference, source e67528d589e52625443dee7e5120efe75dc76784, HTML 079c262fb2fe65cc710f537c81be8d4e0ff6d54f, local Chromium checks passed. One new example and four related IDs, 5,508 records. Verify current HEAD/tree/CI. Next complete expressive portfolio and scroll storytelling, measure actual coverage; no new empirical sessions or release authority.

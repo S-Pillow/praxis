@@ -44,7 +44,7 @@ class PraxisIntegrationTests(unittest.TestCase):
         result = retrieve(resolve('ui-build',[11,14]),'Build a financial dashboard with readable tables','web')
         lookup = result['specialists'][0]
         self.assertEqual(lookup['lookup_status'],'completed')
-        self.assertEqual(lookup['lookup']['catalog_records_searched'],5507)
+        self.assertEqual(lookup['lookup']['catalog_records_searched'],5508)
         self.assertLessEqual(len(lookup['lookup']['references']),3)
         self.assertTrue(all(r['source_ref'] in r['source_url'] for r in lookup['lookup']['references']))
 
