@@ -76,6 +76,17 @@
         "no desktop page errors"
       ],
       "limits": "No owner viewer reproduction, screen reader, cross-browser, or real-device qualification."
+    },
+    "owner_feedback": {
+      "date": "2026-12-26",
+      "observation": "Much better",
+      "principle_confirmed": "Yes exactly the most important thing about an effect is experiencing it.",
+      "scope": "Qualitative owner feedback following revised preview; no precise device/browser settings, cross-browser or AT acceptance established.",
+      "correction_ci": {
+        "commit": "bd7cded38c72db9e6e4ab92724c411afe206786e",
+        "run_id": 51935211679,
+        "conclusion": "success"
+      }
     }
   }
 }

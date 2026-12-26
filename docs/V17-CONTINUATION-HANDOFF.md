@@ -131,3 +131,7 @@ LUMEN CI 51910667162 failed one broad focused-known-item assertion per host; ret
 ## OFFSET owner feedback correction
 
 Previous CI 51933100705 passed; owner observed static blue motion study. Revised source c0e24c78339e3c8526eecdae11b78d72c07d44c4, blob 2bb1e72d176bca642f4c0615cda6571564507eb7. CSS-only rotation and native pause work even without JS in local Chromium; reduced motion still static. Original reproduction and revised evidence retained. Verify owner viewer and candidate CI before claiming perceptual closure. No count change or release.
+
+## Experiential motion principle
+
+OFFSET correction CI 51935211679 passed and owner reported “Much better.” Preserve feedback in evidence manifest. UX-M01/M16 now distinguish functional correctness, perceptibility and experiential purpose; respect intentional subtlety, static alternatives and user control. No mandatory effect or new verification ceremony. Next immersive graphics and cinematic storytelling, coverage reconciliation and independent stack/route work. No release authority.

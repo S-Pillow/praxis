@@ -74,3 +74,5 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 **V17-07 OFFSET:** LUMEN CI 51910667162 exposed one broad focused-retrieval miss (retained); test scope reconciled explicitly. Original OFFSET creative portfolio adds scroll-linked decoration, project filtering and complete composition; local Chromium checks passed. One new example, 5,509 records. Candidate CI pending. See [OFFSET](V17-OFFSET-PORTFOLIO.md).
 
 **OFFSET motion correction:** CI 51933100705 passed, but owner saw no motion. CSS-only ring playback with native pause, stronger scripted parallax and static preference notice; local rendered-frame and no-JS playback checks passed. Same catalog identity; candidate CI pending.
+
+**Experiential motion judgment:** OFFSET correction CI 51935211679 passed; owner reported improved experience. UX-M01/M16 now distinguish implementation, perceptibility and experiential purpose. Conditional guidance only; no additional gate or lookup. Continue immersive graphics and cinematic storytelling with this distinction.
