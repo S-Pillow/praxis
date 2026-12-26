@@ -135,3 +135,7 @@ Previous CI 51933100705 passed; owner observed static blue motion study. Revised
 ## Experiential motion principle
 
 OFFSET correction CI 51935211679 passed and owner reported “Much better.” Preserve feedback in evidence manifest. UX-M01/M16 now distinguish functional correctness, perceptibility and experiential purpose; respect intentional subtlety, static alternatives and user control. No mandatory effect or new verification ceremony. Next immersive graphics and cinematic storytelling, coverage reconciliation and independent stack/route work. No release authority.
+
+## NOCTILUCA immersive composition
+
+Experiential guidance CI 51936156347 passed. NOCTILUCA original SVG study, source 7624d73819c58f97cee073314056c4a1e3378def, blob c4c041848a13a658a0fdf9f554f09bd429924766; local actual scroll-frame, manual scene, lighting, reduced-motion and mobile checks passed. One example, ten phrases, three relationships, current 5,510 records. Verify candidate HEAD/tree/CI and owner-viewer experience. No measured performance/AT or new empirical agent session. Next reconcile current/focused coverage and remaining immersive gaps, then stack/route work; no release authority.

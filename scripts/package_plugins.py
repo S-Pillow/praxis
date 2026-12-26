@@ -217,6 +217,18 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/offset-creative-portfolio.html']) != '2bb1e72d176bca642f4c0615cda6571564507eb7'):
             raise ValueError('OFFSET portfolio inventory or source identity mismatch')
         expected_count += 1
+    immersive_path = 'catalog/entries/praxis-immersive-examples.json'
+    if immersive_path in files:
+        immersive = json.loads(files[immersive_path])
+        if (portfolio_path not in files or len(immersive) != 1
+                or immersive[0]['catalog_id'] != 'praxis:examples:noctiluca-observatory'
+                or immersive[0]['entry_type'] != 'example'
+                or immersive[0]['source_repo'] != 'S-Pillow/praxis'
+                or immersive[0]['source_ref'] != '7624d73819c58f97cee073314056c4a1e3378def'
+                or immersive[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/noctiluca-observatory.html']) != 'c4c041848a13a658a0fdf9f554f09bd429924766'):
+            raise ValueError('NOCTILUCA immersive inventory or source identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

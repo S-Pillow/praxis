@@ -76,3 +76,5 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 **OFFSET motion correction:** CI 51933100705 passed, but owner saw no motion. CSS-only ring playback with native pause, stronger scripted parallax and static preference notice; local rendered-frame and no-JS playback checks passed. Same catalog identity; candidate CI pending.
 
 **Experiential motion judgment:** OFFSET correction CI 51935211679 passed; owner reported improved experience. UX-M01/M16 now distinguish implementation, perceptibility and experiential purpose. Conditional guidance only; no additional gate or lookup. Continue immersive graphics and cinematic storytelling with this distinction.
+
+**V17-07 immersive composition:** experiential guidance CI 51936156347 passed. NOCTILUCA original procedural SVG landscape, sticky scroll-linked narrative and pointer lighting/manual controls added as one example (5,510 records). Local rendered-frame and control checks passed; candidate CI pending. See [NOCTILUCA](V17-NOCTILUCA.md).

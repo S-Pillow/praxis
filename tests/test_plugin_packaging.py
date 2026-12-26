@@ -14,7 +14,7 @@ from scripts import package_plugins as p
 ROOT = Path(__file__).resolve().parents[1]
 BASE_TREES = {
     'framework': 'bd9d1b572f6da9343cdc36ca822dad40c38e7485',
-    'catalog': '9e093fae4c6589584b927b678602586c9ca0c7c2',
+    'catalog': 'a15afa64376e8964081ff8f75752e55f76b6beea',
     'knowledge': 'b6d141ee130df8c6dfb584b007dcf8dc6df07359',
     'research': 'c08827a01f24455050fe699aa9b34e2e6663c9fd',
     'skills/specialists.json': 'd612f41ca025915060acba0aa34410288bdc01de',
@@ -139,7 +139,7 @@ class CommittedPackageQualification(unittest.TestCase):
         for row in meta['source_files']:
             data = self.source[row['path']]
             self.assertEqual((row['bytes'], row['git_blob_sha1'], row['sha256']), (len(data), p.blob_sha(data), p.digest(data)))
-        self.assertEqual(meta['catalog_unique_records'], 5509)
+        self.assertEqual(meta['catalog_unique_records'], 5510)
         self.assertEqual(meta['illustrative_starter_records'], 9)
         self.assertEqual(meta['framework_version'], '8.11')
         self.assertEqual(len(meta['specialists']), 5)

@@ -21,6 +21,7 @@ PINNED = {
     "MengTo/Skills": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
 }
 EXPECTED_DATASET_COUNTS = {
+    "praxis-immersive-examples.json": 1,
     "praxis-portfolio-examples.json": 1,
     "praxis-showcase-examples.json": 1,
     "praxis-art-direction.json": 1,
@@ -76,7 +77,7 @@ class PopulatedCatalogTests(unittest.TestCase):
 
     def test_source_inventory_count(self):
         self.assertEqual(len(self.entries), sum(EXPECTED_DATASET_COUNTS.values()))
-        self.assertEqual(len(self.entries), 5509)
+        self.assertEqual(len(self.entries), 5510)
 
     def test_unique_ids_and_pinned_sources(self):
         self.assertEqual(len(self.by_id), len(self.entries))
@@ -86,6 +87,9 @@ class PopulatedCatalogTests(unittest.TestCase):
         for x in self.entries:
             expected = ('ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7' if x["catalog_id"] in expressive_ids
                         else PINNED[x["source_repo"]])
+            if x["catalog_id"] == 'praxis:examples:noctiluca-observatory':
+                expected = '7624d73819c58f97cee073314056c4a1e3378def'
+                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:examples:offset-creative-portfolio':
                 expected = 'c0e24c78339e3c8526eecdae11b78d72c07d44c4'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")

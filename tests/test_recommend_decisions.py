@@ -42,7 +42,7 @@ class DecisionFocusTests(unittest.TestCase):
                 result = recommend(task, self.rows, decision=decision, platform='web')
                 self.assertEqual(result['selection_scope'], 'decision_focused')
                 self.assertEqual(result['decision'], decision)
-                self.assertEqual(result['catalog_records_searched'], 5509)
+                self.assertEqual(result['catalog_records_searched'], 5510)
                 self.assertLessEqual(len(result['references']), 3)
                 ids = [row['catalog_id'] for row in result['references']]
                 self.assertIn(cid, ids)

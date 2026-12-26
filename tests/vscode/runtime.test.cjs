@@ -11,10 +11,10 @@ const runtime=require(path.join(ROOT,'native/runtime.cjs'));
 const manifest=require(path.join(ROOT,'package.json'));
 let snapshot;
 test.before(async()=>{snapshot=await runtime.loadVerified(ROOT)});
-test('exact prior source identity, framework, 5 specialists and 5509 unique catalog records',()=>{
+test('exact prior source identity, framework, 5 specialists and 5510 unique catalog records',()=>{
   const r=runtime.report(snapshot);
   assert.equal(r.sourceCommit,anchor.sourceCommit);
-  assert.equal(r.verifiedFiles,anchor.sourceFileCount);assert.equal(r.framework,'8.11');assert.equal(r.specialists.length,5);assert.equal(r.catalogRecords,5509);
+  assert.equal(r.verifiedFiles,anchor.sourceFileCount);assert.equal(r.framework,'8.11');assert.equal(r.specialists.length,5);assert.equal(r.catalogRecords,5510);
   assert.match(r.canonicalDocx,/not independently hashed/);
 });
 test('manual query returns real records including provenance and restrictions',()=>{
@@ -64,7 +64,7 @@ test('command registration and handlers via mocked VS Code surface; cancellation
   assert.deepEqual([...registered.keys()].sort(),manifest.contributes.commands.map(x=>x.command).sort());
   assert.equal(subscriptions.length,5);
   assert.equal((await registered.get('praxis.doctor')()).verifiedFiles,anchor.sourceFileCount);assert.match(lines.join('\n'),/installation verification/);
-  assert.equal((await registered.get('praxis.verifyInstallation')()).catalogRecords,5509);
+  assert.equal((await registered.get('praxis.verifyInstallation')()).catalogRecords,5510);
   const browse=await registered.get('praxis.browseSpecialists')('aipf-architecture');assert.equal(browse.specialist.id,'aipf-architecture');assert.ok(browse.guide.includes('Architecture'));assert.ok(lines.join('\n').includes(browse.guide));
   const search=await registered.get('praxis.searchDesignCatalog')();
   assert.deepEqual(search,runtime.search(snapshot,input));
