@@ -16,7 +16,7 @@ BASE_TREES = {
     'framework': 'bd9d1b572f6da9343cdc36ca822dad40c38e7485',
     'catalog': '87d52cdb35c3f8200ec92b704bb80905483f7a08',
     'knowledge': 'b6d141ee130df8c6dfb584b007dcf8dc6df07359',
-    'research': '71d04e9d45393b7c91011239eab18e9260f53539',
+    'research': 'c08827a01f24455050fe699aa9b34e2e6663c9fd',
     'skills/specialists.json': 'd612f41ca025915060acba0aa34410288bdc01de',
     'docs/PRD.md': '36e7805c78d800e11220002d4e40002f66996a3c',
 }

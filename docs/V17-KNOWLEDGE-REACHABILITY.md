@@ -72,3 +72,7 @@ Local Python execution: eight focused unittest methods passed against the exact 
 4. Prototype evidence-backed aliases and navigable relationships on representative existing records, then complete examples and judgment knowledge. Continue route-aware entry integration independently. Do not expand catalog indiscriminately or launch additional empirical agent sessions.
 
 The owner direction is a product objective within V17-05/07; it is not a new AIPF rule, release waiver or permission to merge/publish.
+
+## Coverage baseline 1 (later increment)
+
+See [design coverage diagnostic](V17-DESIGN-COVERAGE.md). All 5,500 production records structurally audited, 341 composition records lexically classified, 48 paired queries and four open gap queries measured with an independent direct-search reproduction. Current direct-search Python parity and focused diagnostic checks await CI. Prior exact-ID and template CI passed. Structural reachability, known-item recall and practical agent usefulness remain separate properties.

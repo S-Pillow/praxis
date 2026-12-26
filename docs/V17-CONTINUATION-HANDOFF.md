@@ -103,3 +103,7 @@ Parent CI 51893431005 passed. See [template intelligence](V17-TEMPLATE-VOCABULAR
 ## Template intelligence increment 2
 
 Initial template CI 51894352334 passed. Eight recipe/gallery pairs enriched, cumulative 17 templates/66 phrases/17 links. See template evidence manifest and implementation record. Runtime index 30 resources/43 card pointers. Candidate CI pending; verify head/tree and resolve failures. Next stratify remaining inventory, test discovery, close hover reveal/masked text/expressive showcase gaps; no new empirical sessions or release.
+
+## V17-07 knowledge coverage baseline 1
+
+Template increment 2 CI 51895023868 passed. Full 30-dataset audit, exact blob identities, all 341 template/example lexical classifications, 48 known-target direct queries and four open gap probes retained in `research/v17-design-vocabulary/coverage-*.json`. [Coverage record](V17-DESIGN-COVERAGE.md) gives methodology and P1/P2 queue. Independent JS direct ranker gave 47/48 typed top-five and 44/48 broad; Python parity NOT yet verified. `python scripts/audit_design_coverage.py --verify-baseline` and `--focused` reproduce/directly evaluate production Python. No precision or agent-quality claim. Verify HEAD/tree/CI, collect focused report, prioritize source-backed magnetic alias and inspect genuine caption hover/keyboard reveal, masked glyph and bounded magnetic examples. Continue issue #40 and route integration; no new empirical allowance or release.
