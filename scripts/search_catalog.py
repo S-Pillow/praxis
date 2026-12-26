@@ -92,6 +92,37 @@ def rank_entries(query, entries, limit=5, entry_type=None, source=None, speciali
     ranked.sort(key=lambda pair: (-pair[0], pair[1]["catalog_id"]))
     return ranked[:max(0, limit)]
 
+def load_advisory_links(root=ROOT):
+    """Read the small local relation index, not external sources or card bodies."""
+    path = pathlib.Path(root) / "catalog/relations/advisory-cards.json"
+    if not path.is_file():
+        # Historical corpus replay and older snapshots have no relation index.
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("version") != 1 or not isinstance(data.get("records"), dict):
+        raise ValueError("Unsupported advisory relation index")
+    return data["records"]
+
+
+def advisory_context(entry, links):
+    """Attach evidence-bound pointers; never use them to score or approve a match."""
+    item = links.get(entry["catalog_id"])
+    if (not item or entry.get("evidence_status") != "source_inspected"
+            or entry.get("source_repo") != item["source_repo"]
+            or entry.get("source_ref") != item["source_ref"]):
+        return None
+    return {
+        "cards": item["cards"],
+        "source_observation": item["source_observation"],
+        "limitations": item["limitations"],
+        "implementation_path": item["implementation_path"],
+        "implementation_blob_sha1": item["implementation_blob_sha1"],
+        "scope": ("Optional local resource pointers, not qualified technology choices. "
+                  "Resolve relative to the Praxis resource root if useful and available. "
+                  "No dependency, asset, redesign or extra lookup is authorized."),
+    }
+
+
 def lookup_id(query, entries, entry_type=None, source=None, specialist_use=None):
     """Resolve one exact ID, without ranking or upgrading its evidence status."""
     target = str(query).strip().casefold()
@@ -144,6 +175,9 @@ def main():
             result["keywords"] = item.get("keywords", [])
             result["related_entry_ids"] = item.get("related_entry_ids", [])
             result["review_notes"] = item.get("review_notes")
+            advisory = advisory_context(item, load_advisory_links())
+            if advisory:
+                result["advisory_context"] = advisory
             results.append(result)
     else:
         matches = rank_entries(

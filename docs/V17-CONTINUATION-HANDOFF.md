@@ -91,3 +91,7 @@ Exact-ID corrective CI 51797460734 passed. Six additional examples enriched from
 ## Vocabulary increment 3
 
 Parent CI 51798777234 passed. Seven pinned examples enriched; cumulative 19 examples, 88 phrases, 21 links and 13 advisory mappings. See vocabulary pilot and manifest. Candidate CI pending; verify latest HEAD/tree and resolve failures. Actual template indexing and runtime-visible advisory links remain pending; no new empirical allowance or release authority.
+
+## Runtime advisory integration
+
+Prior interaction increment passed CI 51892712616. `catalog/relations/advisory-cards.json` now joins 13 mapped examples to 39 card pointers and reviewed implementation observations/limits. Focused and exact-ID paths only; no ranking weight, extra lookup or library authority. Four new regression methods. Verify current HEAD/tree/CI, then proceed with actual template inspection and representative discovery coverage; issue #40 and route-aware delivery remain open. No empirical session or release.

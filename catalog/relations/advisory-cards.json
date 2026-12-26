@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "scope": "Optional advisory pointers; not ranking evidence, dependency selection, or authorization.",
+  "records": {
+    "open-design:examples:frame-logo-outro": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/frame-logo-outro/example.html",
+      "implementation_blob_sha1": "b4a7d3826cb6cce5a98a7188af874ac75d1383b1",
+      "source_observation": "CSS animated background-position on clipped headline text; staggered SVG pieces, glow and tagline entrance.",
+      "limitations": "No reduced-motion override observed; verify text remains readable after highlight exits; no asset clearance.",
+      "cards": [
+        {
+          "card_id": "UX-M02",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M02 — Timing, easing, rhythm and shared motion vocabulary"
+        },
+        {
+          "card_id": "UX-M05",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M05 — Choreograph a sequence instead of animating a list of elements"
+        },
+        {
+          "card_id": "CAP-G01",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G01"
+        }
+      ]
+    },
+    "open-design:examples:frame-glitch-title": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/frame-glitch-title/example.html",
+      "implementation_blob_sha1": "f8880f58281b3195bec123cc3a0fc2dc36b247a0",
+      "source_observation": "Repeating displacement and RGB filter, offset color layers; explicit reduced-motion override for glitch host.",
+      "limitations": "Verify flash thresholds, semantic text and actual media dependencies; override alone is not compliance.",
+      "cards": [
+        {
+          "card_id": "UX-M02",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M02 — Timing, easing, rhythm and shared motion vocabulary"
+        },
+        {
+          "card_id": "UX-M05",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M05 — Choreograph a sequence instead of animating a list of elements"
+        },
+        {
+          "card_id": "CAP-G01",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G01"
+        }
+      ]
+    },
+    "open-design:examples:webgl-liquid-iridescence": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/webgl-liquid-iridescence/example.html",
+      "implementation_blob_sha1": "8ef9a0ec97342a3c38ac26aaa83bd1a637d4996e",
+      "source_observation": "Procedural iridescent cosine palette and ridge highlights; pointer targets drive flowing shader.",
+      "limitations": "No measured performance or reduced-motion qualification.",
+      "cards": [
+        {
+          "card_id": "UX-M01",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M01 — What should movement mean?"
+        },
+        {
+          "card_id": "UX-M05",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M05 — Choreograph a sequence instead of animating a list of elements"
+        },
+        {
+          "card_id": "CAP-G05",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G05"
+        }
+      ]
+    },
+    "open-design:examples:webgl-liquid-metal": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/webgl-liquid-metal/example.html",
+      "implementation_blob_sha1": "085c4d6db65d6e227221d25acda890a227949829",
+      "source_observation": "Procedural height field with specular and iridescent shading; continuous draw loop.",
+      "limitations": "Not physical fluid simulation or observed 60fps; verify target GPU and fallback.",
+      "cards": [
+        {
+          "card_id": "UX-M01",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M01 — What should movement mean?"
+        },
+        {
+          "card_id": "UX-M05",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M05 — Choreograph a sequence instead of animating a list of elements"
+        },
+        {
+          "card_id": "CAP-G05",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G05"
+        }
+      ]
+    },
+    "open-design:examples:webgl-particle-galaxy": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/webgl-particle-galaxy/example.html",
+      "implementation_blob_sha1": "c91e318e2606535e03b0d4c5d622ce56b8361fc4",
+      "source_observation": "Vertex-ID based particle orbits, Gaussian point sprites, additive blending and continuous GPU drawing.",
+      "limitations": "50,000 configured points, not measured performance; verify GPU cost and alternate presentation.",
+      "cards": [
+        {
+          "card_id": "UX-M01",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M01 — What should movement mean?"
+        },
+        {
+          "card_id": "UX-M05",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M05 — Choreograph a sequence instead of animating a list of elements"
+        },
+        {
+          "card_id": "CAP-G05",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G05"
+        }
+      ]
+    },
+    "open-design:examples:webgl-raymarched-hero": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/webgl-raymarched-hero/example.html",
+      "implementation_blob_sha1": "150559079d37f826627f04fcfa315fd29610bafb",
+      "source_observation": "Smooth union of animated distance fields, sphere tracing, shadows and Fresnel lighting.",
+      "limitations": "No mesh or physical fluid simulation claim; verify actual device performance and fallback.",
+      "cards": [
+        {
+          "card_id": "UX-M01",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M01 — What should movement mean?"
+        },
+        {
+          "card_id": "UX-M05",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M05 — Choreograph a sequence instead of animating a list of elements"
+        },
+        {
+          "card_id": "CAP-G05",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G05"
+        }
+      ]
+    },
+    "open-design:examples:web-prototype-taste-soft": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/web-prototype-taste-soft/example.html",
+      "implementation_blob_sha1": "baabeb82e7b1bb8a71c7f70887edbaa347a6b75c",
+      "source_observation": "Nested shell/core surfaces, hover lift, spring-like CSS easing, edge-masked marquee and intersection-triggered blur/opacity entrance.",
+      "limitations": "Hover lift is not hidden-content reveal; reduced-motion rules do not cover every animation. Demo claims not verified.",
+      "cards": [
+        {
+          "card_id": "UX-M02",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M02 — Timing, easing, rhythm and shared motion vocabulary"
+        },
+        {
+          "card_id": "UX-M03",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M03 — Microinteraction, state and interruption"
+        },
+        {
+          "card_id": "UX-M06",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M06 — Scroll choreography, parallax and immersive storytelling"
+        },
+        {
+          "card_id": "CAP-G01",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G01"
+        }
+      ]
+    },
+    "open-design:examples:webgl-depth-gallery": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/webgl-depth-gallery/example.html",
+      "implementation_blob_sha1": "26e61e66c841158b20b6bf5cb0f062d5bce25882",
+      "source_observation": "Camera moves through depth-stacked planes, crossfades neighbors and adjusts transforms by pointer and velocity.",
+      "limitations": "Intercepts wheel default; keyboard/touch, native scrolling and fallback require review.",
+      "cards": [
+        {
+          "card_id": "UX-M04",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M04 — Layout continuity and spatial transitions"
+        },
+        {
+          "card_id": "UX-M06",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M06 — Scroll choreography, parallax and immersive storytelling"
+        },
+        {
+          "card_id": "CAP-G05",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G05"
+        }
+      ]
+    },
+    "open-design:examples:webgl-distortion-grain": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/webgl-distortion-grain/example.html",
+      "implementation_blob_sha1": "54a18a9f3960f3d0207606b01fdb0db3f38d1d3e",
+      "source_observation": "Scroll velocity deforms planes and pointer coordinates drive texture distortion; DOM measurements synchronize geometry.",
+      "limitations": "Upstream attribution is not independent asset clearance. No rendered or accessibility qualification.",
+      "cards": [
+        {
+          "card_id": "UX-M06",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M06 — Scroll choreography, parallax and immersive storytelling"
+        },
+        {
+          "card_id": "CAP-G05",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G05"
+        }
+      ]
+    },
+    "open-design:examples:webgl-horizontal-parallax": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/webgl-horizontal-parallax/example.html",
+      "implementation_blob_sha1": "22d662814440d76fb67fdc1cdf7446098df8a091",
+      "source_observation": "Wheel input changes horizontal translation target; shader parallax uniform follows image position.",
+      "limitations": "Custom wheel-based movement; touch, keyboard and reduced-motion behavior not qualified.",
+      "cards": [
+        {
+          "card_id": "UX-M04",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M04 — Layout continuity and spatial transitions"
+        },
+        {
+          "card_id": "UX-M06",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M06 — Scroll choreography, parallax and immersive storytelling"
+        },
+        {
+          "card_id": "CAP-G05",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G05"
+        }
+      ]
+    },
+    "open-design:examples:frame-data-chart-nyt": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/frame-data-chart-nyt/example.html",
+      "implementation_blob_sha1": "012a526d88323117563b8cbb9e7985252dd3795c",
+      "source_observation": "CSS animates SVG dash offset and opacity; static area, point marks and direct editorial annotations.",
+      "limitations": "Not a D3 implementation; data and source claims not verified. Static alternative and chart readability require review.",
+      "cards": [
+        {
+          "card_id": "UX-M01",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M01 — What should movement mean?"
+        },
+        {
+          "card_id": "UX-M05",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M05 — Choreograph a sequence instead of animating a list of elements"
+        },
+        {
+          "card_id": "CAP-G01",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G01"
+        },
+        {
+          "card_id": "CAP-G04",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G04"
+        }
+      ]
+    },
+    "open-design:examples:social-media-matrix-tracker-template": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/social-media-matrix-tracker-template/example.html",
+      "implementation_blob_sha1": "a3db6432b71b3b9d176dbb2ce897add43611b5a3",
+      "source_observation": "Tooltip placement clamps to viewport; canvas draws saved/active range overlays and hover marker; cards lift on hover.",
+      "limitations": "No verified live data, keyboard equivalents or tooltip persistence; innerHTML data handling needs review.",
+      "cards": [
+        {
+          "card_id": "UX-M03",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M03 — Microinteraction, state and interruption"
+        },
+        {
+          "card_id": "CAP-G04",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G04"
+        }
+      ]
+    },
+    "open-design:examples:vfx-text-cursor": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/vfx-text-cursor/example.html",
+      "implementation_blob_sha1": "e31126f1b9ced3cc89803d067e1aab0dc6f435c5",
+      "source_observation": "CSS step-blinking caret and static color-offset text shadows and light streaks.",
+      "limitations": "No word-by-word reveal or pointer tracking implemented in inspected file; check readability and motion preferences.",
+      "cards": [
+        {
+          "card_id": "UX-M02",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M02 — Timing, easing, rhythm and shared motion vocabulary"
+        },
+        {
+          "card_id": "UX-M05",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M05 — Choreograph a sequence instead of animating a list of elements"
+        },
+        {
+          "card_id": "CAP-G01",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G01"
+        }
+      ]
+    }
+  }
+}

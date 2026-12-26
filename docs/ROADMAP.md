@@ -54,3 +54,5 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 **V17-07 approved priority continuation:** exact-ID portability CI passed. Six more pinned examples enriched (12 cumulative, 56 phrases, 15 catalog links), including animated gradient text and advanced GPU graphics. Motion/capability card cross-references recorded in evidence manifest; not runtime-linked yet. Candidate CI pending; proceed with actual template inspection and discovery coverage.
 
 **V17-07 interaction/composition increment 3:** prior CI 51798777234 passed. Seven further inspected examples, 32 phrases and six catalog links added (19/88/21 cumulative); 13 advisory card mappings. Candidate CI pending. Distinguish observed interaction from source claims. Actual template and runtime-visible advisory integration remain next.
+
+**V17-07 increment 4:** prior CI 51892712616 passed. Existing 13 advisory mappings now exposed as 39 evidence-bound local card pointers in focused recommendation and exact-ID responses. No ranking or lookup budget change. Candidate CI pending; actual template indexing and broader discovery evaluation remain next.

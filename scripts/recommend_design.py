@@ -9,9 +9,9 @@ import json
 import re
 
 if __package__:
-    from .search_catalog import load_catalog, positive_fields, rank_entries, terms
+    from .search_catalog import advisory_context, load_advisory_links, load_catalog, positive_fields, rank_entries, terms
 else:
-    from search_catalog import load_catalog, positive_fields, rank_entries, terms
+    from search_catalog import advisory_context, load_advisory_links, load_catalog, positive_fields, rank_entries, terms
 
 FILLER = frozenset('''build create make design redesign improve update fix website webapp app
 application page pages screen screens interface interfaces ui ux for a an the and to
@@ -488,6 +488,7 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
     if not ranked:
         return []
     selected = []
+    advisory_links = load_advisory_links()
     for score, entry in ranked:
         if score < FILL_MIN_SHARE * ranked[0][0]:
             break
@@ -499,6 +500,9 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
         item['preview_reference'] = entry.get('preview_reference')
         if entry.get('related_entry_ids'):
             item['related_entry_ids'] = list(entry['related_entry_ids'])
+        advisory = advisory_context(entry, advisory_links)
+        if advisory:
+            item['advisory_context'] = advisory
         selected.append(item)
     return selected
 

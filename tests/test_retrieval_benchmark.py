@@ -268,10 +268,10 @@ class RetrievalBenchmarkBaselineTests(unittest.TestCase):
         self.assertEqual(expected["environment"]["retrieval_scripts_sha256"]["recommend"],
                          "c054c1adf6fa24be6723c8f344942ef0157df00fe42d86a3daef736bc288ab53")
         expected["environment"]["retrieval_scripts_sha256"]["recommend"] = (
-            "1f7fe41308b8d0d0d6fdf6948f059868266bab2daff7dca4ecb7ceac2a1fa58f")
+            "bba62d7798ea7a782a0dc6ed8b669b5cac0c23978d0d9fb2c2a365d9ac91e98f")
         # V17-07 exact-ID lookup is opt-in; ordinary search outputs remain frozen.
         self.assertEqual(expected["environment"]["retrieval_scripts_sha256"]["search"], "f3a5c885cb510f55769d94999f93a2c0a7752bf45f52050aa3c2397808a0c128")
-        expected["environment"]["retrieval_scripts_sha256"]["search"] = "693eabe38c1e2483c56d33b2733948e5feb69c535f7395b8a21f8b4c01b43efb"
+        expected["environment"]["retrieval_scripts_sha256"]["search"] = "6627d862b2ac1a05b574e2a3e9b7087d76c5a17a84c2db605aface330232fe2f"
         self.assertEqual(reproduction_differences(expected, run), [])
 
     def test_reproduction_check_detects_changed_results(self):
