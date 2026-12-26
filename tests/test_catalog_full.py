@@ -87,7 +87,7 @@ class PopulatedCatalogTests(unittest.TestCase):
             expected = ('ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7' if x["catalog_id"] in expressive_ids
                         else PINNED[x["source_repo"]])
             if x["catalog_id"] == 'praxis:examples:offset-creative-portfolio':
-                expected = '46e01e7415bf69425c591b7a32efb4342fcf702b'
+                expected = 'c0e24c78339e3c8526eecdae11b78d72c07d44c4'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:examples:lumen-product-showcase':
                 expected = 'e67528d589e52625443dee7e5120efe75dc76784'

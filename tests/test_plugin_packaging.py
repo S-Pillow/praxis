@@ -14,7 +14,7 @@ from scripts import package_plugins as p
 ROOT = Path(__file__).resolve().parents[1]
 BASE_TREES = {
     'framework': 'bd9d1b572f6da9343cdc36ca822dad40c38e7485',
-    'catalog': '356be01218a061d0bfee38a938e540ca4a56958e',
+    'catalog': '9e093fae4c6589584b927b678602586c9ca0c7c2',
     'knowledge': 'b6d141ee130df8c6dfb584b007dcf8dc6df07359',
     'research': 'c08827a01f24455050fe699aa9b34e2e6663c9fd',
     'skills/specialists.json': 'd612f41ca025915060acba0aa34410288bdc01de',

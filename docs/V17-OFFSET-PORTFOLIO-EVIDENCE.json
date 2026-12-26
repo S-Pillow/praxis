@@ -41,5 +41,41 @@
       "no desktop page errors"
     ],
     "limits": "No AT, real-device, cross-browser or performance qualification. Desktop screenshot inspected. Opening-only modal geometry."
+  },
+  "motion_revision": {
+    "parent": "cd8ec1acd8726473f6be477b3bce2dd7648a8f8a",
+    "original_source_commit": "46e01e7415bf69425c591b7a32efb4342fcf702b",
+    "original_blob_sha1": "6ecf24e3dd15abdd7ff07cd852ddcd2f1a53fa1d",
+    "source_commit": "c0e24c78339e3c8526eecdae11b78d72c07d44c4",
+    "source_blob_sha1": "2bb1e72d176bca642f4c0615cda6571564507eb7",
+    "owner_observation": "No visible movement, including while scrolling.",
+    "original_reproduction": {
+      "normal_js": "scroll 0 to 650: shift -33.1596px to 10.4998px",
+      "reduced_motion": "zero shift, transform none",
+      "no_js": "zero shift, unchanged transforms"
+    },
+    "root_cause_limit": "Owner preview environment not observed; cannot establish why it was static. Original movement also too subtle for intended motion study.",
+    "changes": [
+      "CSS-only independent rotations at 8, 11, 13 seconds",
+      "thinner ring outlines",
+      "native checked playback control; pause parallax and rings",
+      "reduced motion hides toggle and explains static state",
+      "scroll-linked shift range 100 to 160 CSS px"
+    ],
+    "browser_check": {
+      "result": "PASS",
+      "engine": "Local Chromium Playwright set_content",
+      "checks": [
+        "different computed ring matrices over time with JS enabled and disabled",
+        "pause holds matrix, resume changes it, both script modes",
+        "different rendered stage screenshot hashes",
+        "scroll-linked shift changes",
+        "live reduced motion stops ring and background motion, displays notice",
+        "mobile touch toggle and no horizontal overflow",
+        "existing filter and modal Escape/focus return",
+        "no desktop page errors"
+      ],
+      "limits": "No owner viewer reproduction, screen reader, cross-browser, or real-device qualification."
+    }
   }
 }

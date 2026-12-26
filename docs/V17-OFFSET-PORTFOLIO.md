@@ -11,3 +11,11 @@ Source commit 46e01e7415bf69425c591b7a32efb4342fcf702b, HTML blob 6ecf24e3dd15ab
 One new example, ten vocabulary phrases, four outgoing related IDs. Existing visual language deliberately not imposed. Current 5,509 records, historical 5,500 unchanged; no new runtime dependencies. Add explicit distribution guard and source/discovery tests. Candidate CI pending. No canonical AIPF change, release or empirical agent session.
 
 Next: reconcile candidate CI, compare current and focused coverage to the frozen baseline, prioritize immersive graphics and scroll-storytelling based on remaining gaps, then resume stack and route delivery work.
+
+## Owner-reported motion failure and correction
+
+Parent cd8ec1acd8726473f6be477b3bce2dd7648a8f8a passed [CI 51933100705](https://github.com/S-Pillow/praxis/actions/runs/51933100705), but owner reported the blue motion study remained static even during scrolling. Retain original source and checks: a changing scroll CSS variable in one browser did not establish perceptible motion in the owner's viewer. Reproduced original nonzero shift with JS/no preference, static output with disabled JS or reduced motion. Owner environment remains unknown; no definitive root cause claim.
+
+Revised source c0e24c78339e3c8526eecdae11b78d72c07d44c4, HTML blob 2bb1e72d176bca642f4c0615cda6571564507eb7. CSS-only independent rotation at 8/11/13-second periods, thinner ring outlines, native playback checkbox, stronger 160px scroll shift range, explicit reduced-motion notice. Continuous ring motion needs no script; parallax still requires JavaScript. User can pause; reduced motion remains static. Local Chromium confirmed changing computed transforms with and without JS, pause/resume, distinct rendered stage screenshots, scroll shift, live reduced-motion suppression, mobile touch and existing filter/modal behavior. Optional browser check: `PRAXIS_CHROMIUM=/usr/bin/chromium python tests/browser/offset_motion_check.py`. No cross-browser or owner-viewer confirmation yet.
+
+Existing OFFSET identity and related links retained; three additional supported phrases and current source pin; no new record (5,509). Historical corpus unchanged. Reconcile package and catalog pins, preserve original evidence in the same manifest. Candidate CI pending. This is a perceptibility correction, not a new empirical agent session or release.

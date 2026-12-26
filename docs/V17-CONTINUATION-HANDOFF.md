@@ -127,3 +127,7 @@ Art direction CI 51909423329 passed. LUMEN original full-page product reference,
 ## OFFSET complete portfolio
 
 LUMEN CI 51910667162 failed one broad focused-known-item assertion per host; retain result and explicit test scope decision, no ranker change. OFFSET source 46e01e7415bf69425c591b7a32efb4342fcf702b, HTML 6ecf24e3dd15abdd7ff07cd852ddcd2f1a53fa1d. One new example, 5,509 production records, local Chromium checks passed. Verify current head/tree/CI and run current/focused coverage, retain misses. No release or empirical allowance change.
+
+## OFFSET owner feedback correction
+
+Previous CI 51933100705 passed; owner observed static blue motion study. Revised source c0e24c78339e3c8526eecdae11b78d72c07d44c4, blob 2bb1e72d176bca642f4c0615cda6571564507eb7. CSS-only rotation and native pause work even without JS in local Chromium; reduced motion still static. Original reproduction and revised evidence retained. Verify owner viewer and candidate CI before claiming perceptual closure. No count change or release.

@@ -17,8 +17,8 @@ class OffsetPortfolioTests(unittest.TestCase):
         e, row = self.evidence, self.row
         data = (ROOT / e['source_path']).read_bytes()
         self.assertEqual(hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest(),
-                         e['source_blob_sha1'])
-        self.assertEqual(row['source_ref'], e['source_commit'])
+                         e['motion_revision']['source_blob_sha1'])
+        self.assertEqual(row['source_ref'], e['motion_revision']['source_commit'])
         self.assertEqual(row['source_repo'], 'S-Pillow/praxis')
         self.assertEqual(row['entry_type'], 'example')
         self.assertEqual(row['redistribution_status'], 'reference_only')
@@ -26,7 +26,9 @@ class OffsetPortfolioTests(unittest.TestCase):
         self.assertEqual(row['platforms'], ['web'])
         self.assertTrue(set(row['related_entry_ids']) <= {r['catalog_id'] for r in self.rows})
         for fragment in ('id="stage"', 'id="progress"', 'id="filters"', 'id="projects"',
-                         'id="detail"', 'prefers-reduced-motion', '<noscript>'):
+                         'id="detail"', 'prefers-reduced-motion', '<noscript>',
+                         'id="motion-toggle"', 'orbit-a', 'orbit-b', 'orbit-c',
+                         'animation-play-state:paused', 'motion-reduced'):
             self.assertIn(fragment, data.decode())
 
     def test_portfolio_discovery(self):

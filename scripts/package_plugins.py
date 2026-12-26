@@ -212,9 +212,9 @@ def source_identity(files, commit, tree, version, state):
                 or portfolio[0]['catalog_id'] != 'praxis:examples:offset-creative-portfolio'
                 or portfolio[0]['entry_type'] != 'example'
                 or portfolio[0]['source_repo'] != 'S-Pillow/praxis'
-                or portfolio[0]['source_ref'] != '46e01e7415bf69425c591b7a32efb4342fcf702b'
+                or portfolio[0]['source_ref'] != 'c0e24c78339e3c8526eecdae11b78d72c07d44c4'
                 or portfolio[0]['redistribution_status'] != 'reference_only'
-                or blob_sha(files['catalog/examples/offset-creative-portfolio.html']) != '6ecf24e3dd15abdd7ff07cd852ddcd2f1a53fa1d'):
+                or blob_sha(files['catalog/examples/offset-creative-portfolio.html']) != '2bb1e72d176bca642f4c0615cda6571564507eb7'):
             raise ValueError('OFFSET portfolio inventory or source identity mismatch')
         expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
