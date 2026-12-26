@@ -17,10 +17,10 @@ class TemplateVocabularyTests(unittest.TestCase):
 
     def test_template_identity_evidence_and_exact_metadata(self):
         records = self.manifest['records']
-        self.assertEqual(len(records), 9)
-        self.assertEqual(len({r['catalog_id'] for r in records}), 9)
+        self.assertEqual(len(records), 17)
+        self.assertEqual(len({r['catalog_id'] for r in records}), 17)
         self.assertEqual(sum(len(r['after']['keywords']) - len(r['before']['keywords'])
-                             for r in records), 33)
+                             for r in records), 66)
         examples = json.loads((ROOT / 'docs/V17-VOCABULARY-PILOT.json').read_text(encoding='utf-8'))
         self.assertEqual(set(self.links),
                          {e['catalog_id'] for e in examples['records'] if 'advisory_cross_references' in e}
@@ -66,6 +66,35 @@ class TemplateVocabularyTests(unittest.TestCase):
             with self.subTest(query=query):
                 matches = rank_entries(query, self.rows, entry_type='template', limit=5)
                 self.assertIn('open-design:templates:' + name, [row['catalog_id'] for _, row in matches])
+
+    def test_second_increment_template_discovery(self):
+        for query, name in (
+            ('hero feature pricing sequence', 'saas-landing'),
+            ('native details summary disclosure', 'pricing-page'),
+            ('signup success state', 'waitlist-page'),
+            ('three screen onboarding', 'mobile-onboarding'),
+            ('experience points level ribbon', 'gamified-app'),
+            ('interactive density and type scale', 'tweaks'),
+            ('on this page anchor navigation', 'docs-page'),
+            ('large number specification grid', 'email-marketing'),
+        ):
+            with self.subTest(query=query):
+                matches = rank_entries(query, self.rows, entry_type='template', limit=5)
+                self.assertIn('open-design:templates:' + name,
+                              [row['catalog_id'] for _, row in matches])
+
+    def test_interaction_claims_preserve_observed_limits(self):
+        for name, limitation in (
+            ('pricing-page', 'not hover reveal'),
+            ('waitlist-page', 'No network submission'),
+            ('mobile-onboarding', 'no swipe navigation'),
+            ('gamified-app', 'do not establish actual game mechanics'),
+            ('email-marketing', 'not verified email-client-compatible'),
+        ):
+            with self.subTest(name=name):
+                cid = 'open-design:templates:' + name
+                self.assertIn(limitation, self.links[cid]['limitations'])
+                self.assertEqual(self.index[cid]['redistribution_status'], 'reference_only')
 
     def test_exact_cli_discloses_recipe_and_example_boundary(self):
         cid = 'open-design:templates:html-ppt-obsidian-claude-gradient'

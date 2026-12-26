@@ -99,3 +99,7 @@ Prior interaction increment passed CI 51892712616. `catalog/relations/advisory-c
 ## Template intelligence increment 1
 
 Parent CI 51893431005 passed. See [template intelligence](V17-TEMPLATE-VOCABULARY.md) and [manifest](V17-TEMPLATE-VOCABULARY.json): nine recipes, 33 phrases, nine gallery links, 22 runtime mapped resources/43 card pointers. Pinned directories contain recipes, not standalone templates; separate example evidence explicitly disclosed. Candidate CI pending; verify exact head/tree/CI. Continue actual template sources, interaction gaps, meaningful discovery coverage, issue #40 and route integration. No new empirical session or release.
+
+## Template intelligence increment 2
+
+Initial template CI 51894352334 passed. Eight recipe/gallery pairs enriched, cumulative 17 templates/66 phrases/17 links. See template evidence manifest and implementation record. Runtime index 30 resources/43 card pointers. Candidate CI pending; verify head/tree and resolve failures. Next stratify remaining inventory, test discovery, close hover reveal/masked text/expressive showcase gaps; no new empirical sessions or release.

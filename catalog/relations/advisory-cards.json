@@ -428,6 +428,78 @@
       "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Recipe names the matching deck visual identity; corresponding gallery demonstrates static gradient-clipped text and staggered entrances.",
       "limitations": "Actual master deck CSS and shared runtime unavailable at the pinned tree; static gradient is not animated gradient. Example evidence only.",
       "cards": []
+    },
+    "open-design:templates:saas-landing": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/saas-landing/example.html",
+      "implementation_blob_sha1": "57704cd5b01a96e338f5de2f404a12269b5a14d1",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Recipe and gallery organize headline and calls to action, feature tiles, proof strip and pricing hierarchy.",
+      "limitations": "Named customer logos and pricing are sample content, not substantiated endorsements or working checkout.",
+      "cards": []
+    },
+    "open-design:templates:pricing-page": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/pricing-page/example.html",
+      "implementation_blob_sha1": "3086a6dc3f88f4f3d08b6710984472f5b603d7cd",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Three plans with emphasized middle tier, comparison table and native details/summary elements implement progressive disclosure.",
+      "limitations": "Native disclosure is not hover reveal; billing claims and plan selection are illustrative, not integrated checkout.",
+      "cards": []
+    },
+    "open-design:templates:waitlist-page": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/waitlist-page/example.html",
+      "implementation_blob_sha1": "8dd97563e2fde9125a9f111fa01b7d8a7854e9ab",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Recipe specifies prelaunch entry and branded input styling; gallery uses required email and browser validity checks, then replaces form with status message.",
+      "limitations": "No network submission or stored signup; success is demonstration only. Placeholder-only input labeling requires review.",
+      "cards": []
+    },
+    "open-design:templates:mobile-onboarding": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/mobile-onboarding/example.html",
+      "implementation_blob_sha1": "8dc47a2fe727837d9bb3064989919acb9bbbb3f8",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Recipe and gallery show a sequence of illustrated welcome/value screens and sign-in choice screen, with page indicators.",
+      "limitations": "Static phone mockups; no swipe navigation, authentication, or native mobile implementation verified.",
+      "cards": []
+    },
+    "open-design:templates:gamified-app": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/gamified-app/example.html",
+      "implementation_blob_sha1": "089e60f53a75b0652b3e487ed9be75dcc2992e11",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Level/progress ribbon, color-coded quest tiles, reward labels and task completion states are specified and shown.",
+      "limitations": "Static mockups do not establish actual game mechanics, state persistence or functional controls.",
+      "cards": []
+    },
+    "open-design:templates:tweaks": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/tweaks/example.html",
+      "implementation_blob_sha1": "adb8eebf9e1204f5e633b9c4382fef19f6d68aea",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Recipe and gallery use local storage, CSS custom property updates and button-selected states for live visual controls.",
+      "limitations": "No universal wrapper compatibility established; inspect persistence, keyboard conflicts and reduced-motion handling in actual project.",
+      "cards": []
+    },
+    "open-design:templates:docs-page": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/docs-page/example.html",
+      "implementation_blob_sha1": "871f6b26bd7748d16ded80053042560f79d3afbb",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Recipe and gallery contain navigation rail, central article/code/callouts and right-hand section anchor rail.",
+      "limitations": "Gallery hides rails at narrow widths; no mobile drawer, search implementation or dynamic scrollspy established.",
+      "cards": []
+    },
+    "open-design:templates:email-marketing": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/email-marketing/example.html",
+      "implementation_blob_sha1": "3ccc4a2e397ef972f9b8f9f8db8beccb1c6155cc",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Recipe and gallery present a product headline, one main action and large numeric specification callouts.",
+      "limitations": "Browser HTML concept, not verified email-client-compatible markup; product specifications and CTA destinations are illustrative.",
+      "cards": []
     }
   }
 }

@@ -25,3 +25,20 @@ Nine existing template records receive 33 vocabulary phrases and nine directed l
 The exact before/after delta, pinned recipe and example blobs, line ranges and limitations are in [V17-TEMPLATE-VOCABULARY.json](V17-TEMPLATE-VOCABULARY.json). Reverse the reviewed three-field delta before the original cumulative description migration comparison; retain all 242 original description checks and compare all other fields. Three new test methods cover evidence/link integrity, nine template-filtered natural-language queries and exact CLI evidence caveats. Existing example/advisory tests retained with explicit separation of example and template mappings. Historical data, existing example records, retrieval scripts, frozen output hashes, framework and knowledge unchanged. Only catalog tree identity pins reconciled after exact tree comparison. Candidate CI pending; source inspection is not rendered QA or practical agent acceptance.
 
 Next: verify CI, extend template coverage beyond the nine-record pilot with implementation-backed examples, close real hover reveal and masked glyph gaps, and run representative retrieval coverage measurements before adopting new resources. Stack-fit and route-aware integration remain separate. No additional empirical agent session or release authority.
+
+## Increment 2 — conversion, mobile and interactive compositions
+
+Parent `794a62c6ed8bb7de352768dd5f31e1f9642d1f49`, tree `2daf7c2bd00a0c682d974eaf5cfb88c7cd4cb896` passed [CI 51894352334](https://github.com/S-Pillow/praxis/actions/runs/51894352334). Inspect eight further recipe/gallery pairs; reconcile every blob with the complete pinned upstream tree. All eight selected recipe directories contain only SKILL.md; associated gallery HTML is separate. Add 33 supported phrases and eight template-to-example links, cumulative 17 templates/66 phrases/17 links. Runtime index now covers 30 resources; 43 advisory card pointers unchanged because no new card mapping was established.
+
+| Template | Verified recipe/gallery vocabulary | Important limit |
+| --- | --- | --- |
+| SaaS landing | Hero/feature/pricing sequence, proof logos, featured tier | Sample endorsements and pricing |
+| Pricing page | Plan comparison matrix, native details disclosure | Not hover reveal or checkout |
+| Waitlist | Email capture, validation, success state | Local simulation; no actual signup |
+| Mobile onboarding | Three screens, page indicators, sign-in choices | Static mockups, no swipe/authentication |
+| Gamified app | XP ribbon, quest tiles, checklist | Static states, no game logic |
+| Tweaks | Live CSS property controls, persistence, density/type/motion | Wrapper compatibility not qualified |
+| Documentation | Three-column layout, anchor rail, grouped navigation | No mobile drawer or dynamic scrollspy shown |
+| Product launch email | Headline lockup, primary CTA, numeric specs | Browser concept, not email-client tested |
+
+Exact reversal of the reviewed three-field metadata changes restores the serialized parent catalog. Historical fixture untouched; cumulative migration regression still verifies all 242 description repairs. Add eight template-filtered query assertions and negative claim checks. Reconcile two catalog tree pins `cba18a7f84f7bd8197e788ac4924dd6d4d5a57f0` -> `87d52cdb35c3f8200ec92b704bb80905483f7a08`. Candidate CI pending; prior template assertions retained. No new records, upstream code, rights, runtime scripts or empirical sessions. Next: verify CI, establish stratified coverage of remaining templates and complete examples, then prioritize actual hover reveal/masked text and expressive showcase gaps instead of repetitive enrichment without coverage measurement. Issue #40 and route delivery remain independent.
