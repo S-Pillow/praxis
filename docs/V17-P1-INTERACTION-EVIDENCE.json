@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "parent": "c1a109d480f73f1601153133ed507d00fabca864",
+  "source_commit": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+  "source_path": "catalog/examples/p1-interactions.html",
+  "source_blob_sha1": "a2a68b9137745fe86ec53177b117cef33e5f8f2d",
+  "source_license": "Apache-2.0",
+  "scope": "Three original local reference studies; not imported components or production application approval.",
+  "local_browser_check": {
+    "engine": "Chromium via Playwright, local container; page.set_content of exact source",
+    "result": "PASS",
+    "checks": [
+      "fine-pointer caption reveal",
+      "Escape dismissal",
+      "keyboard disclosure and retained focus",
+      "23 clipped glyph wrappers and unsplit accessible source",
+      "fixed hit rectangle, bounded magnetic displacement and neutral return",
+      "keyboard activation",
+      "live reduced-motion preference",
+      "390px touch disclosure and activation, no horizontal overflow",
+      "no-JavaScript content",
+      "no page errors"
+    ],
+    "limits": "No screen-reader, multi-browser or real-device evaluation; no empirical agent sessions. Initial file URL blocked by environment; set_content used. Media query change awaited."
+  },
+  "upstream_review": [
+    {
+      "repo": "ui-layouts/uilayouts",
+      "ref": "2da20b7a260daf700c2db4c1ea34b9e64a22825d",
+      "path": "apps/ui-layout/registry/components/card/hover-card3.tsx",
+      "blob": "123d01684926892d4b7fb1f22bcb08f6352a94cc",
+      "finding": "Lines 8–35 hide overlay and CTA via opacity/group-hover, no equivalent focus/touch logic; external image asset not cleared. Reference only; not copied."
+    },
+    {
+      "repo": "ibelick/motion-primitives",
+      "ref": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+      "path": "components/core/magnetic.tsx",
+      "blob": "f9a04c694fa5a2ecfd65a018ac52c648b040f8dd",
+      "finding": "Lines 37–64 range-limited mouse tracking with cleanup; lines 85–110 spring transform wrapper and neutral exit. No reduced-motion or touch alternative observed; LICENSE.md not found at pin. No code imported."
+    },
+    {
+      "repo": "ibelick/motion-primitives",
+      "ref": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+      "path": "app/docs/text-effect/text-effect-line.tsx",
+      "blob": "1aa93b2018bc675a93abc7dbea18838e486173f0",
+      "finding": "Lines 5–29 clipped LINE wrapper with staggered translate; per-char example is fade, not clipped glyph."
+    },
+    {
+      "repo": "akaieuan/trickle-UI-kit",
+      "ref": "51d33487383659c395688d01e38bf92b594857df",
+      "path": "registry/default/word-cascade/word-cascade.tsx",
+      "blob": "2d7ee5b8d97208acc522beb7bf31441cf9b86aa9",
+      "finding": "Lines 25–50 overflow-hidden outer block and staggered WORD spans; not individual glyph clipping. No copied code."
+    },
+    {
+      "repo": "MengTo/Skills",
+      "ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "path": "agent-skills/web-design/masked-reveal/SKILL.md",
+      "blob": "b5e7cb70462f9fcea2b2fbc45760b896785314de",
+      "finding": "Lines 29–65,83–125 masked word guidance, not glyph example; GSAP-dependent."
+    },
+    {
+      "repo": "MengTo/Skills",
+      "ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "path": "agent-skills/web-design/reveal-hover-effect/SKILL.md",
+      "blob": "9a8986f1e08894bff1394f0654c4df5340a789e0",
+      "finding": "Lines 8–18,63–126 two-image radial spotlight, not caption disclosure."
+    }
+  ],
+  "new_ids": [
+    "praxis:examples:caption-reveal",
+    "praxis:examples:masked-glyph",
+    "praxis:examples:magnetic-control"
+  ],
+  "motion_metadata_delta": [
+    {
+      "catalog_id": "uupm:motion:3",
+      "source_blob_sha1": "8e0ca9ceb0e4cd4832aee60ac74713e1e1830de8",
+      "source_path": ".claude/skills/ui-ux-pro-max/data/motion.csv#row=4",
+      "before": {
+        "keywords": [
+          "hover",
+          "magnetic",
+          "cursor follow",
+          "3d tilt",
+          "removable event listener cleanup"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "hover",
+          "magnetic",
+          "cursor follow",
+          "3d tilt",
+          "removable event listener cleanup",
+          "button follows the pointer",
+          "pointer following control",
+          "bounded magnetic pull"
+        ],
+        "related_entry_ids": [
+          "praxis:examples:magnetic-control"
+        ]
+      }
+    },
+    {
+      "catalog_id": "uupm:motion:7",
+      "source_blob_sha1": "8e0ca9ceb0e4cd4832aee60ac74713e1e1830de8",
+      "source_path": ".claude/skills/ui-ux-pro-max/data/motion.csv#row=8",
+      "before": {
+        "keywords": [
+          "list",
+          "stagger",
+          "cards",
+          "grid entrance"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "list",
+          "stagger",
+          "cards",
+          "grid entrance",
+          "cards enter one after another",
+          "sequential card entrance"
+        ],
+        "related_entry_ids": []
+      }
+    }
+  ]
+}

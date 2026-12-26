@@ -7,3 +7,4 @@ scripts/search_catalog.py text eol=lf
 framework/projection-manifest.json text eol=lf
 tests/fixtures/core05-delivery/v810-core.fixture -text
 tests/fixtures/retrieval-catalog-v16/** text eol=lf
+catalog/examples/p1-interactions.html text eol=lf

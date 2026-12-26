@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog" / "entries"
 SCHEMA = json.loads((ROOT / "catalog/schema/entry.schema.json").read_text(encoding="utf-8"))
 PINNED = {
+    "S-Pillow/praxis": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
     "Nutlope/hallmark": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
     "nextlevelbuilder/ui-ux-pro-max-skill": "f2cc36555984fbfb08f1dca037da2467578f33d2",
     "feimacode/open-design-agent-kit": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
@@ -20,6 +21,7 @@ PINNED = {
     "MengTo/Skills": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
 }
 EXPECTED_DATASET_COUNTS = {
+    "praxis-interaction-examples.json": 3,
     "hallmark-themes.json": 50,
     "uupm-styles.json": 89,
     "uupm-colors.json": 192,
@@ -70,7 +72,7 @@ class PopulatedCatalogTests(unittest.TestCase):
 
     def test_source_inventory_count(self):
         self.assertEqual(len(self.entries), sum(EXPECTED_DATASET_COUNTS.values()))
-        self.assertEqual(len(self.entries), 5500)
+        self.assertEqual(len(self.entries), 5503)
 
     def test_unique_ids_and_pinned_sources(self):
         self.assertEqual(len(self.by_id), len(self.entries))

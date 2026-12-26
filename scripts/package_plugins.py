@@ -147,7 +147,23 @@ def source_identity(files, commit, tree, version, state):
     starter = json.loads(files['catalog/entries/starter.json'])
     if len(set(catalog)) != len(catalog):
         raise ValueError('Duplicate production catalog IDs')
-    if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, 5500, 9):
+    # Preserve the published 5,500-record snapshot; only the explicitly
+    # reviewed first-party P1 dataset may extend this candidate inventory.
+    expected_count = 5500
+    local_path = 'catalog/entries/praxis-interaction-examples.json'
+    if local_path in files:
+        local = json.loads(files[local_path])
+        expected_ids = {'praxis:examples:caption-reveal', 'praxis:examples:masked-glyph',
+                        'praxis:examples:magnetic-control'}
+        if (len(local) != 3 or {row['catalog_id'] for row in local} != expected_ids
+                or any(row['source_repo'] != 'S-Pillow/praxis'
+                       or row['source_ref'] != 'f89e8134f7b0d3c4d8bbd644d8ec4735df730f96'
+                       or row['redistribution_status'] != 'reference_only'
+                       for row in local)
+                or blob_sha(files['catalog/examples/p1-interactions.html']) != 'a2a68b9137745fe86ec53177b117cef33e5f8f2d'):
+            raise ValueError('P1 first-party reference inventory or source identity mismatch')
+        expected_count += 3
+    if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {
         'distribution': 'Praxis GitHub-distributed skills-only package',

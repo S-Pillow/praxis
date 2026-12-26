@@ -66,3 +66,7 @@ python scripts/audit_design_coverage.py --focused
 ```
 
 The first command compares all structural counts, lexical classifications and direct ranking observations to this exact corpus baseline. The second records focused top-three results separately, using actual existing recommender functions with unspecified platform, not inferred user stack. It makes no calls to external sources, builds nothing, and uses no empirical agent allowance. Tests validate scope and baseline parity at the same dataset identity, plus bounded focused diagnostics; future corpus changes retain the original report and should be measured against it, not force identical rankings. CI pending. Next: obtain focused diagnostic results, source-inspect the P1 candidates, implement magnetic alias and only evidence-backed component links, extend genuinely independent held-out queries, then continue issue #40 and route delivery. No release authority.
+
+## P1 implementation continuation
+
+Baseline parity verified by CI 51898469972. See [P1 interaction studies](V17-P1-INTERACTION-STUDIES.md) for three original implementations and source-backed alias repair. Original diagnostic baseline retained; current corpus now has 5,503 records. Compare new typed and focused observations separately after candidate CI; do not overwrite baseline or claim empirical agent quality.
