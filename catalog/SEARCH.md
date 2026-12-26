@@ -56,3 +56,22 @@ Outputs JSON including original source ID, pinned commit, original location, lic
 - For direct single-agent execution, distinct Builder transport is N/A; the same bounded authorization/evidence intent applies.
 
 **Quality boundary:** search relevance is a heuristic, not a quality or legal clearance score. Results can have stale, source-incomplete or unverified rights metadata. The owner-approved design system takes precedence over catalog recommendations. Anti-generic diagnostics remain optional. Critique and technical audit remain distinct.
+
+## v1.7 decision-focused and vocabulary-linked resources (development)
+
+The optional `--decision` focuses the existing initial recommendation on a material decision: direction, composition, interaction, motion, graphics, typography, data-visualization, implementation, verification or icons. It does not require an extra lookup or replace agent judgment. See [decision-aware retrieval](../docs/V17-DECISION-AWARE-RETRIEVAL.md) and the [vocabulary pilot](../docs/V17-VOCABULARY-PILOT.md).
+
+```bash
+python scripts/recommend_design.py --decision graphics --platform web -- "shimmering underwater light"
+python scripts/search_catalog.py --id -- "open-design:templates:webgl-experience"
+```
+
+Use exact ID inspection for a materially useful related reference, within the existing lookup allowance. It returns at most one existing record, including its evidence, rights, source, keywords, related IDs and review notes. An unknown ID or conflicting explicit filter returns no record, never an unrelated keyword match. The relevance score is null because no ranking occurred. This is available even for reported-by-upstream inventory records; it does not promote them to recommendations. The native VS Code manual ID filter already supports exact IDs independently. Ordinary keyword search remains unchanged.
+
+Stable technique labels and related links require evidence; see the [source and gap register](../research/v17-design-vocabulary/SOURCE-AND-GAP-REGISTER.md). Do not assume a proposed label is implemented, rendered, or cleared for reuse.
+
+### Advisory card connections
+
+Focused recommendations and exact-ID inspection now return `advisory_context` for source-matched entries with reviewed links in `catalog/relations/advisory-cards.json`. It contains local card IDs, resource-root-relative paths and headings, plus observed implementation evidence and limits. Use the relevant card only if materially useful. This is metadata in the same response, not an automatic additional lookup, a required reading list, or a library selection. An absent mapping means no reviewed link, not no relevant guidance. Ordinary keyword search, legacy recommendations and ranking are unchanged. The native manual filter does not yet join this relation index.
+
+Template-specific search now has an initial evidence-backed vocabulary increment. Use `python scripts/search_catalog.py --type template -- "nested card borders"` to find template recipes directly; follow the related gallery example when useful. Exact-ID and focused outputs disclose whether evidence comes from a separate matching example rather than a standalone template implementation. See [template intelligence](../docs/V17-TEMPLATE-VOCABULARY.md).

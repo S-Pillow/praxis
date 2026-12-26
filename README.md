@@ -385,7 +385,7 @@ No claim is made of universal security, WCAG conformance, guaranteed cost, all-h
 
 ## Roadmap
 
-See the [current release and development roadmap](docs/ROADMAP.md) and [detailed v1.6–v1.7 implementation plan](docs/IMPLEMENTATION-PLAN-v1.6-v1.7.md). [Praxis v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) was published on 23 December 2026 with [documented qualification limitations](docs/releases/1.6.0.md); v1.7, Intelligent Autonomy, is the next development horizon. Praxis supports and amplifies model intelligence; practical competence, judgment and adaptability—not competitive superiority—guide validation.
+See the [current release and development roadmap](docs/ROADMAP.md) and [detailed v1.6–v1.7 implementation plan](docs/IMPLEMENTATION-PLAN-v1.6-v1.7.md). [Praxis v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) was published on 23 December 2026 with [documented qualification limitations](docs/releases/1.6.0.md); v1.7, Intelligent Autonomy, is under development in [draft PR #46](https://github.com/S-Pillow/praxis/pull/46). Praxis supports and amplifies model intelligence; practical competence, judgment and adaptability—not competitive superiority—guide validation.
 
 The long-term direction is a multidisciplinary engineering capability available to the assistant you already use. The v1.4.0 release implements all five planned specialist disciplines. The v1.5.0 release incorporates the v1.4.1 distribution foundation and delivers universal distribution without changing the underlying framework or specialist capabilities.
 
@@ -397,6 +397,7 @@ The long-term direction is a multidisciplinary engineering capability available 
 | QA & Engineering Quality v0.1 | Released in v1.3.0 |
 | DevOps & Reliability v0.1 | Released in v1.4.0; see [release record](docs/releases/1.4.0.md) |
 | Shared Documentation & Repository Quality | Available since v1.4.0; shared knowledge, not a registered specialist |
+| Design vocabulary and pattern intelligence (V17-07) | Planned for v1.7; enrich existing design knowledge, intent recognition and technique discovery without prescribing aesthetics or adding a specialist |
 | Review Parity | Deferred cross-cutting assurance research, not a sixth domain specialist or implemented approval runtime |
 | Universal distribution | [Released in v1.5.0](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0): six archives and a VS Code extension; repository use remains available |
 | Consolidated P2–P5 work | [Released in v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) through [PR #45](https://github.com/S-Pillow/praxis/pull/45); see the [release record](docs/releases/1.6.0.md) for owner-accepted residual risks. |
@@ -416,4 +417,4 @@ See [NOTICE](NOTICE), [third-party notices](THIRD_PARTY_NOTICES.md) and the [sou
 
 ### Next: Intelligent Autonomy (v1.7)
 
-Less friction. Better judgment. Reliable execution. Meaningful governance. See the [roadmap](docs/ROADMAP.md) and [implementation plan](docs/IMPLEMENTATION-PLAN-v1.6-v1.7.md). No v1.7 feature or publication is asserted yet.
+Less friction. Better judgment. Reliable execution. Meaningful governance. See the [roadmap](docs/ROADMAP.md) and [implementation plan](docs/IMPLEMENTATION-PLAN-v1.6-v1.7.md). The roadmap includes design vocabulary and pattern intelligence (V17-07); see the [practical validation preparation](docs/V17-PRACTICAL-VALIDATION.md). Development increments are not qualification or publication.

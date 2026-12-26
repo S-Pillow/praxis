@@ -10,7 +10,7 @@ Updated 25 December 2026. This is planning direction, not an implementation, qua
 | Published v1.6.0 | Consolidated P2–P5, AIPF v8.11, motion, mobile, evidence and portable instructions | Released; exact tag and all nine assets verified |
 | v1.6.0 final delta | Best Means, Knowledge Funnel, T1-first | Integrated in PR #44; positive practical evidence with findings |
 | v1.6.0 release closure | R03–R08 and permanent release automation | Published; residual native/empirical limitations preserved; R09 isolated upgrade/recovery not asserted |
-| v1.7 — Intelligent Autonomy | V17-01 release enforcement, V17-02 proportionate execution, V17-03 authority/evidence continuity, V17-04 context/failure integrity (#38), V17-05 classifier correction (#40) | Prioritized backlog; possible intervening maintenance release by decision |
+| v1.7 — Intelligent Autonomy | V17-01 release enforcement, V17-02 proportionate execution, V17-03 authority/evidence continuity, V17-04 context/failure integrity (#38), V17-05 classifier correction (#40), V17-07 design vocabulary and pattern intelligence | Prioritized backlog; possible intervening maintenance release by decision |
 | Research | V17-06 motion gap research (#39), Review Parity, external capabilities and remaining P1 leads | Deferred; no adoption or new specialist implied |
 
 Product intent: amplify model intelligence, creativity and execution under AIPF; establish competence, judgment and adaptability, not competitive superiority. Practical outcome, appropriate knowledge use, correctness, reliability, protected boundaries and proportionate resource cost are success criteria. No comparison arm is a release prerequisite unless separately required for a specific claim.
@@ -23,4 +23,58 @@ V1.7 acceptance case: [actual application, not structural imitation](IMPLEMENTAT
 
 Less friction. Better judgment. Reliable execution. Meaningful governance.
 
-Owner endorsed the theme and authorized isolated development. Start with V17-02 and V17-03 (route-aware delivery and continuity); proceed to V17-04, V17-01, V17-05 as evidence and dependency scope warrant. V17-06 remains research. This is development sequencing, not authorization to change canonical AIPF or publish v1.7. Use [Releasing Praxis](RELEASING.md) for the next release. No reopening v1.6 empirical qualification.
+Owner endorsed the theme and authorized isolated development. Start with V17-02 and V17-03 (route-aware delivery and continuity); proceed to V17-04, V17-01, V17-05 as evidence and dependency scope warrant. V17-06 remains research. V17-07 is owner-requested roadmap scope: audit and enrich the existing design knowledge and retrieval architecture, coordinated with V17-05; sequence implementation according to demonstrated gaps and dependencies, without interrupting V17-02/03. See [V17-07 details](IMPLEMENTATION-PLAN-v1.6-v1.7.md#v17-07--design-vocabulary-and-pattern-intelligence) and [practical validation](V17-PRACTICAL-VALIDATION.md). This is development sequencing, not authorization to change canonical AIPF or publish v1.7. Use [Releasing Praxis](RELEASING.md) for the next release. No reopening v1.6 empirical qualification.
+
+V17-07 includes owner-approved vocabulary-linked resource discovery: connect inspected templates, sections, components and examples to shared design concepts and aliases through existing retrieval. See [source and gap register](../research/v17-design-vocabulary/SOURCE-AND-GAP-REGISTER.md). Research gates precede adoption.
+
+**V17-07 progress (25 December 2026):** [Design Taste review](V17-DESIGN-TASTE-REVIEW.md) and [Trickle text-animation register](V17-TRICKLE-REVIEW.md) recorded; research in progress, no production imports. See [development continuation handoff](V17-CONTINUATION-HANDOFF.md) for current engineering and research sequence.
+
+## 25 December 2026 — review-driven sequencing and constraint placement
+
+Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval jointly with V17-07 before broad production enrichment; prototype evidence-backed metadata on existing records, then validate useful discovery and complete examples. Continue V17-02/03 entry integration independently when ready. Retain owner research priorities; no quota, indiscriminate ranking, automatic source import or new work package. See [review reconciliation](V17-REVIEW-RECONCILIATION.md) for evidence distinctions, revised sequence and limits. [Continuation handoff](V17-CONTINUATION-HANDOFF.md) reconciles next work; this is not blanket implementation authority.
+
+**V17-05 increment 1 (25 December 2026):** focused mixed-clause parser correction and additive regression coverage submitted on the development branch; see [constraint correction](V17-CONSTRAINT-CORRECTION.md). Exact-head CI pending; #40 remains open for ambiguous fragments and unknown-stack behavior. No catalog expansion or release change.
+
+**V17-05/07 knowledge reachability (25 December 2026):** owner emphasized meaningful discoverability across the full production inventory. [Audit and recovery increment](V17-KNOWLEDGE-REACHABILITY.md): 799/5,500 structurally eligible for ordinary recommendation, 242 Open Design block-scalar description defects (107 templates, 135 design-knowledge records), eight pinned source samples. Explicit mixed-clause CI passed. Shared extractor fixed and read-only recovery manifest prepared; production migration and decision-aware retrieval remain pending. Preserve historical catalog reproduction and existing lookup allowance.
+
+**V17-05/07 recovery increment 2:** extractor CI passed on Linux/Windows; [description migration](V17-DESCRIPTION-MIGRATION.md) restores 18 of 242 affected records with individually pinned source evidence. Remaining 224. Historical catalog isolated with exact original bytes and unchanged frozen oracles; current retrieval behavior remains independently testable. Candidate CI pending, recommendation coverage unchanged.
+
+**V17-05/07 migration CI reconciliation:** run 51786845322 had one stale portability assertion failure on both hosts; 319 of 320 Python tests passed per host, including historical benchmark replay and direct-search cases. Corrected portability test retains strict checks for both corpus variants; exact follow-up CI pending. No catalog or runtime mutation in this follow-up.
+
+**V17-05/07 decision-aware retrieval increment 1:** migration portability CI passed (51787263373). [Decision-aware recommendation](V17-DECISION-AWARE-RETRIEVAL.md) adds optional agent-selected focus across all schema types using the existing ranker, direct/context CLI and specialist guidance. Source and suitability restrictions retained; ordinary frozen outputs remain the compatibility oracle. New candidate CI pending. Remaining 224 metadata repairs and vocabulary links continue separately.
+
+**V17-05/07 continuation:** decision-focused retrieval and corrected literal argv passed CI 51793564659. Recovery increment 3 restores 45 further descriptions (63/242 cumulative; 179 remain), emphasizing design judgment, motion, immersive graphics and complete compositions. Catalog tree pin reconciled; new candidate CI pending. Next: continue source-backed recovery and validate evidence-backed vocabulary/relationship linking, without filename-only technique claims.
+
+**V17-07 vocabulary pilot:** recovery increment 3 passed CI 51793981832. [Source-backed vocabulary pilot](V17-VOCABULARY-PILOT.md) enriches six existing examples with 30 phrases and seven directed links; original historical examples retained. Candidate CI pending. Description recovery remains 63/242; continue remaining 179 and expand template implementation evidence.
+
+**V17-07 metadata recovery completion:** vocabulary pilot CI 51794959111 passed. All remaining 179 identified descriptions restored, cumulative 242/242 (107 templates, 135 design knowledge); exact description delta and historical corpus preserved. New candidate CI pending. Continue source-backed vocabulary, relationships, actual template inspection and reachability evaluation; not a claim of complete design knowledge quality.
+
+**V17-07 exact-ID navigation:** completed description recovery introduced a legitimate sixth native financial-dashboard match; test correction committed separately. [Exact-ID reachability](V17-EXACT-ID-REACHABILITY.md) adds opt-in direct inspection of related IDs with unchanged evidence, rights, filters and lookup allowance. Exhaustive 5,500-record identity regression and CLI relationship tests added; candidate CI pending. Continue meaningful vocabulary discovery separately.
+
+**V17-07 approved priority continuation:** exact-ID portability CI passed. Six more pinned examples enriched (12 cumulative, 56 phrases, 15 catalog links), including animated gradient text and advanced GPU graphics. Motion/capability card cross-references recorded in evidence manifest; not runtime-linked yet. Candidate CI pending; proceed with actual template inspection and discovery coverage.
+
+**V17-07 interaction/composition increment 3:** prior CI 51798777234 passed. Seven further inspected examples, 32 phrases and six catalog links added (19/88/21 cumulative); 13 advisory card mappings. Candidate CI pending. Distinguish observed interaction from source claims. Actual template and runtime-visible advisory integration remain next.
+
+**V17-07 increment 4:** prior CI 51892712616 passed. Existing 13 advisory mappings now exposed as 39 evidence-bound local card pointers in focused recommendation and exact-ID responses. No ranking or lookup budget change. Candidate CI pending; actual template indexing and broader discovery evaluation remain next.
+
+**V17-07 template intelligence increment 1:** advisory integration passed CI 51893431005. Nine existing template recipes enriched from recipe plus corresponding pinned gallery evidence (33 phrases, nine gallery links). Runtime context discloses standalone implementation not verified. Candidate CI pending. Continue broader template/genre coverage and real interaction technique gaps.
+
+**V17-07 template increment 2:** initial template CI 51894352334 passed. Eight additional recipe/gallery pairs enriched (17 templates/66 phrases/17 gallery links cumulatively); 30 runtime-mapped resources, 43 card pointers. Candidate CI pending. Next stratified coverage and true interaction technique gaps.
+
+**V17-07 coverage baseline 1:** prior template CI 51895023868 passed. Audit all 5,500 production records, classify metadata of all 341 template/example records, retain 48 paired known-target and four open-gap queries. Independent direct-search baseline 47/48 typed top-five vs 44/48 unrestricted; Python parity and bounded focused diagnostics pending CI. See [coverage and prioritized gap queue](V17-DESIGN-COVERAGE.md). Prioritize true hidden-content reveal, masked glyph entrance, magnetic motion aliases and full portfolio/showcase evidence before further adoption.
+
+**V17-07 P1 gap implementation:** coverage baseline CI 51898469972 passed. Three original dependency-free browser reference examples (caption disclosure, masked glyph entrance, magnetic control) added with local Chromium behavior evidence, plus five aliases for two existing motion presets. Current catalog 5,503; historical 5,500 retained. Candidate CI pending; see [P1 studies](V17-P1-INTERACTION-STUDIES.md). No release.
+
+**V17-07 expressive reference increment:** P1 CI 51902280327 passed. Three additional original browser-checked studies: text scramble, pointer-origin reveal, gallery opening geometry. 5,506 records; historical 5,500 preserved. Candidate CI pending. See [expressive references](V17-EXPRESSIVE-REFERENCES.md).
+
+**V17-07 art direction reference:** expressive studies CI 51907490426 passed. Owner-approved Atmospheric Botanical Editorial added as an optional first-party style; corrected gallery and modal color labels, no CSS change. Exact palette, composition and related working examples preserved. Current inventory 5,507. Candidate CI pending.
+
+**V17-07 complete composition:** art direction CI 51909423329 passed. LUMEN original product showcase combines SVG product hero, live synchronized finish/glow preview, editorial narrative and optional modal geometry. One new catalog example, 5,508 records. Local Chromium checks passed; candidate CI pending. See [LUMEN showcase](V17-LUMEN-SHOWCASE.md).
+
+**V17-07 OFFSET:** LUMEN CI 51910667162 exposed one broad focused-retrieval miss (retained); test scope reconciled explicitly. Original OFFSET creative portfolio adds scroll-linked decoration, project filtering and complete composition; local Chromium checks passed. One new example, 5,509 records. Candidate CI pending. See [OFFSET](V17-OFFSET-PORTFOLIO.md).
+
+**OFFSET motion correction:** CI 51933100705 passed, but owner saw no motion. CSS-only ring playback with native pause, stronger scripted parallax and static preference notice; local rendered-frame and no-JS playback checks passed. Same catalog identity; candidate CI pending.
+
+**Experiential motion judgment:** OFFSET correction CI 51935211679 passed; owner reported improved experience. UX-M01/M16 now distinguish implementation, perceptibility and experiential purpose. Conditional guidance only; no additional gate or lookup. Continue immersive graphics and cinematic storytelling with this distinction.
+
+**V17-07 immersive composition:** experiential guidance CI 51936156347 passed. NOCTILUCA original procedural SVG landscape, sticky scroll-linked narrative and pointer lighting/manual controls added as one example (5,510 records). Local rendered-frame and control checks passed; candidate CI pending. See [NOCTILUCA](V17-NOCTILUCA.md).

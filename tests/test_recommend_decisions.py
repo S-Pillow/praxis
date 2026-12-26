@@ -1,0 +1,143 @@
+"""V17-07 decision-focused retrieval: one lookup, existing catalog and boundaries."""
+import json
+import subprocess
+import sys
+import unittest
+from unittest.mock import patch
+
+from scripts.praxis_context import ROOT, resolve, retrieve
+from scripts.recommend_design import DECISION_TYPES, recommend
+from scripts.search_catalog import load_catalog
+
+
+def candidate(cid, kind, name, use='build', **extra):
+    return {
+        'catalog_id': cid, 'entry_type': kind, 'original_name': name,
+        'description': '', 'keywords': [], 'evidence_status': 'source_inspected',
+        'specialist_use': use, 'source_repo': 'fixture/example',
+        'source_ref': 'fixture', 'source_url': 'https://example.invalid/fixture',
+        'source_path_or_key': cid, 'source_license': 'fixture-only',
+        'asset_license_status': 'unresolved', 'redistribution_status': 'reference_only',
+        'platforms': [], 'compatibility_restrictions': [], **extra,
+    }
+
+
+class DecisionFocusTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = load_catalog()
+
+    def test_all_schema_types_have_a_decision_scope(self):
+        schema = json.loads((ROOT / 'catalog/schema/entry.schema.json').read_text(encoding='utf-8'))
+        self.assertEqual(set(schema['properties']['entry_type']['enum']),
+                         {kind for kinds in DECISION_TYPES.values() for kind in kinds})
+
+    def test_existing_caustic_pool_and_recovered_knowledge(self):
+        for decision, task, cid in (
+            ('graphics', 'An immersive WebGL caustic pool', 'open-design:examples:webgl-caustic-pool'),
+            ('graphics', 'GLSL ray marching fluid simulation', 'open-design:skills:shader-dev'),
+            ('composition', 'masthead pull quotes author byline related posts', 'open-design:templates:blog-post'),
+        ):
+            with self.subTest(decision=decision, cid=cid):
+                result = recommend(task, self.rows, decision=decision, platform='web')
+                self.assertEqual(result['selection_scope'], 'decision_focused')
+                self.assertEqual(result['decision'], decision)
+                self.assertEqual(result['catalog_records_searched'], 5510)
+                self.assertLessEqual(len(result['references']), 3)
+                ids = [row['catalog_id'] for row in result['references']]
+                self.assertIn(cid, ids)
+                row = result['references'][ids.index(cid)]
+                self.assertEqual(row['evidence_status'], 'source_inspected')
+                self.assertEqual(row['redistribution_status'], 'reference_only')
+                self.assertIn(row['source_ref'], row['source_url'])
+
+    def test_focused_motion_retains_prohibitions_and_rights(self):
+        rows = [
+            candidate('fixture:effect', 'example', 'Parallax hover reveal'),
+            candidate('fixture:motion', 'motion_preset', 'Hover reveal'),
+            candidate('fixture:unknown', 'motion_preset', 'Hover reveal', evidence_status='candidate_unverified'),
+        ]
+        result = recommend('Hover reveal. No parallax, must support keyboard and reduced motion.',
+                           rows, decision='motion')
+        self.assertEqual(result['task_signals']['prohibited'], ['parallax'])
+        self.assertEqual([r['catalog_id'] for r in result['references']], ['fixture:motion'])
+        self.assertEqual(result['references'][0]['asset_license_status'], 'unresolved')
+
+    def test_no_generic_type_match_or_icon_flooding(self):
+        rows = [
+            candidate('fixture:resource', 'example', 'Unrelated composition', keywords=['examples']),
+            candidate('uupm:icons:test', 'design_knowledge', 'Water ripple'),
+            candidate('fixture:water', 'design_knowledge', 'Water ripple'),
+        ]
+        self.assertEqual(recommend('Find an example', rows, decision='graphics')['references'], [])
+        self.assertEqual(recommend('zzzzunmatched', rows, decision='graphics')['references'], [])
+        graphics = recommend('Water ripple', rows, decision='graphics')['references']
+        self.assertEqual([r['catalog_id'] for r in graphics], ['fixture:water'])
+        icons = recommend('Water ripple', rows, decision='icons')['references']
+        self.assertEqual([r['catalog_id'] for r in icons], ['uupm:icons:test'])
+
+    def test_platform_stack_mode_and_identity_boundaries(self):
+        rows = [
+            candidate('fixture:react', 'example', 'Water ripple', platforms=['React/Next.js']),
+            candidate('fixture:mobile', 'example', 'Water ripple', platforms=['mobile']),
+            candidate('fixture:neutral', 'example', 'Water ripple'),
+        ]
+        for platform in (None, 'web'):
+            ids = [r['catalog_id'] for r in recommend('Water ripple', rows, decision='graphics',
+                                                       platform=platform)['references']]
+            self.assertIn('fixture:neutral', ids)
+            self.assertNotIn('fixture:react', ids)
+            if platform == 'web':
+                self.assertNotIn('fixture:mobile', ids)
+        ids = [r['catalog_id'] for r in recommend('React water ripple', rows, decision='graphics',
+                                                   platform='web')['references']]
+        self.assertIn('fixture:react', ids)
+        self.assertEqual(recommend('Water ripple', rows, decision='graphics', mode='audit')['references'], [])
+        identity = [candidate('fixture:theme', 'theme', 'Editorial style')]
+        self.assertEqual(recommend('Keep current theme. Editorial style.', identity,
+                                   decision='direction')['references'], [])
+
+    def test_nonvisual_and_accessibility_precedence(self):
+        rows = [
+            candidate('fixture:visual', 'example', 'Database migration'),
+            candidate('fixture:focus', 'guideline', 'Keyboard focus', use='audit'),
+        ]
+        nonvisual = recommend('Database migration', rows, decision='graphics')
+        self.assertEqual(nonvisual['selection_scope'], 'non_visual_task')
+        self.assertEqual(nonvisual['references'], [])
+        correction = recommend('Fix keyboard focus', rows, decision='graphics')
+        self.assertEqual(correction['selection_scope'], 'focused_accessibility_correction')
+        self.assertEqual([r['catalog_id'] for r in correction['references']], ['fixture:focus'])
+
+    def test_context_actual_lookup_and_literal_transport(self):
+        task = 'An immersive WebGL caustic pool'
+        result = retrieve(resolve('ui-build', [14]), task, 'web', decision='graphics')
+        lookup = result['specialists'][0]
+        self.assertEqual(lookup['lookup_status'], 'completed')
+        self.assertEqual(lookup['lookup']['task'], task)
+        self.assertIn('open-design:examples:webgl-caustic-pool',
+                      [r['catalog_id'] for r in lookup['lookup']['references']])
+        literal = '- café; $(noop)\n"quoted"'
+        reply = subprocess.CompletedProcess([], 0, '{"references":[]}', '')
+        with patch('scripts.praxis_context.subprocess.run', return_value=reply) as runner:
+            retrieve(resolve('ui-build', [14]), literal, decision='motion')
+        runner.assert_called_once()
+        argv = runner.call_args.args[0]
+        self.assertEqual(argv[-4:], ['--decision', 'motion', '--', literal])
+        self.assertNotIn('shell', runner.call_args.kwargs)
+
+    def test_direct_cli_and_invalid_decision(self):
+        script = ROOT / 'scripts/recommend_design.py'
+        args = [sys.executable, str(script), '--decision', 'graphics', '--limit', '1',
+                '--', 'Caustic Pool']
+        proc = subprocess.run(args, cwd=ROOT, capture_output=True, encoding='utf-8', timeout=45)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        result = json.loads(proc.stdout)
+        self.assertEqual([r['catalog_id'] for r in result['references']],
+                         ['open-design:examples:webgl-caustic-pool'])
+        with self.assertRaisesRegex(ValueError, 'unsupported decision'):
+            recommend('Caustic Pool', self.rows, decision='invalid')
+
+
+if __name__ == '__main__':
+    unittest.main()

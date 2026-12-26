@@ -9,9 +9,9 @@ import json
 import re
 
 if __package__:
-    from .search_catalog import load_catalog, positive_fields, rank_entries, terms
+    from .search_catalog import advisory_context, load_advisory_links, load_catalog, positive_fields, rank_entries, terms
 else:
-    from search_catalog import load_catalog, positive_fields, rank_entries, terms
+    from search_catalog import advisory_context, load_advisory_links, load_catalog, positive_fields, rank_entries, terms
 
 FILLER = frozenset('''build create make design redesign improve update fix website webapp app
 application page pages screen screens interface interfaces ui ux for a an the and to
@@ -65,6 +65,31 @@ GROUPS = {
     ),
     'audit': (('check_reference', ('guideline',)),),
 }
+# The agent selects a material decision, not another mandatory lookup or mode.
+# Resource categories are coarse search scopes, not positive technique labels.
+DECISION_TYPES = {
+    'direction': ('theme', 'style', 'design_system', 'brand_reference', 'palette', 'font_pairing'),
+    'composition': ('template', 'example', 'design_knowledge'),
+    'interaction': ('example', 'motion_preset', 'design_knowledge', 'guideline', 'anti_pattern'),
+    'motion': ('motion_preset', 'example', 'template', 'design_knowledge', 'guideline'),
+    'graphics': ('example', 'template', 'illustration_style', 'design_knowledge'),
+    'typography': ('font_pairing', 'font_family', 'design_knowledge', 'guideline'),
+    'data-visualization': ('chart_type', 'example', 'template', 'design_knowledge', 'guideline'),
+    'implementation': ('example', 'design_knowledge', 'guideline', 'anti_pattern'),
+    'verification': ('guideline', 'anti_pattern', 'design_knowledge'),
+    'icons': ('design_knowledge',),
+}
+# These two imported inventories contain individual icon references, not design
+# techniques. Keep them accessible for icon decisions and direct search.
+ICON_PREFIXES = ('uupm:icons:', 'uupm:phosphor-icon:')
+DECISION_GENERIC = frozenset(('find', 'example', 'examples', 'template', 'templates',
+                              'reference', 'references', 'resource', 'resources',
+                              'knowledge', 'guidance', 'technique', 'techniques', 'skills'))
+DECISION_IDENTITY = {
+    'theme': 'direction', 'style': 'direction', 'design_system': 'direction',
+    'brand_reference': 'direction', 'palette': 'palette',
+    'font_pairing': 'typography', 'font_family': 'typography',
+}
 # Extra guidelines must score at least half of the best match to fill the budget.
 FILL_MIN_SHARE = 0.5
 TOKEN_ROLES = frozenset({
@@ -79,7 +104,16 @@ IDENTITY_TYPES = frozenset({'theme', 'style', 'design_system', 'palette', 'font_
                             'font_family', 'motion_preset'})
 NEGATION = re.compile(
     r"\b(?:do not|don't|does not|must not|should not|never|avoid|avoiding|without|no|not)\b"
-    r"(?P<scope>[^.;:!?]*?)(?=[.;:!?]|\b(?:but|while|instead|because|prioriti[sz]e)\b|$)")
+    r"(?P<scope>[^.;:!?]*?)(?=[.;:!?]|\b(?:but|while|instead|because|prioriti[sz]e)\b"
+    # A new explicit affirmative requirement ends the negative scope. Keep
+    # the separator unconsumed so later independent prohibitions can match.
+    r"|(?:,|\band\b)\s*(?:(?:must|should|needs? to|has to|have to)\s+"
+    r"(?!\s*(?:not|never|avoid|avoiding|without)\b)\w|ensure\b)"
+    # A comma-delimited affirmative requirement can also end in "required"
+    # (e.g. "keyboard navigation and reduced motion required"). Do not
+    # interpret an explicitly negated requirement as a positive boundary.
+    r"|,\s*(?![^,.;:!?]*\b(?:no|not|never|avoid|avoiding|without)\b)"
+    r"(?=[a-z][a-z0-9 -]*\s+required\s*(?:[,.;:!?]|$))|$)")
 NEGATED_FILLER = frozenset('''use using introduce introducing add adding any change changing
 apply applying include including rely relying want new more extra'''.split())
 # A generic head noun stands for its modifier: "dark mode" prohibits dark grounds.
@@ -321,7 +355,7 @@ def _avoid_text(entry):
                     if str(c).lower().startswith('avoid')).lower()
 
 
-def conflicts_with_task(entry, signals):
+def conflicts_with_task(entry, signals, focused=False):
     """Explicit conflicts only: the record advocates what the task rules out."""
     priority = signals.get('priority')
     if priority:
@@ -330,7 +364,12 @@ def conflicts_with_task(entry, signals):
         if (PRIORITY_FIRST[other].search(_positive_text(entry)) or other in name_terms
                 or PRIORITY_FIRST[priority].search(_avoid_text(entry))):
             return True
-    if entry.get('entry_type') in IDENTITY_TYPES and signals.get('prohibited'):
+    # A focused example/technique should not advocate a prohibited effect.
+    # Do not treat a verification guideline's warning as advocacy.
+    technique_types = {'template', 'example', 'design_knowledge', 'illustration_style',
+                       'chart_type', 'brand_reference'}
+    if (entry.get('entry_type') in IDENTITY_TYPES or
+            (focused and entry.get('entry_type') in technique_types)) and signals.get('prohibited'):
         present = {norm(t) for t in terms(_positive_text(entry))}
         for item in signals['prohibited']:
             needed = [norm(t) for t in item if not (len(item) > 1 and t in GENERIC_HEADS)]
@@ -402,10 +441,78 @@ def reference(role, entry, score):
     return result
 
 
-def recommend(task, entries, mode='build', platform=None, limit=3):
+def decision_references(decision, entries, mode, platform, signals, words, limit):
+    """Rank within one agent-selected material decision using existing BM25."""
+    words = [word for word in words if word not in DECISION_GENERIC]
+    if not words:
+        return []
+    base_fields = contextual_fields(signals, words)
+
+    def fields(entry):
+        # Neither the record type nor a generic inventory tag is evidence of
+        # topical fit (e.g. an "example" is not relevant merely by being one).
+        return base_fields({**entry, 'entry_type': '',
+                            'keywords': [k for k in entry.get('keywords', [])
+                                         if str(k).casefold() not in DECISION_GENERIC]})
+
+    pool = []
+    for e in entries:
+        kind = e.get('entry_type')
+        icon = e.get('catalog_id', '').startswith(ICON_PREFIXES)
+        if kind not in DECISION_TYPES[decision] or icon != (decision == 'icons'):
+            continue
+        if e.get('evidence_status') != 'source_inspected':
+            continue
+        if kind in ('guideline', 'anti_pattern'):
+            uses = {'audit', 'critique', 'multiple'}
+            if mode == 'build':
+                uses.add('build')
+        else:
+            uses = {'build', 'critique', 'multiple'} if mode == 'critique' else {mode, 'multiple'}
+        if e.get('specialist_use') not in uses:
+            continue
+        if DECISION_IDENTITY.get(kind) in signals['preserved']:
+            continue
+        labels = {str(p).casefold() for p in e.get('platforms', [])}
+        # Explicit framework-dependent metadata requires a known matching
+        # framework, even when the delivery platform is unspecified.
+        framework_labels = labels & FRAMEWORK_LABELS.keys()
+        if framework_labels and not framework_labels & signals['frameworks']:
+            continue
+        if not compatible(e, platform, signals['priority'], signals['frameworks']):
+            continue
+        if conflicts_with_task(e, signals, focused=True):
+            continue
+        pool.append(e)
+    ranked = rank_entries(' '.join(words), pool, limit=limit, fields=fields)
+    if not ranked:
+        return []
+    selected = []
+    advisory_links = load_advisory_links()
+    for score, entry in ranked:
+        if score < FILL_MIN_SHARE * ranked[0][0]:
+            break
+        item = reference(decision + '_reference', entry, score)
+        # Additional source context only for focused decisions; retain the
+        # ordinary wire contract and expose links when actual metadata exists.
+        item['source_license'] = entry.get('source_license')
+        item['specialist_use'] = entry.get('specialist_use')
+        item['preview_reference'] = entry.get('preview_reference')
+        if entry.get('related_entry_ids'):
+            item['related_entry_ids'] = list(entry['related_entry_ids'])
+        advisory = advisory_context(entry, advisory_links)
+        if advisory:
+            item['advisory_context'] = advisory
+        selected.append(item)
+    return selected
+
+
+def recommend(task, entries, mode='build', platform=None, limit=3, decision=None):
     """Return a small topical shortlist, not approved design decisions."""
     if mode not in GROUPS:
         raise ValueError('unsupported mode')
+    if decision is not None and decision not in DECISION_TYPES:
+        raise ValueError('unsupported decision')
     if platform not in {None, 'web', 'mobile', 'desktop'}:
         raise ValueError('unsupported platform')
     if not 1 <= limit <= 5:
@@ -430,7 +537,10 @@ def recommend(task, entries, mode='build', platform=None, limit=3):
     visual_direction = mode != 'critique' or bool(VISUAL_DIRECTION_CUES.search(lowered))
     scope = ('non_visual_task' if non_visual
              else 'focused_accessibility_correction' if focused_a11y_fix else 'normal')
-    if words:
+    if words and decision is not None and not focused_a11y_fix:
+        scope = 'decision_focused'
+        selected = decision_references(decision, entries, mode, platform, signals, words, limit)
+    elif words:
         groups = ([('usability_reference', ('guideline',))] if focused_a11y_fix
                   else list(GROUPS[mode]))
         if mode == 'build' and not focused_a11y_fix and set(words).intersection(AUDIT_CUES):
@@ -477,6 +587,7 @@ def recommend(task, entries, mode='build', platform=None, limit=3):
             if len(selected) >= limit:
                 break
     return {
+        **({'decision': decision} if decision is not None else {}),
         'task': task,
         'mode': mode,
         'platform': platform or 'unspecified',
@@ -506,6 +617,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('task', help='Normal language UI request from user')
     parser.add_argument('--mode', choices=GROUPS, default='build')
+    parser.add_argument('--decision', choices=DECISION_TYPES,
+                        help='Optional agent-selected focus for the same initial lookup')
     parser.add_argument('--platform', choices=['web', 'mobile', 'desktop'])
     parser.add_argument('--limit', type=int, default=3, help='Maximum results, 1–5')
     args = parser.parse_args()
@@ -518,7 +631,7 @@ def main():
         # An absent catalog must never look like an empty recommendation.
         parser.exit(1, 'error: catalog entries not found\n')
     print(json.dumps(recommend(args.task, entries, args.mode,
-                               args.platform, args.limit), ensure_ascii=True, indent=2))
+                               args.platform, args.limit, args.decision), ensure_ascii=True, indent=2))
 
 
 if __name__ == '__main__':

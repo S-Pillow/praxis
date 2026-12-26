@@ -1,0 +1,44 @@
+# V17-05/07 — decision-aware recommendation increment 1
+
+25 December 2026. Parent `0ef8a3add9ae5a54128fcc75592ec1225412f6fa`, tree `75f4de5d05fd4a5b2f7ef6785254d918e4e7274f`. [CI 51787263373](https://github.com/S-Pillow/praxis/actions/runs/51787263373) completed success on Linux and Windows, closing the historical-catalog portability correction. The previous failed run remains retained. Eighteen source descriptions are restored; 224 marker-only descriptions remain (98 templates, 126 design knowledge). Current knowledge inventory remains 5,500 production and nine illustrative.
+
+## Implementation
+
+Introduce an optional agent-selected `--decision` on the existing recommender and integration helper. Ordinary requests without a selected focus retain their exact existing shortlist mechanism, source hash updated in the frozen benchmark test without changing any behavioral oracle. For a material focused decision, use one relevance-ranked pool, not separate visual-direction/palette/type slots. Reuse the existing rank_entries implementation. Do not add a mandatory classifier, index, model call or lookup. The specialist guide now teaches the choice and preserves one initial lookup plus one materially useful targeted direct follow-up. The integration helper passes the literal request as a single argument after --. Native manual keyword search remains distinct.
+
+| Decision | Eligible type scopes (before evidence/use/platform/task filters) |
+| --- | --- |
+| direction | theme, style, design system, brand reference, palette, font pairing |
+| composition | template, example, design knowledge |
+| interaction | example, motion preset, design knowledge, guideline, anti-pattern |
+| motion | motion preset, example, template, design knowledge, guideline |
+| graphics | example, template, illustration style, design knowledge |
+| typography | font pairing, font family, design knowledge, guideline |
+| data-visualization | chart type, example, template, design knowledge, guideline |
+| implementation | example, design knowledge, guideline, anti-pattern |
+| verification | guideline, anti-pattern, design knowledge |
+| icons | individual icon records from the existing identified import families |
+
+Every schema type has an appropriate scope. This is not a claim every record is source-inspected or eligible for recommendation. Reported/unverified font and Phosphor icon metadata remains available via direct search/ID inspection rather than promoted to source-inspected advice. Known individual icon inventory prefixes are excluded from general technique pools. Other broad design_knowledge groups can still produce incidental lexical matches; future vocabulary/metadata work should refine this without creating compulsory classifications.
+
+Focused retrieval retains source-inspected evidence, relevant specialist-use and platform filters, identity precedence, nonvisual abstention and focused accessibility correction. It excludes recognized framework-labelled records without a known matching framework, including when platform is unspecified. Positive fields only; generic type/taxonomy tags do not qualify a record by themselves. Explicit technique prohibitions are screened conservatively from positive metadata; guideline warnings are not treated as advocacy. Source license, specialist use, preview reference and populated relationships are returned with focused results, without changing ordinary wire output. No record is approved for copying or implementation by ranking.
+
+```bash
+python scripts/recommend_design.py --mode build --platform web --decision graphics -- "An immersive WebGL caustic pool"
+python scripts/recommend_design.py --mode build --decision composition -- "masthead pull quotes author byline related posts"
+python scripts/praxis_context.py --task ui-build --chapter 14 --decision graphics --request "GLSL ray marching fluid simulation"
+```
+
+## Validation
+
+Eight new unittest methods cover all schema types, real Caustic Pool, recovered shader/editorial metadata, synthetic prohibitions, evidence/rights, no-match, icon isolation, stack/platform, preservation, nonvisual/accessibility priority, actual context lookup, literal transport and CLI. Full exact-head CI pending; do not claim ranking outcomes until it runs. Previous ordinary frozen outputs remain the same acceptance target. Existing source script SHA-256 changes from `448f7ae739fbb3144636e7bec37495e79fc171f3ebf7199394dd85fd72dfb8b6` to `1f7fe41308b8d0d0d6fdf6948f059868266bab2daff7dca4ecb7ceac2a1fa58f`; exact specialist body pin changes from `d9b56402185f9ba7d05185213a0a60579ee04c0d` to `278c122d003a9a405fb88ac5ce1851e3b8814920` after stripping the existing resource-root note using the packaging test's procedure. No assertion is removed. No catalog, framework, research, other specialist or packaging runtime mutation.
+
+## Next
+
+Verify exact commit CI and reconcile any actual regression. Continue the 224 missing descriptions using the original upstream pin, and prototype evidence-backed aliases/relationships for specific techniques and plain-language equivalents. The decision option is intentionally agent-selected: the bare historical query without a focus still uses ordinary legacy recommendation; no new automatic inference or practical agent session is claimed. Test whether ordinary agents select an appropriate focus and use actual results in separately authorized practical validation. Address remaining #40 ambiguous clause/stack behavior for ordinary mode separately. Preserve route delivery work and existing owner priorities; no release, main merge, canonical AIPF change or extra empirical session.
+
+## CI reconciliation (25 December 2026)
+
+Run [51788150849](https://github.com/S-Pillow/praxis/actions/runs/51788150849), exact commit 71b2648a0602fb04a5e93b85cc41865f4ca0b9c6, ran 328 Python tests on each of Linux and Windows: five subtest failures in `test_legacy_lookup_outcomes`, no other failures or errors. All eight new decision-aware methods passed, including actual Caustic Pool, shader and editorial retrieval, and the frozen replay tests passed. The legacy mock expected task before options, whereas the new literal-safe argv uses options then `--` then task. Correct the exact argv assertion; retain all completed/empty/unavailable outcomes, and strengthen with single invocation and no shell assertions. No runtime or catalog change in this correction. Later CI steps were skipped; follow-up exact-head CI required. Retain original failed run.
+
+The exact corrective commit `407db8201359564d8be22e980b795c077ba7d7f3` passed [CI 51793564659](https://github.com/S-Pillow/praxis/actions/runs/51793564659). Decision-aware retrieval is mechanically verified, including legacy outcome and literal-safe invocation checks. No practical agent adoption or visual-quality claim.

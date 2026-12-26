@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "parent": "d8256319e3f8a4dc4a75c7d643d7832136ba4538",
+  "source_commit": "7624d73819c58f97cee073314056c4a1e3378def",
+  "source_path": "catalog/examples/noctiluca-observatory.html",
+  "source_blob_sha1": "c4c041848a13a658a0fdf9f554f09bd429924766",
+  "new_ids": [
+    "praxis:examples:noctiluca-observatory"
+  ],
+  "scope": "One original complete composition; no duplicate records for reused techniques or new third-party code/assets.",
+  "overlap_review": [
+    {
+      "existing": "praxis:examples:offset-creative-portfolio",
+      "difference": "Three semantic scene states with sticky desktop narrative, rather than independent decorative parallax."
+    },
+    {
+      "existing": "praxis:examples:lumen-product-showcase",
+      "difference": "Spatial narrative and movable radial light instead of product finish/glow configuration."
+    },
+    {
+      "existing": "open-design:skills:algorithmic-art",
+      "difference": "Complete native SVG procedural composition and actual interaction rather than generic algorithmic art guidance."
+    }
+  ],
+  "browser_check": {
+    "engine": "Local Chromium Playwright set_content",
+    "result": "PASS",
+    "checks": [
+      "scroll-linked near layer transform changed from scale(1.059136752136752) to scale(1.4292657004830918) and actual viewport PNG bytes differed",
+      "manual view selection disables scroll tracking",
+      "mouse changes radial gradient center and reset restores it",
+      "keyboard intensity Home/End sets opacity 0/1",
+      "live reduced motion disables automatic scroll framing and leaves manual selection",
+      "390px emulated touch selection, no horizontal overflow",
+      "no-JS static content and no desktop page errors"
+    ],
+    "limits": "Desktop first view and detail screenshots reviewed. No owner-viewer confirmation, cross-browser, real-device, assistive-technology or measured frame-pacing evidence. Pointer placement is fine-pointer only; mobile and reduced motion use manual views and intensity. No physical lighting simulation."
+  }
+}

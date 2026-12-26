@@ -20,7 +20,7 @@ class AutomaticDesignRetrievalTests(unittest.TestCase):
 
     def test_normal_request_returns_few_source_linked_references(self):
         data = recommend('Build a financial dashboard with readable data tables', self.rows)
-        self.assertEqual(data['catalog_records_searched'], 5500)
+        self.assertEqual(data['catalog_records_searched'], 5510)
         refs = data['references']
         self.assertTrue(refs)
         self.assertLessEqual(len(refs), 3)
@@ -85,7 +85,7 @@ class AutomaticDesignRetrievalTests(unittest.TestCase):
             cwd=ROOT, text=True, capture_output=True, check=True, timeout=45
         )
         output = json.loads(proc.stdout)
-        self.assertEqual(output['catalog_records_searched'], 5500)
+        self.assertEqual(output['catalog_records_searched'], 5510)
         self.assertTrue(output['references'])
         self.assertLess(len(proc.stdout), 9000)
         skill = SKILL.read_text(encoding='utf-8')

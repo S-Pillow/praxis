@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praxis | Interaction studies</title>
+<style>
+:root{color-scheme:light;--paper:#f6f3ec;--ink:#202b28;--accent:#295b48;--line:#b9c3b9}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:880px;margin:auto;padding:32px 20px 64px}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05}section{border-top:1px solid var(--line);padding:24px 0}button{font:inherit;min-height:44px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:white;padding:8px 16px;cursor:pointer}button:focus-visible{outline:3px solid #202b28;outline-offset:4px}[hidden]{display:none!important}.art{height:150px;background:linear-gradient(140deg,#183b34,#8ab4a0);border-radius:12px 12px 0 0;display:grid;place-items:center;color:white;font-size:2rem}.card{max-width:420px;border:1px solid var(--line);border-radius:12px;background:white}.card-body{padding:16px}.caption{padding:12px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.glyph-heading{font:700 clamp(1.8rem,5vw,3rem)/1.3 Georgia,serif;overflow-wrap:anywhere}.word{display:inline-block;max-width:100%}.glyph{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .015em}.glyph>span{display:inline-block;animation:rise .48s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--delay)}@keyframes rise{from{transform:translateY(110%)}to{transform:translateY(0)}}.magnetic{position:relative;background:transparent;color:var(--accent);padding:10px 18px;min-width:140px;min-height:52px}.magnetic span{display:inline-block;pointer-events:none;transform:translate(var(--x,0px),var(--y,0px));transition:transform .24s cubic-bezier(.2,.85,.3,1)}.magnetic:focus-visible span{transform:none}@media(prefers-reduced-motion:reduce){.glyph>span{animation:none}.magnetic span{transform:none;transition:none}}
+</style>
+<main>
+<h1>Three interaction studies</h1><p>Optional expression. Stable controls. No external assets or libraries.</p>
+<section id="caption-reveal"><h2>01 / Caption disclosure</h2><article class="card" id="card"><div class="art" aria-hidden="true">01</div><div class="card-body"><h3>Field notes</h3><button id="caption-toggle" type="button" aria-controls="caption" aria-expanded="true" hidden>Hide caption</button><div class="caption" id="caption">A short supplementary caption about the abstract image. It is also available by activating the button.</div></div></article></section>
+<section id="masked-glyph"><h2>02 / Masked glyph entrance</h2><h3 class="glyph-heading" id="headline"><span id="original">Make the next detail count.</span></h3><button id="replay" type="button" hidden>Replay entrance</button><p>Short decorative Latin-script headline; the unsplit text remains accessible. No automatic replay.</p></section>
+<section id="magnetic-control"><h2>03 / Magnetic control</h2><button class="magnetic" id="magnet" type="button"><span>Explore</span></button><p id="status" role="status">Ready.</p><p>The hit area stays fixed. Only the decorative label moves, by at most six CSS pixels per axis.</p></section>
+</main>
+<script>
+'use strict';
+const fine=matchMedia('(hover: hover) and (pointer: fine)');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const card=document.querySelector('#card'),toggle=document.querySelector('#caption-toggle'),caption=document.querySelector('#caption');
+let hovering=false,pinned=false,suppressed=false;
+function renderCaption(){const open=pinned||(hovering&&!suppressed);caption.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Hide caption':'Show caption';}
+toggle.hidden=false;renderCaption();
+card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&fine.matches){hovering=true;suppressed=false;renderCaption();}});
+card.addEventListener('pointerleave',()=>{hovering=false;suppressed=false;renderCaption();});
+toggle.addEventListener('click',()=>{if(!caption.hidden){pinned=false;suppressed=true;}else{pinned=true;suppressed=false;}renderCaption();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!caption.hidden){pinned=false;suppressed=true;renderCaption();}});
+fine.addEventListener('change',()=>{hovering=false;suppressed=false;renderCaption();});
+const original=document.querySelector('#original'),headline=document.querySelector('#headline'),replay=document.querySelector('#replay');
+function restoreText(){headline.querySelector('[data-visual]')?.remove();original.classList.remove('sr-only');}
+function syncText(){restoreText();replay.hidden=reduced.matches||typeof Intl.Segmenter!=='function';}
+function animateText(){restoreText();if(reduced.matches||typeof Intl.Segmenter!=='function')return;const visual=document.createElement('span');visual.dataset.visual='';visual.setAttribute('aria-hidden','true');const segmenter=new Intl.Segmenter('en',{granularity:'grapheme'});let i=0;for(const part of original.textContent.split(/(\s+)/)){if(/^\s*$/.test(part)){visual.append(document.createTextNode(part));continue;}const word=document.createElement('span');word.className='word';for(const {segment} of segmenter.segment(part)){const mask=document.createElement('span'),glyph=document.createElement('span');mask.className='glyph';glyph.textContent=segment;glyph.style.setProperty('--delay',`${Math.min(i++,30)*24}ms`);mask.append(glyph);word.append(mask);}visual.append(word);}original.classList.add('sr-only');headline.append(visual);}
+replay.addEventListener('click',animateText);reduced.addEventListener('change',syncText);syncText();
+const magnet=document.querySelector('#magnet'),status=document.querySelector('#status');let count=0;
+function neutral(){magnet.style.setProperty('--x','0px');magnet.style.setProperty('--y','0px');}
+function clamp(v){return Math.max(-6,Math.min(6,v));}
+magnet.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches||e.pointerType!=='mouse'||magnet.matches(':focus-visible')){neutral();return;}const r=magnet.getBoundingClientRect();magnet.style.setProperty('--x',`${clamp((e.clientX-r.left-r.width/2)*.18)}px`);magnet.style.setProperty('--y',`${clamp((e.clientY-r.top-r.height/2)*.18)}px`);});
+for(const name of ['pointerleave','pointercancel','blur','focus'])magnet.addEventListener(name,neutral);
+fine.addEventListener('change',neutral);reduced.addEventListener('change',neutral);magnet.addEventListener('click',()=>{status.textContent=`Activated ${++count} time${count===1?'':'s'}.`;});
+</script>
+</html>

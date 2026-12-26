@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "parent": "90f69f3fae546bd0657d1190ffcf1cba5e45efe5",
+  "source_commit": "2dedab045709bd68cb465f3bfc9df6f9ac81f332",
+  "source_path": "catalog/examples/expressive-interactions.html",
+  "source_blob_sha1": "946aaa83dc5a5241505574b7752101a6bc3e6a51",
+  "scope": "Original native reference studies, no upstream code imported; three differentiated patterns, not production acceptance.",
+  "new_ids": [
+    "praxis:examples:text-scramble",
+    "praxis:examples:directional-reveal",
+    "praxis:examples:expanding-gallery"
+  ],
+  "overlap_review": [
+    {
+      "existing": "open-design:skills:gsap-plugins",
+      "difference": "Concrete native deterministic scramble rather than library guidance."
+    },
+    {
+      "existing": "praxis:examples:caption-reveal",
+      "difference": "Decorative pointer-origin color reveal rather than hidden supplemental content."
+    },
+    {
+      "existing": "open-design:examples:webgl-pixel-reveal-gallery",
+      "difference": "Dependency-free native modal with measured opening geometry and explicit focus restoration rather than WebGL/GSAP gallery."
+    }
+  ],
+  "browser_check": {
+    "engine": "Local Chromium via Playwright set_content",
+    "result": "PASS",
+    "checks": [
+      "scramble visual layer and original restoration",
+      "pointer-origin positioning, hover leave, Space and Escape",
+      "modal title, measured opening animation, Escape and focus return",
+      "live reduced-motion cancellation and no modal animation",
+      "390px emulated touch, no horizontal overflow",
+      "no desktop page errors"
+    ],
+    "limitations": "No assistive technology, multiple browser, real device or visual acceptance; gallery and accent controls require JavaScript, static explanatory text remains visible. Geometry animates opening only."
+  },
+  "copy_revision": {
+    "source_commit": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+    "source_blob_sha1": "d7013ed46d9ab5ab2301cf2e66636b11863842f2",
+    "original_source_commit": "2dedab045709bd68cb465f3bfc9df6f9ac81f332",
+    "original_source_blob_sha1": "946aaa83dc5a5241505574b7752101a6bc3e6a51",
+    "changes": [
+      {
+        "before": "Field study explores green tones. Color study explores warm violet tones.",
+        "after": "Field study explores forest and sage greens. Color study explores smoky plum and dusty rose tones."
+      },
+      {
+        "before": "An exploration of muted violet and warm rose.",
+        "after": "An exploration of smoky plum and dusty rose."
+      }
+    ],
+    "local_chromium": "PASS: corrected caption and modal text, identical computed gallery gradients, artwork color and font family, Escape, focus return, no page errors. Full previous browser evidence retained at original source identity."
+  }
+}

@@ -147,7 +147,89 @@ def source_identity(files, commit, tree, version, state):
     starter = json.loads(files['catalog/entries/starter.json'])
     if len(set(catalog)) != len(catalog):
         raise ValueError('Duplicate production catalog IDs')
-    if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, 5500, 9):
+    # Preserve the published 5,500-record snapshot; only the explicitly
+    # reviewed first-party P1 dataset may extend this candidate inventory.
+    expected_count = 5500
+    local_path = 'catalog/entries/praxis-interaction-examples.json'
+    if local_path in files:
+        local = json.loads(files[local_path])
+        expected_ids = {'praxis:examples:caption-reveal', 'praxis:examples:masked-glyph',
+                        'praxis:examples:magnetic-control'}
+        if (len(local) != 3 or {row['catalog_id'] for row in local} != expected_ids
+                or any(row['source_repo'] != 'S-Pillow/praxis'
+                       or row['source_ref'] != 'f89e8134f7b0d3c4d8bbd644d8ec4735df730f96'
+                       or row['redistribution_status'] != 'reference_only'
+                       for row in local)
+                or blob_sha(files['catalog/examples/p1-interactions.html']) != 'a2a68b9137745fe86ec53177b117cef33e5f8f2d'):
+            raise ValueError('P1 first-party reference inventory or source identity mismatch')
+        expected_count += 3
+    art_path = 'catalog/entries/praxis-art-direction.json'
+    expressive_path = 'catalog/entries/praxis-expressive-examples.json'
+    expressive_ref = ('ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7' if art_path in files
+                      else '2dedab045709bd68cb465f3bfc9df6f9ac81f332')
+    expressive_blob = ('d7013ed46d9ab5ab2301cf2e66636b11863842f2' if art_path in files
+                       else '946aaa83dc5a5241505574b7752101a6bc3e6a51')
+    if expressive_path in files:
+        expressive = json.loads(files[expressive_path])
+        expected_ids = {'praxis:examples:text-scramble', 'praxis:examples:directional-reveal',
+                        'praxis:examples:expanding-gallery'}
+        if (local_path not in files or len(expressive) != 3
+                or {row['catalog_id'] for row in expressive} != expected_ids
+                or any(row['source_repo'] != 'S-Pillow/praxis'
+                       or row['source_ref'] != expressive_ref
+                       or row['redistribution_status'] != 'reference_only'
+                       for row in expressive)
+                or blob_sha(files['catalog/examples/expressive-interactions.html']) != expressive_blob):
+            raise ValueError('Expressive first-party reference inventory or source identity mismatch')
+        expected_count += 3
+    if art_path in files:
+        art = json.loads(files[art_path])
+        if (expressive_path not in files or len(art) != 1
+                or art[0]['catalog_id'] != 'praxis:styles:atmospheric-botanical-editorial'
+                or art[0]['entry_type'] != 'style'
+                or art[0]['source_repo'] != 'S-Pillow/praxis'
+                or art[0]['source_ref'] != 'ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7'
+                or art[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/art-direction/atmospheric-botanical-editorial.md']) != '9c4d93d68f6d1b75c198810a79369eefb2ac842a'):
+            raise ValueError('Art direction reference inventory or source identity mismatch')
+        expected_count += 1
+    showcase_path = 'catalog/entries/praxis-showcase-examples.json'
+    if showcase_path in files:
+        showcase = json.loads(files[showcase_path])
+        if (art_path not in files or len(showcase) != 1
+                or showcase[0]['catalog_id'] != 'praxis:examples:lumen-product-showcase'
+                or showcase[0]['entry_type'] != 'example'
+                or showcase[0]['source_repo'] != 'S-Pillow/praxis'
+                or showcase[0]['source_ref'] != 'e67528d589e52625443dee7e5120efe75dc76784'
+                or showcase[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/lumen-product-showcase.html']) != '079c262fb2fe65cc710f537c81be8d4e0ff6d54f'):
+            raise ValueError('LUMEN showcase inventory or source identity mismatch')
+        expected_count += 1
+    portfolio_path = 'catalog/entries/praxis-portfolio-examples.json'
+    if portfolio_path in files:
+        portfolio = json.loads(files[portfolio_path])
+        if (showcase_path not in files or len(portfolio) != 1
+                or portfolio[0]['catalog_id'] != 'praxis:examples:offset-creative-portfolio'
+                or portfolio[0]['entry_type'] != 'example'
+                or portfolio[0]['source_repo'] != 'S-Pillow/praxis'
+                or portfolio[0]['source_ref'] != 'c0e24c78339e3c8526eecdae11b78d72c07d44c4'
+                or portfolio[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/offset-creative-portfolio.html']) != '2bb1e72d176bca642f4c0615cda6571564507eb7'):
+            raise ValueError('OFFSET portfolio inventory or source identity mismatch')
+        expected_count += 1
+    immersive_path = 'catalog/entries/praxis-immersive-examples.json'
+    if immersive_path in files:
+        immersive = json.loads(files[immersive_path])
+        if (portfolio_path not in files or len(immersive) != 1
+                or immersive[0]['catalog_id'] != 'praxis:examples:noctiluca-observatory'
+                or immersive[0]['entry_type'] != 'example'
+                or immersive[0]['source_repo'] != 'S-Pillow/praxis'
+                or immersive[0]['source_ref'] != '7624d73819c58f97cee073314056c4a1e3378def'
+                or immersive[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/noctiluca-observatory.html']) != 'c4c041848a13a658a0fdf9f554f09bd429924766'):
+            raise ValueError('NOCTILUCA immersive inventory or source identity mismatch')
+        expected_count += 1
+    if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {
         'distribution': 'Praxis GitHub-distributed skills-only package',

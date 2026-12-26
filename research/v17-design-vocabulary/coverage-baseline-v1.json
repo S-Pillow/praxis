@@ -1,0 +1,4418 @@
+{
+  "version": 1,
+  "baseline_commit": "1b16084811b87618a1b247219a6fa0ca65800f7c",
+  "baseline_tree": "46e11aab802a37f673531662d3f887896dd8883b",
+  "method": "Independent JS implementation of current Python direct-search tokenization/BM25; Python parity regression added, CI pending. Rank is of a preselected metadata target, not exclusive relevance.",
+  "dataset_blobs": {
+    "hallmark-design-knowledge.json": "d0e349bd4e7db92cbdbaa150f8915c81ca54a78d",
+    "hallmark-themes.json": "84132337fc4ef22c962c1a56cd87a588ec426d4c",
+    "impeccable-knowledge.json": "d80167813f95861876cd359218d049753a02c590",
+    "mengto-design-knowledge.json": "fc5975e6918421930397315bdb70a85c00e76ce8",
+    "mengto-illustration.json": "6bc7b16cbceef6bcd69fa719c55bf9b154cc5b4f",
+    "open-design-design-systems.json": "2b282c718d16b37524d3057d7d202509f3a85e94",
+    "open-design-examples.json": "2a9481bab88aebbdd71bac695d8141b4823d7422",
+    "open-design-skills.json": "ea45c0de42241b88a8dad3b54d5faca0f70358ca",
+    "open-design-templates.json": "493d908a8a9d461dbae8078163c8783004ec2b8b",
+    "uupm-app-interface.json": "cacce55c4f356348196b450e59b46ffde934c706",
+    "uupm-charts.json": "17ad6b89f1b8fea418060b81b0a19223503d227e",
+    "uupm-colors.json": "6cd6c0d36365e3aea96a4c7ebab32c540920512d",
+    "uupm-font-families-01.json": "4430df7c04fbe886b2d73e9466f8e568331d9c5e",
+    "uupm-font-families-02.json": "e01d298844781f1591570e7a1547ac87320c7135",
+    "uupm-font-families-03.json": "b908225349e8953b00ea0b73a37bb245d98a2b0e",
+    "uupm-font-families-04.json": "3ee4177912ef883208e2143bde3974ac49c6fe51",
+    "uupm-font-families-05.json": "a142726f8bda305956c7eef6b632acd5967a92e7",
+    "uupm-icons.json": "80647c2b3082e5abd97e90647ab48850fe4a92d7",
+    "uupm-landing.json": "a6e56e358fd3186cf79f865aaeefe67ddc1a4d2e",
+    "uupm-motion.json": "a2579dd6d93d0966348ae1a68cb7f0b635d82f8a",
+    "uupm-phosphor-icons-01.json": "54837562f458541f874ff8167d59d782801a2734",
+    "uupm-phosphor-icons-02.json": "834ae38014829ef51807b98f1c16583faed2d1b4",
+    "uupm-phosphor-icons-03.json": "de65e37726974fa7a37662dbce13a7dd2ccac386",
+    "uupm-phosphor-icons-04.json": "84b7ba55dea1bb5d5e36d72dff62e73f8d1d1753",
+    "uupm-products.json": "1ab3a3c556345203f8dfe12d6cfcbba912b90dfc",
+    "uupm-react-performance.json": "78caa385c6c68c4ce93389c4b8bc67ef73f8fa98",
+    "uupm-styles.json": "dbfc40e874a7d2f394c5a24acdc27e272f8c0203",
+    "uupm-typography.json": "0a0b03c27f37620178e7ac5b620b5ee901dff16a",
+    "uupm-ui-reasoning.json": "68abc38817febe57c63fbd03de5c8fea28588f03",
+    "uupm-ux-guidelines.json": "8a12c3a827280b56615af98604e04c5468706e57"
+  },
+  "production_count": 5500,
+  "type_counts": {
+    "chart_type": 25,
+    "design_knowledge": 2370,
+    "design_system": 198,
+    "example": 193,
+    "font_family": 1934,
+    "font_pairing": 74,
+    "guideline": 196,
+    "illustration_style": 14,
+    "motion_preset": 17,
+    "palette": 192,
+    "style": 89,
+    "template": 148,
+    "theme": 50
+  },
+  "evidence_counts": {
+    "candidate_unverified": 45,
+    "reported_by_upstream": 3446,
+    "source_inspected": 2009
+  },
+  "specialist_use_counts": {
+    "audit": 199,
+    "build": 5260,
+    "critique": 2,
+    "reference": 39
+  },
+  "composition_inventory": [
+    {
+      "catalog_id": "open-design:examples:3d-object",
+      "entry_type": "example",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:3d-object-glb",
+      "entry_type": "example",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:3d-object-logo",
+      "entry_type": "example",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:3d-scene",
+      "entry_type": "example",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:adr",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:article-magazine",
+      "entry_type": "example",
+      "genres": [
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:article-sketchnote-editorial",
+      "entry_type": "example",
+      "genres": [
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:audio-jingle",
+      "entry_type": "example",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:blog-post",
+      "entry_type": "example",
+      "genres": [
+        "editorial",
+        "portfolio_showcase"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:card-twitter",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:card-xiaohongshu",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:changelog-page",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:clinical-case-report",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "product_operations",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:codex-interactive-capability-map",
+      "entry_type": "example",
+      "genres": [
+        "editorial",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:competitive-teardown",
+      "entry_type": "example",
+      "genres": [
+        "commerce_conversion",
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:competitive-teardown-analyst-dossier",
+      "entry_type": "example",
+      "genres": [
+        "commerce_conversion",
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:competitive-teardown-radar-map",
+      "entry_type": "example",
+      "genres": [
+        "commerce_conversion",
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:competitive-teardown-war-room-grid",
+      "entry_type": "example",
+      "genres": [
+        "commerce_conversion",
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:critique",
+      "entry_type": "example",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": [
+        "design_judgment"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:dashboard",
+      "entry_type": "example",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:data-report",
+      "entry_type": "example",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:dating-web",
+      "entry_type": "example",
+      "genres": [
+        "editorial",
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:deck-guizang-editorial",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:deck-open-slide-canvas",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:deck-swiss-international",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:diagram",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:digital-eguide",
+      "entry_type": "example",
+      "genres": [
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:doc-kami-parchment",
+      "entry_type": "example",
+      "genres": [
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:docs-page",
+      "entry_type": "example",
+      "genres": [
+        "editorial",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:email-campaign",
+      "entry_type": "example",
+      "genres": [
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:email-marketing",
+      "entry_type": "example",
+      "genres": [
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:eng-runbook",
+      "entry_type": "example",
+      "genres": [
+        "product_operations",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:exec-briefing-memo",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:exec-briefing-memo-board-memo",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:exec-briefing-memo-board-paper",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:exec-briefing-memo-decision-command",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:experiment-readout",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:experiment-readout-growth-console",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:experiment-readout-lab-notebook",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:experiment-readout-product-readout",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:finance-report",
+      "entry_type": "example",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:flowai-live-dashboard-template",
+      "entry_type": "example",
+      "genres": [
+        "product_operations",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:frame-data-chart-nyt",
+      "entry_type": "example",
+      "genres": [
+        "editorial",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:frame-flowchart-sticky",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:frame-glitch-title",
+      "entry_type": "example",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": [
+        "text_animation"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:frame-light-leak-cinema",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:frame-liquid-bg-hero",
+      "entry_type": "example",
+      "genres": [
+        "commerce_conversion",
+        "motion_media",
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:frame-logo-outro",
+      "entry_type": "example",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": [
+        "text_animation"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:frame-macos-notification",
+      "entry_type": "example",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:frontend-slides",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:fs-creative-voltage",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:fs-editorial-forest",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "editorial",
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:fs-electric-studio",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:fs-emerald-editorial",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:fs-notebook-tabs",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": [
+        "interaction_state"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:gamified-app",
+      "entry_type": "example",
+      "genres": [
+        "product_operations",
+        "mobile",
+        "portfolio_showcase",
+        "documentation_education",
+        "motion_media",
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:github-dashboard",
+      "entry_type": "example",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:hps-academic-paper",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:hps-bauhaus",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:hps-memphis-pop",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:hps-retro-tv",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:hps-true-blueprint",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:hps-y2k-chrome",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:hr-onboarding",
+      "entry_type": "example",
+      "genres": [
+        "mobile"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-course-module",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "mobile",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-graphify-dark-graph",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-hermes-cyber-terminal",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-knowledge-arch-blueprint",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-obsidian-claude-gradient",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "interactive_controls"
+      ],
+      "techniques": [
+        "masked_text"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-pitch-deck",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-presenter-mode-reveal",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-product-launch",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-taste-brutalist",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-taste-editorial",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-tech-sharing",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-testing-safety-alert",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-weekly-report",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-xhs-pastel-card",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-xhs-white-editorial",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-8-bit-orbit",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-biennale-yellow",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-block-frame",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-blue-professional",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-bold-poster",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-broadside",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-capsule",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-cartesian",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-cobalt-grid",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-coral",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-creative-mode",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-daisy-days",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "mobile",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-editorial-tri-tone",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-grove",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-long-table",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-mat",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-monochrome",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-neo-grid-bold",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "portfolio_showcase"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-peoples-platform",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-pin-and-paper",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-pink-script",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-playful",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "commerce_conversion",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-raw-grid",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "portfolio_showcase",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-retro-windows",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-retro-zine",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-sakura-chroma",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-scatterbrain",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "portfolio_showcase"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-signal",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-soft-editorial",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-stencil-tablet",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-studio",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "portfolio_showcase"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:html-ppt-zhangzara-vellum",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:huashu-annual-letter",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:huashu-bento-insight",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:huashu-golden-circle",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:huashu-keynote-black",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:huashu-luxe-whitespace",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:huashu-pentagram-grid",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:huashu-slides",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:huashu-sparkline-arc",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:huashu-takram-soft-tech",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:ib-pitch-book",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:image-poster",
+      "entry_type": "example",
+      "genres": [
+        "editorial",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:info-funnel",
+      "entry_type": "example",
+      "genres": [
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:invoice",
+      "entry_type": "example",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:kami-deck",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:kami-landing",
+      "entry_type": "example",
+      "genres": [
+        "editorial",
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:kanban-board",
+      "entry_type": "example",
+      "genres": [
+        "product_operations",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:live-dashboard",
+      "entry_type": "example",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:magazine-poster",
+      "entry_type": "example",
+      "genres": [
+        "editorial",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:meeting-notes",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:mobile-app",
+      "entry_type": "example",
+      "genres": [
+        "mobile"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:mobile-onboarding",
+      "entry_type": "example",
+      "genres": [
+        "mobile"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:mockup-device-3d",
+      "entry_type": "example",
+      "genres": [
+        "portfolio_showcase",
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics",
+        "design_judgment"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:motion-frames",
+      "entry_type": "example",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": [
+        "text_animation",
+        "scroll_choreography",
+        "design_judgment"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:open-design-landing-deck",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:orbit-general",
+      "entry_type": "example",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:orbit-github",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:orbit-gmail",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:orbit-linear",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:orbit-notion",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:pm-spec",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:poster-hero",
+      "entry_type": "example",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:postmortem",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:ppt-keynote",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:pr-explainer",
+      "entry_type": "example",
+      "genres": [
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:pricing-page",
+      "entry_type": "example",
+      "genres": [
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:resume-modern",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:rfc",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:saas-landing",
+      "entry_type": "example",
+      "genres": [
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:simple-deck",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:social-carousel",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:social-media-dashboard",
+      "entry_type": "example",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:social-media-matrix-tracker-template",
+      "entry_type": "example",
+      "genres": [
+        "product_operations",
+        "interactive_controls"
+      ],
+      "techniques": [
+        "interaction_state"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:social-reddit-card",
+      "entry_type": "example",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:social-spotify-card",
+      "entry_type": "example",
+      "genres": [
+        "motion_media",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:social-x-post-card",
+      "entry_type": "example",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:sprite-animation",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "documentation_education",
+        "motion_media"
+      ],
+      "techniques": [
+        "text_animation"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:style-tile",
+      "entry_type": "example",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:team-okrs",
+      "entry_type": "example",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:trading-analysis-dashboard-template",
+      "entry_type": "example",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:tweaks",
+      "entry_type": "example",
+      "genres": [
+        "motion_media",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:ve-midnight-editorial",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:ve-terminal-mono",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:velar-luxury-real-estate",
+      "entry_type": "example",
+      "genres": [
+        "presentation",
+        "commerce_conversion",
+        "portfolio_showcase",
+        "motion_media",
+        "interactive_controls"
+      ],
+      "techniques": [
+        "text_animation",
+        "scroll_choreography"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:vfx-text-cursor",
+      "entry_type": "example",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:video-hyperframes",
+      "entry_type": "example",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:video-shortform",
+      "entry_type": "example",
+      "genres": [
+        "motion_media",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:waitlist-page",
+      "entry_type": "example",
+      "genres": [
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:web-prototype",
+      "entry_type": "example",
+      "genres": [
+        "commerce_conversion",
+        "documentation_education",
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:web-prototype-taste-brutalist",
+      "entry_type": "example",
+      "genres": [
+        "editorial",
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:web-prototype-taste-editorial",
+      "entry_type": "example",
+      "genres": [
+        "editorial",
+        "motion_media",
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:web-prototype-taste-soft",
+      "entry_type": "example",
+      "genres": [
+        "motion_media",
+        "wireframe_prototype",
+        "interactive_controls"
+      ],
+      "techniques": [
+        "expressive_controls",
+        "scroll_choreography"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-aurora-veil",
+      "entry_type": "example",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-caustic-pool",
+      "entry_type": "example",
+      "genres": [
+        "motion_media",
+        "immersive_graphics",
+        "interactive_controls"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-depth-gallery",
+      "entry_type": "example",
+      "genres": [
+        "editorial",
+        "portfolio_showcase",
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "scroll_choreography",
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-distortion-grain",
+      "entry_type": "example",
+      "genres": [
+        "portfolio_showcase",
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-experience",
+      "entry_type": "example",
+      "genres": [
+        "motion_media",
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-halftone-drift",
+      "entry_type": "example",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-holographic-foil",
+      "entry_type": "example",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-horizontal-parallax",
+      "entry_type": "example",
+      "genres": [
+        "portfolio_showcase",
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "scroll_choreography",
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-liquid-iridescence",
+      "entry_type": "example",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-liquid-metal",
+      "entry_type": "example",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-neon-grid",
+      "entry_type": "example",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-particle-galaxy",
+      "entry_type": "example",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-pixel-reveal-gallery",
+      "entry_type": "example",
+      "genres": [
+        "portfolio_showcase",
+        "motion_media",
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "text_animation",
+        "scroll_choreography",
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-raymarched-hero",
+      "entry_type": "example",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-voronoi-cells",
+      "entry_type": "example",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:examples:weekly-update",
+      "entry_type": "example",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:wireframe-annotated",
+      "entry_type": "example",
+      "genres": [
+        "commerce_conversion",
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:wireframe-greybox",
+      "entry_type": "example",
+      "genres": [
+        "product_operations",
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:wireframe-mobile-flow",
+      "entry_type": "example",
+      "genres": [
+        "mobile",
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:wireframe-sketch",
+      "entry_type": "example",
+      "genres": [
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:examples:worker-visualizer",
+      "entry_type": "example",
+      "genres": [
+        "motion_media",
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:audio-jingle",
+      "entry_type": "template",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:blog-post",
+      "entry_type": "template",
+      "genres": [
+        "editorial",
+        "portfolio_showcase"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:clinical-case-report",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "product_operations",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:contact-widget",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:critique",
+      "entry_type": "template",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": [
+        "design_judgment"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:dashboard",
+      "entry_type": "template",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:dating-web",
+      "entry_type": "template",
+      "genres": [
+        "editorial",
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:dcf-valuation",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:digital-eguide",
+      "entry_type": "template",
+      "genres": [
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:docs-page",
+      "entry_type": "template",
+      "genres": [
+        "editorial",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:email-marketing",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion",
+        "product_operations"
+      ],
+      "techniques": [
+        "design_judgment"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:eng-runbook",
+      "entry_type": "template",
+      "genres": [
+        "product_operations",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:finance-report",
+      "entry_type": "template",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:flowai-live-dashboard-template",
+      "entry_type": "template",
+      "genres": [
+        "product_operations",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:gamified-app",
+      "entry_type": "template",
+      "genres": [
+        "product_operations",
+        "mobile",
+        "portfolio_showcase",
+        "documentation_education",
+        "motion_media",
+        "wireframe_prototype"
+      ],
+      "techniques": [
+        "design_judgment"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:github-dashboard",
+      "entry_type": "template",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:guizang-ppt",
+      "entry_type": "template",
+      "genres": [
+        "editorial",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:hr-onboarding",
+      "entry_type": "template",
+      "genres": [
+        "mobile"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-course-module",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "mobile",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-graphify-dark-graph",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-hermes-cyber-terminal",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-knowledge-arch-blueprint",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-obsidian-claude-gradient",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-pitch-deck",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-presenter-mode-reveal",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-product-launch",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-taste-brutalist",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-taste-editorial",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-tech-sharing",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-testing-safety-alert",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-weekly-report",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-xhs-pastel-card",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-xhs-white-editorial",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-8-bit-orbit",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-biennale-yellow",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-block-frame",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-blue-professional",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-bold-poster",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-broadside",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-capsule",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-cartesian",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-cobalt-grid",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-coral",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-creative-mode",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-daisy-days",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "mobile",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-editorial-tri-tone",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-grove",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-long-table",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-mat",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-monochrome",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-neo-grid-bold",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "portfolio_showcase"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-peoples-platform",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-pin-and-paper",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-pink-script",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-playful",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "commerce_conversion",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-raw-grid",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "portfolio_showcase",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-retro-windows",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-retro-zine",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-sakura-chroma",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-scatterbrain",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-signal",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-soft-editorial",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-stencil-tablet",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-studio",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "portfolio_showcase"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-vellum",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:hyperframes",
+      "entry_type": "template",
+      "genres": [
+        "motion_media",
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics",
+        "design_judgment"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:ib-pitch-book",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:image-poster",
+      "entry_type": "template",
+      "genres": [
+        "editorial",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:invoice",
+      "entry_type": "template",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:kami-deck",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:kami-landing",
+      "entry_type": "template",
+      "genres": [
+        "editorial",
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:kanban-board",
+      "entry_type": "template",
+      "genres": [
+        "product_operations",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:last30days",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:live-artifact",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:live-dashboard",
+      "entry_type": "template",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:magazine-poster",
+      "entry_type": "template",
+      "genres": [
+        "editorial",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:meeting-notes",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:mobile-app",
+      "entry_type": "template",
+      "genres": [
+        "mobile"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:mobile-onboarding",
+      "entry_type": "template",
+      "genres": [
+        "mobile"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:motion-frames",
+      "entry_type": "template",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": [
+        "text_animation",
+        "scroll_choreography",
+        "design_judgment"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:open-design-landing",
+      "entry_type": "template",
+      "genres": [
+        "editorial",
+        "commerce_conversion",
+        "motion_media"
+      ],
+      "techniques": [
+        "scroll_choreography"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:open-design-landing-deck",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:orbit-general",
+      "entry_type": "template",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:orbit-github",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:orbit-gmail",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:orbit-linear",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:orbit-notion",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:pm-spec",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:pricing-page",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion",
+        "interactive_controls"
+      ],
+      "techniques": [
+        "interaction_state"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:replit-deck",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:saas-landing",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion"
+      ],
+      "techniques": [
+        "design_judgment"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:simple-deck",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:social-carousel",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:social-media-dashboard",
+      "entry_type": "template",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:social-media-matrix-tracker-template",
+      "entry_type": "template",
+      "genres": [
+        "product_operations",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:sprite-animation",
+      "entry_type": "template",
+      "genres": [
+        "presentation",
+        "documentation_education",
+        "motion_media"
+      ],
+      "techniques": [
+        "text_animation"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:team-okrs",
+      "entry_type": "template",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:trading-analysis-dashboard-template",
+      "entry_type": "template",
+      "genres": [
+        "product_operations"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:tweaks",
+      "entry_type": "template",
+      "genres": [
+        "motion_media",
+        "interactive_controls"
+      ],
+      "techniques": [
+        "expressive_controls"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:video-shortform",
+      "entry_type": "template",
+      "genres": [
+        "motion_media",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:waitlist-page",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion"
+      ],
+      "techniques": [
+        "interaction_state"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:web-prototype",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion",
+        "documentation_education",
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:web-prototype-taste-brutalist",
+      "entry_type": "template",
+      "genres": [
+        "editorial",
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:web-prototype-taste-editorial",
+      "entry_type": "template",
+      "genres": [
+        "editorial",
+        "motion_media",
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:web-prototype-taste-soft",
+      "entry_type": "template",
+      "genres": [
+        "motion_media",
+        "wireframe_prototype",
+        "interactive_controls"
+      ],
+      "techniques": [
+        "expressive_controls"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:webgl-experience",
+      "entry_type": "template",
+      "genres": [
+        "motion_media",
+        "immersive_graphics",
+        "interactive_controls"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:weekly-update",
+      "entry_type": "template",
+      "genres": [
+        "presentation"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:wireframe-annotated",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion",
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:wireframe-greybox",
+      "entry_type": "template",
+      "genres": [
+        "product_operations",
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:wireframe-mobile-flow",
+      "entry_type": "template",
+      "genres": [
+        "mobile",
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:wireframe-sketch",
+      "entry_type": "template",
+      "genres": [
+        "wireframe_prototype"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "open-design:templates:worker-visualizer",
+      "entry_type": "template",
+      "genres": [
+        "motion_media",
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "advanced_graphics"
+      ]
+    },
+    {
+      "catalog_id": "open-design:templates:x-research",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:ai-driven-dynamic-landing",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:ai-personalization-landing",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:app-store-style-landing",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion",
+        "mobile",
+        "motion_media"
+      ],
+      "techniques": [
+        "interaction_state"
+      ]
+    },
+    {
+      "catalog_id": "uupm:landing:before-after-transformation",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": [
+        "interaction_state"
+      ]
+    },
+    {
+      "catalog_id": "uupm:landing:bento-grid-showcase",
+      "entry_type": "template",
+      "genres": [
+        "portfolio_showcase"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:community-forum-landing",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion",
+        "portfolio_showcase",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:comparison-table-cta",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:comparison-table-focus",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": [
+        "interaction_state"
+      ]
+    },
+    {
+      "catalog_id": "uupm:landing:enterprise-gateway",
+      "entry_type": "template",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": [
+        "interaction_state"
+      ]
+    },
+    {
+      "catalog_id": "uupm:landing:event-conference-landing",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:faq-documentation-landing",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion",
+        "documentation_education"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:feature-rich-showcase",
+      "entry_type": "template",
+      "genres": [
+        "portfolio_showcase"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:funnel-3-step-conversion",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion",
+        "mobile"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:hero-centric-design",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:hero-features-cta",
+      "entry_type": "template",
+      "genres": [
+        "portfolio_showcase"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:hero-testimonials-cta",
+      "entry_type": "template",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": [
+        "interaction_state"
+      ]
+    },
+    {
+      "catalog_id": "uupm:landing:horizontal-scroll-journey",
+      "entry_type": "template",
+      "genres": [
+        "portfolio_showcase"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:immersive-interactive-experience",
+      "entry_type": "template",
+      "genres": [
+        "motion_media",
+        "immersive_graphics",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:interactive-3d-configurator",
+      "entry_type": "template",
+      "genres": [
+        "immersive_graphics",
+        "interactive_controls"
+      ],
+      "techniques": [
+        "interaction_state"
+      ]
+    },
+    {
+      "catalog_id": "uupm:landing:lead-magnet-form",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:marketplace-directory",
+      "entry_type": "template",
+      "genres": [
+        "motion_media",
+        "interactive_controls"
+      ],
+      "techniques": [
+        "interaction_state"
+      ]
+    },
+    {
+      "catalog_id": "uupm:landing:minimal-single-column",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:newsletter-content-first",
+      "entry_type": "template",
+      "genres": [
+        "editorial"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:portfolio-grid",
+      "entry_type": "template",
+      "genres": [
+        "portfolio_showcase"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:pricing-focused-landing",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:pricing-page-cta",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:product-demo-features",
+      "entry_type": "template",
+      "genres": [
+        "portfolio_showcase",
+        "motion_media",
+        "interactive_controls"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:product-review-ratings-focused",
+      "entry_type": "template",
+      "genres": [],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:real-time-operations-landing",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion",
+        "product_operations",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:scroll-triggered-storytelling",
+      "entry_type": "template",
+      "genres": [
+        "immersive_graphics"
+      ],
+      "techniques": [
+        "scroll_choreography"
+      ]
+    },
+    {
+      "catalog_id": "uupm:landing:trust-authority-conversion",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion",
+        "motion_media"
+      ],
+      "techniques": [
+        "interaction_state"
+      ]
+    },
+    {
+      "catalog_id": "uupm:landing:video-first-hero",
+      "entry_type": "template",
+      "genres": [
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:waitlist-coming-soon",
+      "entry_type": "template",
+      "genres": [
+        "commerce_conversion",
+        "motion_media"
+      ],
+      "techniques": []
+    },
+    {
+      "catalog_id": "uupm:landing:webinar-registration",
+      "entry_type": "template",
+      "genres": [
+        "documentation_education",
+        "motion_media"
+      ],
+      "techniques": []
+    }
+  ],
+  "genre_counts": {
+    "presentation": 138,
+    "editorial": 43,
+    "commerce_conversion": 40,
+    "product_operations": 47,
+    "mobile": 16,
+    "portfolio_showcase": 24,
+    "documentation_education": 27,
+    "motion_media": 58,
+    "immersive_graphics": 28,
+    "wireframe_prototype": 18,
+    "interactive_controls": 26
+  },
+  "unclassified_compositions": [
+    "open-design:examples:adr",
+    "open-design:examples:card-twitter",
+    "open-design:examples:card-xiaohongshu",
+    "open-design:examples:changelog-page",
+    "open-design:examples:diagram",
+    "open-design:examples:exec-briefing-memo",
+    "open-design:examples:exec-briefing-memo-board-memo",
+    "open-design:examples:exec-briefing-memo-board-paper",
+    "open-design:examples:exec-briefing-memo-decision-command",
+    "open-design:examples:experiment-readout",
+    "open-design:examples:experiment-readout-growth-console",
+    "open-design:examples:experiment-readout-lab-notebook",
+    "open-design:examples:experiment-readout-product-readout",
+    "open-design:examples:frame-flowchart-sticky",
+    "open-design:examples:frame-light-leak-cinema",
+    "open-design:examples:meeting-notes",
+    "open-design:examples:orbit-github",
+    "open-design:examples:orbit-gmail",
+    "open-design:examples:orbit-linear",
+    "open-design:examples:orbit-notion",
+    "open-design:examples:pm-spec",
+    "open-design:examples:postmortem",
+    "open-design:examples:resume-modern",
+    "open-design:examples:rfc",
+    "open-design:examples:social-carousel",
+    "open-design:examples:style-tile",
+    "open-design:templates:contact-widget",
+    "open-design:templates:dcf-valuation",
+    "open-design:templates:last30days",
+    "open-design:templates:live-artifact",
+    "open-design:templates:meeting-notes",
+    "open-design:templates:orbit-github",
+    "open-design:templates:orbit-gmail",
+    "open-design:templates:orbit-linear",
+    "open-design:templates:orbit-notion",
+    "open-design:templates:pm-spec",
+    "open-design:templates:social-carousel",
+    "open-design:templates:x-research",
+    "uupm:landing:before-after-transformation",
+    "uupm:landing:comparison-table-focus",
+    "uupm:landing:hero-centric-design",
+    "uupm:landing:lead-magnet-form",
+    "uupm:landing:minimal-single-column",
+    "uupm:landing:product-review-ratings-focused"
+  ],
+  "technique_screen_population": 1949,
+  "technique_screen": {
+    "hover_reveal": {
+      "count": 2,
+      "by_type": {
+        "design_knowledge": 1,
+        "style": 1
+      },
+      "catalog_ids": [
+        "mengto:knowledge:web-design:reveal-hover-effect",
+        "uupm:styles:interactive-product-demo"
+      ]
+    },
+    "masked_text": {
+      "count": 2,
+      "by_type": {
+        "design_knowledge": 1,
+        "example": 1
+      },
+      "catalog_ids": [
+        "mengto:knowledge:web-design:masked-reveal",
+        "open-design:examples:html-ppt-obsidian-claude-gradient"
+      ]
+    },
+    "text_animation": {
+      "count": 15,
+      "by_type": {
+        "design_knowledge": 4,
+        "example": 6,
+        "motion_preset": 1,
+        "style": 2,
+        "template": 2
+      },
+      "catalog_ids": [
+        "mengto:knowledge:web-design:cinematic-scroll-storytelling",
+        "mengto:knowledge:web-design:masked-reveal",
+        "mengto:knowledge:web-design:staggered-word-reveal",
+        "open-design:examples:frame-glitch-title",
+        "open-design:examples:frame-logo-outro",
+        "open-design:examples:motion-frames",
+        "open-design:examples:sprite-animation",
+        "open-design:examples:velar-luxury-real-estate",
+        "open-design:examples:webgl-pixel-reveal-gallery",
+        "open-design:skills:gsap-plugins",
+        "open-design:templates:motion-frames",
+        "open-design:templates:sprite-animation",
+        "uupm:motion:9",
+        "uupm:styles:kinetic-typography",
+        "uupm:styles:terminal-cli-mobile"
+      ]
+    },
+    "expressive_controls": {
+      "count": 6,
+      "by_type": {
+        "design_knowledge": 1,
+        "example": 1,
+        "motion_preset": 1,
+        "style": 1,
+        "template": 2
+      },
+      "catalog_ids": [
+        "mengto:knowledge:web-design:cinematic-gsap-lenis-motion-system",
+        "open-design:examples:web-prototype-taste-soft",
+        "open-design:templates:tweaks",
+        "open-design:templates:web-prototype-taste-soft",
+        "uupm:motion:3",
+        "uupm:styles:interactive-cursor-design"
+      ]
+    },
+    "scroll_choreography": {
+      "count": 45,
+      "by_type": {
+        "design_knowledge": 18,
+        "example": 6,
+        "guideline": 1,
+        "motion_preset": 5,
+        "style": 12,
+        "template": 3
+      },
+      "catalog_ids": [
+        "mengto:knowledge:3d:3d-underwater-god-rays",
+        "mengto:knowledge:web-design:add-mouse-driven-orbit",
+        "mengto:knowledge:web-design:animation-on-scroll",
+        "mengto:knowledge:web-design:background-grid-webgl",
+        "mengto:knowledge:web-design:build-threejs-scroll-worlds",
+        "mengto:knowledge:web-design:cinematic-gsap-lenis-motion-system",
+        "mengto:knowledge:web-design:cinematic-scroll-storytelling",
+        "mengto:knowledge:web-design:documentary-brutalist-agency",
+        "mengto:knowledge:web-design:gsap",
+        "mengto:knowledge:web-design:gsap-scrolltrigger-storytelling",
+        "mengto:knowledge:web-design:masked-reveal",
+        "mengto:knowledge:web-design:scroll-scrubbed-visual-sequence",
+        "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+        "mengto:knowledge:web-design:scroll-world-storytelling",
+        "open-design:examples:motion-frames",
+        "open-design:examples:velar-luxury-real-estate",
+        "open-design:examples:web-prototype-taste-soft",
+        "open-design:examples:webgl-depth-gallery",
+        "open-design:examples:webgl-horizontal-parallax",
+        "open-design:examples:webgl-pixel-reveal-gallery",
+        "open-design:skills:gsap-core",
+        "open-design:skills:gsap-scrolltrigger",
+        "open-design:templates:motion-frames",
+        "open-design:templates:open-design-landing",
+        "uupm:landing:scroll-triggered-storytelling",
+        "uupm:motion:13",
+        "uupm:motion:14",
+        "uupm:motion:4",
+        "uupm:motion:5",
+        "uupm:motion:6",
+        "uupm:styles:3d-and-hyperrealism",
+        "uupm:styles:dimensional-layering",
+        "uupm:styles:editorial-grid-magazine",
+        "uupm:styles:enterprise-saas-mobile",
+        "uupm:styles:hero-centric-design",
+        "uupm:styles:kinetic-brutalism-mobile",
+        "uupm:styles:kinetic-typography",
+        "uupm:styles:motion-driven",
+        "uupm:styles:nature-distilled",
+        "uupm:styles:parallax-storytelling",
+        "uupm:styles:spatial-ui-visionos",
+        "uupm:styles:storytelling-driven",
+        "uupm:ui-reasoning:170",
+        "uupm:ui-reasoning:173",
+        "uupm:ux-guidelines:99"
+      ]
+    },
+    "advanced_graphics": {
+      "count": 67,
+      "by_type": {
+        "design_knowledge": 43,
+        "example": 18,
+        "style": 2,
+        "template": 3,
+        "theme": 1
+      },
+      "catalog_ids": [
+        "hallmark:theme:refract",
+        "mengto:knowledge:3d:3d-cloth-material",
+        "mengto:knowledge:3d:3d-falling-leaves",
+        "mengto:knowledge:3d:3d-metal-material",
+        "mengto:knowledge:3d:3d-orbit-inspect-demo",
+        "mengto:knowledge:3d:3d-paper-material",
+        "mengto:knowledge:3d:3d-retina-resolution",
+        "mengto:knowledge:3d:3d-sky-rays",
+        "mengto:knowledge:3d:3d-ultra-realistic-water",
+        "mengto:knowledge:3d:3d-underwater-god-rays",
+        "mengto:knowledge:3d:3d-virtual-tour",
+        "mengto:knowledge:3d:3d-wood-lighting-scorecard",
+        "mengto:knowledge:3d:3d-wood-material",
+        "mengto:knowledge:codex:optimize-web-animations",
+        "mengto:knowledge:codex:stitched-full-page-capture",
+        "mengto:knowledge:codex:video-to-superprompt",
+        "mengto:knowledge:codex:web-technique-to-skill",
+        "mengto:knowledge:web-design:add-mouse-driven-orbit",
+        "mengto:knowledge:web-design:add-shader-cursor-trail",
+        "mengto:knowledge:web-design:background-grid-webgl",
+        "mengto:knowledge:web-design:bright-green-tech-system-webgl",
+        "mengto:knowledge:web-design:build-awwwards-quality-sites",
+        "mengto:knowledge:web-design:build-threejs-scroll-worlds",
+        "mengto:knowledge:web-design:build-wireframe-scan-reveal",
+        "mengto:knowledge:web-design:fire-paper-loader",
+        "mengto:knowledge:web-design:globe-gl",
+        "mengto:knowledge:web-design:globe-particles",
+        "mengto:knowledge:web-design:liquid-metal-border",
+        "mengto:knowledge:web-design:paper-cinder-transition",
+        "mengto:knowledge:web-design:scroll-world-storytelling",
+        "mengto:knowledge:web-design:shaders-cursor-ripples",
+        "mengto:knowledge:web-design:threejs",
+        "mengto:knowledge:web-design:threejs-landscape",
+        "mengto:knowledge:web-design:threejs-towers",
+        "mengto:knowledge:web-design:threejs-weather",
+        "mengto:knowledge:web-design:vantajs",
+        "mengto:knowledge:web-design:webgl-3d-object",
+        "mengto:knowledge:web-design:webgl-landing-steering",
+        "mengto:knowledge:web-design:webgl-laser",
+        "open-design:examples:frame-liquid-bg-hero",
+        "open-design:examples:mockup-device-3d",
+        "open-design:examples:webgl-aurora-veil",
+        "open-design:examples:webgl-caustic-pool",
+        "open-design:examples:webgl-depth-gallery",
+        "open-design:examples:webgl-distortion-grain",
+        "open-design:examples:webgl-experience",
+        "open-design:examples:webgl-halftone-drift",
+        "open-design:examples:webgl-holographic-foil",
+        "open-design:examples:webgl-horizontal-parallax",
+        "open-design:examples:webgl-liquid-iridescence",
+        "open-design:examples:webgl-liquid-metal",
+        "open-design:examples:webgl-neon-grid",
+        "open-design:examples:webgl-particle-galaxy",
+        "open-design:examples:webgl-pixel-reveal-gallery",
+        "open-design:examples:webgl-raymarched-hero",
+        "open-design:examples:webgl-voronoi-cells",
+        "open-design:examples:worker-visualizer",
+        "open-design:skills:frame-liquid-bg-hero",
+        "open-design:skills:mockup-device-3d",
+        "open-design:skills:shader-dev",
+        "open-design:skills:threejs",
+        "open-design:skills:web-clone",
+        "open-design:templates:hyperframes",
+        "open-design:templates:webgl-experience",
+        "open-design:templates:worker-visualizer",
+        "uupm:styles:3d-and-hyperrealism",
+        "uupm:styles:liquid-glass"
+      ]
+    },
+    "design_judgment": {
+      "count": 28,
+      "by_type": {
+        "design_knowledge": 13,
+        "example": 3,
+        "guideline": 2,
+        "style": 1,
+        "template": 6,
+        "theme": 3
+      },
+      "catalog_ids": [
+        "hallmark:theme:editorial",
+        "hallmark:theme:grid",
+        "hallmark:theme:studio",
+        "mengto:knowledge:ui:no-ai-design-slop",
+        "mengto:knowledge:web-design:agency-grid-layout-minimal",
+        "mengto:knowledge:web-design:container-lines",
+        "mengto:knowledge:web-design:corner-lasers",
+        "mengto:knowledge:web-design:editorial-tech",
+        "open-design:examples:critique",
+        "open-design:examples:mockup-device-3d",
+        "open-design:examples:motion-frames",
+        "open-design:skills:8-bit-orbit-video-template",
+        "open-design:skills:brandkit",
+        "open-design:skills:deck-open-slide-canvas",
+        "open-design:skills:frontend-skill",
+        "open-design:skills:imagegen-frontend-mobile",
+        "open-design:skills:imagegen-frontend-web",
+        "open-design:skills:mockup-device-3d",
+        "open-design:templates:critique",
+        "open-design:templates:email-marketing",
+        "open-design:templates:gamified-app",
+        "open-design:templates:hyperframes",
+        "open-design:templates:motion-frames",
+        "open-design:templates:saas-landing",
+        "uupm:products:3",
+        "uupm:react-performance:14",
+        "uupm:styles:editorial-grid-magazine",
+        "uupm:ux-guidelines:120"
+      ]
+    },
+    "interaction_state": {
+      "count": 117,
+      "by_type": {
+        "chart_type": 25,
+        "design_knowledge": 28,
+        "example": 2,
+        "font_pairing": 3,
+        "guideline": 24,
+        "motion_preset": 6,
+        "palette": 3,
+        "style": 16,
+        "template": 10
+      },
+      "catalog_ids": [
+        "mengto:knowledge:3d:3d-high-poly-models",
+        "mengto:knowledge:3d:3d-virtual-tour",
+        "mengto:knowledge:codex:web-technique-to-skill",
+        "mengto:knowledge:web-design:beam-glow-states",
+        "mengto:knowledge:web-design:build-interactive-particle-trail",
+        "mengto:knowledge:web-design:fire-paper-loader",
+        "mengto:knowledge:web-design:gooey-blob-system",
+        "mengto:knowledge:web-design:horizontal-scroll-scenes",
+        "mengto:knowledge:web-design:liquid-metal-border",
+        "mengto:knowledge:web-design:thinking-orbs",
+        "mengto:knowledge:web-design:threejs",
+        "open-design:examples:fs-notebook-tabs",
+        "open-design:examples:social-media-matrix-tracker-template",
+        "open-design:skills:app-search",
+        "open-design:skills:app-table",
+        "open-design:skills:digits-fintech-swiss-template",
+        "open-design:skills:editorial-burgundy-principles-template",
+        "open-design:skills:imagegen-frontend-mobile",
+        "open-design:skills:ppt-keynote",
+        "open-design:skills:swiss-user-research-video-template",
+        "open-design:templates:pricing-page",
+        "open-design:templates:waitlist-page",
+        "uupm:app-interface:13",
+        "uupm:app-interface:17",
+        "uupm:app-interface:18",
+        "uupm:app-interface:31",
+        "uupm:charts:1",
+        "uupm:charts:10",
+        "uupm:charts:11",
+        "uupm:charts:12",
+        "uupm:charts:13",
+        "uupm:charts:14",
+        "uupm:charts:15",
+        "uupm:charts:16",
+        "uupm:charts:17",
+        "uupm:charts:18",
+        "uupm:charts:19",
+        "uupm:charts:2",
+        "uupm:charts:20",
+        "uupm:charts:21",
+        "uupm:charts:22",
+        "uupm:charts:23",
+        "uupm:charts:24",
+        "uupm:charts:25",
+        "uupm:charts:3",
+        "uupm:charts:4",
+        "uupm:charts:5",
+        "uupm:charts:6",
+        "uupm:charts:7",
+        "uupm:charts:8",
+        "uupm:charts:9",
+        "uupm:colors:107",
+        "uupm:colors:150",
+        "uupm:colors:16",
+        "uupm:landing:app-store-style-landing",
+        "uupm:landing:before-after-transformation",
+        "uupm:landing:comparison-table-focus",
+        "uupm:landing:enterprise-gateway",
+        "uupm:landing:hero-testimonials-cta",
+        "uupm:landing:interactive-3d-configurator",
+        "uupm:landing:marketplace-directory",
+        "uupm:landing:trust-authority-conversion",
+        "uupm:motion:1",
+        "uupm:motion:15",
+        "uupm:motion:16",
+        "uupm:motion:17",
+        "uupm:motion:2",
+        "uupm:motion:3",
+        "uupm:products:1",
+        "uupm:products:107",
+        "uupm:products:124",
+        "uupm:products:150",
+        "uupm:products:16",
+        "uupm:products:160",
+        "uupm:products:185",
+        "uupm:products:66",
+        "uupm:products:81",
+        "uupm:products:88",
+        "uupm:react-performance:10",
+        "uupm:react-performance:6",
+        "uupm:react-performance:9",
+        "uupm:styles:accessible-and-ethical",
+        "uupm:styles:conversion-optimized",
+        "uupm:styles:dark-mode-oled",
+        "uupm:styles:data-dense-dashboard",
+        "uupm:styles:enterprise-saas-mobile",
+        "uupm:styles:flat-design",
+        "uupm:styles:heat-map-and-heatmap-style",
+        "uupm:styles:inclusive-design",
+        "uupm:styles:micro-interactions",
+        "uupm:styles:minimal-and-direct",
+        "uupm:styles:minimalism-and-swiss-style",
+        "uupm:styles:parallax-storytelling",
+        "uupm:styles:real-time-monitoring",
+        "uupm:styles:soft-ui-evolution",
+        "uupm:styles:spatial-ui-visionos",
+        "uupm:styles:zero-interface",
+        "uupm:typography:69",
+        "uupm:typography:73",
+        "uupm:typography:74",
+        "uupm:ux-guidelines:10",
+        "uupm:ux-guidelines:100",
+        "uupm:ux-guidelines:101",
+        "uupm:ux-guidelines:102",
+        "uupm:ux-guidelines:109",
+        "uupm:ux-guidelines:117",
+        "uupm:ux-guidelines:118",
+        "uupm:ux-guidelines:19",
+        "uupm:ux-guidelines:28",
+        "uupm:ux-guidelines:32",
+        "uupm:ux-guidelines:41",
+        "uupm:ux-guidelines:45",
+        "uupm:ux-guidelines:47",
+        "uupm:ux-guidelines:50",
+        "uupm:ux-guidelines:63",
+        "uupm:ux-guidelines:75",
+        "uupm:ux-guidelines:78"
+      ]
+    }
+  },
+  "observations": [
+    {
+      "case_id": "genre-editorial",
+      "form": "technical",
+      "typed_top5": [
+        "open-design:templates:web-prototype-taste-editorial",
+        "open-design:templates:html-ppt-taste-editorial",
+        "open-design:templates:html-ppt-zhangzara-editorial-tri-tone",
+        "open-design:templates:html-ppt-xhs-white-editorial",
+        "open-design:templates:html-ppt-zhangzara-soft-editorial"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:web-prototype-taste-editorial",
+        "uupm:styles:exaggerated-minimalism",
+        "uupm:styles:minimalism-and-swiss-style",
+        "uupm:typography:4",
+        "uupm:typography:14"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "genre-editorial",
+      "form": "plain",
+      "typed_top5": [
+        "open-design:templates:web-prototype-taste-editorial",
+        "uupm:landing:bento-grid-showcase",
+        "open-design:templates:orbit-general",
+        "uupm:landing:portfolio-grid",
+        "open-design:templates:html-ppt-zhangzara-raw-grid"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:web-prototype-taste-editorial",
+        "uupm:landing:bento-grid-showcase",
+        "uupm:styles:bento-box-grid",
+        "uupm:styles:bento-grids",
+        "uupm:motion:8"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "genre-industrial",
+      "form": "technical",
+      "typed_top5": [
+        "open-design:templates:web-prototype-taste-brutalist",
+        "open-design:templates:kami-landing"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:web-prototype-taste-brutalist",
+        "open-design:skills:brutalist-skill",
+        "open-design:examples:web-prototype-taste-brutalist",
+        "uupm:typography:5",
+        "open-design:skills:deck-swiss-international"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "genre-industrial",
+      "form": "plain",
+      "typed_top5": [
+        "open-design:templates:web-prototype-taste-brutalist",
+        "open-design:templates:magazine-poster",
+        "uupm:landing:hero-centric-design",
+        "uupm:landing:hero-features-cta",
+        "uupm:landing:video-first-hero"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:web-prototype-taste-brutalist",
+        "uupm:typography:63",
+        "uupm:styles:kinetic-brutalism-mobile",
+        "uupm:landing:hero-centric-design",
+        "uupm:landing:hero-features-cta"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "genre-soft",
+      "form": "technical",
+      "typed_top5": [
+        "open-design:templates:web-prototype-taste-soft",
+        "open-design:templates:dashboard",
+        "uupm:landing:pricing-focused-landing",
+        "uupm:landing:pricing-page-cta",
+        "open-design:templates:kanban-board"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:web-prototype-taste-soft",
+        "open-design:examples:web-prototype-taste-soft",
+        "uupm:font-family:0219",
+        "uupm:font-family:0224",
+        "uupm:font-family:0669"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "genre-soft",
+      "form": "plain",
+      "typed_top5": [
+        "open-design:templates:web-prototype-taste-soft",
+        "open-design:templates:html-ppt-xhs-pastel-card",
+        "open-design:templates:social-carousel",
+        "open-design:templates:wireframe-greybox",
+        "open-design:templates:web-prototype-taste-editorial"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:web-prototype-taste-soft",
+        "open-design:examples:web-prototype-taste-soft",
+        "mengto:knowledge:web-design:nested-container-clean-agency",
+        "mengto:knowledge:web-design:nested-container-frames",
+        "uupm:charts:20"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "article",
+      "form": "technical",
+      "typed_top5": [
+        "open-design:templates:blog-post",
+        "open-design:templates:docs-page",
+        "open-design:templates:open-design-landing"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:blog-post",
+        "uupm:styles:academia-scholarly-mobile",
+        "uupm:phosphor-icon:baseball-cap",
+        "uupm:phosphor-icon:graduation-cap",
+        "uupm:phosphor-icon:drop"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "article",
+      "form": "plain",
+      "typed_top5": [
+        "open-design:templates:blog-post",
+        "uupm:landing:minimal-single-column",
+        "open-design:templates:magazine-poster",
+        "open-design:templates:docs-page",
+        "open-design:templates:orbit-gmail"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:blog-post",
+        "uupm:react-performance:20",
+        "uupm:font-family:0107",
+        "uupm:font-family:1469",
+        "uupm:font-family:1487"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "pricing",
+      "form": "technical",
+      "typed_top5": [
+        "open-design:templates:pricing-page",
+        "open-design:templates:finance-report",
+        "open-design:templates:clinical-case-report",
+        "open-design:templates:flowai-live-dashboard-template",
+        "open-design:templates:orbit-linear"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:pricing-page",
+        "impeccable:knowledge:adapt.native",
+        "impeccable:knowledge:audit.native",
+        "uupm:ux-guidelines:109",
+        "mengto:knowledge:web-design:number-details"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "pricing",
+      "form": "plain",
+      "typed_top5": [
+        "open-design:templates:pricing-page",
+        "uupm:landing:pricing-focused-landing",
+        "uupm:landing:pricing-page-cta",
+        "uupm:landing:faq-documentation-landing",
+        "open-design:templates:saas-landing"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:pricing-page",
+        "uupm:landing:pricing-focused-landing",
+        "uupm:landing:pricing-page-cta",
+        "open-design:examples:pricing-page",
+        "mengto:knowledge:web-design:pricing-page"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "onboarding",
+      "form": "technical",
+      "typed_top5": [
+        "open-design:templates:mobile-onboarding",
+        "open-design:templates:wireframe-mobile-flow",
+        "open-design:templates:hr-onboarding",
+        "open-design:templates:mobile-app",
+        "uupm:landing:funnel-3-step-conversion"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:mobile-onboarding",
+        "open-design:examples:mobile-onboarding",
+        "open-design:skills:flow-onboarding",
+        "open-design:examples:hr-onboarding",
+        "open-design:templates:hr-onboarding"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "onboarding",
+      "form": "plain",
+      "typed_top5": [
+        "open-design:templates:mobile-onboarding",
+        "open-design:templates:contact-widget",
+        "open-design:templates:wireframe-mobile-flow"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:mobile-onboarding",
+        "open-design:skills:flow-onboarding",
+        "open-design:templates:contact-widget",
+        "uupm:ux-guidelines:79",
+        "open-design:skills:login-flow"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "customization",
+      "form": "technical",
+      "typed_top5": [
+        "open-design:templates:tweaks",
+        "uupm:landing:marketplace-directory",
+        "open-design:templates:html-ppt-zhangzara-peoples-platform",
+        "open-design:templates:motion-frames",
+        "open-design:templates:html-ppt-obsidian-claude-gradient"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:tweaks",
+        "uupm:react-performance:31",
+        "open-design:examples:tweaks",
+        "uupm:react-performance:33",
+        "uupm:colors:36"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "customization",
+      "form": "plain",
+      "typed_top5": [
+        "open-design:templates:tweaks",
+        "uupm:landing:immersive-interactive-experience",
+        "uupm:landing:interactive-3d-configurator",
+        "uupm:landing:product-demo-features",
+        "open-design:templates:html-ppt-zhangzara-bold-poster"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:tweaks",
+        "uupm:ux-guidelines:74",
+        "uupm:charts:5",
+        "open-design:examples:tweaks",
+        "uupm:styles:interactive-cursor-design"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "gradient-static",
+      "form": "technical",
+      "typed_top5": [
+        "open-design:examples:html-ppt-obsidian-claude-gradient",
+        "open-design:examples:frame-logo-outro",
+        "open-design:examples:vfx-text-cursor",
+        "open-design:examples:web-prototype-taste-soft",
+        "open-design:examples:webgl-pixel-reveal-gallery"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:html-ppt-obsidian-claude-gradient",
+        "uupm:styles:gradient-mesh-aurora-evolved",
+        "open-design:examples:html-ppt-obsidian-claude-gradient",
+        "uupm:styles:vaporwave",
+        "open-design:examples:frame-logo-outro"
+      ],
+      "broad_target_rank": 3
+    },
+    {
+      "case_id": "gradient-static",
+      "form": "plain",
+      "typed_top5": [
+        "open-design:examples:html-ppt-obsidian-claude-gradient",
+        "open-design:examples:frame-logo-outro",
+        "open-design:examples:web-prototype-taste-soft",
+        "open-design:examples:velar-luxury-real-estate"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:html-ppt-obsidian-claude-gradient",
+        "open-design:examples:html-ppt-obsidian-claude-gradient",
+        "open-design:examples:frame-logo-outro",
+        "uupm:font-family:0629",
+        "uupm:font-family:0630"
+      ],
+      "broad_target_rank": 2
+    },
+    {
+      "case_id": "gradient-animated",
+      "form": "technical",
+      "typed_top5": [
+        "open-design:examples:frame-logo-outro",
+        "open-design:examples:html-ppt-obsidian-claude-gradient",
+        "open-design:examples:motion-frames",
+        "open-design:examples:vfx-text-cursor",
+        "open-design:examples:sprite-animation"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:examples:frame-logo-outro",
+        "open-design:templates:html-ppt-obsidian-claude-gradient",
+        "uupm:styles:gradient-mesh-aurora-evolved",
+        "uupm:styles:kinetic-typography",
+        "open-design:examples:html-ppt-obsidian-claude-gradient"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "gradient-animated",
+      "form": "plain",
+      "typed_top5": [
+        "open-design:examples:frame-logo-outro",
+        "open-design:examples:webgl-liquid-metal",
+        "open-design:examples:social-media-matrix-tracker-template",
+        "open-design:examples:html-ppt-obsidian-claude-gradient",
+        "open-design:examples:velar-luxury-real-estate"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:examples:frame-logo-outro",
+        "uupm:styles:kinetic-typography",
+        "open-design:examples:webgl-liquid-metal",
+        "uupm:font-family:1934",
+        "uupm:font-family:0629"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "shared-element",
+      "form": "technical",
+      "typed_top5": [
+        "open-design:examples:webgl-pixel-reveal-gallery",
+        "open-design:examples:ppt-keynote"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "uupm:motion:12",
+        "open-design:examples:webgl-pixel-reveal-gallery",
+        "uupm:motion:10",
+        "uupm:motion:11",
+        "mengto:knowledge:web-design:paper-cinder-transition"
+      ],
+      "broad_target_rank": 2
+    },
+    {
+      "case_id": "shared-element",
+      "form": "plain",
+      "typed_top5": [
+        "open-design:examples:webgl-pixel-reveal-gallery",
+        "open-design:examples:wireframe-greybox",
+        "open-design:examples:email-marketing",
+        "open-design:examples:image-poster",
+        "open-design:examples:webgl-neon-grid"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:examples:webgl-pixel-reveal-gallery",
+        "mengto:knowledge:web-design:image-first-grid-layout",
+        "mengto:knowledge:web-design:agency-grid-layout-minimal",
+        "uupm:icons:69",
+        "uupm:icons:39"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "caustics",
+      "form": "technical",
+      "typed_top5": [
+        "open-design:examples:webgl-caustic-pool",
+        "open-design:examples:webgl-liquid-iridescence"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:examples:webgl-caustic-pool",
+        "hallmark:theme:refract",
+        "uupm:colors:146",
+        "uupm:ui-reasoning:146",
+        "uupm:font-family:1868"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "caustics",
+      "form": "plain",
+      "typed_top5": [
+        "open-design:examples:webgl-caustic-pool",
+        "open-design:examples:frame-light-leak-cinema",
+        "open-design:examples:vfx-text-cursor",
+        "open-design:examples:webgl-aurora-veil",
+        "open-design:examples:3d-object"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:examples:webgl-caustic-pool",
+        "mengto:knowledge:3d:3d-underwater-god-rays",
+        "uupm:app-interface:29",
+        "uupm:font-family:0871",
+        "uupm:font-family:1647"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "shader-metaball",
+      "form": "technical",
+      "typed_top5": [
+        "open-design:examples:webgl-raymarched-hero"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:examples:webgl-raymarched-hero",
+        "open-design:skills:shader-dev",
+        "mengto:knowledge:3d:3d-underwater-god-rays",
+        "mengto:knowledge:web-design:reveal-hover-effect"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "shader-metaball",
+      "form": "plain",
+      "typed_top5": [
+        "open-design:examples:webgl-raymarched-hero",
+        "open-design:examples:webgl-liquid-iridescence",
+        "open-design:examples:webgl-liquid-metal",
+        "open-design:examples:frame-liquid-bg-hero"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:examples:webgl-raymarched-hero",
+        "open-design:examples:webgl-liquid-iridescence",
+        "open-design:examples:frame-liquid-bg-hero",
+        "open-design:examples:webgl-liquid-metal",
+        "open-design:skills:frame-liquid-bg-hero"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "hover-spotlight",
+      "form": "technical",
+      "typed_top5": [
+        "mengto:knowledge:web-design:reveal-hover-effect",
+        "mengto:knowledge:web-design:masked-reveal",
+        "mengto:knowledge:web-design:staggered-word-reveal",
+        "mengto:knowledge:web-design:build-wireframe-scan-reveal",
+        "mengto:knowledge:web-design:scroll-scrubbed-word-reveal"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "mengto:knowledge:web-design:reveal-hover-effect",
+        "uupm:motion:3",
+        "uupm:styles:interactive-product-demo",
+        "uupm:react-performance:43",
+        "open-design:examples:web-prototype-taste-soft"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "hover-spotlight",
+      "form": "plain",
+      "typed_top5": [
+        "mengto:knowledge:web-design:reveal-hover-effect",
+        "mengto:knowledge:web-design:staggered-word-reveal",
+        "mengto:knowledge:web-design:build-wireframe-scan-reveal",
+        "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+        "mengto:knowledge:web-design:masked-reveal"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "mengto:knowledge:web-design:reveal-hover-effect",
+        "open-design:examples:webgl-pixel-reveal-gallery",
+        "open-design:examples:webgl-horizontal-parallax",
+        "uupm:font-family:0742",
+        "mengto:knowledge:web-design:staggered-word-reveal"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "masked-word",
+      "form": "technical",
+      "typed_top5": [
+        "mengto:knowledge:web-design:masked-reveal",
+        "mengto:knowledge:web-design:staggered-word-reveal",
+        "open-design:skills:vfx-text-cursor",
+        "uupm:ui-reasoning:124",
+        "uupm:products:124"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "mengto:knowledge:web-design:masked-reveal",
+        "mengto:knowledge:web-design:staggered-word-reveal",
+        "open-design:skills:vfx-text-cursor",
+        "open-design:examples:vfx-text-cursor",
+        "uupm:colors:124"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "masked-word",
+      "form": "plain",
+      "typed_top5": [
+        "mengto:knowledge:web-design:masked-reveal",
+        "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+        "uupm:phosphor-icon:mask-happy",
+        "uupm:phosphor-icon:mask-sad",
+        "mengto:knowledge:web-design:build-threejs-scroll-worlds"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:examples:huashu-takram-soft-tech",
+        "mengto:knowledge:web-design:masked-reveal",
+        "uupm:phosphor-icon:mask-happy",
+        "uupm:phosphor-icon:mask-sad",
+        "uupm:phosphor-icon:face-mask"
+      ],
+      "broad_target_rank": 2
+    },
+    {
+      "case_id": "word-scroll",
+      "form": "technical",
+      "typed_top5": [
+        "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+        "mengto:knowledge:web-design:masked-reveal",
+        "mengto:knowledge:web-design:staggered-word-reveal",
+        "mengto:knowledge:web-design:scroll-scrubbed-visual-sequence",
+        "mengto:knowledge:web-design:scroll-world-storytelling"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+        "mengto:knowledge:web-design:masked-reveal",
+        "mengto:knowledge:web-design:scroll-scrubbed-visual-sequence",
+        "mengto:knowledge:web-design:staggered-word-reveal",
+        "uupm:motion:4"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "word-scroll",
+      "form": "plain",
+      "typed_top5": [
+        "open-design:skills:color-expert",
+        "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+        "open-design:skills:copywriting",
+        "open-design:skills:card-xiaohongshu",
+        "open-design:skills:image-to-code-skill"
+      ],
+      "typed_target_rank": 2,
+      "broad_top5": [
+        "open-design:examples:webgl-neon-grid",
+        "open-design:examples:velar-luxury-real-estate",
+        "open-design:examples:fs-notebook-tabs",
+        "open-design:examples:webgl-distortion-grain",
+        "uupm:ux-guidelines:69"
+      ],
+      "broad_target_rank": 9
+    },
+    {
+      "case_id": "magnetic-motion",
+      "form": "technical",
+      "typed_top5": [
+        "uupm:motion:3",
+        "uupm:motion:2"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "uupm:motion:3",
+        "uupm:styles:interactive-cursor-design",
+        "open-design:design-systems:cursor",
+        "uupm:phosphor-icon:cursor",
+        "open-design:skills:vfx-text-cursor"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "magnetic-motion",
+      "form": "plain",
+      "typed_top5": [
+        "uupm:motion:1",
+        "uupm:motion:2"
+      ],
+      "typed_target_rank": null,
+      "broad_top5": [
+        "uupm:ux-guidelines:4",
+        "uupm:app-interface:1",
+        "uupm:phosphor-icon:radio-button",
+        "mengto:knowledge:web-design:reveal-hover-effect",
+        "open-design:templates:web-prototype-taste-soft"
+      ],
+      "broad_target_rank": null
+    },
+    {
+      "case_id": "stagger-list",
+      "form": "technical",
+      "typed_top5": [
+        "uupm:motion:7",
+        "uupm:motion:8",
+        "uupm:motion:9",
+        "uupm:motion:5"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "uupm:motion:7",
+        "uupm:motion:8",
+        "uupm:motion:9",
+        "uupm:phosphor-icon:door",
+        "uupm:phosphor-icon:door-open"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "stagger-list",
+      "form": "plain",
+      "typed_top5": [
+        "uupm:motion:8",
+        "uupm:motion:7",
+        "uupm:motion:15",
+        "uupm:motion:12"
+      ],
+      "typed_target_rank": 2,
+      "broad_top5": [
+        "open-design:skills:after-hours-editorial-template",
+        "uupm:font-family:0742",
+        "uupm:ux-guidelines:120",
+        "uupm:react-performance:15",
+        "uupm:landing:before-after-transformation"
+      ],
+      "broad_target_rank": 132
+    },
+    {
+      "case_id": "chart-uncertainty",
+      "form": "technical",
+      "typed_top5": [
+        "uupm:charts:9",
+        "uupm:charts:1",
+        "uupm:charts:10"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "uupm:charts:9",
+        "uupm:styles:predictive-analytics",
+        "open-design:examples:frame-data-chart-nyt",
+        "open-design:skills:frame-data-chart-nyt",
+        "uupm:ux-guidelines:72"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "chart-uncertainty",
+      "form": "plain",
+      "typed_top5": [
+        "uupm:charts:9"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "uupm:charts:9",
+        "uupm:icons:87",
+        "uupm:react-performance:30",
+        "uupm:phosphor-icon:eye",
+        "uupm:phosphor-icon:eye-closed"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "chart-variance",
+      "form": "technical",
+      "typed_top5": [
+        "uupm:charts:13",
+        "uupm:charts:8",
+        "uupm:charts:19",
+        "uupm:charts:20",
+        "uupm:charts:15"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "uupm:charts:13",
+        "uupm:font-family:1869",
+        "uupm:react-performance:4",
+        "uupm:charts:8",
+        "uupm:charts:19"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "chart-variance",
+      "form": "plain",
+      "typed_top5": [
+        "uupm:charts:13"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "uupm:charts:13",
+        "uupm:colors:187",
+        "uupm:font-family:1668",
+        "uupm:icons:55",
+        "uupm:icons:56"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "style-clay",
+      "form": "technical",
+      "typed_top5": [
+        "uupm:styles:claymorphism",
+        "uupm:styles:claymorphism-mobile"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:design-systems:claymorphism",
+        "uupm:styles:claymorphism",
+        "uupm:styles:claymorphism-mobile",
+        "uupm:typography:71"
+      ],
+      "broad_target_rank": 2
+    },
+    {
+      "case_id": "style-clay",
+      "form": "plain",
+      "typed_top5": [
+        "uupm:styles:claymorphism",
+        "uupm:styles:claymorphism-mobile",
+        "uupm:styles:soft-ui-evolution",
+        "uupm:styles:3d-and-hyperrealism",
+        "uupm:styles:3d-product-preview"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "uupm:styles:claymorphism",
+        "mengto:knowledge:3d:3d-high-poly-models",
+        "mengto:knowledge:web-design:skeuomorphic-ui",
+        "mengto:knowledge:3d:3d-wood-lighting-scorecard",
+        "uupm:typography:19"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "theme-editorial",
+      "form": "technical",
+      "typed_top5": [
+        "hallmark:theme:editorial",
+        "hallmark:theme:specimen",
+        "hallmark:theme:newsprint",
+        "hallmark:theme:grid",
+        "hallmark:theme:halftone"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:examples:html-ppt-zhangzara-editorial-tri-tone",
+        "uupm:typography:35",
+        "uupm:styles:editorial-grid-magazine",
+        "open-design:templates:magazine-poster",
+        "uupm:colors:67"
+      ],
+      "broad_target_rank": 8
+    },
+    {
+      "case_id": "theme-editorial",
+      "form": "plain",
+      "typed_top5": [
+        "hallmark:theme:editorial",
+        "hallmark:theme:riso",
+        "hallmark:theme:darkroom",
+        "hallmark:theme:studio",
+        "hallmark:theme:solstice"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "hallmark:theme:editorial",
+        "uupm:styles:e-ink-paper",
+        "hallmark:theme:specimen",
+        "hallmark:theme:solstice",
+        "hallmark:theme:sticker"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "palette-finance",
+      "form": "technical",
+      "typed_top5": [
+        "uupm:colors:6",
+        "uupm:colors:7",
+        "uupm:colors:188",
+        "uupm:colors:24"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "uupm:ui-reasoning:6",
+        "uupm:colors:6",
+        "uupm:products:6",
+        "uupm:styles:financial-dashboard",
+        "open-design:examples:trading-analysis-dashboard-template"
+      ],
+      "broad_target_rank": 2
+    },
+    {
+      "case_id": "palette-finance",
+      "form": "plain",
+      "typed_top5": [
+        "uupm:colors:6",
+        "uupm:colors:187",
+        "uupm:colors:45",
+        "uupm:colors:79",
+        "uupm:colors:107"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "uupm:colors:6",
+        "mengto:knowledge:web-design:tech-green-dark-mode-modern",
+        "uupm:colors:187",
+        "mengto:knowledge:web-design:atmosphere-background",
+        "mengto:knowledge:web-design:dither-background"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "type-editorial",
+      "form": "technical",
+      "typed_top5": [
+        "uupm:typography:14",
+        "uupm:typography:4",
+        "uupm:typography:59",
+        "uupm:typography:35",
+        "uupm:typography:1"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "uupm:typography:14",
+        "uupm:colors:66",
+        "uupm:ui-reasoning:66",
+        "uupm:products:66",
+        "uupm:font-family:1030"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "type-editorial",
+      "form": "plain",
+      "typed_top5": [
+        "uupm:typography:14",
+        "uupm:typography:67",
+        "uupm:typography:27",
+        "uupm:typography:28",
+        "uupm:typography:23"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "open-design:templates:blog-post",
+        "uupm:typography:14",
+        "uupm:styles:kinetic-typography",
+        "uupm:styles:bento-grids",
+        "open-design:examples:article-magazine"
+      ],
+      "broad_target_rank": 2
+    },
+    {
+      "case_id": "icon-accessibility",
+      "form": "technical",
+      "typed_top5": [
+        "uupm:icons:105",
+        "uupm:phosphor-icon:subtitles",
+        "uupm:phosphor-icon:closed-captioning",
+        "uupm:phosphor-icon:subtitles-slash",
+        "uupm:phosphor-icon:person-simple-circle"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "uupm:icons:105",
+        "uupm:ux-guidelines:18",
+        "uupm:styles:zero-interface",
+        "uupm:styles:drill-down-analytics",
+        "uupm:styles:ai-native-ui"
+      ],
+      "broad_target_rank": 1
+    },
+    {
+      "case_id": "icon-accessibility",
+      "form": "plain",
+      "typed_top5": [
+        "uupm:icons:105",
+        "uupm:phosphor-icon:radio-button",
+        "uupm:phosphor-icon:ear-slash",
+        "uupm:phosphor-icon:wheelchair",
+        "uupm:phosphor-icon:wheelchair-motion"
+      ],
+      "typed_target_rank": 1,
+      "broad_top5": [
+        "uupm:app-interface:1",
+        "uupm:icons:105",
+        "uupm:phosphor-icon:radio-button",
+        "uupm:ux-guidelines:4",
+        "open-design:templates:web-prototype-taste-soft"
+      ],
+      "broad_target_rank": 2
+    }
+  ],
+  "gap_observations": [
+    {
+      "case_id": "caption-hover",
+      "typed_top5": [
+        "open-design:examples:social-carousel",
+        "open-design:examples:orbit-general",
+        "open-design:examples:image-poster",
+        "open-design:examples:3d-scene",
+        "open-design:examples:frame-data-chart-nyt"
+      ],
+      "broad_top5": [
+        "hallmark:theme:vantage",
+        "open-design:skills:image-to-code-skill",
+        "open-design:skills:reference-design-contract",
+        "uupm:font-family:1486",
+        "uupm:font-family:1489"
+      ]
+    },
+    {
+      "case_id": "masked-glyph",
+      "typed_top5": [
+        "open-design:examples:velar-luxury-real-estate",
+        "open-design:examples:html-ppt-obsidian-claude-gradient",
+        "open-design:examples:adr",
+        "open-design:examples:sprite-animation",
+        "open-design:examples:frame-logo-outro"
+      ],
+      "broad_top5": [
+        "uupm:phosphor-icon:box-arrow-up",
+        "uupm:colors:192",
+        "uupm:motion:5",
+        "uupm:phosphor-icon:newspaper-clipping",
+        "open-design:skills:deck-open-slide-canvas"
+      ]
+    },
+    {
+      "case_id": "magnetic-button",
+      "typed_top5": [
+        "open-design:examples:web-prototype-taste-soft",
+        "open-design:examples:webgl-caustic-pool",
+        "open-design:examples:webgl-distortion-grain",
+        "open-design:examples:webgl-neon-grid",
+        "open-design:examples:webgl-horizontal-parallax"
+      ],
+      "broad_top5": [
+        "uupm:ux-guidelines:4",
+        "uupm:icons:2",
+        "uupm:app-interface:9",
+        "uupm:phosphor-icon:skip-back",
+        "uupm:phosphor-icon:skip-back-circle"
+      ]
+    },
+    {
+      "case_id": "portfolio-showcase",
+      "typed_top5": [
+        "uupm:landing:portfolio-grid",
+        "open-design:templates:hyperframes",
+        "uupm:landing:hero-centric-design",
+        "open-design:templates:html-ppt",
+        "open-design:templates:html-ppt-zhangzara-studio"
+      ],
+      "broad_top5": [
+        "mengto:knowledge:web-design:editorial-portfolio-chapters",
+        "open-design:skills:portfolio-share-pack",
+        "uupm:products:53",
+        "open-design:skills:portfolio-site",
+        "uupm:products:11"
+      ]
+    }
+  ]
+}

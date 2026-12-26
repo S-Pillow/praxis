@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "parent": "013ebcd976c924aefa79e186631252bb5f8b8241",
+  "source_commit": "e67528d589e52625443dee7e5120efe75dc76784",
+  "source_path": "catalog/examples/lumen-product-showcase.html",
+  "source_blob_sha1": "079c262fb2fe65cc710f537c81be8d4e0ff6d54f",
+  "new_ids": [
+    "praxis:examples:lumen-product-showcase"
+  ],
+  "scope": "One original complete composition; not separate records for reused effects, no new upstream assets or dependencies.",
+  "overlap_review": [
+    {
+      "existing": "praxis:styles:atmospheric-botanical-editorial",
+      "difference": "Applies the existing visual direction to a coherent fictional product story."
+    },
+    {
+      "existing": "praxis:examples:expanding-gallery",
+      "difference": "Reuses opening geometry in a meaningful detail narrative rather than re-indexing it as new technique."
+    },
+    {
+      "existing": "open-design:templates:tweaks",
+      "difference": "Live product finish and lighting preview, rather than generic design preferences."
+    },
+    {
+      "existing": "open-design:templates:saas-landing",
+      "difference": "Complete product story, not a subscription conversion layout."
+    }
+  ],
+  "browser_check": {
+    "engine": "Local Chromium via Playwright set_content",
+    "result": "PASS",
+    "checks": [
+      "finish aria-pressed and computed SVG fill",
+      "synchronized miniature CSS variable",
+      "keyboard slider minimum and zero beam opacity",
+      "tone selection and reset",
+      "native modal detail title, Escape and focus return",
+      "reduced motion no modal animation, live cancellation",
+      "390px emulated touch and no horizontal overflow",
+      "no-JavaScript title visible, controls hidden and detail controls disabled",
+      "no desktop page errors"
+    ],
+    "limitations": "No screen reader, multiple browser, real device, visual-performance or commerce qualification; viewport entries are optional, not scroll scrubbing or pinned storytelling."
+  }
+}

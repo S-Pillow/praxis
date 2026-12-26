@@ -27,6 +27,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Preview description recovery (read-only)
+        working-directory: catalog-repo
+        run: |
+          python scripts/enrich_open_design_references.py --upstream-root ../upstream --preview-descriptions > ../open-design-description-recovery.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: open-design-description-recovery
+          path: open-design-description-recovery.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Enrich source descriptions and validate
         working-directory: catalog-repo
         run: |
