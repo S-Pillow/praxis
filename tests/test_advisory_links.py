@@ -22,10 +22,12 @@ class AdvisoryLinkTests(unittest.TestCase):
     def test_index_matches_reviewed_manifest_and_real_headings(self):
         expected = {e['catalog_id']: e for e in self.manifest['records']
                     if 'advisory_cross_references' in e}
-        self.assertEqual(set(self.links), set(expected))
+        example_links = {cid: row for cid, row in self.links.items()
+                         if cid.startswith('open-design:examples:')}
+        self.assertEqual(set(example_links), set(expected))
         self.assertEqual(len(expected), 13)
-        self.assertEqual(sum(len(e['cards']) for e in self.links.values()), 39)
-        for cid, entry in self.links.items():
+        self.assertEqual(sum(len(e['cards']) for e in example_links.values()), 39)
+        for cid, entry in example_links.items():
             with self.subTest(cid=cid):
                 record = expected[cid]
                 self.assertEqual(entry['source_repo'], self.index[cid]['source_repo'])

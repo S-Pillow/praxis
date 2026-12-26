@@ -56,3 +56,5 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 **V17-07 interaction/composition increment 3:** prior CI 51798777234 passed. Seven further inspected examples, 32 phrases and six catalog links added (19/88/21 cumulative); 13 advisory card mappings. Candidate CI pending. Distinguish observed interaction from source claims. Actual template and runtime-visible advisory integration remain next.
 
 **V17-07 increment 4:** prior CI 51892712616 passed. Existing 13 advisory mappings now exposed as 39 evidence-bound local card pointers in focused recommendation and exact-ID responses. No ranking or lookup budget change. Candidate CI pending; actual template indexing and broader discovery evaluation remain next.
+
+**V17-07 template intelligence increment 1:** advisory integration passed CI 51893431005. Nine existing template recipes enriched from recipe plus corresponding pinned gallery evidence (33 phrases, nine gallery links). Runtime context discloses standalone implementation not verified. Candidate CI pending. Continue broader template/genre coverage and real interaction technique gaps.

@@ -95,3 +95,7 @@ Parent CI 51798777234 passed. Seven pinned examples enriched; cumulative 19 exam
 ## Runtime advisory integration
 
 Prior interaction increment passed CI 51892712616. `catalog/relations/advisory-cards.json` now joins 13 mapped examples to 39 card pointers and reviewed implementation observations/limits. Focused and exact-ID paths only; no ranking weight, extra lookup or library authority. Four new regression methods. Verify current HEAD/tree/CI, then proceed with actual template inspection and representative discovery coverage; issue #40 and route-aware delivery remain open. No empirical session or release.
+
+## Template intelligence increment 1
+
+Parent CI 51893431005 passed. See [template intelligence](V17-TEMPLATE-VOCABULARY.md) and [manifest](V17-TEMPLATE-VOCABULARY.json): nine recipes, 33 phrases, nine gallery links, 22 runtime mapped resources/43 card pointers. Pinned directories contain recipes, not standalone templates; separate example evidence explicitly disclosed. Candidate CI pending; verify exact head/tree/CI. Continue actual template sources, interaction gaps, meaningful discovery coverage, issue #40 and route integration. No new empirical session or release.

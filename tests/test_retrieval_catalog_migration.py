@@ -18,6 +18,12 @@ class RetrievalCatalogMigrationTests(unittest.TestCase):
         recovered = {item['catalog_id']: item for item in manifest['recoveries']}
         self.assertEqual(len(recovered), len(manifest['recoveries']))
         self.assertEqual(manifest['source_upstream_commit'], '1b3832c3452720f028a96b1bdab805ecc1aa3213')
+        # Reverse only the independently reviewed template vocabulary delta
+        # before checking the complete historical description migration.
+        template_manifest = json.loads((ROOT / 'docs/V17-TEMPLATE-VOCABULARY.json').read_text(encoding='utf-8'))
+        templates = {item['catalog_id']: item for item in template_manifest['records']}
+        self.assertEqual(len(templates), len(template_manifest['records']))
+        reversed_ids = set()
         changed = set()
         for filename in ('open-design-templates.json', 'open-design-skills.json'):
             archived = ROOT / HISTORICAL_CATALOG / 'entries' / filename
@@ -25,6 +31,14 @@ class RetrievalCatalogMigrationTests(unittest.TestCase):
             current = json.loads((ROOT / 'catalog' / 'entries' / filename).read_bytes())
             self.assertEqual([e['catalog_id'] for e in current], [e['catalog_id'] for e in old])
             for before, after in zip(old, current):
+                if filename == 'open-design-templates.json' and after['catalog_id'] in templates:
+                    item = templates[after['catalog_id']]
+                    allowed = {'keywords', 'related_entry_ids', 'review_notes'}
+                    self.assertEqual(set(item['before']), allowed)
+                    self.assertEqual(set(item['after']), allowed)
+                    self.assertEqual({k: after[k] for k in allowed}, item['after'])
+                    after = {**after, **item['before']}
+                    reversed_ids.add(after['catalog_id'])
                 if before == after:
                     continue
                 cid = before['catalog_id']
@@ -38,6 +52,7 @@ class RetrievalCatalogMigrationTests(unittest.TestCase):
                 self.assertRegex(item['source_blob_sha1'], r'^[0-9a-f]{40}$')
                 self.assertEqual(after, {**before, 'description': item['recovered_description']})
                 changed.add(cid)
+        self.assertEqual(reversed_ids, set(templates))
         self.assertEqual(changed, set(recovered))
         self.assertEqual(len(changed), 242)
         for filename, expected in (('open-design-templates.json', 107), ('open-design-skills.json', 135)):

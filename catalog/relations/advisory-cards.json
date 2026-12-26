@@ -326,6 +326,108 @@
           "heading": "CAP-G01"
         }
       ]
+    },
+    "open-design:templates:web-prototype-taste-soft": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/web-prototype-taste-soft/example.html",
+      "implementation_blob_sha1": "baabeb82e7b1bb8a71c7f70887edbaa347a6b75c",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Nested card shells, an animated trailing button icon and elevated hover states are prescribed in the recipe and implemented in the gallery example.",
+      "limitations": "Hover elevation is not hidden-content reveal; source taste prescriptions are conditional references, not Praxis rules.",
+      "cards": [
+        {
+          "card_id": "UX-M02",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M02 — Timing, easing, rhythm and shared motion vocabulary"
+        },
+        {
+          "card_id": "UX-M03",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M03 — Microinteraction, state and interruption"
+        },
+        {
+          "card_id": "UX-M06",
+          "resource_path": "skills/aipf-ui-ux/references/motion-craft.md",
+          "heading": "UX-M06 — Scroll choreography, parallax and immersive storytelling"
+        },
+        {
+          "card_id": "CAP-G01",
+          "resource_path": "knowledge/capabilities/motion-graphics.md",
+          "heading": "CAP-G01"
+        }
+      ]
+    },
+    "open-design:templates:web-prototype-taste-editorial": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/web-prototype-taste-editorial/example.html",
+      "implementation_blob_sha1": "59cd8f6db027459f23abb14b133980db26907ea5",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Warm canvas, serif display paired with sans body, unequal grid spans, muted chips and subtle entrance transitions appear in both recipe and example.",
+      "limitations": "Font rules are not adopted; gallery uses its own font choices. Rendered contrast and responsive behavior not qualified.",
+      "cards": []
+    },
+    "open-design:templates:web-prototype-taste-brutalist": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/web-prototype-taste-brutalist/example.html",
+      "implementation_blob_sha1": "f125830b20eddbdb07470c226247fd4343895dba",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Newsprint and hazard accent, outsized numeral, numbered theses and ink-backed one-pixel grid gaps are present in recipe and example.",
+      "limitations": "Genre-specific expression, not a universal rule against curves or other effects.",
+      "cards": []
+    },
+    "open-design:templates:blog-post": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/blog-post/example.html",
+      "implementation_blob_sha1": "a8e1e46dc63a6ec949426cbfe8a62126ef4315d9",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Recipe calls for readable article measure, optional drop cap and pull quotes; example implements these in a centered serif article.",
+      "limitations": "Gallery data and narrative claims are not verified; physical left border in example is not proof of RTL support.",
+      "cards": []
+    },
+    "open-design:templates:magazine-poster": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/magazine-poster/example.html",
+      "implementation_blob_sha1": "7cd4329af9d10ba989626dc877a3ed204c4007b9",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Recipe and example use oversized serif headline with strikethrough and italic accent, two-column numbered sections and annotated callouts.",
+      "limitations": "Source copy is illustrative; not a claim of effective marketing, print readiness or responsive acceptance.",
+      "cards": []
+    },
+    "open-design:templates:dashboard": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/dashboard/example.html",
+      "implementation_blob_sha1": "499f329c59326fbe7d55a4d9917c7ee65761e9d7",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Recipe and gallery combine sidebar, metric cards with period deltas, SVG line chart and secondary table.",
+      "limitations": "Gallery numbers are sample content, not live data; sticky behavior and working navigation not established.",
+      "cards": []
+    },
+    "open-design:templates:motion-frames": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/motion-frames/example.html",
+      "implementation_blob_sha1": "36edc0ae6fdc2d66a61089407c6c41740c8e0f69",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Recipe describes letter-spacing and opacity entry; gallery demonstrates animated tracking.",
+      "limitations": "Not a typewriter reveal or proof of exporter compatibility.",
+      "cards": []
+    },
+    "open-design:templates:sprite-animation": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/sprite-animation/example.html",
+      "implementation_blob_sha1": "238340ac2007d70662372bafeee1044d009491dc",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Recipe describes fading/sliding kana; gallery demonstrates staggered character opacity and vertical motion.",
+      "limitations": "Do not infer every described scanline, sprite or exporter behavior from the inspected lines.",
+      "cards": []
+    },
+    "open-design:templates:html-ppt-obsidian-claude-gradient": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "implementation_path": "packages/content/assets/open-design/examples/html-ppt-obsidian-claude-gradient/example.html",
+      "implementation_blob_sha1": "b55d35af6c9f6f1ff66a93cfba8a9d024f086e68",
+      "source_observation": "Template authoring recipe and separately inspected matching gallery example; no standalone template implementation verified. Recipe names the matching deck visual identity; corresponding gallery demonstrates static gradient-clipped text and staggered entrances.",
+      "limitations": "Actual master deck CSS and shared runtime unavailable at the pinned tree; static gradient is not animated gradient. Example evidence only.",
+      "cards": []
     }
   }
 }
