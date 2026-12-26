@@ -376,6 +376,251 @@
           "CAP-G05"
         ]
       }
+    },
+    {
+      "catalog_id": "open-design:examples:web-prototype-taste-soft",
+      "source_path": "packages/content/assets/open-design/examples/web-prototype-taste-soft/example.html",
+      "source_blob_sha1": "baabeb82e7b1bb8a71c7f70887edbaa347a6b75c",
+      "line_ranges": "115–122, 171–190, 240–267, 300–313, 365–368, 507–511, 533–539",
+      "finding": "Nested shell/core surfaces, hover lift, spring-like CSS easing, edge-masked marquee and intersection-triggered blur/opacity entrance.",
+      "limits": "Hover lift is not hidden-content reveal; reduced-motion rules do not cover every animation. Demo claims not verified.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "double bezel cards",
+          "nested card borders",
+          "hover elevation",
+          "spring eased button icon",
+          "gradient masked marquee",
+          "scroll triggered blur reveal"
+        ],
+        "related_entry_ids": []
+      },
+      "advisory_cross_references": {
+        "motion_cards": [
+          "UX-M02",
+          "UX-M03",
+          "UX-M06"
+        ],
+        "capability_cards": [
+          "CAP-G01"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-depth-gallery",
+      "source_path": "packages/content/assets/open-design/examples/webgl-depth-gallery/example.html",
+      "source_blob_sha1": "26e61e66c841158b20b6bf5cb0f062d5bce25882",
+      "line_ranges": "170–191, 235–244, 383–411",
+      "finding": "Camera moves through depth-stacked planes, crossfades neighbors and adjusts transforms by pointer and velocity.",
+      "limits": "Intercepts wheel default; keyboard/touch, native scrolling and fallback require review.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "depth crossfade gallery",
+          "scroll driven camera depth",
+          "images fade between spatial layers",
+          "velocity responsive image movement"
+        ],
+        "related_entry_ids": [
+          "open-design:skills:threejs"
+        ]
+      },
+      "advisory_cross_references": {
+        "motion_cards": [
+          "UX-M04",
+          "UX-M06"
+        ],
+        "capability_cards": [
+          "CAP-G05"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-distortion-grain",
+      "source_path": "packages/content/assets/open-design/examples/webgl-distortion-grain/example.html",
+      "source_blob_sha1": "54a18a9f3960f3d0207606b01fdb0db3f38d1d3e",
+      "line_ranges": "80–94, 120–136, 140–147",
+      "finding": "Scroll velocity deforms planes and pointer coordinates drive texture distortion; DOM measurements synchronize geometry.",
+      "limits": "Upstream attribution is not independent asset clearance. No rendered or accessibility qualification.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "scroll velocity distortion",
+          "cursor ripple distortion",
+          "images bend while scrolling",
+          "pointer reactive grain gallery"
+        ],
+        "related_entry_ids": [
+          "open-design:skills:threejs",
+          "open-design:skills:shader-dev"
+        ]
+      },
+      "advisory_cross_references": {
+        "motion_cards": [
+          "UX-M06"
+        ],
+        "capability_cards": [
+          "CAP-G05"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:webgl-horizontal-parallax",
+      "source_path": "packages/content/assets/open-design/examples/webgl-horizontal-parallax/example.html",
+      "source_blob_sha1": "22d662814440d76fb67fdc1cdf7446098df8a091",
+      "line_ranges": "89–109, 112–131",
+      "finding": "Wheel input changes horizontal translation target; shader parallax uniform follows image position.",
+      "limits": "Custom wheel-based movement; touch, keyboard and reduced-motion behavior not qualified.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "horizontal scroll choreography",
+          "texture parallax",
+          "images glide sideways",
+          "image moves inside its frame"
+        ],
+        "related_entry_ids": [
+          "open-design:skills:threejs",
+          "open-design:skills:shader-dev"
+        ]
+      },
+      "advisory_cross_references": {
+        "motion_cards": [
+          "UX-M04",
+          "UX-M06"
+        ],
+        "capability_cards": [
+          "CAP-G05"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:frame-data-chart-nyt",
+      "source_path": "packages/content/assets/open-design/examples/frame-data-chart-nyt/example.html",
+      "source_blob_sha1": "012a526d88323117563b8cbb9e7985252dd3795c",
+      "line_ranges": "12–18, 49–78",
+      "finding": "CSS animates SVG dash offset and opacity; static area, point marks and direct editorial annotations.",
+      "limits": "Not a D3 implementation; data and source claims not verified. Static alternative and chart readability require review.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "SVG stroke drawing",
+          "animated line chart",
+          "chart line draws itself",
+          "editorial chart annotations",
+          "inflection point callout"
+        ],
+        "related_entry_ids": [
+          "open-design:skills:d3-visualization"
+        ]
+      },
+      "advisory_cross_references": {
+        "motion_cards": [
+          "UX-M01",
+          "UX-M05"
+        ],
+        "capability_cards": [
+          "CAP-G01",
+          "CAP-G04"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:social-media-matrix-tracker-template",
+      "source_path": "packages/content/assets/open-design/examples/social-media-matrix-tracker-template/example.html",
+      "source_blob_sha1": "a3db6432b71b3b9d176dbb2ce897add43611b5a3",
+      "line_ranges": "234–235, 287–305, 596–625, 701–740",
+      "finding": "Tooltip placement clamps to viewport; canvas draws saved/active range overlays and hover marker; cards lift on hover.",
+      "limits": "No verified live data, keyboard equivalents or tooltip persistence; innerHTML data handling needs review.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "chart hover tooltip",
+          "viewport clamped tooltip",
+          "chart range highlighting",
+          "highlight selected chart interval",
+          "hover raised metric cards"
+        ],
+        "related_entry_ids": []
+      },
+      "advisory_cross_references": {
+        "motion_cards": [
+          "UX-M03"
+        ],
+        "capability_cards": [
+          "CAP-G04"
+        ]
+      }
+    },
+    {
+      "catalog_id": "open-design:examples:vfx-text-cursor",
+      "source_path": "packages/content/assets/open-design/examples/vfx-text-cursor/example.html",
+      "source_blob_sha1": "e31126f1b9ced3cc89803d067e1aab0dc6f435c5",
+      "line_ranges": "15–29, 40–50",
+      "finding": "CSS step-blinking caret and static color-offset text shadows and light streaks.",
+      "limits": "No word-by-word reveal or pointer tracking implemented in inspected file; check readability and motion preferences.",
+      "before": {
+        "keywords": [
+          "examples"
+        ],
+        "related_entry_ids": []
+      },
+      "after": {
+        "keywords": [
+          "examples",
+          "blinking text cursor",
+          "chromatic text shadow",
+          "directional light streaks",
+          "neon caret glow"
+        ],
+        "related_entry_ids": []
+      },
+      "advisory_cross_references": {
+        "motion_cards": [
+          "UX-M02",
+          "UX-M05"
+        ],
+        "capability_cards": [
+          "CAP-G01"
+        ]
+      }
     }
   ],
   "increments": [
@@ -386,6 +631,10 @@
     {
       "parent": "3b9212eb861dfe6d6b50ce1b2d1786514d8b1850",
       "count": 6
+    },
+    {
+      "parent": "e477ba5b4278a27e84fdd9157681c7f911083cf1",
+      "count": 7
     }
   ]
 }

@@ -87,3 +87,7 @@ Exact-ID CI 51797011085 passed Linux and exhaustive resolution on both hosts; Wi
 ## Approved priority continuation: vocabulary increment 2
 
 Exact-ID corrective CI 51797460734 passed. Six additional examples enriched from inspected pinned source, cumulative 12/56 phrases/15 catalog links. See vocabulary pilot and cumulative manifest. Advisory motion/capability references are evidence-only, not runtime output. Concurrent PR #47 merge changed only README; preserved. Obtain HEAD/tree/CI and reconcile failures, then expand actual template, hover reveal and masked text evidence and meaningful discovery coverage. No empirical session or release.
+
+## Vocabulary increment 3
+
+Parent CI 51798777234 passed. Seven pinned examples enriched; cumulative 19 examples, 88 phrases, 21 links and 13 advisory mappings. See vocabulary pilot and manifest. Candidate CI pending; verify latest HEAD/tree and resolve failures. Actual template indexing and runtime-visible advisory links remain pending; no new empirical allowance or release authority.

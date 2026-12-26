@@ -72,11 +72,27 @@ class VocabularyPilotTests(unittest.TestCase):
                               [e['catalog_id'] for e in result['references']])
                 self.assertLessEqual(len(result['references']), 3)
 
+    def test_third_increment_plain_language_discovery(self):
+        for decision, query, name in (
+            ('composition', 'nested card borders', 'web-prototype-taste-soft'),
+            ('graphics', 'scroll driven camera depth', 'webgl-depth-gallery'),
+            ('graphics', 'images bend while scrolling', 'webgl-distortion-grain'),
+            ('graphics', 'images glide sideways', 'webgl-horizontal-parallax'),
+            ('data-visualization', 'chart line draws itself', 'frame-data-chart-nyt'),
+            ('data-visualization', 'viewport clamped tooltip', 'social-media-matrix-tracker-template'),
+            ('motion', 'neon caret glow', 'vfx-text-cursor'),
+        ):
+            with self.subTest(query=query):
+                result = recommend(query, self.rows, decision=decision, platform='web')
+                self.assertIn('open-design:examples:' + name,
+                              [e['catalog_id'] for e in result['references']])
+                self.assertLessEqual(len(result['references']), 3)
+
     def test_advisory_cross_references_resolve_to_existing_cards(self):
         motion = (ROOT / 'skills/aipf-ui-ux/references/motion-craft.md').read_text(encoding='utf-8')
         capabilities = (ROOT / 'knowledge/capabilities/motion-graphics.md').read_text(encoding='utf-8')
         linked = [e for e in self.manifest['records'] if 'advisory_cross_references' in e]
-        self.assertEqual(len(linked), 6)
+        self.assertEqual(len(linked), 13)
         for entry in linked:
             refs = entry['advisory_cross_references']
             for card in refs['motion_cards']:
