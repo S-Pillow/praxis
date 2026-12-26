@@ -163,7 +163,12 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/p1-interactions.html']) != 'a2a68b9137745fe86ec53177b117cef33e5f8f2d'):
             raise ValueError('P1 first-party reference inventory or source identity mismatch')
         expected_count += 3
+    art_path = 'catalog/entries/praxis-art-direction.json'
     expressive_path = 'catalog/entries/praxis-expressive-examples.json'
+    expressive_ref = ('ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7' if art_path in files
+                      else '2dedab045709bd68cb465f3bfc9df6f9ac81f332')
+    expressive_blob = ('d7013ed46d9ab5ab2301cf2e66636b11863842f2' if art_path in files
+                       else '946aaa83dc5a5241505574b7752101a6bc3e6a51')
     if expressive_path in files:
         expressive = json.loads(files[expressive_path])
         expected_ids = {'praxis:examples:text-scramble', 'praxis:examples:directional-reveal',
@@ -171,12 +176,23 @@ def source_identity(files, commit, tree, version, state):
         if (local_path not in files or len(expressive) != 3
                 or {row['catalog_id'] for row in expressive} != expected_ids
                 or any(row['source_repo'] != 'S-Pillow/praxis'
-                       or row['source_ref'] != '2dedab045709bd68cb465f3bfc9df6f9ac81f332'
+                       or row['source_ref'] != expressive_ref
                        or row['redistribution_status'] != 'reference_only'
                        for row in expressive)
-                or blob_sha(files['catalog/examples/expressive-interactions.html']) != '946aaa83dc5a5241505574b7752101a6bc3e6a51'):
+                or blob_sha(files['catalog/examples/expressive-interactions.html']) != expressive_blob):
             raise ValueError('Expressive first-party reference inventory or source identity mismatch')
         expected_count += 3
+    if art_path in files:
+        art = json.loads(files[art_path])
+        if (expressive_path not in files or len(art) != 1
+                or art[0]['catalog_id'] != 'praxis:styles:atmospheric-botanical-editorial'
+                or art[0]['entry_type'] != 'style'
+                or art[0]['source_repo'] != 'S-Pillow/praxis'
+                or art[0]['source_ref'] != 'ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7'
+                or art[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/art-direction/atmospheric-botanical-editorial.md']) != '9c4d93d68f6d1b75c198810a79369eefb2ac842a'):
+            raise ValueError('Art direction reference inventory or source identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

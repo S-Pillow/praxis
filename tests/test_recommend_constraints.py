@@ -178,7 +178,7 @@ class RecommendCliTests(unittest.TestCase):
         # Compare the entire wire object with the recommendation before serialization.
         expected = json.loads(json.dumps(recommend(query, load_catalog(), mode='build',
                                                    platform='web', limit=3)))
-        self.assertEqual(expected['catalog_records_searched'], 5506)
+        self.assertEqual(expected['catalog_records_searched'], 5507)
         self.assertEqual([r['catalog_id'] for r in expected['references']], [
             'uupm:styles:claymorphism-mobile', 'uupm:colors:33', 'uupm:typography:9',
         ])

@@ -115,3 +115,7 @@ Baseline parity CI 51898469972 passed. Original source commit f89e8134f7b0d3c4d8
 ## Expressive reference increment 2
 
 P1 CI 51902280327 passed. Three original native examples, 18 vocabulary phrases and six related IDs. Current 5,506 records, historical 5,500 unchanged. Source 2dedab045709bd68cb465f3bfc9df6f9ac81f332, HTML blob 946aaa83dc5a5241505574b7752101a6bc3e6a51. See expressive evidence and implementation record. Verify candidate CI and actual coverage results; next prioritize coherent complete product/portfolio compositions and scroll choreography. No release authority.
+
+## Owner-approved art direction
+
+Expressive CI 51907490426 passed. Atmospheric Botanical Editorial is now a first-party style with exact palette and complete interactive preview, linked to all three expressive examples. Corrected caption and modal terminology; source ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7, HTML d7013ed46d9ab5ab2301cf2e66636b11863842f2. Original evidence retained. Local computed-style/interaction check passed. Verify candidate CI; next prioritize complete cinematic product showcase and expressive compositions without prescribing this aesthetic. No release or extra empirical sessions.

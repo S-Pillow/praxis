@@ -9,3 +9,7 @@ Local Chromium via Playwright set_content passed the observed checks in [evidenc
 Three new first-party example records, 18 vocabulary phrases and six directed links; 5,506 current production records. Historical 5,500 corpus remains unchanged. Preserve previous first-party source pin and append new explicit package guard for the three approved identities and exact HTML. Current count assertions updated; old distribution paths retained. Typed/focused discovery and original source regression tests added. Candidate CI pending. No canonical AIPF changes, agent sessions or release.
 
 Next: verify candidate and then assess actual semantic discovery versus retained baseline. Prioritize complete expressive product/portfolio compositions and scroll choreography with optional enhancements, not indiscriminate effects. Use existing pinned knowledge and source comparisons before adopting new resources.
+
+## Owner-reviewed art direction and copy revision
+
+Previous CI 51907490426 passed. See [Atmospheric Botanical Editorial](V17-ART-DIRECTION.md) for exact visual language and the terminology-only correction. Original source and validation retained; corrected preview now uses smoky plum and dusty rose. No design or interaction logic change.

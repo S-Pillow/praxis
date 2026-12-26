@@ -15,12 +15,21 @@ class ExpressiveReferenceTests(unittest.TestCase):
     def test_pinned_original_source_and_relationships(self):
         e = self.evidence
         data = (ROOT / e['source_path']).read_bytes()
-        self.assertEqual(hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest(), e['source_blob_sha1'])
+        revision = e['copy_revision']
+        self.assertEqual(hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest(),
+                         revision['source_blob_sha1'])
+        original = data.decode('utf-8')
+        for edit in revision['changes']:
+            self.assertEqual(original.count(edit['after']), 1)
+            original = original.replace(edit['after'], edit['before'])
+        old = original.encode('utf-8')
+        self.assertEqual(hashlib.sha1(f'blob {len(old)}\0'.encode() + old).hexdigest(),
+                         e['source_blob_sha1'])
         self.assertEqual(len(e['new_ids']), 3)
         ids = {row['catalog_id'] for row in self.rows}
         for cid in e['new_ids']:
             row = lookup_id(cid, self.rows)
-            self.assertEqual(row['source_ref'], e['source_commit'])
+            self.assertEqual(row['source_ref'], revision['source_commit'])
             self.assertEqual(row['source_repo'], 'S-Pillow/praxis')
             self.assertEqual(row['redistribution_status'], 'reference_only')
             self.assertEqual(row['platforms'], ['web'])

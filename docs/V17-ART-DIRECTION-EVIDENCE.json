@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "parent": "e2e8f119acb83a1b6c4871eacafd7e9212bd5754",
+  "source_commit": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+  "source_path": "catalog/art-direction/atmospheric-botanical-editorial.md",
+  "source_blob_sha1": "9c4d93d68f6d1b75c198810a79369eefb2ac842a",
+  "preview_path": "catalog/examples/expressive-interactions.html",
+  "preview_blob_sha1": "d7013ed46d9ab5ab2301cf2e66636b11863842f2",
+  "style_id": "praxis:styles:atmospheric-botanical-editorial",
+  "owner_feedback": "User approved visual design and interactions; corrected violet terminology to smoky plum and dusty rose after viewing screenshot. No preference claim for other users or contexts.",
+  "original_expressive_source": {
+    "commit": "2dedab045709bd68cb465f3bfc9df6f9ac81f332",
+    "blob": "946aaa83dc5a5241505574b7752101a6bc3e6a51"
+  },
+  "copy_revision": {
+    "source_commit": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+    "source_blob_sha1": "d7013ed46d9ab5ab2301cf2e66636b11863842f2",
+    "original_source_commit": "2dedab045709bd68cb465f3bfc9df6f9ac81f332",
+    "original_source_blob_sha1": "946aaa83dc5a5241505574b7752101a6bc3e6a51",
+    "changes": [
+      {
+        "before": "Field study explores green tones. Color study explores warm violet tones.",
+        "after": "Field study explores forest and sage greens. Color study explores smoky plum and dusty rose tones."
+      },
+      {
+        "before": "An exploration of muted violet and warm rose.",
+        "after": "An exploration of smoky plum and dusty rose."
+      }
+    ],
+    "local_chromium": "PASS: corrected caption and modal text, identical computed gallery gradients, artwork color and font family, Escape, focus return, no page errors. Full previous browser evidence retained at original source identity."
+  },
+  "example_relationship_delta": [
+    {
+      "catalog_id": "praxis:examples:text-scramble",
+      "before": {
+        "source_ref": "2dedab045709bd68cb465f3bfc9df6f9ac81f332",
+        "source_url": "https://github.com/S-Pillow/praxis/blob/2dedab045709bd68cb465f3bfc9df6f9ac81f332/catalog/examples/expressive-interactions.html#text-scramble",
+        "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/2dedab045709bd68cb465f3bfc9df6f9ac81f332/LICENSE",
+        "related_entry_ids": [
+          "praxis:examples:masked-glyph",
+          "open-design:skills:gsap-plugins"
+        ]
+      },
+      "after": {
+        "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+        "source_url": "https://github.com/S-Pillow/praxis/blob/ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7/catalog/examples/expressive-interactions.html#text-scramble",
+        "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7/LICENSE",
+        "related_entry_ids": [
+          "praxis:examples:masked-glyph",
+          "open-design:skills:gsap-plugins",
+          "praxis:styles:atmospheric-botanical-editorial"
+        ]
+      }
+    },
+    {
+      "catalog_id": "praxis:examples:directional-reveal",
+      "before": {
+        "source_ref": "2dedab045709bd68cb465f3bfc9df6f9ac81f332",
+        "source_url": "https://github.com/S-Pillow/praxis/blob/2dedab045709bd68cb465f3bfc9df6f9ac81f332/catalog/examples/expressive-interactions.html#directional-reveal",
+        "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/2dedab045709bd68cb465f3bfc9df6f9ac81f332/LICENSE",
+        "related_entry_ids": [
+          "praxis:examples:caption-reveal",
+          "uupm:ux-guidelines:11"
+        ]
+      },
+      "after": {
+        "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+        "source_url": "https://github.com/S-Pillow/praxis/blob/ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7/catalog/examples/expressive-interactions.html#directional-reveal",
+        "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7/LICENSE",
+        "related_entry_ids": [
+          "praxis:examples:caption-reveal",
+          "uupm:ux-guidelines:11",
+          "praxis:styles:atmospheric-botanical-editorial"
+        ]
+      }
+    },
+    {
+      "catalog_id": "praxis:examples:expanding-gallery",
+      "before": {
+        "source_ref": "2dedab045709bd68cb465f3bfc9df6f9ac81f332",
+        "source_url": "https://github.com/S-Pillow/praxis/blob/2dedab045709bd68cb465f3bfc9df6f9ac81f332/catalog/examples/expressive-interactions.html#expanding-gallery",
+        "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/2dedab045709bd68cb465f3bfc9df6f9ac81f332/LICENSE",
+        "related_entry_ids": [
+          "open-design:examples:webgl-pixel-reveal-gallery",
+          "uupm:ux-guidelines:41"
+        ]
+      },
+      "after": {
+        "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+        "source_url": "https://github.com/S-Pillow/praxis/blob/ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7/catalog/examples/expressive-interactions.html#expanding-gallery",
+        "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7/LICENSE",
+        "related_entry_ids": [
+          "open-design:examples:webgl-pixel-reveal-gallery",
+          "uupm:ux-guidelines:41",
+          "praxis:styles:atmospheric-botanical-editorial"
+        ]
+      }
+    }
+  ],
+  "scope": "Single optional first-party style reference and source copy correction. No new motion code, external assets, mandatory palette, or ranking algorithm change."
+}

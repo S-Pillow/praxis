@@ -66,3 +66,5 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 **V17-07 P1 gap implementation:** coverage baseline CI 51898469972 passed. Three original dependency-free browser reference examples (caption disclosure, masked glyph entrance, magnetic control) added with local Chromium behavior evidence, plus five aliases for two existing motion presets. Current catalog 5,503; historical 5,500 retained. Candidate CI pending; see [P1 studies](V17-P1-INTERACTION-STUDIES.md). No release.
 
 **V17-07 expressive reference increment:** P1 CI 51902280327 passed. Three additional original browser-checked studies: text scramble, pointer-origin reveal, gallery opening geometry. 5,506 records; historical 5,500 preserved. Candidate CI pending. See [expressive references](V17-EXPRESSIVE-REFERENCES.md).
+
+**V17-07 art direction reference:** expressive studies CI 51907490426 passed. Owner-approved Atmospheric Botanical Editorial added as an optional first-party style; corrected gallery and modal color labels, no CSS change. Exact palette, composition and related working examples preserved. Current inventory 5,507. Candidate CI pending.
