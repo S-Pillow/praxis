@@ -81,3 +81,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **V17-07 current-field graphics:** NOCTILUCA CI 51936951714 passed both hosts; owner reported three desktop browsers. UNDERTOW original 2,400-particle and 44-ribbon study, native Canvas 2D, locally browser-checked, one new reference; 5,511 expected. See [UNDERTOW](V17-UNDERTOW.md). Candidate CI pending; no release.
+
+
+**GPU graphics preparation:** UNDERTOW candidate CI 52187812087 passed both hosts and owner reported positive desktop testing in Chrome/Edge/Firefox. PRISM standalone WebGL shader draft created outside repository; Mesa software shader diagnostic passed; browser WebGL unavailable in local runner, static fallback verified. Actual browser testing pending before catalog adoption. See continuation handoff. Catalog remains 5,511.

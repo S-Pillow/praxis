@@ -45,5 +45,23 @@
     },
     "method": "Rendered screenshots compared over 500 ms; luminance-difference pixel fraction, excluding one-pixel rasterization edge. Initial 7.05% short-trail animation failed the 10% study-specific check; lengthened directional strokes and removed per-mark DOM range reads. Initial reset screenshot differed by 0.02% exclusively on outer raster edge; interior comparison used thereafter. Pointer movement exercised with animation active, isolated pointer press comparison while paused. One-second frame callback sample with particles active; not device-wide or sustained performance measurement.",
     "limits": "No independent observer or owner acceptance, Firefox/Edge/Safari test for this artifact, real mobile, AT, isolated hover attribution, offscreen-loop verification or long-session performance. No physical fluid or shader claim. Actual screenshot previews reviewed."
+  },
+  "owner_observation": {
+    "date": "2026-12-27",
+    "observer": "Steven Pillow, decision owner",
+    "statement": "Works great across firefox, Edge, and Chrome desktop",
+    "classification": "positive owner experiential assessment across three named desktop browsers; exact browser builds, tested file hash and criterion-level observations not independently captured",
+    "remaining_limits": [
+      "Safari desktop/mobile",
+      "physical mobile",
+      "assistive technology",
+      "sustained performance"
+    ]
+  },
+  "candidate_ci": {
+    "commit": "d4e9c090d38615a11dea2a2ca799dd4f7feaa634",
+    "run": 52187812087,
+    "linux": "success",
+    "windows": "success"
   }
 }
