@@ -35,5 +35,23 @@
       "no-JS static content and no desktop page errors"
     ],
     "limits": "Desktop first view and detail screenshots reviewed. No owner-viewer confirmation, cross-browser, real-device, assistive-technology or measured frame-pacing evidence. Pointer placement is fine-pointer only; mobile and reduced motion use manual views and intensity. No physical lighting simulation."
+  },
+  "owner_observation": {
+    "date": "2026-12-27",
+    "observer": "Steven Pillow, decision owner",
+    "statement": "Tested NOCTILUCA across firefox, Edge, and Chrome desktop but not safari mobile",
+    "classification": "owner-reported browser coverage; no browser version, per-feature assertions, exact tested artifact hash, or explicit pass/acceptance supplied",
+    "not_confirmed": [
+      "Safari desktop",
+      "Safari/iOS mobile",
+      "physical mobile",
+      "assistive technology"
+    ]
+  },
+  "candidate_ci": {
+    "commit": "6224a8227560fd089d65d6cc5e25985380bedb70",
+    "run": 51936951714,
+    "linux": "success",
+    "windows": "success"
   }
 }

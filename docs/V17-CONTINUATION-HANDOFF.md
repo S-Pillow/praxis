@@ -139,3 +139,8 @@ OFFSET correction CI 51935211679 passed and owner reported “Much better.” Pr
 ## NOCTILUCA immersive composition
 
 Experiential guidance CI 51936156347 passed. NOCTILUCA original SVG study, source 7624d73819c58f97cee073314056c4a1e3378def, blob c4c041848a13a658a0fdf9f554f09bd429924766; local actual scroll-frame, manual scene, lighting, reduced-motion and mobile checks passed. One example, ten phrases, three relationships, current 5,510 records. Verify candidate HEAD/tree/CI and owner-viewer experience. No measured performance/AT or new empirical agent session. Next reconcile current/focused coverage and remaining immersive gaps, then stack/route work; no release authority.
+
+
+## UNDERTOW current field
+
+NOCTILUCA CI 51936951714 passed; owner reports testing Firefox, Edge, Chrome desktop, not Safari mobile. UNDERTOW source 0783da5dcbd30cce47018af7988a6c0156b411bb, blob 78f99e38eef4d8a8cd4eb04d9bf8ae54b7b57f84. Local rendered and control evidence in V17-UNDERTOW-EVIDENCE.json; 5,511 expected. Candidate CI pending. Next current/focused coverage reconciliation and owner experience; advanced GPU/image displacement remains separate. No new empirical sessions or release.

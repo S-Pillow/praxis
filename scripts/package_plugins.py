@@ -229,6 +229,18 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/noctiluca-observatory.html']) != 'c4c041848a13a658a0fdf9f554f09bd429924766'):
             raise ValueError('NOCTILUCA immersive inventory or source identity mismatch')
         expected_count += 1
+    current_field_path = 'catalog/entries/praxis-current-field-examples.json'
+    if current_field_path in files:
+        current_field = json.loads(files[current_field_path])
+        if (immersive_path not in files or len(current_field) != 1
+                or current_field[0]['catalog_id'] != 'praxis:examples:undertow-current-field'
+                or current_field[0]['entry_type'] != 'example'
+                or current_field[0]['source_repo'] != 'S-Pillow/praxis'
+                or current_field[0]['source_ref'] != '0783da5dcbd30cce47018af7988a6c0156b411bb'
+                or current_field[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/undertow-current-field.html']) != '78f99e38eef4d8a8cd4eb04d9bf8ae54b7b57f84'):
+            raise ValueError('UNDERTOW current field inventory or source identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {
