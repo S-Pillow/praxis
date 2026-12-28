@@ -271,3 +271,6 @@ Practical relevance: read-only score decomposition and bounded phrase experiment
 
 
 Phrase trial cc192f2 completed; 97/98 original, 91/98 mechanical, 26/28 mixed groups, but lost LUMEN in three product-inspection focuses. Not adopted. Source-review weak practical matches remain. Read-only omission experiment (one word family in longer unconstrained focused queries, no replacement), 258 observations. See V17-PRACTICAL-RELEVANCE.md. No ranking or catalog changes.
+
+
+Weak-match trial 79673c0 completed: lost LUMEN known target, failed longer incidental deck cases, emptied three requests. Not adopted. Move to deterministic package preflight across all six archive roots and VS Code stage (Linux/Windows), then registered installed-host cases only with actual access and explicit allowance. No model sessions, release or ranking change. See V17-PRACTICAL-VALIDATION.md.

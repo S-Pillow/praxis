@@ -167,3 +167,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Practical relevance:** phrase trial gains editorial/gallery but loses LUMEN in product inspection; not adopted. Next examine weak-match omission without replacement or forced quotas. [Evidence and protocol](V17-PRACTICAL-RELEVANCE.md). No runtime or release change.
+
+
+**Practical validation transition:** phrase and weak-match omission trials not adopted; preserve current runtime and evidence. Candidate-only extracted resource preflight across six archives and VS Code stage on both CI hosts, without installing a host or consuming agent sessions. [Validation preparation](V17-PRACTICAL-VALIDATION.md). Actual installed-host evaluation and final publication hardening outstanding.
