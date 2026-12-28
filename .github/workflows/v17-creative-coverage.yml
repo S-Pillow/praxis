@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/audit_creative_coverage.py'
       - 'scripts/audit_complementary_selection.py'
+      - 'scripts/audit_shortlist_diversification.py'
+      - 'docs/V17-DIVERSIFICATION-PROBES.json'
       - 'scripts/recommend_design.py'
       - 'catalog/entries/**'
       - 'docs/V17-CREATIVE-VOCABULARY-REFINEMENT.json'
@@ -37,6 +39,8 @@ jobs:
           python scripts/audit_creative_coverage.py --out /tmp/praxis-creative-coverage.json "${args[@]}"
       - name: Diagnose complementary selection and evaluate trial
         run: python scripts/audit_complementary_selection.py --out /tmp/praxis-complementary-selection.json
+      - name: Evaluate full-shortlist diversification trial
+        run: python scripts/audit_shortlist_diversification.py --out /tmp/praxis-shortlist-diversification.json
       - name: Preserve complete diagnostic
         uses: actions/upload-artifact@v4
         with:
@@ -44,6 +48,7 @@ jobs:
           path: |
             /tmp/praxis-creative-coverage.json
             /tmp/praxis-complementary-selection.json
+            /tmp/praxis-shortlist-diversification.json
           if-no-files-found: error
       - name: Verify tracked source unchanged
         run: git diff --exit-code -- .

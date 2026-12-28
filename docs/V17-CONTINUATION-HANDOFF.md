@@ -210,3 +210,6 @@ Trial 2 restored complementary product/geometry/material and other mixed coverag
 
 
 Complementary runtime 38844ea matched measured trials, but both CI hosts failed a stale working-tree recommender SHA-256 pin; all benchmark behavioral comparisons matched. Exact pin repair only, no runtime or historical corpus edits. Full-shortlist work remains pending until repaired candidate is green.
+
+
+Full-shortlist trial predeclared, read-only; one safe swap at most, preserve first and all covered clauses. 98 individual, 18 existing mixed focuses and eight new author-generated cases. See V17-SHORTLIST-DIVERSIFICATION.md; do not adopt without evaluation.

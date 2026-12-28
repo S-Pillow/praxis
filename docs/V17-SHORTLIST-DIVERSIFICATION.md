@@ -1,0 +1,7 @@
+# V17 full-shortlist diversification — trial
+
+Dependency: prior runtime complementary selection matched its trial on all 116 focused observations; regression CI failed only the stale recommender identity pin, repaired in e0b3836 with no runtime edits. This is read-only investigation while the repaired regression candidate is verified.
+
+One possible replacement, only on a full default three-result shortlist and compound creative focus; preserve the primary reference. All alternatives originate in the existing eligible pool. Local clause BM25 evidence requires at least two matched words, half of clause words and half of the best clause score. A replacement must have at least half of the best full-query score, 80% of the displaced item's score, add a previously uncovered clause and lose none of the clauses already covered. No fixed target IDs in the algorithm; no change to current recommendation output. Skip prohibited/preserved requests and other limits or scopes. These thresholds are a conservative experimental choice, not semantic proof. One swap maximum.
+
+Replay 98 individual queries, 18 existing mixed/control focuses, and eight newly authored cases fixed before execution (not independently written or blinded). Preserve all results, including irrelevant matches and no-swap outcomes. Assess group coverage and actual source usefulness before considering runtime adoption. Full-shortlist work remains separate from optional technology paths. No catalog, framework, historical benchmark, release or empirical agent session change.

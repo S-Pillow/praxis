@@ -120,3 +120,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Complementary CI reconciliation:** runtime coverage matched trials; regression CI failed only on reviewed recommender source identity pin. Update exact test pin, retain frozen outputs and cases. Full-shortlist runtime work waits for green baseline.
+
+
+**Full-shortlist diversification investigation:** read-only trial preserves primary and existing lexical clause coverage, requires a new clause and near-relevance; no runtime change. [Trial](V17-SHORTLIST-DIVERSIFICATION.md).
