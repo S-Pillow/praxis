@@ -55,12 +55,13 @@ The first implementation allowed guides and examples during an identity-preservi
 
 The crossed results also show the limit of this feature: where a good record exists the form finds it (scroll-scrubbed word reveal, editorial portfolio chapters, orbit inspection); where none exists, two-term matches can still be irrelevant. That is why matched terms are exposed instead of a confidence claim.
 
-## Not established
+## Not yet checked
 
-Whether agents choose the option at the right time, or produce better work with it. No agent session was run. No independent relevance judgments, Windows run, release, main merge or canonical AIPF change.
+Windows, GitHub CI, and the option being used from an installed Praxis package in an ordinary session. The acceptance question is whether it works as described: the requested kind comes back, nothing is substituted, constraints hold and an empty result is reported honestly. It is an assistant to the agent's judgment, not a contest against an unassisted agent. No release, main merge or canonical AIPF change.
 
 ## Next
 
 1. Word-form matching for focused lookups, with frozen before/after comparison. It affects every request, not just forms.
 2. Dependency evidence for guides that surface under technology exclusions, starting with those built on Three.js.
-3. Practical agent observation of `--decision` and `--form` before adding further retrieval features.
+3. Confirm `--decision` and `--form` work end to end from an installed package.
+4. Praxis is broader than UI retrieval: continue V17-04 failure containment and V17-01 release enforcement.
