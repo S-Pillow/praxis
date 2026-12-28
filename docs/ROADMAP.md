@@ -123,3 +123,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Full-shortlist diversification investigation:** read-only trial preserves primary and existing lexical clause coverage, requires a new clause and near-relevance; no runtime change. [Trial](V17-SHORTLIST-DIVERSIFICATION.md).
+
+
+**Full-shortlist trial measured:** benchmark pin repair green; diversification recovered gallery but displaced complete portfolio reference, plus two individual shortlist changes. Trial retained, no runtime adoption. [Evidence](V17-SHORTLIST-DIVERSIFICATION.md). Next optional technology-path investigation; P1 open.

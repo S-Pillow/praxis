@@ -213,3 +213,6 @@ Complementary runtime 38844ea matched measured trials, but both CI hosts failed 
 
 
 Full-shortlist trial predeclared, read-only; one safe swap at most, preserve first and all covered clauses. 98 individual, 18 existing mixed focuses and eight new author-generated cases. See V17-SHORTLIST-DIVERSIFICATION.md; do not adopt without evaluation.
+
+
+Full-shortlist trial 98beb07 completed, prior repaired CI green. 96/98 individual shortlists unchanged, no target lost. Gallery gained at expense of OFFSET; music launch gained NEBULA. No runtime adoption because source role/portfolio group tradeoff remains. Next optional technology-path modeling; retain all evidence and revisit diversification only with utility evidence. P1 OPEN.

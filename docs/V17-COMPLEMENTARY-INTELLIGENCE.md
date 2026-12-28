@@ -25,3 +25,6 @@ Exact runtime 38844eaf passed coverage 52228751195, with zero runtime/trial dive
 
 
 A separate full-shortlist diversification trial is defined in V17-SHORTLIST-DIVERSIFICATION.md. No runtime change before repaired baseline validation.
+
+
+Full-shortlist experiment completed without adoption: lexical coverage does not establish preservation of complete-example utility. See V17-SHORTLIST-DIVERSIFICATION.md for results and scope. Prior underfilled runtime retained; exact repaired benchmark CI green.
