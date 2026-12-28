@@ -128,6 +128,7 @@ def require_run_approval(commit):
     run = api("actions/runs/" + run_id)
     require(str(run["id"]) == run_id and run["path"].split("@")[0] == WORKFLOW, "Not the release workflow")
     require(run["head_sha"] == commit, "Approved run is for a different commit")
+    require(run.get("run_attempt") == 1, "Remote run attempt changed or is unknown")
     require(run["event"] in ("push", "workflow_dispatch"), "Unsupported release trigger")
     decisions = [d for d in api("actions/runs/" + run_id + "/approvals")
                  if any(e["name"] == APPROVAL_ENVIRONMENT for e in d.get("environments") or [])]
@@ -227,6 +228,41 @@ def readback(tag, release, expected, folder, draft):
     return current
 
 
+def draft_signature(release):
+    """Compare stable draft and asset identities, not mutable download counts."""
+    return {
+        "release": {k: release.get(k) for k in
+                    ("id", "tag_name", "target_commitish", "name", "body",
+                     "draft", "prerelease", "published_at")},
+        "assets": sorted(
+            ({k: a.get(k) for k in ("id", "name", "size", "digest", "state", "updated_at")}
+             for a in release["assets"]), key=lambda a: a["name"]),
+    }
+
+
+def verify_publication_boundary(tag, commit, tree, linux, windows, approved_candidate,
+                                approval, verified_draft):
+    """Repeat approval/source checks after readback, immediately before PATCH.
+
+    This is not an atomic transaction with GitHub. A change after the last
+    observation remains possible; never claim the API provides such a lock.
+    """
+    require(git("rev-parse", "HEAD") == commit and git("rev-parse", "HEAD^{tree}") == tree
+            and git("rev-parse", "refs/tags/" + tag + "^{commit}") == commit,
+            "Local source changed before publication")
+    _, identity = candidate(tag, linux, windows)
+    require(identity == approved_candidate, "Artifacts or release policy changed before publication")
+    require_protected_environment()
+    require(require_run_approval(commit) == approval, "Recorded approval changed before publication")
+    require(api("git/ref/heads/main")["object"]["sha"] == commit,
+            "Main changed before publication")
+    ensure_tag(tag, commit)
+    current = api("releases/" + str(verified_draft["id"]))
+    require(current["draft"] is True and not current["prerelease"] and not current.get("published_at")
+            and draft_signature(current) == draft_signature(verified_draft),
+            "Verified draft or asset identity changed before publication")
+
+
 def publish(tag, linux, windows, receipt, approved_candidate):
     commit, tree = preflight(tag)
     approval = require_run_approval(commit)
@@ -250,9 +286,17 @@ def publish(tag, linux, windows, receipt, approved_candidate):
     record.update(status="draft_created", release_id=release["id"])
     save()
     gh("release", "upload", tag, *[str(linux / p) for p in sorted(hashes)])
-    readback(tag, release, hashes, receipt / "draft-download", True)
-    ensure_tag(tag, commit)
+    verified_draft = readback(tag, release, hashes, receipt / "draft-download", True)
     record["status"] = "draft_verified"
+    save()
+    try:
+        verify_publication_boundary(tag, commit, tree, linux, windows, identity,
+                                    approval, verified_draft)
+    except (ValueError, OSError, KeyError, subprocess.CalledProcessError) as exc:
+        record.update(status="publication_boundary_blocked", boundary_error=str(exc))
+        save()
+        raise
+    record["publication_boundary_revalidated"] = True
     save()
     current = api("releases/" + str(release["id"]), "PATCH", {"draft": False})
     record["status"] = "published_pending_readback"

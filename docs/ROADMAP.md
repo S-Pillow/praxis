@@ -170,3 +170,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Practical validation transition:** phrase and weak-match omission trials not adopted; preserve current runtime and evidence. Candidate-only extracted resource preflight across six archives and VS Code stage on both CI hosts, without installing a host or consuming agent sessions. [Validation preparation](V17-PRACTICAL-VALIDATION.md). Actual installed-host evaluation and final publication hardening outstanding.
+
+
+**Publication boundary:** packaged-resource preflight 3188e5e green across all seven resource roots on Linux/Windows. Scoped release guard revalidation after draft readback and before publication; offline late-change controls. [Candidate](V17-PUBLICATION-BOUNDARY.md). No release or owner environment changes; actual installed host and live release approval remain unqualified.

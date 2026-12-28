@@ -25,17 +25,19 @@ class FakeGitHub:
 
     def __init__(self, commit):
         self.commit, self.release, self.files, self.writes = commit, None, {}, []
+        self.main = commit
+        self.after_draft_download = None
         owner = {'login': 'S-Pillow', 'type': 'User'}
         self.environment = {'name': 'release', 'protection_rules': [
             {'type': 'required_reviewers', 'reviewers': [{'type': 'User', 'reviewer': owner}]}]}
-        self.run = {'id': 77, 'path': '.github/workflows/release.yml', 'head_sha': commit, 'event': 'push'}
+        self.run = {'id': 77, 'path': '.github/workflows/release.yml', 'head_sha': commit, 'event': 'push', 'run_attempt': 1}
         self.approvals = [{'state': 'approved', 'comment': '', 'user': owner, 'environments': [{'name': 'release'}]}]
 
     def api(self, path, method='GET', data=None, absent_ok=False):
         if method != 'GET':
             self.writes.append((method, path))
         if path.startswith('git/ref/'):
-            return {'object': {'type': 'commit', 'sha': self.commit}}
+            return {'object': {'type': 'commit', 'sha': self.main if path == 'git/ref/heads/main' else self.commit}}
         if path.startswith('releases/tags/') or path.startswith('releases?'):
             return None if 'tags' in path else []
         if path == 'environments/release':
@@ -60,6 +62,9 @@ class FakeGitHub:
         else:
             for name, data in self.files.items():
                 (Path(args[args.index('--dir') + 1]) / name).write_bytes(data)
+            if self.after_draft_download is not None and self.release['draft']:
+                callback, self.after_draft_download = self.after_draft_download, None
+                callback()
 
 
 def run_git(root, *args):
@@ -143,6 +148,7 @@ class ReleaseApprovalTests(unittest.TestCase):
         self.assertFalse(self.github.release['draft'])
         receipt = json.loads((self.work / 'receipt/release-receipt.json').read_text(encoding='utf-8'))
         self.assertEqual(receipt['status'], 'published_verified')
+        self.assertIs(receipt['publication_boundary_revalidated'], True)
         self.assertEqual(receipt['approval']['approved_by'], ['S-Pillow'])
         self.assertEqual((receipt['approved_candidate'], receipt['source_commit']), (identity, self.commit))
 
@@ -173,6 +179,9 @@ class ReleaseApprovalTests(unittest.TestCase):
             self.denied('re-run cannot reuse')
         with patch.dict(os.environ, {'GITHUB_RUN_ID': ''}):
             self.denied('inside the release workflow')
+        self.github.run['run_attempt'] = 2
+        self.denied('Remote run attempt changed')
+        self.github.run['run_attempt'] = 1
         self.github.run['head_sha'] = '0' * 40
         self.denied('different commit')
         self.github.run.update(head_sha=self.commit, path='.github/workflows/other.yml')
@@ -195,6 +204,56 @@ class ReleaseApprovalTests(unittest.TestCase):
         identity = g.candidate(TAG, self.linux, self.windows)[1]
         self.github.commit = '1' * 40  # tag or main moved while waiting
         self.denied('exact source commit', identity=identity)
+
+
+    def blocked_after_draft(self, callback, message):
+        self.github.after_draft_download = callback
+        with self.assertRaisesRegex(ValueError, message):
+            self.publish()
+        self.assertEqual(self.github.writes, [('POST', 'releases'), ('UPLOAD', TAG)])
+        self.assertTrue(self.github.release['draft'])
+        receipt = json.loads((self.work / 'receipt/release-receipt.json').read_text(encoding='utf-8'))
+        self.assertEqual(receipt['status'], 'publication_boundary_blocked')
+        self.assertRegex(receipt['boundary_error'], message)
+        self.assertNotIn('publication_boundary_revalidated', receipt)
+
+    def test_main_moves_after_draft_readback(self):
+        self.blocked_after_draft(lambda: setattr(self.github, 'main', '2'*40),
+                                 'Main changed before publication')
+
+    def test_tag_moves_after_draft_readback(self):
+        self.blocked_after_draft(lambda: setattr(self.github, 'commit', '3'*40),
+                                 'exact source commit')
+
+    def test_environment_removed_after_draft_readback(self):
+        self.blocked_after_draft(lambda: setattr(self.github, 'environment', None),
+                                 'not configured')
+
+    def test_approval_removed_after_draft_readback(self):
+        self.blocked_after_draft(lambda: self.github.approvals.clear(),
+                                 'No recorded approval')
+
+    def test_approval_changed_after_draft_readback(self):
+        self.blocked_after_draft(lambda: self.github.approvals[0].update(comment='changed'),
+                                 'Recorded approval changed')
+
+    def test_remote_attempt_changed_after_draft_readback(self):
+        self.blocked_after_draft(lambda: self.github.run.update(run_attempt=2),
+                                 'Remote run attempt changed')
+
+    def test_candidate_changed_after_draft_readback(self):
+        def change():
+            for folder in (self.linux, self.windows):
+                self.build(folder, payload=b'changed after draft')
+        self.blocked_after_draft(change, 'Artifacts or release policy changed')
+
+    def test_draft_changed_after_readback(self):
+        self.blocked_after_draft(lambda: self.github.release.update(body='changed'),
+                                 'Verified draft or asset identity changed')
+
+    def test_asset_inventory_changed_after_readback(self):
+        self.blocked_after_draft(lambda: self.github.files.update(extra=b'new asset'),
+                                 'Verified draft or asset identity changed')
 
 
 class WorkflowBoundaryTests(unittest.TestCase):

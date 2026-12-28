@@ -274,3 +274,10 @@ Phrase trial cc192f2 completed; 97/98 original, 91/98 mechanical, 26/28 mixed gr
 
 
 Weak-match trial 79673c0 completed: lost LUMEN known target, failed longer incidental deck cases, emptied three requests. Not adopted. Move to deterministic package preflight across all six archive roots and VS Code stage (Linux/Windows), then registered installed-host cases only with actual access and explicit allowance. No model sessions, release or ranking change. See V17-PRACTICAL-VALIDATION.md.
+
+
+## Packaged-resource preflight outcome
+
+Exact 3188e5e tree 87ede6a707da22c27be60077a0acf92f48bf60ed: run 52270603042 passed Windows job 161646374714 and Ubuntu job 161646375137. All seven resource roots passed on each OS, 600 checksum entries per OS, 61 subprocess calls per root (427 per OS). All six archive hashes and the VS Code stage identity hash matched across hosts. Exact summaries and artifact provenance in V17-PACKAGED-PREFLIGHT-EVIDENCE.json. Candidate manifests 1.6.0, framework 8.11, catalog 5518. These are extracted-package CLI observations only; not an installed host, official VSIX installation, model-visible transport or agent execution. No session allowance consumed. Previous regression workflow state at capture: Catalog validation completed/success; Praxis release completed/success; V17 packaged resource preflight completed/success.
+
+Publication boundary candidate rechecks source, candidate, environment, original approval, remote attempt, main, tag and stable draft/asset metadata before final PATCH; simulated late drift tests. No release authorization or live mutation. CI pending. Next actual installed-host work requires registered fixtures, actual access and explicit allowance.
