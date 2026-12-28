@@ -13,6 +13,7 @@ on:
         type: string
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: praxis-release-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
   cancel-in-progress: false
@@ -87,14 +88,48 @@ jobs:
           path: release-artifacts/
           if-no-files-found: error
           retention-days: 30
-  publish:
+  # Read-only. Shows the owner exactly what the next job is asking to publish.
+  candidate:
     if: github.event_name != 'pull_request'
     needs: validate
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      candidate: ${{ steps.describe.outputs.candidate }}
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ format('refs/tags/{0}', github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name) }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-Linux
+          path: release-linux
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-Windows
+          path: release-windows
+      - id: describe
+        name: Describe the exact candidate for approval
+        run: python scripts/release_guard.py candidate "$RELEASE_TAG" release-linux release-windows
+  # Waits for the owner. The guard independently rejects a missing or weakened gate.
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: [validate, candidate]
+    runs-on: ubuntu-latest
     timeout-minutes: 20
+    environment: release
     permissions:
       contents: write
+      actions: read
     env:
+      APPROVED_CANDIDATE: ${{ needs.candidate.outputs.candidate }}
       GH_TOKEN: ${{ github.token }}
       RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
     steps:
@@ -116,7 +151,7 @@ jobs:
           path: release-windows
       - name: Verify both builds, publish new release and read back all nine assets
         run: |
-          python scripts/release_guard.py publish "$RELEASE_TAG" release-linux release-windows receipt
+          python scripts/release_guard.py publish "$RELEASE_TAG" release-linux release-windows receipt --approved-candidate "$APPROVED_CANDIDATE"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

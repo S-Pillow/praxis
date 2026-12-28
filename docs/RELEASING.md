@@ -15,7 +15,27 @@ Repository-owned instructions for maintainers and AI assistants, including fresh
 gh api --method POST repos/S-Pillow/praxis/git/refs -f ref=refs/tags/VERSION -f sha=COMMIT_SHA
 ```
 
-The owner needs authenticated GitHub CLI with repository contents write access; never request tokens in chat. Tag creation is the publish trigger, not a dry run. Do not force-update/delete tags, recreate existing tags, overwrite prior releases, or bypass checks.
+The owner needs authenticated GitHub CLI with repository contents write access; never request tokens in chat. Tag creation starts the release run, which then waits for owner approval; it is not a dry run. Do not force-update/delete tags, recreate existing tags, overwrite prior releases, or bypass checks.
+
+## Owner approval (from v1.7)
+
+Creating the tag starts validation. It no longer publishes by itself. After both platforms pass, a read-only `candidate` job lists the exact commit, tree, nine SHA-256 values and one candidate identity in the run summary. The `publish` job then waits for the owner.
+
+**One-time setup, owner only:** GitHub → Settings → Environments → New environment → name it `release` → tick *Required reviewers* → add `S-Pillow` → clear *Allow administrators to bypass configured protection rules* → save. Leave *Prevent self-review* off, because the owner is the only reviewer. No assistant should do this on the owner's behalf. Until it exists, a release stops during preflight with "Environment 'release' is not configured" and writes nothing.
+
+**For each release:** open the run, read the candidate summary, choose *Review deployments*, then *Approve and deploy* or *Reject*. An assistant may prepare and explain a candidate. It must not approve one.
+
+The guard checks the decision again instead of trusting the wait. It stops, before any write, when:
+
+- the environment is missing, has no required reviewer, or names a reviewer outside `APPROVERS`;
+- GitHub records no approval for this run (an administrator bypass leaves none), a rejection, or an approval from another account or a bot;
+- the run is a re-run, belongs to another workflow, or is for another commit;
+- the tag or main moved while waiting;
+- the artifacts, workflow, guard or packaging scripts differ from the candidate that was shown.
+
+After any stop, start a new run; do not re-run an approved one. The receipt records who approved, the run and the candidate identity.
+
+**Limits:** this controls the repository's release workflow. Someone holding the owner's own GitHub credentials could still approve or publish as the owner, so do not give assistants or tools a token that can. A tag ruleset limiting `v*` creation to the owner is a useful second control. The gate is tested offline against a disposable repository and simulated GitHub responses; its first live use is the next real release.
 
 ## Workflow execution and evidence
 
@@ -38,6 +58,6 @@ Stop on source drift, absent authorization, failed checks, mismatched bytes, an 
 
 ## Fresh-chat instruction
 
-For the next release (including v1.7), tell the assistant: "Read docs/RELEASING.md on main, inspect the current repository and release workflow, reconcile the authorized version and exact main commit, verify CI and absence of the tag/release, then give me the exact tag API command if you cannot create it. Monitor and verify publication before updating the release evidence. Do not repeat closed qualification or overwrite existing releases."
+For the next release (including v1.7), tell the assistant: "Read docs/RELEASING.md on main, inspect the current repository and release workflow, reconcile the authorized version and exact main commit, verify CI and absence of the tag/release, then give me the exact tag API command if you cannot create it. I approve the candidate myself in GitHub; never approve it for me. Monitor and verify publication before updating the release evidence. Do not repeat closed qualification or overwrite existing releases."
 
 This file is the durable handoff, not a reliance on prior chat memory. The release workflow is introduced with v1.6 preparation; verify its actual active state and run evidence before use.

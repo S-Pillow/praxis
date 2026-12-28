@@ -52,7 +52,7 @@ class ReleaseGuardTests(unittest.TestCase):
     def test_failed_preflight_prevents_publication(self):
         with patch.object(g, "preflight", side_effect=ValueError("existing release")), patch.object(g, "api") as api:
             with self.assertRaises(ValueError):
-                g.publish("v1.7.0", Path("a"), Path("b"), Path("receipt"))
+                g.publish("v1.7.0", Path("a"), Path("b"), Path("receipt"), "candidate")
             api.assert_not_called()
 
 
