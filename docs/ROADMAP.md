@@ -105,3 +105,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **NEBULA adoption / SOLSTICE preparation:** FORMA candidate CI 52210762129 passed; owner reported NEBULA desktop success at all quality settings and favorite so far. Exact NEBULA source indexed (5,517 expected). [SOLSTICE draft](V17-SOLSTICE-DRAFT.md) combines narrative, typography, atmosphere and shared particle world; illustrated fallback browser checks passed; integrated WebGL experience pending.
+
+
+**SOLSTICE adoption:** NEBULA candidate CI 52216354137 passed; positive owner experience, exact SOLSTICE source indexed (5,518 expected). [Evidence](V17-SOLSTICE.md). Next comprehensive retrieval coverage reassessment; no release.

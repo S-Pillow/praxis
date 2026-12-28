@@ -313,6 +313,18 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/nebula-order-within-chaos.html']) != '45ce700546cdbba54cd28520c33e5ec00ffb43ba'):
             raise ValueError('NEBULA particle inventory or source identity mismatch')
         expected_count += 1
+    cinematic_path = 'catalog/entries/praxis-cinematic-examples.json'
+    if cinematic_path in files:
+        cinematic = json.loads(files[cinematic_path])
+        if (particle_path not in files or len(cinematic) != 1
+                or cinematic[0]['catalog_id'] != 'praxis:examples:solstice-field-experience'
+                or cinematic[0]['entry_type'] != 'example'
+                or cinematic[0]['source_repo'] != 'S-Pillow/praxis'
+                or cinematic[0]['source_ref'] != 'eb8967459b90e0370412f3580cda7399e58e0483'
+                or cinematic[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/solstice-field-experience.html']) != '5651fc8ded0fe6562f70112877e4b25c94c9cdef'):
+            raise ValueError('SOLSTICE cinematic inventory or source identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

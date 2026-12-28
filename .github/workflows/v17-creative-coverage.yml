@@ -1,0 +1,32 @@
+name: V17 creative coverage diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev/v17-intelligent-autonomy]
+    paths:
+      - 'scripts/audit_creative_coverage.py'
+      - 'docs/V17-CREATIVE-COVERAGE-PROBES.json'
+      - '.github/workflows/v17-creative-coverage.yml'
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute actual production retrieval diagnostics
+        run: python scripts/audit_creative_coverage.py --out /tmp/praxis-creative-coverage.json
+      - name: Preserve complete diagnostic
+        uses: actions/upload-artifact@v4
+        with:
+          name: v17-creative-coverage-${{ github.sha }}
+          path: /tmp/praxis-creative-coverage.json
+          if-no-files-found: error
+      - name: Verify tracked source unchanged
+        run: git diff --exit-code -- .

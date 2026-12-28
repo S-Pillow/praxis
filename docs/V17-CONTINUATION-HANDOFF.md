@@ -186,3 +186,8 @@ AURORA candidate CI 52208063369 passed both hosts. Owner reports FORMA all quali
 ## NEBULA adoption / SOLSTICE draft
 
 FORMA candidate CI 52210762129 passed both hosts. Owner reports NEBULA all quality settings worked across browsers and favorite so far; exact recovered source indexed, expected 5,517 records. [NEBULA](V17-NEBULA.md); [SOLSTICE](V17-SOLSTICE-DRAFT.md) complete cinematic composition draft, rendered illustrated fallback and chapter controls tested locally, GPU browser experience pending. No release or new empirical sessions.
+
+
+## SOLSTICE adoption / coverage reassessment
+
+NEBULA candidate CI 52216354137 passed both hosts. Owner reported SOLSTICE looks and works amazing on all browsers; exact recovered source indexed, expected 5,518 records. [SOLSTICE](V17-SOLSTICE.md). Renderer selection and individual quality settings not captured in owner report. Next current coverage diagnostics against frozen baseline and new creative requests; no release or new empirical sessions.
