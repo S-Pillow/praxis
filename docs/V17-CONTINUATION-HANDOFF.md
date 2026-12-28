@@ -268,3 +268,6 @@ Claude's 17-commit ac5d6bc checkpoint verified; all three CI workflows passed, n
 Exact d36c4ee coverage 52267936920 passed: full live runtime 25/28 groups, 19/19 controls, 13/13 preservation, 5/5 form-only, zero invariant issues and no unexpected selection changes against ac5d6bc. Word credit 0.5 retained, 97/98 original and 91/98 mechanically altered targets, 12/13 explicit-form targets; 12/12 technology checks. Catalog validation 52267945886 passed both hosts. Release PR validation state at capture: completed/success. Exact log summaries preserved in V17-LIVE-RUNTIME-EVIDENCE.json. No release authorization.
 
 Practical relevance: read-only score decomposition and bounded phrase experiment; preserve word matching, no automatic swapping or role quotas. 196 original/mechanical known queries, 26 mixed requests, 18 earlier focuses, 11 new practical-review cases. See V17-PRACTICAL-RELEVANCE.md.
+
+
+Phrase trial cc192f2 completed; 97/98 original, 91/98 mechanical, 26/28 mixed groups, but lost LUMEN in three product-inspection focuses. Not adopted. Source-review weak practical matches remain. Read-only omission experiment (one word family in longer unconstrained focused queries, no replacement), 258 observations. See V17-PRACTICAL-RELEVANCE.md. No ranking or catalog changes.

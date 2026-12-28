@@ -164,3 +164,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Practical relevance investigation:** exact live runtime verified at d36c4ee; read-only phrase-level scoring experiment against the full live ranker. Preserve word matching and constraints. [Protocol](V17-PRACTICAL-RELEVANCE.md). No runtime adoption or release.
+
+
+**Practical relevance:** phrase trial gains editorial/gallery but loses LUMEN in product inspection; not adopted. Next examine weak-match omission without replacement or forced quotas. [Evidence and protocol](V17-PRACTICAL-RELEVANCE.md). No runtime or release change.

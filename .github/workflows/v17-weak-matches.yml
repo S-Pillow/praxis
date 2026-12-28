@@ -1,0 +1,33 @@
+name: V17 weak-match omission investigation
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev/v17-intelligent-autonomy]
+    paths:
+      - 'scripts/audit_weak_matches.py'
+      - 'docs/V17-WEAK-MATCH-PROBES.json'
+      - '.github/workflows/v17-weak-matches.yml'
+permissions:
+  contents: read
+jobs:
+  relevance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Evaluate omission without replacement
+        run: python scripts/audit_weak_matches.py --out /tmp/praxis-weak-matches.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v17-weak-matches-${{ github.sha }}
+          path: /tmp/praxis-weak-matches.json
+          if-no-files-found: warn
+      - name: Verify tracked source unchanged
+        run: git diff --exit-code -- .
