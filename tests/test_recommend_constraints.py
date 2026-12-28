@@ -171,7 +171,7 @@ class RecommendCliTests(unittest.TestCase):
     def test_lumenfold_json_preserves_unicode_with_legacy_stdout(self):
         query = (
             'Build an expressive premium single-page fictional portable task light launch. '
-            'Inspect three nested hinged panels in closed, opening and deployed states; '
+            'Inspect three nested hinged panels in closed \u2192 opening \u2192 deployed states; '
             'fixed center, two rotating outer panels. Original code geometry, no assets or '
             'dependencies, responsive keyboard accessible reduced motion.'
         )
