@@ -762,7 +762,16 @@ def preservation_only_style_mentions(task, signals):
     saw_style = False
     for clause in CLAUSE_SPLIT.split(LOOK_AND_FEEL.sub("look_and_feel", task.lower())):
         preserving = False
-        for part in re.split(r",|\band\b", clause):
+        # Separate an explicit negated change from the preceding repair action.
+        # Keep the negation text intact and do not split unrelated "without" clauses.
+        segments = []
+        for chunk in re.split(r",|\band\b", clause):
+            match = NEGATED_CHANGE.search(chunk)
+            if match and chunk[:match.start()].strip():
+                segments.extend((chunk[:match.start()], chunk[match.start():]))
+            else:
+                segments.append(chunk)
+        for part in segments:
             words = set(terms(part))
             active = bool(REQUEST_CUES.search(part) or
                           (re.search(r"\b(?:change|alter|modify|replace|adjust|revise|switch)\b", part)
