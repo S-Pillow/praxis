@@ -10,8 +10,8 @@ Updated 25 December 2026. This is planning direction, not an implementation, qua
 | Published v1.6.0 | Consolidated P2–P5, AIPF v8.11, motion, mobile, evidence and portable instructions | Released; exact tag and all nine assets verified |
 | v1.6.0 final delta | Best Means, Knowledge Funnel, T1-first | Integrated in PR #44; positive practical evidence with findings |
 | v1.6.0 release closure | R03–R08 and permanent release automation | Published; residual native/empirical limitations preserved; R09 isolated upgrade/recovery not asserted |
-| v1.7 — Intelligent Autonomy | V17-01 release enforcement, V17-02 proportionate execution, V17-03 authority/evidence continuity, V17-04 context/failure integrity (#38), V17-05 classifier correction (#40), V17-07 design vocabulary and pattern intelligence | Prioritized backlog; possible intervening maintenance release by decision |
-| Research | V17-06 motion gap research (#39), Review Parity, external capabilities and remaining P1 leads | Deferred; no adoption or new specialist implied |
+| v1.7 — Intelligent Autonomy | V17-01 release enforcement, V17-02 proportionate execution, V17-03 authority/evidence continuity, V17-04 context/failure integrity (#38), V17-05 constraints and matching (#40), V17-06 motion additions (#39), V17-07 design vocabulary and discovery | Implemented on the development branch; CI, owner release setup, merge and release remain. See [completion status](V17-COMPLETION-STATUS.md) |
+| Research | Review Parity, external capabilities and remaining P1 leads | Deferred; no adoption or new specialist implied |
 
 Product intent: amplify model intelligence, creativity and execution under AIPF; establish competence, judgment and adaptability, not competitive superiority. Practical outcome, appropriate knowledge use, correctness, reliability, protected boundaries and proportionate resource cost are success criteria. No comparison arm is a release prerequisite unless separately required for a specific claim.
 
@@ -155,3 +155,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 **Knowledge utility measured:** 23 reviewed profiles and one alternate path; 10/11 role-bearing requests, nonvisual control passed. Portfolio guide missed; role loss detected in prior editorial swaps. Next explicit resource-form discovery; no runtime adoption. Preservation repair green.
 
 **Explicit resource-form discovery:** agents can state the kind of resource wanted in the same focused lookup; no substitution, quota or default change. Missed editorial portfolio guide recovered. Word-form matching gap measured and left for a separate comparison. [Record](V17-RESOURCE-FORMS.md). Candidate CI pending; no release.
+
+
+**v1.7 implementation complete on the development branch (28 December 2026):** all seven packages have their planned work; see [completion status](V17-COMPLETION-STATUS.md) for evidence, limits and the owner decisions left. No release or canonical AIPF change.

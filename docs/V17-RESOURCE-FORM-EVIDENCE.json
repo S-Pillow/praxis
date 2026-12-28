@@ -1,6 +1,6 @@
 {
   "summary": {
-    "commit": "55351e078ee8de3d7a4815f859d19633a9c8df0a",
+    "commit": "7cade4947ae11646aeb4b771cf88ec0917389423",
     "baseline": "fb8917adb2d057826d001469afc829e1e97f9f8e",
     "catalog_count": 5518,
     "source_inspected_by_form": {
@@ -12,23 +12,113 @@
       "none": 797
     },
     "cases": 21,
-    "cases_clean": 19,
+    "cases_clean": 20,
     "case_problems": {
       "scroll-method": [
-        "unexpected_empty",
-        "target_missed"
-      ],
-      "word-entrance-method": [
         "target_missed"
       ]
     },
     "targeted": 13,
-    "target_hits_with_form": 11,
-    "target_hits_without_form": 9,
+    "target_hits_with_form": 12,
+    "target_hits_without_form": 11,
     "parser_cases": 8,
-    "parser_pass": 7,
+    "parser_pass": 8,
     "no_form_comparisons": 102,
     "no_form_changes": [
+      {
+        "case": "architectural-archive",
+        "decision": "composition",
+        "before": [
+          "praxis:examples:offset-creative-portfolio",
+          "mengto:knowledge:web-design:editorial-portfolio-chapters",
+          "mengto:knowledge:web-design:agency-grid-layout-minimal"
+        ],
+        "after": [
+          "mengto:knowledge:web-design:editorial-portfolio-chapters",
+          "praxis:examples:offset-creative-portfolio",
+          "praxis:examples:expanding-gallery"
+        ],
+        "signals_before": [],
+        "signals_after": []
+      },
+      {
+        "case": "record-label",
+        "decision": "motion",
+        "before": [
+          "praxis:examples:text-scramble",
+          "mengto:knowledge:web-design:glass-dark-ui"
+        ],
+        "after": [
+          "praxis:examples:text-scramble",
+          "praxis:examples:masked-glyph"
+        ],
+        "signals_before": [],
+        "signals_after": []
+      },
+      {
+        "case": "science-installation",
+        "decision": "graphics",
+        "before": [
+          "praxis:examples:solstice-field-experience",
+          "mengto:knowledge:web-design:editorial-portfolio-chapters",
+          "praxis:examples:nebula-order-within-chaos"
+        ],
+        "after": [
+          "praxis:examples:solstice-field-experience",
+          "praxis:examples:nebula-order-within-chaos",
+          "mengto:knowledge:web-design:editorial-portfolio-chapters"
+        ],
+        "signals_before": [],
+        "signals_after": []
+      },
+      {
+        "case": "aquarium-light",
+        "decision": "graphics",
+        "before": [
+          "open-design:examples:webgl-caustic-pool",
+          "praxis:examples:prism-optical-matter",
+          "mengto:knowledge:3d:3d-underwater-god-rays"
+        ],
+        "after": [
+          "praxis:examples:prism-optical-matter",
+          "open-design:examples:webgl-caustic-pool",
+          "mengto:knowledge:3d:3d-underwater-god-rays"
+        ],
+        "signals_before": [],
+        "signals_after": []
+      },
+      {
+        "case": "mobile-welcome",
+        "decision": "composition",
+        "before": [
+          "open-design:templates:mobile-onboarding",
+          "open-design:examples:mobile-onboarding",
+          "open-design:examples:exec-briefing-memo"
+        ],
+        "after": [
+          "open-design:templates:mobile-onboarding",
+          "open-design:examples:mobile-onboarding",
+          "uupm:landing:funnel-3-step-conversion"
+        ],
+        "signals_before": [],
+        "signals_after": []
+      },
+      {
+        "case": "full-portfolio",
+        "decision": "composition",
+        "before": [
+          "praxis:examples:offset-creative-portfolio",
+          "open-design:examples:html-ppt-zhangzara-studio",
+          "uupm:products:11"
+        ],
+        "after": [
+          "praxis:examples:offset-creative-portfolio",
+          "open-design:examples:html-ppt-zhangzara-studio",
+          "mengto:knowledge:web-design:editorial-portfolio-chapters"
+        ],
+        "signals_before": [],
+        "signals_after": []
+      },
       {
         "case": "portfolio-guidance",
         "decision": null,
@@ -57,8 +147,8 @@
         ],
         "after": [
           "uupm:products:53",
-          "open-design:examples:html-ppt-zhangzara-studio",
-          "uupm:ui-reasoning:53"
+          "mengto:knowledge:web-design:editorial-portfolio-chapters",
+          "open-design:examples:html-ppt-zhangzara-studio"
         ],
         "signals_before": [
           "finished"
@@ -68,9 +158,9 @@
     ],
     "transfer_requests": 130,
     "transfer_empty": {
-      "template": 10,
-      "criteria": 21,
-      "art-direction": 5,
+      "template": 7,
+      "criteria": 20,
+      "art-direction": 3,
       "guide": 4,
       "example": 4
     }
@@ -94,48 +184,23 @@
         {
           "catalog_id": "mengto:knowledge:web-design:editorial-portfolio-chapters",
           "entry_type": "design_knowledge",
-          "relevance_score": 14.340533,
+          "relevance_score": 17.991534,
           "resource_form": {
             "form": "guide",
             "evidence": "instruction document at the pinned source path"
           },
           "matched_terms": [
             "editorial",
+            "chapter",
             "studio",
             "portfolio"
-          ]
-        },
-        {
-          "catalog_id": "open-design:skills:after-hours-editorial-template",
-          "entry_type": "design_knowledge",
-          "relevance_score": 8.140892,
-          "resource_form": {
-            "form": "guide",
-            "evidence": "instruction document at the pinned source path"
-          },
-          "matched_terms": [
-            "editorial",
-            "chapter"
-          ]
-        },
-        {
-          "catalog_id": "open-design:skills:editorial-burgundy-principles-template",
-          "entry_type": "design_knowledge",
-          "relevance_score": 8.009148,
-          "resource_form": {
-            "form": "guide",
-            "evidence": "instruction document at the pinned source path"
-          },
-          "matched_terms": [
-            "editorial",
-            "studio"
           ]
         }
       ],
       "without_form": [
         "uupm:products:53",
-        "open-design:examples:html-ppt-zhangzara-studio",
-        "uupm:ui-reasoning:53"
+        "mengto:knowledge:web-design:editorial-portfolio-chapters",
+        "open-design:examples:html-ppt-zhangzara-studio"
       ]
     },
     {
@@ -150,15 +215,54 @@
         ]
       },
       "problems": [
-        "unexpected_empty",
         "target_missed"
       ],
       "scope": "resource_form",
-      "references": [],
+      "references": [
+        {
+          "catalog_id": "open-design:skills:gsap-scrolltrigger",
+          "entry_type": "design_knowledge",
+          "relevance_score": 6.624265,
+          "resource_form": {
+            "form": "guide",
+            "evidence": "instruction document at the pinned source path"
+          },
+          "matched_terms": [
+            "pinned",
+            "scrolls"
+          ]
+        },
+        {
+          "catalog_id": "mengto:knowledge:web-design:scroll-world-storytelling",
+          "entry_type": "design_knowledge",
+          "relevance_score": 6.466628,
+          "resource_form": {
+            "form": "guide",
+            "evidence": "instruction document at the pinned source path"
+          },
+          "matched_terms": [
+            "story",
+            "scrolls"
+          ]
+        },
+        {
+          "catalog_id": "mengto:knowledge:web-design:scroll-scrubbed-visual-sequence",
+          "entry_type": "design_knowledge",
+          "relevance_score": 6.234478,
+          "resource_form": {
+            "form": "guide",
+            "evidence": "instruction document at the pinned source path"
+          },
+          "matched_terms": [
+            "pinned",
+            "scrolls"
+          ]
+        }
+      ],
       "without_form": [
         "uupm:ux-guidelines:42",
-        "hallmark:knowledge:brand-truth",
-        "open-design:examples:hps-memphis-pop"
+        "open-design:examples:html-ppt-zhangzara-retro-zine",
+        "uupm:landing:scroll-triggered-storytelling"
       ]
     },
     {
@@ -172,11 +276,40 @@
           "mengto:knowledge:web-design:staggered-word-reveal"
         ]
       },
-      "problems": [
-        "target_missed"
-      ],
+      "problems": [],
       "scope": "resource_form",
       "references": [
+        {
+          "catalog_id": "mengto:knowledge:web-design:staggered-word-reveal",
+          "entry_type": "design_knowledge",
+          "relevance_score": 17.277275,
+          "resource_form": {
+            "form": "guide",
+            "evidence": "instruction document at the pinned source path"
+          },
+          "matched_terms": [
+            "words",
+            "fade",
+            "rise",
+            "place",
+            "enter",
+            "viewport"
+          ]
+        },
+        {
+          "catalog_id": "mengto:knowledge:web-design:masked-reveal",
+          "entry_type": "design_knowledge",
+          "relevance_score": 12.313422,
+          "resource_form": {
+            "form": "guide",
+            "evidence": "instruction document at the pinned source path"
+          },
+          "matched_terms": [
+            "words",
+            "enter",
+            "viewport"
+          ]
+        },
         {
           "catalog_id": "mengto:knowledge:web-design:animation-on-scroll",
           "entry_type": "design_knowledge",
@@ -189,38 +322,12 @@
             "enter",
             "viewport"
           ]
-        },
-        {
-          "catalog_id": "mengto:knowledge:web-design:masked-reveal",
-          "entry_type": "design_knowledge",
-          "relevance_score": 9.228206,
-          "resource_form": {
-            "form": "guide",
-            "evidence": "instruction document at the pinned source path"
-          },
-          "matched_terms": [
-            "enter",
-            "viewport"
-          ]
-        },
-        {
-          "catalog_id": "mengto:knowledge:web-design:progressive-blur",
-          "entry_type": "design_knowledge",
-          "relevance_score": 8.431698,
-          "resource_form": {
-            "form": "guide",
-            "evidence": "instruction document at the pinned source path"
-          },
-          "matched_terms": [
-            "fade",
-            "viewport"
-          ]
         }
       ],
       "without_form": [
-        "mengto:knowledge:codex:audit-verify-explain-grade-5",
-        "uupm:ux-guidelines:120",
-        "mengto:knowledge:web-design:animation-on-scroll"
+        "mengto:knowledge:web-design:staggered-word-reveal",
+        "mengto:knowledge:web-design:masked-reveal",
+        "mengto:knowledge:codex:audit-verify-explain-grade-5"
       ]
     },
     {
@@ -461,7 +568,7 @@
         {
           "catalog_id": "open-design:templates:mobile-onboarding",
           "entry_type": "template",
-          "relevance_score": 29.831575,
+          "relevance_score": 32.876256,
           "resource_form": {
             "form": "template",
             "evidence": "written template recipe; no standalone implementation verified"
@@ -471,28 +578,14 @@
             "mobile",
             "onboarding",
             "flow",
-            "sign"
-          ]
-        },
-        {
-          "catalog_id": "open-design:templates:wireframe-mobile-flow",
-          "entry_type": "template",
-          "relevance_score": 15.400362,
-          "resource_form": {
-            "form": "template",
-            "evidence": "written template recipe; no standalone implementation verified"
-          },
-          "matched_terms": [
-            "mobile",
-            "onboarding",
-            "flow"
+            "sign",
+            "choices"
           ]
         }
       ],
       "without_form": [
         "open-design:templates:mobile-onboarding",
-        "open-design:examples:mobile-onboarding",
-        "open-design:examples:wireframe-mobile-flow"
+        "open-design:examples:mobile-onboarding"
       ]
     },
     {
@@ -512,7 +605,7 @@
         {
           "catalog_id": "open-design:templates:pricing-page",
           "entry_type": "template",
-          "relevance_score": 21.588221,
+          "relevance_score": 23.852503,
           "resource_form": {
             "form": "template",
             "evidence": "written template recipe; no standalone implementation verified"
@@ -521,27 +614,45 @@
             "pricing",
             "plan",
             "comparison",
-            "recommended"
+            "recommended",
+            "tier"
           ]
         },
         {
           "catalog_id": "uupm:landing:pricing-page-cta",
           "entry_type": "template",
-          "relevance_score": 11.953521,
+          "relevance_score": 16.354003,
           "resource_form": {
             "form": "template",
             "evidence": "structural pattern row; no implementation"
           },
           "matched_terms": [
             "pricing",
-            "comparison"
+            "plan",
+            "comparison",
+            "tier"
+          ]
+        },
+        {
+          "catalog_id": "uupm:landing:pricing-focused-landing",
+          "entry_type": "template",
+          "relevance_score": 13.849184,
+          "resource_form": {
+            "form": "template",
+            "evidence": "structural pattern row; no implementation"
+          },
+          "matched_terms": [
+            "pricing",
+            "plan",
+            "comparison",
+            "tier"
           ]
         }
       ],
       "without_form": [
         "open-design:templates:pricing-page",
-        "open-design:examples:pricing-page",
-        "uupm:landing:pricing-page-cta"
+        "uupm:landing:pricing-page-cta",
+        "open-design:examples:pricing-page"
       ]
     },
     {
@@ -867,8 +978,8 @@
       ],
       "without_form": [
         "praxis:examples:undertow-current-field",
-        "mengto:knowledge:web-design:build-interactive-particle-trail",
-        "open-design:examples:3d-object-glb"
+        "open-design:examples:3d-object-glb",
+        "open-design:skills:field-notes-editorial-template"
       ]
     }
   ],
@@ -900,11 +1011,12 @@
         ]
       },
       "prohibited": [
-        "parallax",
+        "parallax"
+      ],
+      "query_terms": [
         "notes"
       ],
-      "query_terms": [],
-      "pass": false
+      "pass": true
     },
     {
       "case": {

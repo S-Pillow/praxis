@@ -397,7 +397,7 @@ The long-term direction is a multidisciplinary engineering capability available 
 | QA & Engineering Quality v0.1 | Released in v1.3.0 |
 | DevOps & Reliability v0.1 | Released in v1.4.0; see [release record](docs/releases/1.4.0.md) |
 | Shared Documentation & Repository Quality | Available since v1.4.0; shared knowledge, not a registered specialist |
-| Design vocabulary and pattern intelligence (V17-07) | Planned for v1.7; enrich existing design knowledge, intent recognition and technique discovery without prescribing aesthetics or adding a specialist |
+| Design vocabulary and pattern intelligence (V17-07) | Implemented for v1.7, not yet released; enriches existing design knowledge, intent recognition and technique discovery without prescribing aesthetics or adding a specialist. See [v1.7 status](docs/V17-COMPLETION-STATUS.md) |
 | Review Parity | Deferred cross-cutting assurance research, not a sixth domain specialist or implemented approval runtime |
 | Universal distribution | [Released in v1.5.0](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0): six archives and a VS Code extension; repository use remains available |
 | Consolidated P2–P5 work | [Released in v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) through [PR #45](https://github.com/S-Pillow/praxis/pull/45); see the [release record](docs/releases/1.6.0.md) for owner-accepted residual risks. |
