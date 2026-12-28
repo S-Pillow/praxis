@@ -199,3 +199,8 @@ SOLSTICE candidate a22ab74 passed both CI jobs and coverage. Exact diagnostic su
 
 
 P1 result: candidate 921b34b coverage passed; all 36 creative probes hit all scopes, alternate focused 14/14, but three mixed scenarios lost complementary references. P1 OPEN. See V17-CREATIVE-VOCABULARY-REFINEMENT.md and exact post-refinement summary. Investigate score cutoff and optional technology paths before acceptance.
+
+
+## Complementary selection investigation
+
+921b34b exact candidate passed both CI hosts. Score-level before/after and bounded clause selection experiment added as read-only diagnostic; production ranker remains unchanged. See V17-COMPLEMENTARY-INTELLIGENCE.md. P1 open pending results.

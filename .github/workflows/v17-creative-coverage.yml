@@ -5,6 +5,8 @@ on:
     branches: [dev/v17-intelligent-autonomy]
     paths:
       - 'scripts/audit_creative_coverage.py'
+      - 'scripts/audit_complementary_selection.py'
+      - 'scripts/recommend_design.py'
       - 'catalog/entries/**'
       - 'docs/V17-CREATIVE-VOCABULARY-REFINEMENT.json'
       - 'docs/V17-CREATIVE-COVERAGE-PROBES.json'
@@ -33,11 +35,15 @@ jobs:
             fi
           fi
           python scripts/audit_creative_coverage.py --out /tmp/praxis-creative-coverage.json "${args[@]}"
+      - name: Diagnose complementary selection and evaluate trial
+        run: python scripts/audit_complementary_selection.py --out /tmp/praxis-complementary-selection.json
       - name: Preserve complete diagnostic
         uses: actions/upload-artifact@v4
         with:
           name: v17-creative-coverage-${{ github.sha }}
-          path: /tmp/praxis-creative-coverage.json
+          path: |
+            /tmp/praxis-creative-coverage.json
+            /tmp/praxis-complementary-selection.json
           if-no-files-found: error
       - name: Verify tracked source unchanged
         run: git diff --exit-code -- .
