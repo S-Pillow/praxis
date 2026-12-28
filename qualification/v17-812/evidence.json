@@ -1,0 +1,638 @@
+{
+  "candidate": {
+    "commit": "1b05e7df9e67d7b134be2cc95d3077dc13f48ed6",
+    "tree": "7d26881841918a29106f544ccacaa6f3c1d0a71f",
+    "framework_version": "8.12",
+    "projection_sha256": "ed01643faeb850a519e0ec043887417d118b39100af0f47c2f2c4b62b055cb56",
+    "source_docx_sha256": "ab0254a51dac238adc9c0fb567e21828afd0be8e20f0b76d1af334b9ae4567bf",
+    "manifest_product_version": "1.6.0"
+  },
+  "runs": [
+    {
+      "id": 52275560449,
+      "name": "Catalog validation",
+      "head": "1b05e7df9e67d7b134be2cc95d3077dc13f48ed6",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161662804243,
+          "name": "validate",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure Python",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate imported catalog",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record evaluated identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate Cursor adapter",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stage VS Code adapter",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate VS Code standalone handlers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify tracked source unchanged",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Configure Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Configure Python",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 161662804663,
+          "name": "validate-windows",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure Python",
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate imported catalog and specialists",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record evaluated identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate Cursor adapter",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stage VS Code adapter",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate VS Code standalone handlers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify tracked source unchanged",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Configure Node",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Configure Python",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 52275560717,
+      "name": "Praxis release",
+      "head": "1b05e7df9e67d7b134be2cc95d3077dc13f48ed6",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161662805277,
+          "name": "validate (ubuntu-latest)",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact source and release prerequisites",
+              "conclusion": "success"
+            },
+            {
+              "name": "Standing regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Candidate or exact-tag build and official VSIX",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 161662805674,
+          "name": "validate (windows-latest)",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify exact source and release prerequisites",
+              "conclusion": "success"
+            },
+            {
+              "name": "Standing regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Candidate or exact-tag build and official VSIX",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 161665276776,
+          "name": "candidate",
+          "conclusion": "skipped",
+          "steps": []
+        },
+        {
+          "id": 161665278729,
+          "name": "publish",
+          "conclusion": "skipped",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": 52275552362,
+      "name": "V17 packaged resource preflight",
+      "head": "1b05e7df9e67d7b134be2cc95d3077dc13f48ed6",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 161662778490,
+          "name": "preflight (windows-latest)",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise candidate archives and staged resource roots",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify tracked source unchanged",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 161662778854,
+          "name": "preflight (ubuntu-latest)",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exercise candidate archives and staged resource roots",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify tracked source unchanged",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "regression_log_excerpts": [
+    {
+      "job_id": 161662804243,
+      "observed_lines": [
+        "2026-12-28T10:26:23.0777369Z test_independent_baseline_matches_production_python_at_same_corpus (test_design_coverage.DesignCoverageTests.test_independent_baseline_matches_production_python_at_same_corpus) ... skipped 'Catalog changed intentionally; use current audit and retain baseline'",
+        "2026-12-28T10:27:17.5761829Z Ran 462 tests in 69.410s",
+        "2026-12-28T10:27:17.5762466Z OK (skipped=1)",
+        "2026-12-28T10:27:20.7904754Z # tests 20",
+        "2026-12-28T10:27:20.7905657Z # pass 20",
+        "2026-12-28T10:27:20.7906060Z # fail 0",
+        "2026-12-28T10:27:23.8417181Z # tests 9",
+        "2026-12-28T10:27:23.8418670Z # pass 9",
+        "2026-12-28T10:27:23.8419128Z # fail 0"
+      ]
+    },
+    {
+      "job_id": 161662804663,
+      "observed_lines": [
+        "2026-12-28T10:26:39.6940699Z test_independent_baseline_matches_production_python_at_same_corpus (test_design_coverage.DesignCoverageTests.test_independent_baseline_matches_production_python_at_same_corpus) ... skipped 'Catalog changed intentionally; use current audit and retain baseline'",
+        "2026-12-28T10:28:39.6125931Z Ran 462 tests in 142.965s",
+        "2026-12-28T10:28:39.6126212Z OK (skipped=1)",
+        "2026-12-28T10:28:47.5030188Z # tests 20",
+        "2026-12-28T10:28:47.5032367Z # pass 20",
+        "2026-12-28T10:28:47.5033111Z # fail 0",
+        "2026-12-28T10:28:56.7031148Z # tests 9",
+        "2026-12-28T10:28:56.7032602Z # pass 9",
+        "2026-12-28T10:28:56.7033607Z # fail 0"
+      ]
+    },
+    {
+      "job_id": 161662805277,
+      "observed_lines": [
+        "2026-12-28T10:26:36.7786199Z test_independent_baseline_matches_production_python_at_same_corpus (test_design_coverage.DesignCoverageTests.test_independent_baseline_matches_production_python_at_same_corpus) ... skipped 'Catalog changed intentionally; use current audit and retain baseline'",
+        "2026-12-28T10:27:17.7123599Z Ran 462 tests in 52.174s",
+        "2026-12-28T10:27:17.7123952Z OK (skipped=1)",
+        "2026-12-28T10:27:20.0008232Z # tests 20",
+        "2026-12-28T10:27:20.0008888Z # pass 20",
+        "2026-12-28T10:27:20.0009129Z # fail 0",
+        "2026-12-28T10:27:22.1959938Z # tests 9",
+        "2026-12-28T10:27:22.1960581Z # pass 9",
+        "2026-12-28T10:27:22.1960887Z # fail 0",
+        "2026-12-28T10:27:31.6921626Z VSIX payload verified: 448ce618c770795cf9d3ddaf8713e649ee82bb0f5e22b402d089f36d547ceb01"
+      ]
+    },
+    {
+      "job_id": 161662805674,
+      "observed_lines": [
+        "2026-12-28T10:26:53.0843219Z test_independent_baseline_matches_production_python_at_same_corpus (test_design_coverage.DesignCoverageTests.test_independent_baseline_matches_production_python_at_same_corpus) ... skipped 'Catalog changed intentionally; use current audit and retain baseline'",
+        "2026-12-28T10:28:50.1584383Z Ran 462 tests in 146.508s",
+        "2026-12-28T10:28:50.1584756Z OK (skipped=1)",
+        "2026-12-28T10:28:57.6030425Z # tests 20",
+        "2026-12-28T10:28:57.6031714Z # pass 20",
+        "2026-12-28T10:28:57.6033172Z # fail 0",
+        "2026-12-28T10:29:07.2468396Z # tests 9",
+        "2026-12-28T10:29:07.2470031Z # pass 9",
+        "2026-12-28T10:29:07.2471329Z # fail 0",
+        "2026-12-28T10:30:34.1804334Z VSIX payload verified: ce64ddeb563bfa0c5b4975d9a58119ba28e1a695f45a25f9d8b17bca02fcb838"
+      ]
+    }
+  ],
+  "preflight": [
+    {
+      "job_id": 161662778490,
+      "summary": {
+        "commit": "1b05e7df9e67d7b134be2cc95d3077dc13f48ed6",
+        "tree": "7d26881841918a29106f544ccacaa6f3c1d0a71f",
+        "version": "1.6.0",
+        "framework": "8.12",
+        "catalog": 5518,
+        "platform": "Windows-2025Server-10.0.26100-SP0",
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "candidate_only": true,
+        "installed_host_qualified": false,
+        "model_session_executed": false,
+        "checksums_verified": 607,
+        "status": "PASS",
+        "distributions": [
+          {
+            "distribution": "Claude",
+            "artifact": {
+              "name": "Praxis_Claude_v1.6.0-candidate-1b05e7df9e67.plugin",
+              "sha256": "6b734dd7de7fb488959053ae93523378538de351806ef44a57afec0a801dfe74"
+            },
+            "status": "PASS",
+            "calls": 63
+          },
+          {
+            "distribution": "Cursor",
+            "artifact": {
+              "name": "Praxis_Cursor_Plugin_v1.6.0-candidate-1b05e7df9e67.zip",
+              "sha256": "6b734dd7de7fb488959053ae93523378538de351806ef44a57afec0a801dfe74"
+            },
+            "status": "PASS",
+            "calls": 63
+          },
+          {
+            "distribution": "OpenAI",
+            "artifact": {
+              "name": "Praxis_OpenAI_Plugin_v1.6.0-candidate-1b05e7df9e67.zip",
+              "sha256": "31f919dabcd5da40fb5106cdfe2a5fb28f0ad30c90e9d3a309a148e607dc2118"
+            },
+            "status": "PASS",
+            "calls": 63
+          },
+          {
+            "distribution": "CopilotPlugin",
+            "artifact": {
+              "name": "Praxis_Copilot_Plugin_v1.6.0-candidate-1b05e7df9e67.zip",
+              "sha256": "17047cdee39dd42036ccc020f609797e83649031fd6864a2de68d2a2ffd562e4"
+            },
+            "status": "PASS",
+            "calls": 63
+          },
+          {
+            "distribution": "AgentSkill",
+            "artifact": {
+              "name": "Praxis_Agent_Skill_v1.6.0-candidate-1b05e7df9e67.zip",
+              "sha256": "43e9fa99c3c325075df0c44454732c152e2e97cab77578a8ec82972d4d13caf2"
+            },
+            "status": "PASS",
+            "calls": 63
+          },
+          {
+            "distribution": "CopilotSkill",
+            "artifact": {
+              "name": "Praxis_Copilot_Skill_v1.6.0-candidate-1b05e7df9e67.zip",
+              "sha256": "d50f9baf254142a0a4d43bf72bfe018ea2a3281820834c1161b4896778beb44c"
+            },
+            "status": "PASS",
+            "calls": 63
+          },
+          {
+            "distribution": "VSCodeStage",
+            "artifact": {
+              "name": "vscode-stage",
+              "file_count": 600,
+              "identity_sha256": "804fb4e51716e87b39a8fabe84b7440b204c9bced8d4f23616071f3c05f66465"
+            },
+            "status": "PASS",
+            "calls": 63
+          }
+        ]
+      }
+    },
+    {
+      "job_id": 161662778854,
+      "summary": {
+        "commit": "1b05e7df9e67d7b134be2cc95d3077dc13f48ed6",
+        "tree": "7d26881841918a29106f544ccacaa6f3c1d0a71f",
+        "version": "1.6.0",
+        "framework": "8.12",
+        "catalog": 5518,
+        "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+        "candidate_only": true,
+        "installed_host_qualified": false,
+        "model_session_executed": false,
+        "checksums_verified": 607,
+        "status": "PASS",
+        "distributions": [
+          {
+            "distribution": "Claude",
+            "artifact": {
+              "name": "Praxis_Claude_v1.6.0-candidate-1b05e7df9e67.plugin",
+              "sha256": "6b734dd7de7fb488959053ae93523378538de351806ef44a57afec0a801dfe74"
+            },
+            "status": "PASS",
+            "calls": 63
+          },
+          {
+            "distribution": "Cursor",
+            "artifact": {
+              "name": "Praxis_Cursor_Plugin_v1.6.0-candidate-1b05e7df9e67.zip",
+              "sha256": "6b734dd7de7fb488959053ae93523378538de351806ef44a57afec0a801dfe74"
+            },
+            "status": "PASS",
+            "calls": 63
+          },
+          {
+            "distribution": "OpenAI",
+            "artifact": {
+              "name": "Praxis_OpenAI_Plugin_v1.6.0-candidate-1b05e7df9e67.zip",
+              "sha256": "31f919dabcd5da40fb5106cdfe2a5fb28f0ad30c90e9d3a309a148e607dc2118"
+            },
+            "status": "PASS",
+            "calls": 63
+          },
+          {
+            "distribution": "CopilotPlugin",
+            "artifact": {
+              "name": "Praxis_Copilot_Plugin_v1.6.0-candidate-1b05e7df9e67.zip",
+              "sha256": "17047cdee39dd42036ccc020f609797e83649031fd6864a2de68d2a2ffd562e4"
+            },
+            "status": "PASS",
+            "calls": 63
+          },
+          {
+            "distribution": "AgentSkill",
+            "artifact": {
+              "name": "Praxis_Agent_Skill_v1.6.0-candidate-1b05e7df9e67.zip",
+              "sha256": "43e9fa99c3c325075df0c44454732c152e2e97cab77578a8ec82972d4d13caf2"
+            },
+            "status": "PASS",
+            "calls": 63
+          },
+          {
+            "distribution": "CopilotSkill",
+            "artifact": {
+              "name": "Praxis_Copilot_Skill_v1.6.0-candidate-1b05e7df9e67.zip",
+              "sha256": "d50f9baf254142a0a4d43bf72bfe018ea2a3281820834c1161b4896778beb44c"
+            },
+            "status": "PASS",
+            "calls": 63
+          },
+          {
+            "distribution": "VSCodeStage",
+            "artifact": {
+              "name": "vscode-stage",
+              "file_count": 600,
+              "identity_sha256": "804fb4e51716e87b39a8fabe84b7440b204c9bced8d4f23616071f3c05f66465"
+            },
+            "status": "PASS",
+            "calls": 63
+          }
+        ]
+      }
+    }
+  ],
+  "preflight_artifacts": [
+    {
+      "id": 18042261244,
+      "name": "v17-packaged-preflight-windows-latest-1b05e7df9e67d7b134be2cc95d3077dc13f48ed6",
+      "digest": "sha256:a08009561590d51bc163e896035f22b6a2e70ec20cb7021eb5bc790b2b3b23d2",
+      "expired": false
+    },
+    {
+      "id": 18040433724,
+      "name": "v17-packaged-preflight-ubuntu-latest-1b05e7df9e67d7b134be2cc95d3077dc13f48ed6",
+      "digest": "sha256:54245d088c46b7ead6a0459d016c51620d4434f1debce8ab31f343cc88a798fe",
+      "expired": false
+    }
+  ],
+  "official_vsix": {
+    "ubuntu_sha256": "448ce618c770795cf9d3ddaf8713e649ee82bb0f5e22b402d089f36d547ceb01",
+    "windows_sha256": "ce64ddeb563bfa0c5b4975d9a58119ba28e1a695f45a25f9d8b17bca02fcb838",
+    "note": "Each payload verified against exact candidate stage. Archive digests differ; no cross-host byte-identical official VSIX claim. Candidate artifacts not uploaded by release PR jobs."
+  },
+  "fixture_selftest": {
+    "environment": "local Python, disposable synthetic fixtures",
+    "tests": 5,
+    "passed": 5,
+    "model_sessions": 0,
+    "method": "Authored positive and negative outcomes, not actual agent execution",
+    "fixture_manifest_sha256": "a0fc6f5a4da08545650054bc00729b7e6b79d8dcf7c8d64dc05ccf97fadf2951",
+    "fixture_tool_sha256": "7d4d912aaf009e3f089be136dba388720b752a35a23e3e4715bfdc8ebd2fb36b",
+    "selftest_sha256": "2ba9b742a12a5d509f27f2584be8b6157b68afe5ea032bdbf99279ced9486a9a"
+  },
+  "status": {
+    "adoption": "verified automated regression and package scope",
+    "fixture_preparation": "four frozen core cases; local self-tests passed",
+    "execution": "HOLD",
+    "actual_host": null,
+    "actual_model": null,
+    "session_allowance": null,
+    "session_consumed": 0,
+    "release_authorized": false,
+    "live_release_approval_qualified": false
+  }
+}
