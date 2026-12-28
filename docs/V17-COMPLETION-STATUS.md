@@ -1,12 +1,14 @@
 # v1.7 completion status
 
+**Not ready to release (owner, 28 December 2026).** v1.7 stays in development. Do not prepare a version, merge, tag or release until the owner says so.
+
 28 December 2026. Start here. This replaces the open-work lists in earlier v1.7 notes; those remain as history.
 
 The acceptance question for v1.7 is whether Praxis works as described. It is an assistant to the agent's judgment, for all software work, not a UI tool or a contest.
 
 | Package | State | Where |
 | --- | --- | --- |
-| V17-01 Release enforcement | Implemented. Publishing needs the owner's approval of the exact candidate; every tested denial wrote nothing. **Needs one owner setup step before the next release.** | [Releasing](RELEASING.md#owner-approval-from-v17) |
+| V17-01 Release enforcement | Implemented. Publishing needs the owner's approval of the exact candidate; every tested denial wrote nothing. **Needs one owner setup step before any future release.** | [Releasing](RELEASING.md#owner-approval-from-v17) |
 | V17-02 Proportionate execution | Implemented. Staged reading is in the entry skill. Reusing text still in context cuts a direct route from 13 pages to 9 without losing a rule. Compact and Managed examples added. | [Delivery](FRAMEWORK-DELIVERY.md), [examples](../skills/praxis/references/continuity.md) |
 | V17-03 Authority and evidence continuity | Implemented as worked examples: resume, scoped blockers, truthful completion, staged Builder access. | [Examples](../skills/praxis/references/continuity.md) |
 | V17-04 Failure containment (#38) | Implemented. Four executable examples reproduce each failure against a real database or file and show one containment. Linked from nine existing cards. No canonical AIPF change. | [Examples](../knowledge/engineering-examples/OPERATION-INTEGRITY.md) |
@@ -31,11 +33,11 @@ Linux: 445 Python tests (1 skipped), 20 Cursor, 9 VS Code. Repeat builds of all 
 - The release approval against live GitHub. It is tested with a disposable repository and simulated responses.
 - Use inside an installed host application. The [practical cases](V17-PRACTICAL-VALIDATION.md) are prepared, not run.
 
-## Owner decisions left
+## Open items, none of them a release request
 
 1. Push these commits, which starts Linux and Windows CI on draft PR #46.
-2. Create the `release` environment ([steps](RELEASING.md#owner-approval-from-v17)).
+2. When a release is eventually wanted, create the `release` environment first ([steps](RELEASING.md#owner-approval-from-v17)).
 3. Close #38, #39 and #40 if satisfied.
-4. Choose the version and approve merge and release. Manifests still say 1.6.0.
+4. Version, merge and release wait for the owner. Manifests still say 1.6.0.
 
 Outside v1.7 by earlier decision: Review Parity, Marketplace publication, new specialists, canonical AIPF changes.
