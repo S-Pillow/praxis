@@ -147,3 +147,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Preservation-aware accessibility:** 35-record technology cohort green, additional dependency gap retained. Focused correction distinguishes protected style nouns from active style requests, preserves ordinary routing. [Candidate](V17-ACCESSIBILITY-PRESERVATION.md). No release.
+
+
+**Knowledge utility:** initial research-only practical role profiles and 12 frozen probes; revisit role loss in historical diversification without imposing quotas or modifying selection. [Investigation](V17-KNOWLEDGE-UTILITY.md).

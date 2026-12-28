@@ -242,3 +242,8 @@ Technology candidate 9507a7a passed both CI hosts and coverage, but source revie
 
 
 Preservation candidate 1bf2882 failed negated-change control on both CI hosts; 12/13 fresh, target fixed, other frozen and ordinary requests unchanged. Scoped segmentation repair, no test weakening. Knowledge-role investigation read-only until baseline green.
+
+
+## Knowledge utility investigation
+
+23 source-bound research profiles, plus native AURORA path; coarse declared-type labels kept separate. 12 frozen role probes and historical swap audit. No ranker, catalog or selection changes. See V17-KNOWLEDGE-UTILITY.md. Accessibility repair validated separately.

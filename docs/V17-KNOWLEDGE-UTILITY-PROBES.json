@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "baseline": "822ebc0b5f7f3b7d283e84cb923611e0c10eadd6",
+  "scope": "Author-generated role probes frozen before execution. Roles measure resource form only; relevance and actual utility require separate judgment.",
+  "cases": [
+    {
+      "id": "full-portfolio",
+      "query": "Create a complete creative studio portfolio with filterable projects, editorial hierarchy and a gallery that expands into details.",
+      "decision": "composition",
+      "platform": "web",
+      "reviewed_roles": [
+        "complete_composition"
+      ],
+      "declared_roles": [],
+      "controls": []
+    },
+    {
+      "id": "portfolio-guidance",
+      "query": "Explain the editorial sequencing and chapter structure of a photography studio portfolio; I need guidance, not a finished website.",
+      "decision": "composition",
+      "platform": "web",
+      "reviewed_roles": [
+        "technique_guide"
+      ],
+      "declared_roles": [],
+      "controls": []
+    },
+    {
+      "id": "gallery-behavior",
+      "query": "Show the behavior of a thumbnail that expands into a full image and returns focus to its original tile.",
+      "decision": "interaction",
+      "platform": "web",
+      "reviewed_roles": [
+        "interaction_study"
+      ],
+      "declared_roles": [],
+      "controls": []
+    },
+    {
+      "id": "product-structure",
+      "query": "Build a pricing page structure with plan comparison, a recommended tier, and expandable questions.",
+      "decision": "composition",
+      "platform": "web",
+      "reviewed_roles": [
+        "structural_recipe"
+      ],
+      "declared_roles": [],
+      "controls": []
+    },
+    {
+      "id": "reading-structure",
+      "query": "Plan an article layout with an author byline, narrow reading column, pull quotes and related posts.",
+      "decision": "composition",
+      "platform": "web",
+      "reviewed_roles": [
+        "structural_recipe"
+      ],
+      "declared_roles": [],
+      "controls": []
+    },
+    {
+      "id": "mobile-structure",
+      "query": "Design a three-screen mobile onboarding flow with sign in choices and progress dots.",
+      "decision": "composition",
+      "platform": "mobile",
+      "reviewed_roles": [
+        "structural_recipe"
+      ],
+      "declared_roles": [],
+      "controls": []
+    },
+    {
+      "id": "visual-language",
+      "query": "Art direction with forest charcoal, warm ivory and restrained sage, botanical editorial.",
+      "decision": "direction",
+      "platform": "web",
+      "reviewed_roles": [
+        "art_direction"
+      ],
+      "declared_roles": [],
+      "controls": []
+    },
+    {
+      "id": "material-rendering",
+      "query": "Inspect how a liquid metallic surface reacts to lighting and changes its reflections.",
+      "decision": "graphics",
+      "platform": "web",
+      "reviewed_roles": [
+        "graphics_study"
+      ],
+      "declared_roles": [],
+      "controls": []
+    },
+    {
+      "id": "gradient-technique",
+      "query": "Study how a native CSS gradient moves inside live headline lettering.",
+      "decision": "motion",
+      "platform": "web",
+      "reviewed_roles": [
+        "technique_study"
+      ],
+      "declared_roles": [],
+      "controls": []
+    },
+    {
+      "id": "compatible-path",
+      "query": "Give the heading flowing gradient colors with no JavaScript. Preserve existing typography.",
+      "decision": "motion",
+      "platform": "web",
+      "reviewed_roles": [
+        "independent_implementation"
+      ],
+      "declared_roles": [],
+      "controls": []
+    },
+    {
+      "id": "focused-repair",
+      "query": "Correct keyboard focus without changing the typography.",
+      "decision": "verification",
+      "platform": "web",
+      "reviewed_roles": [],
+      "declared_roles": [
+        "verification_guidance"
+      ],
+      "controls": []
+    },
+    {
+      "id": "backend",
+      "query": "Optimize SQL migrations and database indexes in the backend.",
+      "decision": "graphics",
+      "platform": "web",
+      "reviewed_roles": [],
+      "declared_roles": [],
+      "controls": [
+        "empty"
+      ]
+    }
+  ],
+  "prior_swap_expectations": {
+    "editorial-exhibition": [
+      "complete_composition"
+    ],
+    "music-release": [
+      "complete_composition",
+      "technique_study"
+    ]
+  }
+}
