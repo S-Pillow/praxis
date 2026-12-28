@@ -90,3 +90,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Organic shader preparation:** PRISM exact candidate CI 52193224716 passed both hosts. VESPER texture-free fBm/domain-warp atmosphere draft, Mesa rendered parameter diagnostics and browser fallback passed; actual browser WebGL pending before adoption. [Draft evidence](V17-VESPER-DRAFT.md). Catalog remains 5,512.
+
+
+**VESPER adoption / reflective material preparation:** previous CI 52194803432 passed. Owner-reported VESPER browser success; exact source indexed (5,513 expected). [MERCURY draft](V17-MERCURY-DRAFT.md) adds reflective relief shading, Chrome/Bronze, diagnostics and fallback; browser testing pending. No release.

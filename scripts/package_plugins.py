@@ -253,6 +253,18 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/prism-optical-matter.html']) != '171cb1c18a5266fbf8b5eeb4f5c43ceab764abae'):
             raise ValueError('PRISM optical inventory or source identity mismatch')
         expected_count += 1
+    atmosphere_path = 'catalog/entries/praxis-atmosphere-examples.json'
+    if atmosphere_path in files:
+        atmosphere = json.loads(files[atmosphere_path])
+        if (optical_path not in files or len(atmosphere) != 1
+                or atmosphere[0]['catalog_id'] != 'praxis:examples:vesper-living-atmosphere'
+                or atmosphere[0]['entry_type'] != 'example'
+                or atmosphere[0]['source_repo'] != 'S-Pillow/praxis'
+                or atmosphere[0]['source_ref'] != 'c681ccc8f9f6c51d0b3c8b648a80f4dd733eb623'
+                or atmosphere[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/vesper-living-atmosphere.html']) != 'ecb02a5eb85d689aa179e88001d0ba165b5030bd'):
+            raise ValueError('VESPER atmosphere inventory or source identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {
