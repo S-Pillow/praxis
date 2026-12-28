@@ -117,3 +117,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **P1 complementary selection:** two measured trials confirmed relative cutoff regression; candidate retains primary references and adds evidence-backed complements only to empty slots in default focused creative shortlist. See [results](V17-COMPLEMENTARY-INTELLIGENCE.md). P1 open; no release.
+
+
+**Complementary CI reconciliation:** runtime coverage matched trials; regression CI failed only on reviewed recommender source identity pin. Update exact test pin, retain frozen outputs and cases. Full-shortlist runtime work waits for green baseline.

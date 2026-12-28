@@ -262,13 +262,13 @@ class RetrievalBenchmarkBaselineTests(unittest.TestCase):
         run = json.loads(self.run_cli("--catalog", "historical", "--judgments", str(EXPERIMENT_JUDGMENTS),
                                       "--judgments", str(REFINEMENT_JUDGMENTS)))
         expected = load_json(RELEASE_RESULT)
-        # QUALITY-01, V17-05 and V17-07 intentionally change recommender source. Pin
+        # QUALITY-01, V17-05, V17-07 and complementary selection change recommender source. Pin
         # the reviewed replacement identity explicitly; retain every original
         # behavioral comparison, including raw stdout, to check compatibility.
         self.assertEqual(expected["environment"]["retrieval_scripts_sha256"]["recommend"],
                          "c054c1adf6fa24be6723c8f344942ef0157df00fe42d86a3daef736bc288ab53")
         expected["environment"]["retrieval_scripts_sha256"]["recommend"] = (
-            "bba62d7798ea7a782a0dc6ed8b669b5cac0c23978d0d9fb2c2a365d9ac91e98f")
+            "9c69891586c054424170d253f1ba80208ac293f20f5bb8203d5d404d5208ebef")
         # V17-07 exact-ID lookup is opt-in; ordinary search outputs remain frozen.
         self.assertEqual(expected["environment"]["retrieval_scripts_sha256"]["search"], "f3a5c885cb510f55769d94999f93a2c0a7752bf45f52050aa3c2397808a0c128")
         expected["environment"]["retrieval_scripts_sha256"]["search"] = "6627d862b2ac1a05b574e2a3e9b7087d76c5a17a84c2db605aface330232fe2f"

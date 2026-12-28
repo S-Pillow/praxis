@@ -207,3 +207,6 @@ P1 result: candidate 921b34b coverage passed; all 36 creative probes hit all sco
 
 
 Trial 2 restored complementary product/geometry/material and other mixed coverage with unchanged 98 individual shortlists. Bounded runtime candidate integrated; diagnostic compares actual results to frozen comparator trial. See V17-COMPLEMENTARY-INTELLIGENCE.md. P1 remains open for full-shortlist and optional paths; CI pending.
+
+
+Complementary runtime 38844ea matched measured trials, but both CI hosts failed a stale working-tree recommender SHA-256 pin; all benchmark behavioral comparisons matched. Exact pin repair only, no runtime or historical corpus edits. Full-shortlist work remains pending until repaired candidate is green.
