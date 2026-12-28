@@ -103,6 +103,22 @@ class ResourceFormTests(unittest.TestCase):
         result = recommend('Optimize SQL migrations in the backend.', self.rows, form='example')
         self.assertEqual((result['selection_scope'], result['references']), ('non_visual_task', []))
 
+    def test_form_only_preservation_uses_same_repair_boundary(self):
+        task = "Correct keyboard focus without changing the typography."
+        for form in ("guide", "example", "template", "art-direction", "criteria"):
+            with self.subTest(form=form):
+                one = recommend(task, self.rows, form=form, platform="web")
+                both = recommend(task, self.rows, decision="verification", form=form, platform="web")
+                self.assertEqual(one["selection_scope"], both["selection_scope"])
+                self.assertEqual(one["resource_form"], both["resource_form"])
+                if form == "criteria":
+                    self.assertTrue(one["resource_form"]["applied"])
+                    self.assertTrue(all(r["resource_form"]["form"] == "criteria" for r in one["references"]))
+                else:
+                    self.assertFalse(one["resource_form"]["applied"])
+                    self.assertTrue(one["references"])
+                    self.assertTrue(all(r["entry_type"] == "guideline" for r in one["references"]))
+
     def test_an_incidental_match_is_visible_to_the_agent(self):
         result = recommend('A funeral home website that feels calm and dignified', self.rows, decision='direction', platform='web')
         self.assertGreaterEqual(len(result['request_terms']), 4)

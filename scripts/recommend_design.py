@@ -231,29 +231,59 @@ def practical_role(entry, roles):
     return {"role": item["role"], "observed": item["observed"]}
 
 
+def reviewed_technology_presence(entry, requirements):
+    """Positive evidence only, bound to the exact reviewed source."""
+    item = requirements.get(entry.get("catalog_id"))
+    if (not isinstance(item, dict) or entry.get("_implementation_path")
+            or entry.get("source_repo") != item.get("source_repo")
+            or entry.get("source_ref") != item.get("source_ref")
+            or entry.get("source_path_or_key") != item.get("catalog_source_path")
+            or entry.get("evidence_status") != "source_inspected"):
+        return set()
+    known = item.get("technologies_present")
+    if not (isinstance(known, list) and known
+            and all(isinstance(x, str) and x in TECHNOLOGY_NAMES for x in known)):
+        return set()
+    return set(known)
+
+
 def technology_conflict(entry, signals, requirements):
     excluded = technology_exclusions(signals)
     if not excluded:
         return False
     present = technology_names(_positive_text(entry))
-    item = requirements.get(entry.get("catalog_id"))
-    if isinstance(item, dict):
-        # Match the exact reviewed catalog source, never infer from a similar
-        # name or apply the parent's technologies to an independent derivative.
-        if (entry.get("source_repo") == item.get("source_repo")
-                and entry.get("source_ref") == item.get("source_ref")
-                and entry.get("source_path_or_key") == item.get("catalog_source_path")
-                and entry.get("evidence_status") == "source_inspected"):
-            known = item.get("technologies_present")
-            if (isinstance(known, list) and known
-                    and all(isinstance(x, str) and x in TECHNOLOGY_NAMES for x in known)):
-                known = set(known)
-                # A reviewed version can disambiguate a generic WebGL mention.
-                # Keep other positive metadata evidence conservative.
-                if known & {"webgl1", "webgl2"} and "webgl" not in known:
-                    present.discard("webgl")
-                present.update(known)
+    known = reviewed_technology_presence(entry, requirements)
+    # A reviewed version can disambiguate a generic WebGL mention.
+    if known & {"webgl1", "webgl2"} and "webgl" not in known:
+        present.discard("webgl")
+    present.update(known)
     return technology_overlap(excluded, present)
+
+
+def technology_review_context(entry, signals, requirements):
+    """Disclose positive evidence and unresolved exclusions, not approval.
+
+    A presence-only record cannot establish absence of another technology,
+    even a different renderer version. Only the verified independent path
+    returned by scoped_implementation carries explicit exclusion evidence.
+    """
+    excluded = technology_exclusions(signals)
+    if not excluded:
+        return {}
+    known = reviewed_technology_presence(entry, requirements)
+    path = entry.get("_implementation_path")
+    verified = excluded & set(path.get("excluded_technologies", ())) if path else set()
+    unknown = excluded - verified
+    result = {}
+    if known or verified:
+        result["technology_evidence"] = {
+            "observed_present": sorted(known),
+            "verified_path_exclusions": sorted(verified),
+            "scope": "positive source evidence and explicit independent-path exclusions only; not a complete dependency review"
+        }
+    if unknown:
+        result["technology_unreviewed_for"] = sorted(unknown)
+    return result
 
 
 # "Guidance, not a finished website" declines a kind of deliverable. It is not a
@@ -913,9 +943,7 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
             item['practical_role'] = reviewed
         present = matched_words(words, fields(entry))
         item['matched_terms'] = [w for w in words if w in present]
-        if technology_exclusions(signals) and entry['catalog_id'] not in requirements and not entry.get('_implementation_path'):
-            # Absence of a recorded conflict is not evidence of compatibility.
-            item['technology_unreviewed_for'] = sorted(technology_exclusions(signals))
+        item.update(technology_review_context(entry, signals, requirements))
         # Additional source context only for focused decisions; retain the
         # ordinary wire contract and expose links when actual metadata exists.
         item['source_license'] = entry.get('source_license')
@@ -1001,7 +1029,7 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
         and not task_words.intersection(NEW_DESIGN_CUES)
         and not MAKE_NEW.search(lowered)
         and (not task_words.intersection(EXPLICIT_STYLE_CUES)
-             or (decision is not None and preservation_only_style_mentions(task, signals)))
+             or ((decision is not None or form is not None) and preservation_only_style_mentions(task, signals)))
     )
     preserved = signals['preserved']
     visual_direction = mode != 'critique' or bool(VISUAL_DIRECTION_CUES.search(lowered))
