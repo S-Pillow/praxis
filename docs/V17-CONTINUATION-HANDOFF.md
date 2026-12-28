@@ -1,6 +1,6 @@
 # Praxis v1.7 — development continuation handoff
 
-> **Current state (28 December 2026): read [completion status](V17-COMPLETION-STATUS.md) first.** Everything below is the development history, oldest guidance first.
+> **Current state (28 December 2026): read [completion status](V17-COMPLETION-STATUS.md) first, then the [work log](V17-WORK-LOG.md).** Everything below is the development history, oldest guidance first.
 
 25 December 2026. Active branch dev/v17-intelligent-autonomy, draft PR #46 (https://github.com/S-Pillow/praxis/pull/46). Last verified pre-checkpoint head 05eb22290582fb258a59ef80816dcfbb5cf7d657, tree b27d35afd1d6f21ab2e7e2e372e95d9457ac764b; CI run 51766316485 successful. This document is included in a subsequent documentation checkpoint; obtain actual live HEAD/tree/CI before acting, never assume the pre-checkpoint SHA is latest. Main and v1.6 release remain unchanged.
 

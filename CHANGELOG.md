@@ -2,10 +2,13 @@
 
 ## Unreleased — v1.7 Intelligent Autonomy
 
+In development, not ready to release. See the [work log](docs/V17-WORK-LOG.md).
+
 - Publishing now waits for the owner to approve the exact release candidate. A tag alone no longer publishes.
 - Rules are read in stages, and text still in context is not sent again.
 - New worked examples for resuming work, scoped blockers and Builder access, and four executable examples of failures that corrupt state.
 - Design lookup matches singular and plural wording, keeps requirements that follow a prohibition, needs a named framework before giving framework-specific advice, and can be asked for one kind of resource.
+- A request that rules out WebGL now also excludes 18 guides that depend on it.
 - Focused design results show which words matched, what the reference is, and what a review found it does not do.
 - Seventeen original interactive references, recovered catalog descriptions and small additions to motion guidance.
 

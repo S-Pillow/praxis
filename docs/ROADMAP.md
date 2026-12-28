@@ -157,4 +157,4 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 **Explicit resource-form discovery:** agents can state the kind of resource wanted in the same focused lookup; no substitution, quota or default change. Missed editorial portfolio guide recovered. Word-form matching gap measured and left for a separate comparison. [Record](V17-RESOURCE-FORMS.md). Candidate CI pending; no release.
 
 
-**v1.7 implementation complete on the development branch (28 December 2026):** all seven packages have their planned work; see [completion status](V17-COMPLETION-STATUS.md) for evidence, limits and open items. The owner has said v1.7 is not ready to release. No canonical AIPF change.
+**v1.7 implementation complete on the development branch (28 December 2026):** all seven packages have their planned work; see [completion status](V17-COMPLETION-STATUS.md) for evidence, limits and open items, and the [work log](V17-WORK-LOG.md) for what changed and why. The owner has said v1.7 is not ready to release. No canonical AIPF change.

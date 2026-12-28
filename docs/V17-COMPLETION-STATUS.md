@@ -2,6 +2,8 @@
 
 **Not ready to release (owner, 28 December 2026).** v1.7 stays in development. Do not prepare a version, merge, tag or release until the owner says so.
 
+For what was changed and why, see the [work log](V17-WORK-LOG.md).
+
 28 December 2026. Start here. This replaces the open-work lists in earlier v1.7 notes; those remain as history.
 
 The acceptance question for v1.7 is whether Praxis works as described. It is an assistant to the agent's judgment, for all software work, not a UI tool or a contest.
@@ -29,13 +31,13 @@ Linux: 445 Python tests (1 skipped), 20 Cursor, 9 VS Code. Repeat builds of all 
 
 ## Not verified
 
-- Windows and GitHub CI for these commits, until they are pushed.
+- Windows and GitHub CI had not run on these commits when this was written.
 - The release approval against live GitHub. It is tested with a disposable repository and simulated responses.
 - Use inside an installed host application. The [practical cases](V17-PRACTICAL-VALIDATION.md) are prepared, not run.
 
 ## Open items, none of them a release request
 
-1. Push these commits, which starts Linux and Windows CI on draft PR #46.
+1. Confirm Linux and Windows CI on draft PR #46 once the commits are there.
 2. When a release is eventually wanted, create the `release` environment first ([steps](RELEASING.md#owner-approval-from-v17)).
 3. Close #38, #39 and #40 if satisfied.
 4. Version, merge and release wait for the owner. Manifests still say 1.6.0.
