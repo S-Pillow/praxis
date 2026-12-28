@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "baseline": "2e531a14bde122737266fce36dce0248d6c32271",
+  "scope": "Predeclared before any variant was executed. Focused lookups (--decision or --form) only; ordinary recommendation and direct search keep their frozen exact-token contract.",
+  "known_target_sets": [
+    "research/v17-design-vocabulary/coverage-probes-v1.json (48)",
+    "docs/V17-CREATIVE-COVERAGE-PROBES.json (36)",
+    "docs/V17-CREATIVE-VOCABULARY-REFINEMENT.json holdout (14)"
+  ],
+  "perturbation": "For every query, toggle the grammatical number of every ranking term of four or more letters: remove one trailing s (not ss), otherwise append s. No query is chosen or edited by hand.",
+  "variants": {
+    "plural": "Match terms after removing a plural or third-person s; ies/ie to y; es after x, sh or ss.",
+    "inflection": "plural, then also ing and ed when at least four letters remain, undoubling a final doubled consonant other than l, s or z."
+  },
+  "adoption_rule": "Adopt the simplest variant that loses no known target on the unperturbed sets, loses no frozen mixed-intent or resource-form target, and improves perturbed hits. Prefer plural unless inflection is strictly better on both sets with no additional loss. Report every changed shortlist count.",
+  "platform": null
+}
