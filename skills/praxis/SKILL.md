@@ -23,6 +23,17 @@ Use the approved PRD or other governing project requirements, as applicable. For
 
 For incomplete startup or progressive delivery, resolve the selected Praxis resource root without observing project state. Request one page per model-visible tool response; never batch pages. Reconcile the current plan ID, expected page sequence, complete ranges and actual content before accepting coverage. A host truncation warning, missing or incomplete page, wrong identity, or duplicate instead of expected coverage requires reconciliation; recover the specific missing text before proceeding. If a whole page cannot be delivered, use a smaller supported cap and verify against the new plan, or verified bounded canonical fallback. Complete applicable prerequisite coverage before PCR retrieval or target observation; stop if required text remains unavailable. A local stdout check is not a model-visible receipt.
 
+### Read by stage, once
+
+With a command runner, deliver the rules in the order the Operational entry needs them, one page per response:
+
+1. `--stage prerequisites`, before observing the target.
+2. `locator`, to screen every Part 1 row by line number.
+3. `--stage treatment`, after the route is confirmed.
+4. `--stage route`, with the confirmed baseline, role, treatment, companion `--chapter`, applicable `--view` and `--condition`. Add `--held <plan-id>` for each earlier prerequisite or treatment plan whose exact text is still in reliable context. The plan skips that text and lists what it skipped.
+
+You choose the route and applicability; the helper only delivers known dependencies. Omit `--held` after any context loss. Use `recover` to find the next page after a damaged or missing one. See `docs/FRAMEWORK-DELIVERY.md` for exact commands and `skills/praxis/references/continuity.md` when resuming, blocked, or choosing between Compact and Managed.
+
 ## Consult relevant specialist expertise
 
 After selecting the applicable AIPF paths and understanding the task, read `skills/specialists.json`. Match actual material work, not a chapter number in isolation. Consult relevant available expertise before making the material decision it could change; no separate user command, selection, approval or handoff merely to consult. Use only the relevant index and decision material, including necessary dependencies. Reuse still-valid advisory findings where the decision and source remain unchanged; revisit when the task, decisive facts or source changes. Do not invent specialists or treat unused ones as dependencies.

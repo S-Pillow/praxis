@@ -140,6 +140,8 @@ class Plan:
     ranges: tuple
     pages: tuple
     max_output: int
+    held: tuple = ()
+    omitted: tuple = ()
 
     def output(self, page):
         if type(page) is not int or not 1 <= page <= len(self.pages):
@@ -151,7 +153,11 @@ class Plan:
                 'canonical_projection_sha256': CANONICAL_SHA, 'mode': self.mode,
                 'stage': self.stage, 'plan_id': self.id, 'pages': len(self.pages),
                 'max_output_bytes': self.max_output, 'ranges': self.ranges,
-                'delivery_only': True, 'authority_or_read_receipt': False}
+                'delivery_only': True, 'authority_or_read_receipt': False,
+                **({'held_plan_ids': self.held, 'omitted_as_held': self.omitted,
+                    'held_text_note': 'Valid only while that exact text is still in reliable context; '
+                                      'after any context loss request the route without --held'}
+                   if self.held else {})}
 
     def check_page(self, page, observed):
         """Compare one actual captured page, not regenerated stdout or a footer alone."""
@@ -269,6 +275,16 @@ def unique_ranges(ranges):
     return tuple(result)
 
 
+def merge_adjacent(ranges):
+    result = []
+    for first, last in sorted(ranges):
+        if result and first <= result[-1][1] + 1:
+            result[-1] = (result[-1][0], max(last, result[-1][1]))
+        else:
+            result.append((first, last))
+    return tuple(result)
+
+
 def route_ranges(projection, *, baseline, role, groups, treatment=None,
                  chapters=(), views=(), batch=False, visual=False,
                  change_verification=False, conditions=()):
@@ -378,10 +394,39 @@ def diagnose_pages(plan, observations):
             'issues': issues, 'transport_complete': prefix == len(plan.pages) and not issues,
             'model_attention_or_authority_established': False}
 
+def held_ranges(projection, plan_ids, cap):
+    """Ranges of earlier plans the reader says are still in reliable context.
+
+    The reader supplies IDs it actually received. An ID is matched to the only
+    plans that precede a route, so a guessed or stale one is rejected.
+    """
+    if len(plan_ids) != len(set(plan_ids)):
+        raise ValueError('Duplicate held plan')
+    known = {}
+    for size in dict.fromkeys((cap, MAX_OUTPUT)):
+        for baseline in ('11', '12', 'unknown'):
+            for chapter21 in ('active', 'inactive', 'unknown'):
+                for bypass in (False, True):
+                    plan = make_plan(projection, 'prerequisites', baseline=baseline, chapter21=chapter21,
+                                     bypass=bypass, max_output=size)
+                    known[plan.id] = plan.ranges
+        for baseline in ('11', '12'):
+            for role, groups in (('direct', ()), ('direct', ('platform',)), ('prompt-agent', ('orchestration',)),
+                                 ('prompt-agent', ('platform', 'orchestration')), ('prompt-agent', ('orchestration', 'platform'))):
+                for batch in (False, True):
+                    plan = make_plan(projection, 'treatment', baseline=baseline, role=role, groups=groups,
+                                     batch=batch, max_output=size)
+                    known[plan.id] = plan.ranges
+    unknown = [i for i in plan_ids if i not in known]
+    if unknown:
+        raise ValueError('Held plan is not a current prerequisite or treatment plan; request the text again')
+    return tuple(r for i in plan_ids for r in known[i])
+
+
 def make_plan(projection, stage, *, baseline=None, chapter21=None, bypass=False,
               views=(), max_output=MAX_OUTPUT, role=None, groups=(), treatment=None,
               chapters=(), batch=False, visual=False, change_verification=False,
-              conditions=()):
+              conditions=(), held=()):
     if type(max_output) is not int or not MIN_OUTPUT <= max_output <= MAX_OUTPUT:
         raise ValueError('Output cap must be between 4096 and 8192 bytes')
     if stage in ('treatment', 'route'):
@@ -392,9 +437,21 @@ def make_plan(projection, stage, *, baseline=None, chapter21=None, bypass=False,
                               batch=batch, visual=visual, change_verification=change_verification,
                               conditions=conditions)
     else:
+        if held:
+            raise ValueError('Held plans apply to the route stage')
         if role or groups or treatment or chapters or batch or visual or change_verification or conditions:
             raise ValueError('Route arguments belong to treatment/route stages')
         ranges = projection.ranges(stage, baseline, chapter21, bypass, views)
+    held, omitted = tuple(held), ()
+    if held:
+        if stage != 'route':
+            raise ValueError('Held plans apply to the route stage')
+        already = unique_ranges(held_ranges(projection, held, max_output))
+        remaining = unique_ranges(already + ranges)[len(already):]
+        kept = {n for a, b in remaining for n in range(a, b + 1)}
+        omitted = unique_ranges([(n, n) for a, b in ranges for n in range(a, b + 1) if n not in kept])
+        omitted = merge_adjacent(omitted)
+        ranges = remaining
     # Reserve envelope space including maximum possible page numbers. No UTF-8,
     # line or table row is cut. A large canonical family can span several pages.
     reserve = len(frame('0'*64, projection.mode, 999999, 999999, b''))
@@ -434,9 +491,10 @@ def make_plan(projection, stage, *, baseline=None, chapter21=None, bypass=False,
         identity += json.dumps({'baseline': baseline, 'role': role, 'groups': list(groups),
                                 'treatment': treatment, 'chapters': list(chapters),
                                 'views': list(views), 'batch': batch, 'visual': visual,
-                                'change_verification': change_verification, 'conditions': list(conditions)},
+                                'change_verification': change_verification, 'conditions': list(conditions),
+                                **({'held': list(held)} if held else {})},
                                sort_keys=True, ensure_ascii=True).encode('ascii')
-    plan = Plan(sha(identity), projection.mode, stage, ranges, tuple(pages), max_output)
+    plan = Plan(sha(identity), projection.mode, stage, ranges, tuple(pages), max_output, held, omitted)
     if any(len(plan.output(i)) > max_output for i in range(1, len(pages)+1)):
         raise ValueError('Output bound exceeded')
     return plan
@@ -460,6 +518,8 @@ def main(argv=None):
     parser.add_argument('--visual', action='store_true')
     parser.add_argument('--change-verification', action='store_true')
     parser.add_argument('--condition', action='append', choices=sorted(CONDITIONAL_VIEWS), default=[])
+    parser.add_argument('--held', action='append', default=[], metavar='PLAN_ID',
+                        help='Prerequisite or treatment plan whose exact text is still in reliable context (route stage)')
     parser.add_argument('--plan-id')
     parser.add_argument('--page', type=int)
     args = parser.parse_args(argv)
@@ -467,7 +527,7 @@ def main(argv=None):
         projection = Projection.load(args.projection)
         if args.command == 'locator':
             if any((args.stage, args.baseline, args.chapter21, args.bypass, args.view, args.role, args.group,
-                    args.treatment, args.chapter, args.batch, args.visual, args.change_verification, args.condition)):
+                    args.treatment, args.chapter, args.batch, args.visual, args.change_verification, args.condition, args.held)):
                 raise ValueError('Locator takes only projection, cap, and optional page/identity')
             ident, pages = locator_pages(projection, args.max_output)
             if args.page is None:
@@ -487,7 +547,7 @@ def main(argv=None):
                          views=args.view, max_output=args.max_output, role=args.role, groups=args.group,
                          treatment=args.treatment, chapters=args.chapter, batch=args.batch,
                          visual=args.visual, change_verification=args.change_verification,
-                         conditions=args.condition)
+                         conditions=args.condition, held=args.held)
         if args.command == 'plan':
             if args.plan_id or args.page is not None:
                 raise ValueError('Plan command takes no plan ID or page')

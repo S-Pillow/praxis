@@ -28,7 +28,7 @@ Cursor, VS Code, portable Agent Skills and ChatGPT use their canonical Praxis en
 
 The optional startup producer includes a line-numbered Part 1 locator derived from the verified canonical projection, including headings, first table-cell labels and abbreviated prose prefixes. It is navigation only, separate from the exact framed canonical text. Screen all relevant rows, retrieve complete applicable rules and dependencies, and reconcile visible coverage before Preflight. For non-native readers use verified canonical locators and actual rule text. This aid is not a rule selector, an attention receipt, or a substitute for the canonical Step 4 applicability decision. Startup cap, fallback and explicit role exclusion remain unchanged.
 
-## v1.7 experimental route navigation (V17-02/03)
+## v1.7 route navigation (V17-02/03)
 
 Use the existing prerequisite plan before target observation. After authorized observation and route confirmation, the optional treatment plan supplies Sections 9.1/9.2 (and 9.4 for a batch):
 
@@ -43,6 +43,14 @@ These are examples, not a recommendation to use Compact or only these views. Add
 Use identical selection arguments and returned plan ID for each page. Overlapping selected canonical ranges are deduplicated in first-occurrence order; existing prerequisite, rules and full stages and startup identities are unchanged. If selective verification fails, use the canonical full-load fallback. Do not use a partial route plan in place of required fallback.
 
 Optional `recover` with the same selection arguments and plan ID accepts an ordered JSON list on stdin containing `{"page":1,"raw_hex":"..."}` entries (actual captured frame bytes encoded as hex). It reports the verified ordered prefix, remaining pages, next page and issues. Do not supply regenerated output or assume a successful check proves model-visible attention. Reconcile errors and real context before continuing; no new mandatory receipt, state database or report. After context loss recover current authority and actual available rule text under the Operational entry. Existing check and check-page commands remain strict.
+
+### Reuse of text still in context (`--held`)
+
+A route overlaps the prerequisites and treatment text already delivered. Measured on the pinned v8.11 projection with an 8,192-byte cap, that is 32,578 bytes: 36% of a Compact or Managed direct route and 26% of a UI route. The Operational entry permits reuse of exact, still-valid material in reliable context, so the route can skip it:
+
+`python -B scripts/framework_delivery.py plan --projection framework/references --stage route --baseline 12 --role direct --treatment managed --change-verification --held <prerequisite-plan-id> --held <treatment-plan-id>`
+
+The summary lists `held_plan_ids` and every omitted range. IDs are matched against current prerequisite and treatment plans; a guessed, stale or other plan ID is rejected. `--held` is the reader's statement that the text is still available. The helper cannot verify that, so leave it out after a reset, rollover or any doubt. Page, check and recover commands take the same `--held` arguments. Without the option, plan identities are unchanged.
 
 ### Shared locator and common route dependencies (increment 2)
 
