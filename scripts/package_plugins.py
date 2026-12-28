@@ -265,6 +265,18 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/vesper-living-atmosphere.html']) != 'ecb02a5eb85d689aa179e88001d0ba165b5030bd'):
             raise ValueError('VESPER atmosphere inventory or source identity mismatch')
         expected_count += 1
+    material_path = 'catalog/entries/praxis-material-examples.json'
+    if material_path in files:
+        material = json.loads(files[material_path])
+        if (atmosphere_path not in files or len(material) != 1
+                or material[0]['catalog_id'] != 'praxis:examples:mercury-liquid-surface'
+                or material[0]['entry_type'] != 'example'
+                or material[0]['source_repo'] != 'S-Pillow/praxis'
+                or material[0]['source_ref'] != 'b22ee5b14ca7c906dac8422541c684e112cd9eb3'
+                or material[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/mercury-liquid-surface.html']) != '627052a5db39d7a6abae0b6957f9435510895288'):
+            raise ValueError('MERCURY material inventory or source identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

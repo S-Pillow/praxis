@@ -166,3 +166,8 @@ PRISM exact candidate CI 52193224716 passed. See [VESPER draft](V17-VESPER-DRAFT
 ## VESPER adopted / MERCURY draft
 
 Previous checkpoint CI 52194803432 passed. VESPER exact draft recovered and indexed after positive owner report across browsers at all three quality settings. See [VESPER](V17-VESPER.md); expected 5,513 live records. [MERCURY](V17-MERCURY-DRAFT.md) reflective material draft, software shader diagnostic and fallback passed, browser WebGL pending. Candidate CI pending. No release or new empirical sessions.
+
+
+## MERCURY adoption
+
+VESPER candidate CI 52199360369 passed both hosts. Owner reports MERCURY worked at all three quality settings across desktop browsers; exact recovered source indexed. [MERCURY](V17-MERCURY.md), expected 5,514 records; candidate CI pending. No release or new empirical sessions.

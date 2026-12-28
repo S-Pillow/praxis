@@ -93,3 +93,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **VESPER adoption / reflective material preparation:** previous CI 52194803432 passed. Owner-reported VESPER browser success; exact source indexed (5,513 expected). [MERCURY draft](V17-MERCURY-DRAFT.md) adds reflective relief shading, Chrome/Bronze, diagnostics and fallback; browser testing pending. No release.
+
+
+**MERCURY adoption:** VESPER candidate CI 52199360369 passed. Owner reported MERCURY desktop success at all quality settings; exact source indexed, 5,514 expected records. [Evidence](V17-MERCURY.md). Candidate CI pending.
