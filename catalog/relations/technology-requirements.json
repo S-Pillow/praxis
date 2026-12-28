@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "scope": "Partial, source-reviewed full-reference technology presence, not exhaustive dependency graphs or compatibility certification. A technology may be optional in a full source; a separately pinned compatible path is required to recommend an independent alternative. External evidence retained as pinned references, not redistributed code.",
+  "records": {
+    "praxis:examples:aurora-kinetic-typography": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "d690e283c0c2c5c08ca36e41f9e577abb805f395",
+      "catalog_source_path": "catalog/examples/aurora-kinetic-typography.html",
+      "inspected_source_path": "catalog/examples/aurora-kinetic-typography.html",
+      "inspected_source_blob": "53b8890fb3b6e0790ef5987b9a7bdd0ee58682f4",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl1"
+      ],
+      "observation": "Full source contains optional shader renderer and JS-activated native CSS animation. Static no-JS fallback is not an equivalent animated implementation."
+    },
+    "praxis:examples:undertow-current-field": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "0783da5dcbd30cce47018af7988a6c0156b411bb",
+      "catalog_source_path": "catalog/examples/undertow-current-field.html",
+      "inspected_source_path": "catalog/examples/undertow-current-field.html",
+      "inspected_source_blob": "78f99e38eef4d8a8cd4eb04d9bf8ae54b7b57f84",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d"
+      ],
+      "observation": "Full standalone page contains CSS and JS-driven 2D canvas; no CSS-free implementation supplied."
+    },
+    "open-design:examples:webgl-liquid-metal": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-liquid-metal/open-design.json",
+      "catalog_source_blob": "c1c77f3d2252bab3873a0934cb84083a24bad82c",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-liquid-metal/example.html",
+      "inspected_source_blob": "085c4d6db65d6e227221d25acda890a227949829",
+      "technologies_present": [
+        "webgl2"
+      ],
+      "observation": "Pinned manifest tags webgl/webgl2; pinned example explicitly requests webgl2. WebGL mention missing in catalog positive metadata."
+    },
+    "open-design:examples:webgl-liquid-iridescence": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-liquid-iridescence/open-design.json",
+      "catalog_source_blob": "1101921c21796c2fece240d825ab807e9d3cb498",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-liquid-iridescence/example.html",
+      "inspected_source_blob": "8ef9a0ec97342a3c38ac26aaa83bd1a637d4996e",
+      "technologies_present": [
+        "webgl2"
+      ],
+      "observation": "Pinned description names WebGL2; pinned example explicitly requests webgl2."
+    }
+  }
+}

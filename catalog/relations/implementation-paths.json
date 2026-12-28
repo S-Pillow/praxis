@@ -18,7 +18,9 @@
           ],
           "supported_exclusions": [
             "webgl",
-            "webgl1"
+            "webgl1",
+            "webgl2",
+            "javascript"
           ],
           "decisions": [
             "motion",

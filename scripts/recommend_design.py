@@ -143,6 +143,75 @@ NEGATED_CHANGE = re.compile(
     rf"\b(?:without|do not|don't|does not|must not|should not|never|not|avoid|avoiding)\s+{CHANGE_VERBS}\b")
 
 
+# Technology names are directional, not interchangeable. A family exclusion
+# includes its versions; a version exclusion does not exclude another version.
+TECHNOLOGY_INDEX = "catalog/relations/technology-requirements.json"
+TECHNOLOGY_NAMES = frozenset({"webgl", "webgl1", "webgl2", "javascript", "css", "html", "canvas2d"})
+WEBGL_VERSION = re.compile(r"\bwebgl[\s-]*([12])(?:\.0)?\b", re.I)
+JS_NAME = re.compile(r"(?<![\w.])js\b", re.I)
+CANVAS_NAME = re.compile(r"\bcanvas[\s-]*2d\b", re.I)
+
+
+def normalize_technology_spelling(text):
+    text = WEBGL_VERSION.sub(lambda m: "webgl" + m.group(1), str(text))
+    text = JS_NAME.sub("javascript", text)
+    return CANVAS_NAME.sub("canvas2d", text)
+
+
+def technology_names(text):
+    return set(terms(normalize_technology_spelling(text))) & TECHNOLOGY_NAMES
+
+
+def technology_exclusions(signals):
+    return {p[0] for p in signals.get("prohibited", ()) if len(p) == 1 and p[0] in TECHNOLOGY_NAMES}
+
+
+def technology_overlap(excluded, present):
+    if excluded & present:
+        return True
+    if "webgl" in excluded and present & {"webgl1", "webgl2"}:
+        return True
+    # Generic WebGL evidence has an unspecified version; do not assume it
+    # excludes the specifically forbidden version.
+    return bool(excluded & {"webgl1", "webgl2"} and "webgl" in present)
+
+
+def load_technology_requirements(root=None):
+    root = Path(root) if root is not None else Path(__file__).resolve().parents[1]
+    try:
+        data = json.loads((root / TECHNOLOGY_INDEX).read_text(encoding="utf-8"))
+        if data.get("version") == 1 and isinstance(data.get("records"), dict):
+            return data["records"]
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass
+    return {}
+
+
+def technology_conflict(entry, signals, requirements):
+    excluded = technology_exclusions(signals)
+    if not excluded:
+        return False
+    present = technology_names(_positive_text(entry))
+    item = requirements.get(entry.get("catalog_id"))
+    if isinstance(item, dict):
+        # Match the exact reviewed catalog source, never infer from a similar
+        # name or apply the parent's technologies to an independent derivative.
+        if (entry.get("source_repo") == item.get("source_repo")
+                and entry.get("source_ref") == item.get("source_ref")
+                and entry.get("source_path_or_key") == item.get("catalog_source_path")
+                and entry.get("evidence_status") == "source_inspected"):
+            known = item.get("technologies_present")
+            if (isinstance(known, list) and known
+                    and all(isinstance(x, str) and x in TECHNOLOGY_NAMES for x in known)):
+                known = set(known)
+                # A reviewed version can disambiguate a generic WebGL mention.
+                # Keep other positive metadata evidence conservative.
+                if known & {"webgl1", "webgl2"} and "webgl" not in known:
+                    present.discard("webgl")
+                present.update(known)
+    return technology_overlap(excluded, present)
+
+
 def negation_scopes(text):
     """Split negated phrases into prohibited items and limits on exclusive reliance.
 
@@ -152,7 +221,7 @@ def negation_scopes(text):
     brand") is neither.
     """
     prohibited, reliance = [], []
-    for match in NEGATION.finditer(LOOK_AND_FEEL.sub('look_and_feel', text.lower())):
+    for match in NEGATION.finditer(LOOK_AND_FEEL.sub('look_and_feel', normalize_technology_spelling(text.lower()))):
         preserving = False
         for part in re.split(r',|\bor\b|\bnor\b|\band\b', match.group('scope')):
             part = part.strip()
@@ -313,7 +382,7 @@ def analyse_task(task):
 def query_terms(task, signals=None):
     """Avoid inferring a style from generic compliments alone."""
     signals = signals or {}
-    text = PRIORITY_FIRST['desktop'].sub('desktop', str(task).lower())
+    text = PRIORITY_FIRST['desktop'].sub('desktop', normalize_technology_spelling(str(task).lower()) if technology_exclusions(signals) else str(task).lower())
     text = re.sub(r'\be-commerce\b', 'ecommerce', text)
     excluded = {t for item in signals.get('prohibited', ()) for t in item}
     excluded |= PLATFORM_CONTEXT
@@ -357,7 +426,7 @@ def _avoid_text(entry):
                     if str(c).lower().startswith('avoid')).lower()
 
 
-def conflicts_with_task(entry, signals, focused=False):
+def conflicts_with_task(entry, signals, focused=False, technology_requirements=None):
     """Explicit conflicts only: the record advocates what the task rules out."""
     priority = signals.get('priority')
     if priority:
@@ -372,8 +441,12 @@ def conflicts_with_task(entry, signals, focused=False):
                        'chart_type', 'brand_reference'}
     if (entry.get('entry_type') in IDENTITY_TYPES or
             (focused and entry.get('entry_type') in technique_types)) and signals.get('prohibited'):
+        if technology_conflict(entry, signals, technology_requirements or {}):
+            return True
         present = {norm(t) for t in terms(_positive_text(entry))}
         for item in signals['prohibited']:
+            if len(item) == 1 and item[0] in TECHNOLOGY_NAMES:
+                continue  # handled by version-aware technology evidence
             needed = [norm(t) for t in item if not (len(item) > 1 and t in GENERIC_HEADS)]
             if needed and all(t in present for t in needed):
                 return True
@@ -619,6 +692,7 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
 
     pool = []
     paths = load_implementation_paths() if signals.get('prohibited') else {}
+    requirements = load_technology_requirements() if technology_exclusions(signals) else {}
     for e in entries:
         kind = e.get('entry_type')
         icon = e.get('catalog_id', '').startswith(ICON_PREFIXES)
@@ -644,7 +718,7 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
             continue
         if not compatible(e, platform, signals['priority'], signals['frameworks']):
             continue
-        if conflicts_with_task(e, signals, focused=True):
+        if conflicts_with_task(e, signals, focused=True, technology_requirements=requirements):
             e = scoped_implementation(e, signals, decision, mode, paths)
             if e is None:
                 continue
@@ -731,6 +805,7 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
         fill = (not focused_a11y_fix and len(groups) == 1
                 and groups[0][0] in ('usability_reference', 'check_reference'))
         fields = contextual_fields(signals, words)
+        requirements = load_technology_requirements() if technology_exclusions(signals) else {}
         for role, types in groups:
             if role == 'usability_reference':
                 uses = {'audit', 'critique', 'multiple'}
@@ -743,7 +818,7 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
                     and e.get('evidence_status') == 'source_inspected'
                     and e.get('specialist_use') in uses
                     and compatible(e, platform, signals['priority'], signals['frameworks'])
-                    and not conflicts_with_task(e, signals)]
+                    and not conflicts_with_task(e, signals, technology_requirements=requirements)]
             ranked = rank_entries(' '.join(words), pool, limit=limit if fill else 1, fields=fields)
             if role == 'design_reference':
                 # A visual reference needs more than one incidental word in common with the task.
