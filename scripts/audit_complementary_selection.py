@@ -80,6 +80,26 @@ def trial(query, result, ids, data):
                             "matched": matched, "incumbent_score": incumbent, "qualifies": qualifies})
         if qualifies and cid not in chosen:
             chosen.append(cid)
+    # Residual coverage pass: a strong full-query candidate can bridge
+    # clause boundaries, but must contribute at least two new query terms.
+    # Keep all already selected references; do not force a full shortlist.
+    if len(chosen) < 3:
+        full_ranked = data["ranked"]
+        top_score = full_ranked[0][0] if full_ranked else 0
+        by_id = {row["catalog_id"]: row for _, row in full_ranked}
+        for score, entry in full_ranked:
+            if len(chosen) >= 3 or score < top_score / 3:
+                break
+            cid = entry["catalog_id"]
+            if cid in chosen:
+                continue
+            covered = set().union(*(set(data["fields"](by_id[x])) for x in chosen if x in by_id))
+            matched = set(data["query"].split()) & set(data["fields"](entry))
+            novel = matched - covered
+            if len(novel) >= 2:
+                chosen.append(cid)
+                explanation.append({"residual":cid,"score":score,
+                                    "new_terms":sorted(novel),"qualifies":True})
     return chosen, explanation
 
 def examine(query, rows, decision, platform, targets=()):
