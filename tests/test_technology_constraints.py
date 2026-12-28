@@ -20,7 +20,7 @@ class TechnologyConstraints(unittest.TestCase):
         return rd.technology_conflict(lookup_id(cid, self.rows), rd.analyse_task(q), self.index)
 
     def test_evidence_identity(self):
-        self.assertEqual(len(self.index), 35)
+        self.assertEqual(len(self.index), 53)
         expected = {r["catalog_id"] for r in self.rows if r["catalog_id"].startswith("praxis:examples:") or r["catalog_id"].startswith("open-design:examples:webgl-")}
         self.assertEqual(len(expected), 32)
         self.assertTrue(expected <= self.index.keys())
@@ -69,6 +69,17 @@ class TechnologyConstraints(unittest.TestCase):
                     self.assertTrue(self.conflicts(cid, "No WebGL."))
                     if "webgl2" in tech and not tech & {"webgl","webgl1"}:
                         self.assertFalse(self.conflicts(cid, "No WebGL1."))
+
+    def test_guides_built_on_webgl_are_excluded_but_optional_mentions_are_not(self):
+        paper = "mengto:knowledge:3d:3d-paper-material"  # body says Three.js; its demo constructs WebGLRenderer
+        story = "mengto:knowledge:web-design:scroll-world-storytelling"  # Three.js is one of three renderers
+        self.assertTrue(self.conflicts(paper, "No WebGL."))
+        self.assertFalse(self.conflicts(paper, "No Canvas 2D."))
+        self.assertNotIn(story, self.index)
+        q = "How to build paper that looks real up close, washi and kraft fibre."
+        ids = lambda text: [r["catalog_id"] for r in rd.recommend(text, self.rows, form="guide", platform="web")["references"]]
+        self.assertIn(paper, ids(q))
+        self.assertNotIn(paper, ids(q + " No WebGL."))
 
     def test_script_free_alternative(self):
         for exclusion in ("JavaScript","JS","JavaScript or WebGL"):

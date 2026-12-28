@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Partial, source-reviewed full-reference technology presence, not exhaustive dependency graphs or compatibility certification. A technology may be optional in a full source; a separately pinned compatible path is required to recommend an independent alternative. External evidence retained as pinned references, not redistributed code. Cohort extension: all 17 first-party example records backed by 13 HTML pages, all 15 Open Design webgl-prefixed examples, two other returned Open Design examples, and one explicitly documented MengTo implementation. Native AURORA derivative tracked separately in implementation-paths.",
+  "scope": "Partial, source-reviewed full-reference technology presence, not exhaustive dependency graphs or compatibility certification. A technology may be optional in a full source; a separately pinned compatible path is required to recommend an independent alternative. External evidence retained as pinned references, not redistributed code. Cohort extension: all 17 first-party example records backed by 13 HTML pages, all 15 Open Design webgl-prefixed examples, two other returned Open Design examples, and one explicitly documented MengTo implementation. Native AURORA derivative tracked separately in implementation-paths. Guide extension: 18 instruction documents whose own method renders with WebGL, established from the pinned body or its bundled demo. Guides that only offer WebGL as one option are not listed.",
   "records": {
     "praxis:examples:aurora-kinetic-typography": {
       "source_repo": "S-Pillow/praxis",
@@ -494,6 +494,241 @@
         "webgl2"
       ],
       "observation": "Pinned guide explicitly identifies its demonstrated stack as Three.js r169 and WebGL 2. Evidence concerns this demonstrated implementation, not every Three.js renderer."
+    },
+    "mengto:knowledge:web-design:threejs": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/web-design/threejs/SKILL.md",
+      "catalog_source_blob": "5aa0672f5e52215aed117b80c79b780409a70b94",
+      "inspected_source_path": "agent-skills/web-design/threejs/SKILL.md",
+      "inspected_source_blob": "5aa0672f5e52215aed117b80c79b780409a70b94",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document inspected; its method renders with WebGL: \"new THREE.WebGLRenderer(\". Full dependency list not established."
+    },
+    "mengto:knowledge:web-design:fire-paper-loader": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/web-design/fire-paper-loader/SKILL.md",
+      "catalog_source_blob": "63adf402edac635f79e279f6c16aa304260c5007",
+      "inspected_source_path": "agent-skills/web-design/fire-paper-loader/SKILL.md",
+      "inspected_source_blob": "63adf402edac635f79e279f6c16aa304260c5007",
+      "technologies_present": [
+        "css",
+        "javascript",
+        "webgl1"
+      ],
+      "observation": "Pinned instruction document inspected; its method renders with WebGL: \"raw WebGL 1 (GLSL ES 1.00\". Full dependency list not established."
+    },
+    "mengto:knowledge:web-design:cobejs": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/web-design/cobejs/SKILL.md",
+      "catalog_source_blob": "3abc281324065dbaf8fee51b7de3d44b7995875d",
+      "inspected_source_path": "agent-skills/web-design/cobejs/SKILL.md",
+      "inspected_source_blob": "3abc281324065dbaf8fee51b7de3d44b7995875d",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document inspected; its method renders with WebGL: \"Lightweight WebGL Globe\". Full dependency list not established."
+    },
+    "mengto:knowledge:web-design:unicorn-studio": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/web-design/unicorn-studio/SKILL.md",
+      "catalog_source_blob": "6830bb0af84655c76e8ec3cece0f367dcff89f14",
+      "inspected_source_path": "agent-skills/web-design/unicorn-studio/SKILL.md",
+      "inspected_source_blob": "6830bb0af84655c76e8ec3cece0f367dcff89f14",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document inspected; its method renders with WebGL: \"No-code WebGL Scenes\". Full dependency list not established."
+    },
+    "mengto:knowledge:3d:3d-cloth-material": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/3d/3d-cloth-material/SKILL.md",
+      "catalog_source_blob": "99f5f0fde214812e597b56671b529e7868d5e5ac",
+      "inspected_source_path": "agent-skills/3d/3d-cloth-material/SKILL.md",
+      "inspected_source_blob": "99f5f0fde214812e597b56671b529e7868d5e5ac",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document inspected; its method renders with WebGL: \"Three.js r169 \u00b7 WebGL \u00b7 GLSL\". Full dependency list not established."
+    },
+    "mengto:knowledge:3d:3d-underwater-god-rays": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/3d/3d-underwater-god-rays/SKILL.md",
+      "catalog_source_blob": "fb61f257950a9499c2861c1e30403eae9ffeab5a",
+      "inspected_source_path": "agent-skills/3d/3d-underwater-god-rays/SKILL.md",
+      "inspected_source_blob": "fb61f257950a9499c2861c1e30403eae9ffeab5a",
+      "technologies_present": [
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Pinned instruction document inspected; its method renders with WebGL: \"Verified stack: Three.js r170, WebGL2\". Full dependency list not established."
+    },
+    "mengto:knowledge:3d:3d-wood-lighting-scorecard": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/3d/3d-wood-lighting-scorecard/SKILL.md",
+      "catalog_source_blob": "a394a37904a9691d9acbede0fa11bc461ac14d38",
+      "inspected_source_path": "agent-skills/3d/3d-wood-lighting-scorecard/SKILL.md",
+      "inspected_source_blob": "a394a37904a9691d9acbede0fa11bc461ac14d38",
+      "technologies_present": [
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Pinned instruction document inspected; its method renders with WebGL: \"Verified stack: Three.js r169 (unpkg), WebGL2\". Full dependency list not established."
+    },
+    "mengto:knowledge:3d:3d-sky-rays": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/3d/3d-sky-rays/SKILL.md",
+      "catalog_source_blob": "ff55d90a82645808eb97280495c348777da75f1b",
+      "inspected_source_path": "agent-skills/3d/3d-sky-rays/SKILL.md",
+      "inspected_source_blob": "ff55d90a82645808eb97280495c348777da75f1b",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document inspected; its method renders with WebGL: \"shader recipe below describes a WebGL screen-space\". Full dependency list not established."
+    },
+    "open-design:skills:3d-object": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/skills/3d-object/SKILL.md",
+      "catalog_source_blob": "41ebd7af8811b9963d5d8a1a3462be1350d5ac07",
+      "inspected_source_path": "packages/content/assets/open-design/skills/3d-object/SKILL.md",
+      "inspected_source_blob": "41ebd7af8811b9963d5d8a1a3462be1350d5ac07",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document inspected; its method renders with WebGL: \"WebGLRenderer\". Full dependency list not established."
+    },
+    "open-design:skills:3d-scene": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/skills/3d-scene/SKILL.md",
+      "catalog_source_blob": "ce28c7ce736ccb002fd80d37039f37e618c1b777",
+      "inspected_source_path": "packages/content/assets/open-design/skills/3d-scene/SKILL.md",
+      "inspected_source_blob": "ce28c7ce736ccb002fd80d37039f37e618c1b777",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document inspected; its method renders with WebGL: \"WebGLRenderer(\". Full dependency list not established."
+    },
+    "mengto:knowledge:3d:3d-paper-material": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/3d/3d-paper-material/SKILL.md",
+      "catalog_source_blob": "a70f649db07daa376364eb273c184b343539667b",
+      "inspected_source_path": "agent-skills/3d/3d-paper-material/demo.html",
+      "inspected_source_blob": "2fa45fecfa8b1287b7cfb790969e2396ad556904",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document and its bundled demo inspected; the demo constructs \"new THREE.WebGLRenderer(...)\". Full dependency list not established."
+    },
+    "mengto:knowledge:3d:3d-wood-material": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/3d/3d-wood-material/SKILL.md",
+      "catalog_source_blob": "7667ae5c0388465d6ca64273791f213f0a0592ee",
+      "inspected_source_path": "agent-skills/3d/3d-wood-material/demo.html",
+      "inspected_source_blob": "6884726ed432415817f135921c163b7aacb3f63f",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document and its bundled demo inspected; the demo constructs \"new THREE.WebGLRenderer(...)\". Full dependency list not established."
+    },
+    "mengto:knowledge:web-design:threejs-landscape": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/web-design/threejs-landscape/SKILL.md",
+      "catalog_source_blob": "d2317169f082d7ee367e9f547069859c80c0d483",
+      "inspected_source_path": "agent-skills/web-design/threejs-landscape/demo/index.html",
+      "inspected_source_blob": "0596646ee26bf7bba7393023f1bd748d732c3023",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document and its bundled demo inspected; the demo constructs \"new T.WebGLRenderer(...)\". Full dependency list not established."
+    },
+    "mengto:knowledge:web-design:threejs-towers": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/web-design/threejs-towers/SKILL.md",
+      "catalog_source_blob": "9cc6dfe97cfc480d806468dcfcf756ab2bfadd32",
+      "inspected_source_path": "agent-skills/web-design/threejs-towers/demo/index.html",
+      "inspected_source_blob": "cc341ff1d574c3b1378851209790a8d1e1f51e4a",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document and its bundled demo inspected; the demo constructs \"new T.WebGLRenderer(...)\". Full dependency list not established."
+    },
+    "mengto:knowledge:web-design:threejs-weather": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/web-design/threejs-weather/SKILL.md",
+      "catalog_source_blob": "166e1e0af6dfe5cbb240e1f720ebfc15e09fb352",
+      "inspected_source_path": "agent-skills/web-design/threejs-weather/demo/index.html",
+      "inspected_source_blob": "63e76d4a4f0cabdb0906d5636e5158c45d3b0143",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document and its bundled demo inspected; the demo constructs \"new T.WebGLRenderer(...)\". Full dependency list not established."
+    },
+    "mengto:knowledge:web-design:add-mouse-driven-orbit": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/web-design/add-mouse-driven-orbit/SKILL.md",
+      "catalog_source_blob": "e045843d41df7bd8e3aa00eab8e51b19ae85bb5d",
+      "inspected_source_path": "agent-skills/web-design/add-mouse-driven-orbit/demo/index.html",
+      "inspected_source_blob": "ee5ef5890bd8d3cbde79c0ecf641aeeb8425654a",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document and its bundled demo inspected; the demo constructs \"new THREE.WebGLRenderer(...)\". Full dependency list not established."
+    },
+    "mengto:knowledge:web-design:build-wireframe-scan-reveal": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/web-design/build-wireframe-scan-reveal/SKILL.md",
+      "catalog_source_blob": "a89ba27aafc449f3da1c65fdfd24a733dfd07af8",
+      "inspected_source_path": "agent-skills/web-design/build-wireframe-scan-reveal/demo/index.html",
+      "inspected_source_blob": "913d2ee603e53b1577632432f52385db7fa7390c",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document and its bundled demo inspected; the demo constructs \"new THREE.WebGLRenderer(...)\". Full dependency list not established."
+    },
+    "mengto:knowledge:web-design:build-interactive-particle-trail": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/web-design/build-interactive-particle-trail/SKILL.md",
+      "catalog_source_blob": "429e5c683dc7e169ac327e89f9195f77562a1663",
+      "inspected_source_path": "agent-skills/web-design/build-interactive-particle-trail/demo/index.html",
+      "inspected_source_blob": "2497466999c907c4946df30e13c2b4277511305f",
+      "technologies_present": [
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned instruction document and its bundled demo inspected; the demo constructs \"new THREE.WebGLRenderer(...)\". Full dependency list not established."
     }
   }
 }

@@ -61,6 +61,8 @@ Outputs JSON including original source ID, pinned commit, original location, lic
 
 The optional `--decision` focuses the existing initial recommendation on a material decision: direction, composition, interaction, motion, graphics, typography, data-visualization, implementation, verification or icons. It does not require an extra lookup or replace agent judgment. See [decision-aware retrieval](../docs/V17-DECISION-AWARE-RETRIEVAL.md) and the [vocabulary pilot](../docs/V17-VOCABULARY-PILOT.md).
 
+The optional `--form guide|example|template|art-direction|criteria` states what kind of resource is wanted from that same lookup, with or without `--decision`. No other kind is substituted, so an empty result is a valid answer. See [resource forms](../docs/V17-RESOURCE-FORMS.md).
+
 ```bash
 python scripts/recommend_design.py --decision graphics --platform web -- "shimmering underwater light"
 python scripts/search_catalog.py --id -- "open-design:templates:webgl-experience"
