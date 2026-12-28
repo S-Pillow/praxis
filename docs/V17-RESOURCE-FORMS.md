@@ -26,7 +26,7 @@ Two separate causes, reproduced on the parent:
 - An explicit form replaces the decision's type scope and never substitutes another kind. An empty result is a valid answer.
 - With three or more request terms, a record must match at least two. A narrower pool otherwise promotes incidental single-word matches.
 - Every focused result, with or without `--form`, exposes `resource_form.evidence`, `matched_terms` and top-level `request_terms` so the agent can judge relevance itself.
-- Under a technology exclusion, a record without reviewed dependency evidence carries `technology_unreviewed_for`. This does not exclude it. Eighteen guides whose own method renders with WebGL now have reviewed evidence and are excluded; Three.js alone is still not treated as proof.
+- Under a technology exclusion, `technology_unreviewed_for` identifies requested exclusions for which absence has not been established. Positive reviewed evidence is bound to the exact source and exposed separately in `technology_evidence.observed_present`; only a separately verified scoped path establishes its explicit `verified_path_exclusions`. A partial presence-only review is not absence certification. Unknown status is informational, not an exclusion. Eighteen guides whose own method renders with WebGL have reviewed evidence; Three.js alone is still not treated as proof.
 - Nonvisual abstention is unchanged. A focused accessibility repair never returns a template or art direction, and returns only criteria when the request protects existing identity.
 - "not a finished website", "not a template" and similar contrastive phrases no longer become prohibitions. "Do not use a template", "not a landing page" and "not a dark page" still do.
 
@@ -53,3 +53,6 @@ The first version also allowed guides and examples during an identity-preserving
 ## Twenty unfamiliar requests
 
 Twenty everyday requests that were not used for tuning (a dog groomer's booking flow, a funeral home, an audio player, and so on) were run once and read by eye. About thirteen returned something clearly useful near the top. The weak ones shared a pattern: one incidental word, such as a smart-home palette for a funeral home. A minimum-match cutoff would also have removed good single-word results, such as the settings page guides. Matched words are therefore shown to the agent instead. This is one reader's informal judgment.
+
+
+Focused form-only preservation routing uses the same repair intent as decision-and-form routing. When a protected repair overrides a requested form, `resource_form.applied` is false and the existing guideline route is retained, not represented as the requested form. See [independent review](V17-INDEPENDENT-REVIEW.md).

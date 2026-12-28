@@ -20,26 +20,32 @@ The acceptance question for v1.7 is whether Praxis works as described. It is an 
 
 ## Dispositions
 
-- **Full-shortlist swapping (P1/P2):** closed without adoption. The gallery it was meant to recover now appears through word matching, beside the complete portfolio instead of replacing it. Runtime selection only fills empty places, so a role-aware swap rule has nothing to protect.
+- **Full-shortlist swapping:** the trial remains unadopted. Practical-utility investigation OPEN: architectural-archive now retrieves the guide, OFFSET and Expanding Gallery; the separate original editorial-exhibition request lost OFFSET across all three focuses after word-form matching. Retain the improved matching; do not automatically swap or force a role quota.
 - **Reusable source versus reference-only:** each focused result already carries source rights, form evidence and any reviewed role. No separate field was added.
 - **Remaining source inventories** (Trickle, Motion Primitives, UI Layouts, Hyperiux, Cursify): not continued. The plan says finishing inventories is not an objective, and no current gap needs them.
 - **Museum and craft-showroom requests** still miss some hoped-for references. Retained as known limits.
 
 ## Verified
 
-Linux: 445 Python tests (1 skipped), 20 Cursor, 9 VS Code. Repeat builds of all packages were byte-identical. The unpacked Claude plugin ran lookup and staged delivery correctly. GitHub Actions shows the parent `fb8917a` passing 2 of 2 checks.
+Original local evidence: Linux 445 Python tests (1 skipped), 20 Cursor, 9 VS Code; repeat package builds byte-identical; unpacked Claude plugin lookup/staged delivery tested. Independent GitHub verification for `ac5d6bc`: all three workflows passed, four regression jobs on Linux/Windows each ran 445 Python tests (444 pass, 1 skip), 20 Cursor, 9 VS Code. PR trial merge tree identical; candidate/publish jobs skipped. Full live word-form evidence: 97/98 original targets, 91/98 mechanical variants, 25/28 mixed-intent groups, 12/13 explicit-form targets. See [review](V17-INDEPENDENT-REVIEW.md).
 
 ## Not verified
 
-- Windows and GitHub CI had not run on these commits when this was written.
+- The original local-only verification limit has been resolved for exact tree `7c271942069b7f2b6353d29a0dcd193f2641d7a7`; both regression hosts and release PR validation passed, plus live coverage. See [independent review](V17-INDEPENDENT-REVIEW.md). The changed candidate requires its own CI.
 - The release approval against live GitHub. It is tested with a disposable repository and simulated responses.
 - Use inside an installed host application. The [practical cases](V17-PRACTICAL-VALIDATION.md) are prepared, not run.
 
 ## Open items, none of them a release request
 
-1. Confirm Linux and Windows CI on draft PR #46 once the commits are there.
-2. When a release is eventually wanted, create the `release` environment first ([steps](RELEASING.md#owner-approval-from-v17)).
-3. Close #38, #39 and #40 if satisfied.
-4. Version, merge and release wait for the owner. Manifests still say 1.6.0.
+1. Preserve the verified ac5d6bc baseline. Validate the scoped technology-disclosure and form-only repair candidate and full live-runtime replay.
+2. Investigate practical usefulness across mixed requests, including the lost editorial composition; do not optimize only aggregate hit counts.
+3. Harden the final publication boundary and qualify the live release approval before any release; owner-only environment setup remains required.
+4. Installed-host validation remains outstanding; review #38, #39 and #40 individually, not automatic closure.
+5. Version, merge and release wait for the owner. Manifests still say 1.6.0.
 
 Outside v1.7 by earlier decision: Review Parity, Marketplace publication, new specialists, canonical AIPF changes.
+
+
+## Review reconciliation
+
+All seven packages have implementation work, not blanket final acceptance. See [independent review](V17-INDEPENDENT-REVIEW.md) for residual constraints, the original editorial-exhibition regression, and release-boundary limitations. The historical accessibility replay was skipped on changed relations; the new live-runtime diagnostic executes the original cases without disabling word credit. No release authorization.

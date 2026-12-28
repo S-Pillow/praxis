@@ -158,3 +158,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **v1.7 implementation complete on the development branch (28 December 2026):** all seven packages have their planned work; see [completion status](V17-COMPLETION-STATUS.md) for evidence, limits and open items, and the [work log](V17-WORK-LOG.md) for what changed and why. The owner has said v1.7 is not ready to release. No canonical AIPF change.
+
+
+**Independent review and continuation:** `ac5d6bc` green on both regression hosts and coverage. Seven implemented packages do not imply release acceptance. P1 technology-specific disclosure, full live mixed/repair replay and practical-utility investigation (editorial-exhibition composition loss); final publication boundary remains open. [Review and candidate](V17-INDEPENDENT-REVIEW.md). No version, merge or release.

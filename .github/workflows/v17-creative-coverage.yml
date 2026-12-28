@@ -12,6 +12,8 @@ on:
       - 'scripts/audit_accessibility_preservation.py'
       - 'scripts/audit_resource_forms.py'
       - 'scripts/audit_word_forms.py'
+      - 'scripts/audit_live_runtime.py'
+      - 'catalog/relations/practical-roles.json'
       - 'docs/V17-WORD-FORM-PROTOCOL.json'
       - 'docs/V17-RESOURCE-FORM-PROBES.json'
       - 'docs/V17-ACCESSIBILITY-PRESERVATION-PROBES.json'
@@ -74,7 +76,10 @@ jobs:
         run: python scripts/audit_resource_forms.py --out /tmp/praxis-resource-forms.json
       - name: Compare word-form matching on known targets
         run: python scripts/audit_word_forms.py --out /tmp/praxis-word-forms.json
+      - name: Replay full live runtime and preservation controls
+        run: python scripts/audit_live_runtime.py --out /tmp/praxis-live-runtime.json
       - name: Preserve complete diagnostic
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: v17-creative-coverage-${{ github.sha }}
@@ -87,6 +92,7 @@ jobs:
             /tmp/praxis-accessibility-preservation.json
             /tmp/praxis-resource-forms.json
             /tmp/praxis-word-forms.json
+            /tmp/praxis-live-runtime.json
           if-no-files-found: error
       - name: Verify tracked source unchanged
         run: git diff --exit-code -- .

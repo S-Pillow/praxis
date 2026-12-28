@@ -256,3 +256,8 @@ Preservation candidate 1bf2882 failed negated-change control on both CI hosts; 1
 ## Explicit resource-form discovery
 
 Optional agent-selected `--form` on the existing lookup (guide, example, template, art-direction, criteria), derived from declared type and pinned source shape. Missed portfolio guide now reachable; no shortlist change in 102 no-form comparisons. 19/21 frozen cases, two word-form misses retained. "Not a finished website" no longer parsed as a design prohibition. Local Linux suites passed at 55351e0; GitHub CI pending. Next word-form matching, dependency evidence for guides, an installed-package check, then V17-04 and V17-01; Praxis is broader than UI retrieval. See V17-RESOURCE-FORMS.md.
+
+
+## Independent review continuation
+
+Claude's 17-commit ac5d6bc checkpoint verified; all three CI workflows passed, no publication. Retain resource forms, word credit, roles, engineering examples and other implemented packages. Reopen practical utility: original editorial-exhibition lost OFFSET in three live focuses despite 25/28 separate mixed-intent groups. Technology presence is partial, not proof of absence. Scoped candidate corrects technology disclosure and form-only preservation parity, with live replay of 26 mixed cases, 18 earlier focuses, 13 repair controls and five form-only controls. No ranker/entry changes. Final release boundary and installed-host qualification remain open. See V17-INDEPENDENT-REVIEW.md.

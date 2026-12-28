@@ -82,23 +82,24 @@ class TechnologyConstraints(unittest.TestCase):
         self.assertNotIn(paper, ids(q + " No WebGL."))
 
     def test_partial_evidence_is_not_absence_certification(self):
-        row = lookup_id(METAL, self.rows)
-        for query, expected in (("No CSS.", ["css"]), ("No WebGL1.", ["webgl1"]),
-                                ("No CSS or JavaScript.", ["css", "javascript"])):
+        row = lookup_id("mengto:knowledge:3d:3d-paper-material", self.rows)
+        for query, expected in (("No CSS.", ["css"]), ("No Canvas 2D.", ["canvas2d"]),
+                                ("No CSS or Canvas 2D.", ["canvas2d", "css"])):
             with self.subTest(query=query):
                 context = rd.technology_review_context(row, rd.analyse_task(query), self.index)
                 self.assertEqual(context["technology_unreviewed_for"], expected)
-                self.assertEqual(context["technology_evidence"]["observed_present"], ["css", "html", "javascript", "webgl2"])
+                self.assertEqual(context["technology_evidence"]["observed_present"], ["javascript", "webgl"])
                 self.assertEqual(context["technology_evidence"]["verified_path_exclusions"], [])
         stale = {**row, "source_ref": "0"*40}
         context = rd.technology_review_context(stale, rd.analyse_task("No CSS."), self.index)
         self.assertEqual(context, {"technology_unreviewed_for": ["css"]})
-        # Real eligible reference: reviewed WebGL2 does not prove absence of WebGL1.
-        refs = rd.recommend("Liquid metal material. No WebGL1.", self.rows,
+        # Isolate an actual eligible catalog row; no unrelated ranking assumption.
+        metal = lookup_id(METAL, self.rows)
+        refs = rd.recommend("Liquid metal material. No WebGL1.", [metal],
                             form="example", platform="web")["references"]
-        ref = next(r for r in refs if r["catalog_id"] == METAL)
-        self.assertEqual(ref["technology_unreviewed_for"], ["webgl1"])
-        self.assertIn("webgl2", ref["technology_evidence"]["observed_present"])
+        self.assertEqual(len(refs), 1)
+        self.assertEqual(refs[0]["technology_unreviewed_for"], ["webgl1"])
+        self.assertIn("webgl2", refs[0]["technology_evidence"]["observed_present"])
 
     def test_verified_path_does_not_inherit_parent_review(self):
         query = "Give the headline a flowing gradient with no JavaScript or WebGL. Keep the current typeface."

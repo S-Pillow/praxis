@@ -87,3 +87,8 @@ Each numbered change is its own commit or small group, so `git revert <commit>` 
 - Design search still returns some weak matches for unusual requests. In an informal try of 20 everyday requests, about 13 gave something clearly useful.
 - The approval step has been tested only against a simulated GitHub.
 - Praxis has not been tried inside an installed app with these changes.
+
+
+## Post-sync independent verification (separate from Claude's original log)
+
+The 17 commits were pushed by Claude as a normal fast-forward to `ac5d6bc9cc391d8c8502487c8e430bbbfd208c3a`. GitHub runs 52265470736, 52265470846 and 52265465767 succeeded. Both hosts ran 445 Python tests (1 skipped), 20 Cursor and 9 VS Code in both regression workflows; release candidate/publish skipped. Trial merge tree matches pushed tree. The original statements about unrun CI are historical, not current. See [independent review](V17-INDEPENDENT-REVIEW.md). No release, merge or version change.
