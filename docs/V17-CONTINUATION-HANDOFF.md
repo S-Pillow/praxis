@@ -204,3 +204,6 @@ P1 result: candidate 921b34b coverage passed; all 36 creative probes hit all sco
 ## Complementary selection investigation
 
 921b34b exact candidate passed both CI hosts. Score-level before/after and bounded clause selection experiment added as read-only diagnostic; production ranker remains unchanged. See V17-COMPLEMENTARY-INTELLIGENCE.md. P1 open pending results.
+
+
+Trial 2 restored complementary product/geometry/material and other mixed coverage with unchanged 98 individual shortlists. Bounded runtime candidate integrated; diagnostic compares actual results to frozen comparator trial. See V17-COMPLEMENTARY-INTELLIGENCE.md. P1 remains open for full-shortlist and optional paths; CI pending.

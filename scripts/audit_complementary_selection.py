@@ -13,7 +13,16 @@ from unittest.mock import patch
 from collections import Counter
 
 from search_catalog import ROOT, load_catalog, rank_entries, terms
-import recommend_design as rd
+import recommend_design as runtime
+import types
+
+# Keep the experiment's comparator frozen even after the runtime adopts it.
+BASELINE_RECOMMENDER = "921b34bce80ba3d1c9280c56f515fc6f7ead72bb"
+rd = types.ModuleType("baseline_recommend_design")
+rd.__file__ = str(ROOT / "scripts/recommend_design.py")
+exec(compile(subprocess.check_output(
+    ["git", "show", BASELINE_RECOMMENDER + ":scripts/recommend_design.py"], cwd=ROOT),
+    rd.__file__, "exec"), rd.__dict__)
 
 def load(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
@@ -105,6 +114,8 @@ def trial(query, result, ids, data):
 def examine(query, rows, decision, platform, targets=()):
     result, ids, data = capture(query, rows, decision, platform)
     proposed, explanations = trial(query, result, ids, data)
+    actual = [r["catalog_id"] for r in runtime.recommend(query, rows, decision=decision,
+                                                       platform=platform)["references"]]
     ranked = data.get("ranked", [])
     best = ranked[0][0] if ranked else 0
     def item(i, score, row):
@@ -115,7 +126,7 @@ def examine(query, rows, decision, platform, targets=()):
     target_scores = {r["catalog_id"]: item(i, s, r)
                      for i, (s, r) in enumerate(ranked, 1) if r["catalog_id"] in targets}
     return {"scope":result["selection_scope"], "signals":result["task_signals"], "selected":ids,
-            "trial":proposed, "clauses":explanations, "top8":top, "target_scores":target_scores,
+            "trial":proposed, "runtime":actual, "clauses":explanations, "top8":top, "target_scores":target_scores,
             "eligible_count":len(data.get("pool", [])), "half_best":best * rd.FILL_MIN_SHARE}
 
 def main():
@@ -150,30 +161,37 @@ def main():
     for label, cid, q, decision, target in singles:
         result, ids, data = capture(q,current,decision)
         proposed, rationale = trial(q,result,ids,data)
+        actual = [r["catalog_id"] for r in runtime.recommend(q,current,decision=decision)["references"]]
         checks.append({"set":label,"id":cid,"query":q,"target":target,
-                       "selected":ids,"trial":proposed,"clauses":rationale})
+                       "selected":ids,"trial":proposed,"runtime":actual,"clauses":rationale})
     counts = {}
     for label in ("historical","creative","alternate"):
         group = [x for x in checks if x["set"] == label]
         counts[label] = {"total":len(group),
                          "current_hits":sum(x["target"] in x["selected"] for x in group),
                          "trial_hits":sum(x["target"] in x["trial"] for x in group),
-                         "changed":sum(x["selected"] != x["trial"] for x in group)}
+                         "changed":sum(x["selected"] != x["trial"] for x in group),
+                         "runtime_hits":sum(x["target"] in x["runtime"] for x in group),
+                         "runtime_trial_mismatches":sum(x["runtime"] != x["trial"] for x in group)}
     summary = {"commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
                "production_count":len(current),"single_counts":counts,
+               "runtime_mixed_mismatches":sum(r["current"]["runtime"] != r["current"]["trial"] for r in results),
                "mixed":[{"case":r["case"],"decision":r["decision"],"before":r["before"]["selected"],
                          "current":r["current"]["selected"],"trial":r["current"]["trial"],
+                         "runtime":r["current"]["runtime"],
                          "before_targets":r["before"]["target_scores"],
                          "current_targets":r["current"]["target_scores"],
                          "clauses":r["current"]["clauses"],"trial_groups":r["trial_groups"]}
                         for r in results]}
     report = {"summary":summary,"mixed_details":results,"single_details":checks,
-              "limitations":["Trial never changes production selection.","Clause segmentation is heuristic; no semantic or agent effectiveness claim.",
+              "limitations":["Baseline comparator remains pinned; runtime selection is separately observed.","Clause segmentation is heuristic; no semantic or agent effectiveness claim.",
                              "No technology exception or mandatory new lookup."]}
     with args.out.open("x", encoding="utf-8") as f:
         json.dump(report,f,ensure_ascii=True,indent=2)
         f.write("\n")
     print("COMPLEMENTARY_SUMMARY="+json.dumps(summary,ensure_ascii=True,separators=(",",":")))
+    if summary["runtime_mixed_mismatches"] or any(v["runtime_trial_mismatches"] for v in counts.values()):
+        raise AssertionError("Runtime diverges from measured complementary policy")
 
 if __name__ == "__main__":
     main()

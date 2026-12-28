@@ -114,3 +114,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **P1 measured, still open:** 36/36 original creative queries in each retrieval scope; alternate focused 14/14. Mixed composition regressions prevent closure. Next bounded complementary discovery investigation. [Results](V17-CREATIVE-VOCABULARY-REFINEMENT.md).
+
+
+**P1 complementary selection:** two measured trials confirmed relative cutoff regression; candidate retains primary references and adds evidence-backed complements only to empty slots in default focused creative shortlist. See [results](V17-COMPLEMENTARY-INTELLIGENCE.md). P1 open; no release.

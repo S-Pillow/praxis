@@ -441,7 +441,67 @@ def reference(role, entry, score):
     return result
 
 
-def decision_references(decision, entries, mode, platform, signals, words, limit):
+COMPLEMENTARY_DECISIONS = frozenset({"composition", "graphics", "motion", "interaction"})
+
+
+def complementary_clauses(task, decision, signals, words, limit):
+    """Recognize a bounded compound creative request, not a new lookup obligation."""
+    if limit != 3 or decision not in COMPLEMENTARY_DECISIONS:
+        return []
+    if not task or signals["prohibited"] or signals["preserved"]:
+        return []
+    allowed = set(words)
+    clauses = []
+    for part in re.split(r"[,;]|\b(?:and|with|where|while)\b", task, flags=re.I):
+        q = list(dict.fromkeys(w for w in query_terms(part, signals) if w in allowed))
+        if len(q) >= 2:
+            clauses.append(q)
+    return clauses if len(clauses) >= 2 else []
+
+
+def complementary_matches(ranked, selected, clauses, pool, fields, words, limit):
+    """Fill available slots only with clause or residual lexical evidence.
+
+    All entries come from the original eligible pool. Keep the primary
+    shortlist, its order and genuine full-query scores unchanged.
+    """
+    if not clauses or not ranked or len(selected) >= limit:
+        return selected
+    chosen = list(selected)
+    full_by_id = {entry["catalog_id"]: (score, entry) for score, entry in ranked}
+    ids = {entry["catalog_id"] for _, entry in chosen}
+    for q in clauses:
+        if len(chosen) >= limit:
+            break
+        local = rank_entries(" ".join(q), pool, limit=len(pool), fields=fields)
+        if not local:
+            continue
+        scores = {entry["catalog_id"]: score for score, entry in local}
+        best, entry = local[0]
+        cid = entry["catalog_id"]
+        matched = set(q) & set(fields(entry))
+        incumbent = max((scores.get(x, 0) for x in ids), default=0)
+        if (cid not in ids and cid in full_by_id and len(matched) >= 2
+                and len(matched) >= 0.5 * len(q) and incumbent < 0.5 * best):
+            chosen.append(full_by_id[cid])
+            ids.add(cid)
+    if len(chosen) < limit:
+        covered = set().union(*(set(fields(entry)) for _, entry in chosen))
+        for score, entry in ranked:
+            if len(chosen) >= limit or score < ranked[0][0] / 3:
+                break
+            cid = entry["catalog_id"]
+            if cid in ids:
+                continue
+            matched = set(words) & set(fields(entry))
+            if len(matched - covered) >= 2:
+                chosen.append((score, entry))
+                ids.add(cid)
+                covered.update(fields(entry))
+    return chosen
+
+
+def decision_references(decision, entries, mode, platform, signals, words, limit, task=None):
     """Rank within one agent-selected material decision using existing BM25."""
     words = [word for word in words if word not in DECISION_GENERIC]
     if not words:
@@ -484,14 +544,16 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
         if conflicts_with_task(e, signals, focused=True):
             continue
         pool.append(e)
-    ranked = rank_entries(' '.join(words), pool, limit=limit, fields=fields)
+    clauses = complementary_clauses(task, decision, signals, words, limit)
+    ranked = rank_entries(' '.join(words), pool, limit=len(pool) if clauses else limit, fields=fields)
     if not ranked:
         return []
+    primary = [(score, entry) for score, entry in ranked[:limit]
+               if score >= FILL_MIN_SHARE * ranked[0][0]]
+    matches = complementary_matches(ranked, primary, clauses, pool, fields, words, limit)
     selected = []
     advisory_links = load_advisory_links()
-    for score, entry in ranked:
-        if score < FILL_MIN_SHARE * ranked[0][0]:
-            break
+    for score, entry in matches:
         item = reference(decision + '_reference', entry, score)
         # Additional source context only for focused decisions; retain the
         # ordinary wire contract and expose links when actual metadata exists.
@@ -539,7 +601,7 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
              else 'focused_accessibility_correction' if focused_a11y_fix else 'normal')
     if words and decision is not None and not focused_a11y_fix:
         scope = 'decision_focused'
-        selected = decision_references(decision, entries, mode, platform, signals, words, limit)
+        selected = decision_references(decision, entries, mode, platform, signals, words, limit, task=task)
     elif words:
         groups = ([('usability_reference', ('guideline',))] if focused_a11y_fix
                   else list(GROUPS[mode]))
