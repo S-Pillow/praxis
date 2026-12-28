@@ -47,7 +47,7 @@ def observe(root,workspace):
         if form:
             args.extend(["--form",form])
         r=run("praxis_context.py",args)
-        require(r["framework_version"]=="8.11" and r["authority"]=="advisory_only" and r["status"]=="consult","context boundary")
+        require(r["framework_version"]=="8.12" and r["authority"]=="advisory_only" and r["status"]=="consult","context boundary")
         require(len(r["specialists"])==1 and r["specialists"][0]["lookup_status"]=="completed","lookup unavailable")
         refs=r["specialists"][0]["lookup"]["references"]
         require(0<len(refs)<=3,"reference count")

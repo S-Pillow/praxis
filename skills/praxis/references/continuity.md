@@ -4,14 +4,17 @@ Read this when work is resuming, something is blocked, or treatment is unclear. 
 
 ## Small is not the same as Compact
 
-Section 9.2 decides Compact, not size. Name the condition that fails, then see whether splitting the work leaves an eligible part. Managed is the default when a condition is false or unconfirmed.
+Section 9.2 decides Compact, not size. Apply its Escalation rule: if the authorization shape is invalid, split where required and derive each unit; if a valid unit cannot use Compact, use Managed with the applicable Preflight. Managed cannot legalize an ineligible batch or missing authority. Do not split one coherent objective to evade a substantive exclusion.
 
 | Request | Result |
 | --- | --- |
 | Correct a spelling mistake in help text, known file, no release | Compact can pass: one observable change, easy to reverse, nothing else affected. |
 | Change one character in a restore path | Compact fails *Easy reversal* or *No boundary expansion* until its effect is established. One character can redirect data. |
 | Fix the spelling mistake, and saving publishes the site | The save is a release. Section 9.2 *Release boundary* applies to the whole unit. |
-| Ten copy corrections and one permission change | Split. The corrections may qualify as a Section 9.4 batch; the permission change is Managed. |
+| Ten independent copy corrections and one permission change | Split. The corrections may qualify as a Section 9.4 Compact batch; the permission change is a separate Managed objective. |
+| Correct an accessible label across a component, its locale file and test | One coherent objective, not a batch. Compact may pass if every Section 9.2 condition is established. |
+| Use an equivalent low-risk parser method inside an approved observable contract | Section 9.2 Known pattern may pass if effects, compatibility, verification and reversal are established; technical novelty alone is not escalation. |
+| Replace an approved data-ownership or security model | Stop affected work until the authorized decision holder resolves the governing change; Managed does not grant authority. |
 
 Harmless work outside a selected framework needs none of this. Section 10 bypass is a separate decision and is not another name for Compact.
 
@@ -21,7 +24,7 @@ A record of what was allowed is history. Before acting after a reset, handoff or
 
 1. **Same project and rules:** root, controlling AIPF identity, record revision and state guard still match.
 2. **What is actually done:** compare recorded completion with files and results. Keep evidence whose exact source and claim are unchanged. Repeat only what a change could affect.
-3. **Current authority:** who may do what now. An ended, stopped or superseded unit does not restart because a record mentions it.
+3. **Current authority:** who may do what now. An ended, stopped or superseded unit does not restart because a record mentions it. On a governing-artifact transition apply Section 5.4; re-derive affected units and reuse only unchanged authority and evidence.
 4. **Rule text:** reread what the next decision needs. A list of earlier reads does not restore the text, and `--held` must be omitted.
 
 > **Example.** The record says tests passed at commit A, and the next step is to edit the export screen. The project is now at commit B. B changed only the README, so the export test result still applies to unchanged code, and the edit may proceed if its authority is current. Had B changed the export module, that result would be stale: rerun it first. If the unit's authority ended with the last session, ask before editing either way.

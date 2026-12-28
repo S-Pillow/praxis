@@ -6,7 +6,7 @@
   <strong>A unified AI-assisted development system: from requirements and engineering decisions to implementation and verified results.</strong>
 </p>
 
-**Current release:** [Praxis v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) · AIPF v8.11 · all seven distributions published 23 December 2026. See [verified release evidence and limitations](docs/releases/1.6.0.md). The next planned release is [Intelligent Autonomy](docs/ROADMAP.md).
+**Current release:** [Praxis v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) · AIPF v8.11 · all seven distributions published 23 December 2026. See [verified release evidence and limitations](docs/releases/1.6.0.md). The next planned release is [Intelligent Autonomy](docs/ROADMAP.md). The development candidate incorporates AIPF v8.12; this is not a new published release.
 
 **Maintainers and AI assistants:** For every new release, start with [Releasing Praxis](docs/RELEASING.md). The repository-owned runbook documents tag-triggered automation, required checks, exact GitHub CLI fallback and release readback; it does not depend on earlier chat context.
 
@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/S-Pillow/praxis/releases/tag/v1.6.0"><img alt="Praxis v1.6.0 published release" src="https://img.shields.io/badge/Praxis-v1.6.0-18364a?style=flat-square" /></a>
-  <a href="framework/README.md"><img alt="AIPF v8.11" src="https://img.shields.io/badge/AIPF-v8.11-006b59?style=flat-square" /></a>
+  <a href="framework/README.md"><img alt="AIPF v8.12 candidate" src="https://img.shields.io/badge/AIPF-v8.12%20candidate-006b59?style=flat-square" /></a>
   <a href="skills/README.md"><img alt="Five registered specialists" src="https://img.shields.io/badge/Specialists-5-18364a?style=flat-square" /></a>
   <a href="https://github.com/S-Pillow/praxis/actions/runs/51301230064"><img alt="v1.6.0 release verified on Linux and Windows" src="https://img.shields.io/badge/v1.6.0%20release-verified-28765e?style=flat-square" /></a>
   <a href="LICENSE"><img alt="Apache 2.0 for original materials" src="https://img.shields.io/badge/Original%20materials-Apache--2.0-18364a?style=flat-square" /></a>
@@ -43,7 +43,7 @@ Praxis is not a new model, IDE, hosted agent platform, or collection of mandator
 
 | Layer | Contribution |
 | --- | --- |
-| **Governance** | The complete, unchanged [AI Prompt-First Development Framework (AIPF) v8.11](framework/README.md) establishes scope, authorization, applicable paths, verification and stop conditions. |
+| **Governance** | The complete, unchanged [AI Prompt-First Development Framework (AIPF) v8.12](framework/README.md) establishes scope, authorization, applicable paths, verification and stop conditions. |
 | **Specialist intelligence** | Five registered disciplines supply practical, conditional engineering judgment when their expertise can improve the current task. |
 | **Knowledge** | Original decision guides, source-linked design references and independent technology/service capability records support informed choices. |
 | **Execution** | Work directly with one agent, or have a Prompt Agent derive an operationally complete payload for a separate Builder. |
@@ -216,7 +216,7 @@ The agent synthesizes those decisions into one coherent strategy or authorized p
 ```mermaid
 flowchart TD
   U["Task + approved project context"] --> E["Praxis unified entry"]
-  E --> G["AIPF v8.11: applicable paths and scope"]
+  E --> G["AIPF v8.12: applicable paths and scope"]
   G --> M{"Material specialist decision?"}
   M -->|Yes| S["Consult relevant disciplines"]
   K["Decision guides + catalog + shared capabilities"] -.-> S
@@ -236,7 +236,7 @@ flowchart TD
   O -. "separate authority where applicable" .-> R["Release and verify"]
 ```
 
-This is an explanatory overview, not an alternative to the canonical AIPF Path Selector or issuance rules. For this source candidate, the [v8.11 Operational entry](framework/references/operational-entry.md) establishes required exact prerequisites before target observation, and applicable rules before each decision. Follow [framework delivery](docs/FRAMEWORK-DELIVERY.md) for selective delivery, fallback, later units and recovery; do not mix versions or infer that startup context confers authority.
+This is an explanatory overview, not an alternative to the canonical AIPF Path Selector or issuance rules. For this source candidate, the [v8.12 Operational entry](framework/references/operational-entry.md) establishes required exact prerequisites before target observation, and applicable rules before each decision. Follow [framework delivery](docs/FRAMEWORK-DELIVERY.md) for selective delivery, fallback, later units and recovery; do not mix versions or infer that startup context confers authority.
 
 ### Direct or separate-agent execution
 
@@ -356,7 +356,7 @@ No claim is made of universal security, WCAG conformance, guaranteed cost, all-h
 | Path | Purpose |
 | --- | --- |
 | [`PRAXIS.md`](PRAXIS.md), [`AGENTS.md`](AGENTS.md) | Integrated usage and repository agent guidance |
-| [`framework/`](framework/README.md) | Complete AIPF v8.11 projection and identity manifest |
+| [`framework/`](framework/README.md) | Complete AIPF v8.12 projection and identity manifest |
 | [`skills/`](skills/README.md) | Unified entry, specialist guidance, registry and progressive references |
 | [`knowledge/capabilities/`](knowledge/capabilities/INDEX.md) | Independent capability discovery and qualification |
 | [`knowledge/repository-quality/`](knowledge/repository-quality/INDEX.md) | Shared documentation, first-use and repository-quality guidance |

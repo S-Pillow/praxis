@@ -125,9 +125,9 @@ def source_version(files, require_cursor=False):
 
 def source_identity(files, commit, tree, version, state):
     framework = json.loads(files['framework/projection-manifest.json'])
-    if digest(files['framework/projection-manifest.json']) != '6625dc148f66ff558778b570b57532d89a3d302813d88e18d57a4593897b7ae7':
+    if digest(files['framework/projection-manifest.json']) != '7635696e0dadd3379e513dbbd0f8fd8366c628bac89f044d87b28bfccfb6466f':
         raise ValueError('Framework distribution manifest identity mismatch')
-    if digest(files['framework/references/canonical.md']) != 'b7fe3fc32e6c2efbeda68af9ca7119bfdf138d16395ad663fcd3c9ba5415e4ba' or digest(files['framework/references/manifest.json']) != 'e1870c20431286edd212bfebd37a86ece71971e545165ab4aecd4f081e4c6cbb':
+    if digest(files['framework/references/canonical.md']) != 'ed01643faeb850a519e0ec043887417d118b39100af0f47c2f2c4b62b055cb56' or digest(files['framework/references/manifest.json']) != 'cadb99f8ad1e5ee0726696d89bf4c8f9096e697a0d81b193877b467a8072cbe9':
         raise ValueError('Framework canonical or selective-index identity mismatch')
     full = hashlib.sha256()
     for part in framework['files']:
@@ -325,7 +325,7 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/solstice-field-experience.html']) != '5651fc8ded0fe6562f70112877e4b25c94c9cdef'):
             raise ValueError('SOLSTICE cinematic inventory or source identity mismatch')
         expected_count += 1
-    if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
+    if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.12', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {
         'distribution': 'Praxis GitHub-distributed skills-only package',

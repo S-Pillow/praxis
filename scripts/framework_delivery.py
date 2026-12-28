@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AIPF 8.11 exact-text delivery for explicitly selected Praxis readers.
+"""AIPF 8.12 exact-text delivery for explicitly selected Praxis readers.
 
 Pure local transport. The owner/agent selects framework, route and rules;
 this module never reads target-project state or grants authority. A verified
@@ -13,10 +13,10 @@ from pathlib import Path
 import sys
 from dataclasses import dataclass
 
-VERSION = '8.11'
-SOURCE_SHA = '5dd85d892c9ad6725aacda763aa567b87b7681cd9c4806537424baa504ba09f6'
-CANONICAL_SHA = 'b7fe3fc32e6c2efbeda68af9ca7119bfdf138d16395ad663fcd3c9ba5415e4ba'
-MANIFEST_SHA = 'e1870c20431286edd212bfebd37a86ece71971e545165ab4aecd4f081e4c6cbb'
+VERSION = '8.12'
+SOURCE_SHA = 'ab0254a51dac238adc9c0fb567e21828afd0be8e20f0b76d1af334b9ae4567bf'
+CANONICAL_SHA = 'ed01643faeb850a519e0ec043887417d118b39100af0f47c2f2c4b62b055cb56'
+MANIFEST_SHA = 'cadb99f8ad1e5ee0726696d89bf4c8f9096e697a0d81b193877b467a8072cbe9'
 # Locator ranges for the pinned canonical bytes, usable without the selective index.
 ENTRY = (11, 42)
 CORE = (59, 589)
@@ -24,11 +24,12 @@ BASELINES = {'11': (590, 613), '12': (614, 639)}
 CAPABILITY = (1120, 1139)
 # Operational entry steps 1 and 2: exact source ranges, not a new routing rule.
 # Full phase family; quota rows included even if resource consequences are unknown.
+# v8.12 Step 2 includes complete Section 5.3 discretion before material selection.
 PREREQUISITES = (
     (1, 10), ENTRY, (108, 137), (416, 458),
     (84, 91), (93, 93), (106, 106),
     (208, 213), (216, 217), (226, 226), (228, 228), (230, 230),
-    (303, 332), (333, 344), (345, 350), (138, 207),
+    (285, 302), (303, 332), (333, 344), (345, 350), (138, 207),
 )
 MIN_OUTPUT = 4096
 MAX_OUTPUT = 8192
@@ -60,7 +61,7 @@ class Projection:
             raise ValueError('Canonical projection identity mismatch; stop')
         canonical.decode('utf-8', errors='strict')
         lines = tuple(canonical.splitlines(keepends=True))
-        if len(lines) != 1454:
+        if len(lines) != 1455:
             raise ValueError('Canonical line count mismatch')
         manifest = None
         try:
@@ -300,8 +301,8 @@ def route_ranges(projection, *, baseline, role, groups, treatment=None,
     groups, chapters, views, conditions = tuple(groups), tuple(chapters), tuple(views), tuple(conditions)
     if len(conditions) != len(set(conditions)) or set(conditions) - CONDITIONAL_VIEWS.keys():
         raise ValueError('Unknown or duplicate conditional family')
-    if 'stop-conflict' in conditions and '20' not in chapters:
-        raise ValueError('Select Chapter 20 when activated by stop/conflicting-evidence controls')
+    # Section 8 Order 5 determines Chapter 20 activation. A stop/conflict
+    # family may be needed without full reconciliation; never infer activation.
     if len(groups) != len(set(groups)) or set(groups) - {'platform', 'orchestration'}:
         raise ValueError('Unknown or duplicate Chapter 21 group')
     if ('orchestration' in groups) != (role == 'prompt-agent'):
@@ -319,6 +320,8 @@ def route_ranges(projection, *, baseline, role, groups, treatment=None,
             raise ValueError('Treatment-selection plan accepts no execution dependencies')
         ids = ['s9.1', 's9.2'] + (['s9.4'] if batch else [])
         return projection.ranges('rules', views=ids)
+    if treatment == 'managed' and batch:
+        raise ValueError('Managed treatment cannot authorize a batch; reconcile and split under Sections 9.2 and 9.4')
     # Operational entry steps 3/4; selected full path(s), applicable groups,
     # shared definitions and explicit task-sensitive dependencies. Never infer
     # that this list completes the semantic applicability screen.

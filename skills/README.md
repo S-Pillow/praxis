@@ -4,7 +4,7 @@ For integrated governed development, select [Praxis](praxis/SKILL.md). Its frame
 
 ## UI/UX specialist (v0.3)
 
-`aipf-ui-ux/SKILL.md` is the optional design specialist entry; relevant motion and graphics references are consulted conditionally. It helps a coding AI **design while building**, then **critique and audit** meaningful results. It does not replace AIPF v8.11, install dependencies, create a second project state, or publish anything.
+`aipf-ui-ux/SKILL.md` is the optional design specialist entry; relevant motion and graphics references are consulted conditionally. It helps a coding AI **design while building**, then **critique and audit** meaningful results. It does not replace AIPF v8.12, install dependencies, create a second project state, or publish anything.
 
 When supported by the host, use the skill entry through its normal discovery mechanism. For a material catalog decision with an accessible runner, the assistant performs the bounded read-only lookup itself from the verified Praxis root. Example for a build decision: `python scripts/recommend_design.py --mode build -- "Build an accessible dashboard"`. Select build, critique or audit by actual intent; pass the actual request as one literal data argument using safe argv transport. One initial lookup and at most one justified targeted follow-up; no extra lookup for mobile, motion or writing guidance. The user need not run Python, launch the Design Index, choose templates or copy a prompt. No silent background service or execution authority is implied.
 
@@ -50,4 +50,4 @@ Use integrated Praxis after canonical routing for material security/privacy desi
 - Shared: [mobile engineering](../knowledge/capabilities/mobile-engineering.md), [mobile AI and health](../knowledge/capabilities/mobile-ai-health.md), [writing quality](../knowledge/repository-quality/writing-voice.md).
 - QA-D38 and Security SD33–36 extend finding continuity and verified remediation. Architecture A07–09 and Repository Quality RQ-D04/D08 extend dependency and stale-source decisions. Existing indexes remain the navigation points.
 
-Use the [v8.11 delivery guide](../docs/FRAMEWORK-DELIVERY.md) for selected candidate readers. The prior qualification links describe their historical releases; the consolidated candidate is not yet a published replacement.
+Use the [v8.12 delivery guide](../docs/FRAMEWORK-DELIVERY.md) for selected candidate readers. The prior qualification links describe their historical releases; the consolidated candidate is not yet a published replacement.

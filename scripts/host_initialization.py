@@ -38,7 +38,7 @@ def build(projection, *, selected, role, baseline, chapter21, budget=BUDGET, res
     locator = part1_locator(p)
     ident = d.sha(core)
     header = (
-        '# Generated AIPF 8.11 startup context — explicitly selected Praxis only\n\n'
+        f'# Generated AIPF {d.VERSION} startup context — explicitly selected Praxis only\n\n'
         'This exact-text transport is informational until the decision owner explicitly selects it. '
         'It supplies canonical rules, not project authority or a preflight decision. '
         'Do not apply it to an independent Builder or unrelated work. '

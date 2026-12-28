@@ -2,6 +2,6 @@
 
 ## @VERSION@ — VS Code extension
 
-- Include AIPF v8.11 and the consolidated motion, mobile, mobile AI/health, QA/security, architecture/orchestration, writing and instruction improvements.
+- Include AIPF v8.12 and the consolidated motion, mobile, mobile AI/health, QA/security, architecture/orchestration, writing and instruction improvements.
 - Retain the existing explicit-use `chatSkills` contribution, five specialist identities and four read-only desktop commands; preserve the complete selected source, catalog and notices.
 - No new external dependencies, background service or tool permissions. Build state: `@STATE@`; publication and native host behavior must be verified separately.

@@ -11,7 +11,7 @@ description: Optional practical UI/UX specialist for designing, implementing, im
 
 ## Authority and scope
 
-This is optional specialist guidance, **not another development framework**. Where AIPF governs the project, AIPF v8.11 and the approved project requirements remain authoritative. Follow its current authorization boundary and Chapter 14 UI classification; do not invent new approvals, mandatory documents, handoffs, subagents, testing ceremonies, or a release process. Existing approved behavior, brand rules, design system, and accessibility expectations override catalog suggestions.
+This is optional specialist guidance, **not another development framework**. Where AIPF governs the project, AIPF v8.12 and the approved project requirements remain authoritative. Follow its current authorization boundary and Chapter 14 UI classification; do not invent new approvals, mandatory documents, handoffs, subagents, testing ceremonies, or a release process. Existing approved behavior, brand rules, design system, and accessibility expectations override catalog suggestions.
 
 Standalone use remains advisory when Praxis/AIPF is not selected; it does not activate AIPF. Choose the smallest useful intervention: a tiny component polish should not trigger a site-wide redesign or an exhaustive catalog exercise.
 
@@ -63,7 +63,7 @@ If a distinct Builder Agent cannot access the same source, transfer the **select
 
 ## 3. Design and implement, within the approved change
 
-Establish a clear design thesis appropriate to the product: purposeful layout, information hierarchy, color roles, typography, spacing, component language, and any justified imagery or motion. For an existing product, **inherit what works** and identify only the necessary changes. A distinctive design may be bold or restrained; no gradient, card, font, visual pattern, or density is universally forbidden.
+Establish a clear design thesis appropriate to the product: purposeful layout, information hierarchy, color roles, typography, spacing, component language, and any justified imagery or motion. For an existing product, **inherit what works** and identify changes serving the approved outcome. Preserve protected identity and governing intent, not familiar layout or component grammar merely because it exists; respect Section 14.5 and Section 5.3 discretion. A distinctive design may be bold or restrained; no gradient, card, font, visual pattern, or density is universally forbidden.
 
 Apply the direction in actual authorized files. Ensure primary actions and meaningful states are clear: loading, empty, error, success, focus/keyboard, reduced-motion where relevant, and supported screen sizes. Keep content and controls truthful: no invented features, fake buttons, placeholder claims, or workflows that cannot function. Do not add libraries, assets, or infrastructure without a practical need and appropriate authorization.
 
@@ -79,7 +79,7 @@ Keep two different judgments separate:
 
 **Technical/UI audit (observable checks):** Check applicable keyboard and focus behavior, semantic labels, contrast/readability, clipping/overflow, responsive layout, real control behavior, error/empty/loading states, console errors, and regressions. Use the actual running interface and representative screenshots/viewport observations when tools permit.
 
-Prioritize the highest-impact finding, make a bounded correction where authorized, and recheck affected behavior. Do **not** iterate for polish without an evidence-backed reason. Do not claim that screenshots were inspected, accessibility passed, or a reviewer was independent unless those observations actually occurred. When browser/visual tools are unavailable, distinguish source-based concerns from rendered findings.
+Prioritize the highest-impact finding, make a bounded correction where authorized, and recheck affected behavior. Under Section 14.5, lock rejected grammar narrowly; recurrence of the same rejected grammar or material failure mechanism triggers design reset, and recurrence after reset stops open-ended exploration. Rejection count alone does not stop genuinely distinct authorized exploration with decision-changing evidence; apply the Section 5.2 diagnostic breakpoint when materially unsuccessful repairs recur or evidence contradicts the model. Do **not** iterate for polish without an evidence-backed reason. Do not claim that screenshots were inspected, accessibility passed, or a reviewer was independent unless those observations actually occurred. When browser/visual tools are unavailable, distinguish source-based concerns from rendered findings.
 
 ## Finish concisely
 

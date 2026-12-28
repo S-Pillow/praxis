@@ -19,7 +19,7 @@ def verify_framework(root=ROOT):
     except ImportError:
         import framework_delivery as delivery
     manifest_bytes = (root / 'framework/projection-manifest.json').read_bytes()
-    if hashlib.sha256(manifest_bytes).hexdigest() != '6625dc148f66ff558778b570b57532d89a3d302813d88e18d57a4593897b7ae7':
+    if hashlib.sha256(manifest_bytes).hexdigest() != '7635696e0dadd3379e513dbbd0f8fd8366c628bac89f044d87b28bfccfb6466f':
         raise ValueError('Framework distribution manifest identity mismatch')
     manifest = json.loads(manifest_bytes)
     projection = delivery.Projection.load(root / 'framework/references')

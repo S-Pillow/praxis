@@ -5,6 +5,13 @@ on:
     branches: [dev/v17-intelligent-autonomy]
     paths:
       - 'scripts/audit_packaged_preflight.py'
+      - 'framework/**'
+      - 'scripts/framework_delivery.py'
+      - 'scripts/host_initialization.py'
+      - 'scripts/praxis_context.py'
+      - 'scripts/package_*.py'
+      - 'packaging/**'
+      - 'skills/**'
       - '.github/workflows/v17-packaged-preflight.yml'
 permissions:
   contents: read
