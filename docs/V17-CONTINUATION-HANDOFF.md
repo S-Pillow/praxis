@@ -171,3 +171,8 @@ Previous checkpoint CI 52194803432 passed. VESPER exact draft recovered and inde
 ## MERCURY adoption
 
 VESPER candidate CI 52199360369 passed both hosts. Owner reports MERCURY worked at all three quality settings across desktop browsers; exact recovered source indexed. [MERCURY](V17-MERCURY.md), expected 5,514 records; candidate CI pending. No release or new empirical sessions.
+
+
+## AURORA adoption / FORMA draft
+
+MERCURY candidate CI 52205289634 passed both hosts. Owner reports AURORA all quality settings worked across browsers and preferred WebGL for this specimen. Exact recovered source indexed, expected 5,515 records. [AURORA](V17-AURORA.md); [FORMA](V17-FORMA-DRAFT.md) actual indexed 3D mesh, material and camera draft, Mesa rendered diagnostic passed, browser experience pending. No release or new empirical sessions.

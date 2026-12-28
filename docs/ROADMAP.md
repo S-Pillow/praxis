@@ -96,3 +96,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **MERCURY adoption:** VESPER candidate CI 52199360369 passed. Owner reported MERCURY desktop success at all quality settings; exact source indexed, 5,514 expected records. [Evidence](V17-MERCURY.md). Candidate CI pending.
+
+
+**AURORA adoption / FORMA preparation:** MERCURY candidate CI 52205289634 passed; owner preferred WebGL typography after positive cross-browser quality testing. Exact AURORA source indexed (5,515 expected). [FORMA draft](V17-FORMA-DRAFT.md) introduces actual 3D geometry and camera with software diagnostic and static fallback checks; browser testing pending.

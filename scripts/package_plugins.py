@@ -277,6 +277,18 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/mercury-liquid-surface.html']) != '627052a5db39d7a6abae0b6957f9435510895288'):
             raise ValueError('MERCURY material inventory or source identity mismatch')
         expected_count += 1
+    typography_path = 'catalog/entries/praxis-kinetic-type-examples.json'
+    if typography_path in files:
+        typography = json.loads(files[typography_path])
+        if (material_path not in files or len(typography) != 1
+                or typography[0]['catalog_id'] != 'praxis:examples:aurora-kinetic-typography'
+                or typography[0]['entry_type'] != 'example'
+                or typography[0]['source_repo'] != 'S-Pillow/praxis'
+                or typography[0]['source_ref'] != 'd690e283c0c2c5c08ca36e41f9e577abb805f395'
+                or typography[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/aurora-kinetic-typography.html']) != '53b8890fb3b6e0790ef5987b9a7bdd0ee58682f4'):
+            raise ValueError('AURORA typography inventory or source identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

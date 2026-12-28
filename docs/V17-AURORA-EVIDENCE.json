@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "parent": "527c3b6b783bd9004b9df9fe49c4c1840f779392",
+  "source_commit": "d690e283c0c2c5c08ca36e41f9e577abb805f395",
+  "source_path": "catalog/examples/aurora-kinetic-typography.html",
+  "source_blob_sha1": "53b8890fb3b6e0790ef5987b9a7bdd0ee58682f4",
+  "source_sha256": "81b3fd5ef3a44cbc2bfaa7557f5111b959f07df496d4fabd8d4fcd129bac3077",
+  "new_ids": [
+    "praxis:examples:aurora-kinetic-typography"
+  ],
+  "scope": "Exact previously shared original reference; no source changes during adoption. CSS and WebGL remain choices, not mandatory technologies.",
+  "overlap_review": {
+    "basis": "Prior historical 5500-record audit and targeted 891-row screen, not fresh comprehensive current audit.",
+    "existing": [
+      "praxis:examples:prism-optical-matter",
+      "praxis:examples:vesper-living-atmosphere",
+      "praxis:examples:mercury-liquid-surface",
+      "open-design:skills:shader-dev"
+    ],
+    "distinct_value": "Animated semantic live text with native CSS and optional glyph-masked shader paint, distinct from earlier background and surface shaders."
+  },
+  "local_browser": {
+    "native_css_rendered_checks": "PASS",
+    "changed_stage_pixels_percent_at_luminance_delta_5": {
+      "animation": 6.06,
+      "pause": 0,
+      "metal": 6.17,
+      "ember": 6.18,
+      "spectrum": 6.16,
+      "keyboard_position": 6.21
+    },
+    "keyboard_reset_modes_reduced_motion_forced_colors_mobile_emulation_no_js": "PASS",
+    "webgl_context": "Unavailable; CSS fallback observed"
+  },
+  "diagnostic": {
+    "renderer": "Mesa llvmpipe OpenGL ES 3.2",
+    "shader_compile_link": "PASS"
+  },
+  "owner_observation": {
+    "statement": "This one was super cool. Worked at all 3 quality settings across the different browsers. Web GL was the best",
+    "date": "2026-12-27",
+    "browsers": "Chrome, Edge and Firefox desktop inferred from preceding context",
+    "classification": "Positive reported experience and explicit preference for WebGL for this specimen; no direct renderer status screenshot, versions, exact tested hash, or individual control assertions"
+  },
+  "prior_ci": {
+    "commit": "527c3b6b783bd9004b9df9fe49c4c1840f779392",
+    "run": 52205289634,
+    "linux": "success",
+    "windows": "success"
+  },
+  "limits": [
+    "Hardware acceleration and sustained performance not independently confirmed",
+    "Safari, physical mobile, AT, glyph alignment details and individual controls not independently qualified"
+  ]
+}
