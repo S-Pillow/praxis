@@ -92,7 +92,8 @@ def main():
                 a = old.recommend(case["query"], rows, **call)
                 b = current.recommend(case["query"], rows, **call)
                 compared += 1
-                if a != b:
+                shortlist = lambda r: (r["selection_scope"], r["task_signals"], [x["catalog_id"] for x in r["references"]])
+                if shortlist(a) != shortlist(b):
                     changed.append({"case": case["id"], "decision": decision,
                                     "before": [r["catalog_id"] for r in a["references"]],
                                     "after": [r["catalog_id"] for r in b["references"]],

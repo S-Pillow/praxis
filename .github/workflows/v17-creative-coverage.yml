@@ -11,6 +11,8 @@ on:
       - 'scripts/audit_technology_constraints.py'
       - 'scripts/audit_accessibility_preservation.py'
       - 'scripts/audit_resource_forms.py'
+      - 'scripts/audit_word_forms.py'
+      - 'docs/V17-WORD-FORM-PROTOCOL.json'
       - 'docs/V17-RESOURCE-FORM-PROBES.json'
       - 'docs/V17-ACCESSIBILITY-PRESERVATION-PROBES.json'
       - 'catalog/relations/technology-requirements.json'
@@ -70,6 +72,8 @@ jobs:
           fi
       - name: Replay explicit resource-form cases
         run: python scripts/audit_resource_forms.py --out /tmp/praxis-resource-forms.json
+      - name: Compare word-form matching on known targets
+        run: python scripts/audit_word_forms.py --out /tmp/praxis-word-forms.json
       - name: Preserve complete diagnostic
         uses: actions/upload-artifact@v4
         with:
@@ -82,6 +86,7 @@ jobs:
             /tmp/praxis-technology-constraints.json
             /tmp/praxis-accessibility-preservation.json
             /tmp/praxis-resource-forms.json
+            /tmp/praxis-word-forms.json
           if-no-files-found: error
       - name: Verify tracked source unchanged
         run: git diff --exit-code -- .

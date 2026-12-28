@@ -14,14 +14,14 @@ from scripts import package_plugins as p
 ROOT = Path(__file__).resolve().parents[1]
 BASE_TREES = {
     'framework': 'bd9d1b572f6da9343cdc36ca822dad40c38e7485',
-    'catalog': '237390b9f3d1f22b46b98498ba8cbe3e778eaf07',
+    'catalog': '0078d3edfe7d7a36011a46a98bc6a210816cd75b',
     'knowledge': 'cf31815244adf39a330c4cd349bfbc9ea7f9704d',
     'research': 'c08827a01f24455050fe699aa9b34e2e6663c9fd',
     'skills/specialists.json': 'd612f41ca025915060acba0aa34410288bdc01de',
     'docs/PRD.md': '36e7805c78d800e11220002d4e40002f66996a3c',
 }
 BASE_SKILLS = {
-    'aipf-ui-ux': '355d609b83e4a924ed4c815f195906af7c06401e',
+    'aipf-ui-ux': '8aacfc0cda27a45263571c98998afa162b0e4074',
     'architecture': '89cbb3cfbed9785f0a8f363a0bbb72630a7894b4',
     'devops-reliability': '6c28e66e9de84fbe07013dc1bc403cc9617bad64',
     'praxis': 'be2a2be3e623ce822e27f999064552c0c8c416a8',

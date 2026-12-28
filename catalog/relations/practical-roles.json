@@ -1,0 +1,443 @@
+{
+  "version": 1,
+  "scope": "Reviewed practical roles for the exact pinned source: what an inspected record is, and what it does not do. Not a ranking, quality score, license clearance or proof of rendered behavior. Records without a review have no role. Roles never affect selection.",
+  "roles": {
+    "complete_composition": "Several working elements designed together",
+    "page_composition": "A multi-part page, with limited or no working behavior",
+    "page_layout": "One page showing structure, mostly static",
+    "static_screens": "Screens shown side by side without navigation",
+    "single_frame": "One animated or still frame",
+    "interaction_study": "One working interaction",
+    "graphics_study": "One rendering approach",
+    "technique_study": "One implemented technique",
+    "technique_guide": "Written method",
+    "structural_recipe": "Written page recipe",
+    "art_direction": "Visual direction",
+    "presentation_reference": "Slide deck"
+  },
+  "records": {
+    "mengto:knowledge:web-design:editorial-portfolio-chapters": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/web-design/editorial-portfolio-chapters/SKILL.md",
+      "role": "technique_guide",
+      "observed": "Written method; no implementation included.",
+      "inspected_source_path": "agent-skills/web-design/editorial-portfolio-chapters/SKILL.md",
+      "inspected_source_blob": "db7a77571ecbeea09ccb4fb6d218618071328d15"
+    },
+    "open-design:examples:article-magazine": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/article-magazine/open-design.json",
+      "role": "page_layout",
+      "observed": "One static article page in Chinese. Loads Tailwind from a CDN.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/article-magazine/example.html",
+      "inspected_source_blob": "7f7f56ba57576d22e02874892f027a1f76aece7a"
+    },
+    "open-design:examples:blog-post": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/blog-post/open-design.json",
+      "role": "page_layout",
+      "observed": "One static article page.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/blog-post/example.html",
+      "inspected_source_blob": "a8e1e46dc63a6ec949426cbfe8a62126ef4315d9"
+    },
+    "open-design:examples:dashboard": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/dashboard/open-design.json",
+      "role": "page_layout",
+      "observed": "One static dashboard screen; menus and buttons are not scripted.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/dashboard/example.html",
+      "inspected_source_blob": "499f329c59326fbe7d55a4d9917c7ee65761e9d7"
+    },
+    "open-design:examples:frame-glitch-title": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/frame-glitch-title/open-design.json",
+      "role": "single_frame",
+      "observed": "One CSS-animated title frame with no controls or page content. Loads Tailwind from a CDN.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/frame-glitch-title/example.html",
+      "inspected_source_blob": "f8880f58281b3195bec123cc3a0fc2dc36b247a0"
+    },
+    "open-design:examples:frame-liquid-bg-hero": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/frame-liquid-bg-hero/open-design.json",
+      "role": "single_frame",
+      "observed": "One CSS-animated background frame. No canvas or WebGL despite the \"WebGL-style\" description. Loads Tailwind from a CDN.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/frame-liquid-bg-hero/example.html",
+      "inspected_source_blob": "558f8f8019f1af374d30f6a7f8fecd40afc81db4"
+    },
+    "open-design:examples:frame-logo-outro": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/frame-logo-outro/open-design.json",
+      "role": "single_frame",
+      "observed": "One CSS-animated title frame with no controls or page content. Loads Tailwind from a CDN.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/frame-logo-outro/example.html",
+      "inspected_source_blob": "b4a7d3826cb6cce5a98a7188af874ac75d1383b1"
+    },
+    "open-design:examples:html-ppt-obsidian-claude-gradient": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/html-ppt-obsidian-claude-gradient/open-design.json",
+      "role": "presentation_reference",
+      "observed": "Eight-slide deck.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/html-ppt-obsidian-claude-gradient/example.html",
+      "inspected_source_blob": "b55d35af6c9f6f1ff66a93cfba8a9d024f086e68"
+    },
+    "open-design:examples:html-ppt-tech-sharing": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/html-ppt-tech-sharing/open-design.json",
+      "role": "presentation_reference",
+      "observed": "Eight-slide engineering deck.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/html-ppt-tech-sharing/example.html",
+      "inspected_source_blob": "9aaaf1748dae66649a56d2a86c112f029c3d69f0"
+    },
+    "open-design:examples:html-ppt-zhangzara-broadside": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/html-ppt-zhangzara-broadside/open-design.json",
+      "role": "presentation_reference",
+      "observed": "Slide deck, not a website.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/html-ppt-zhangzara-broadside/open-design.json",
+      "inspected_source_blob": "85cc4359eeb70badc3dfdd5e4d077cf0efe8b5a6"
+    },
+    "open-design:examples:html-ppt-zhangzara-studio": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/html-ppt-zhangzara-studio/open-design.json",
+      "role": "presentation_reference",
+      "observed": "Slide deck for a photography studio, not a portfolio website.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/html-ppt-zhangzara-studio/example.html",
+      "inspected_source_blob": "6b7cabf67d3e3934b63253649544e102232fc6d1"
+    },
+    "open-design:examples:huashu-takram-soft-tech": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/huashu-takram-soft-tech/open-design.json",
+      "role": "presentation_reference",
+      "observed": "Ten-slide sales leave-behind.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/huashu-takram-soft-tech/example.html",
+      "inspected_source_blob": "22010a1388e4b137c030e039ea15b5166e6f40a6"
+    },
+    "open-design:examples:mobile-onboarding": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/mobile-onboarding/open-design.json",
+      "role": "static_screens",
+      "observed": "Three phone screens side by side in one static page; no working navigation.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/mobile-onboarding/example.html",
+      "inspected_source_blob": "8dc47a2fe727837d9bb3064989919acb9bbbb3f8"
+    },
+    "open-design:examples:pricing-page": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/pricing-page/open-design.json",
+      "role": "page_layout",
+      "observed": "One pricing page. The billing toggle is drawn but not scripted.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/pricing-page/example.html",
+      "inspected_source_blob": "3086a6dc3f88f4f3d08b6710984472f5b603d7cd"
+    },
+    "open-design:examples:rfc": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/rfc/open-design.json",
+      "role": "page_layout",
+      "observed": "One static technical proposal document.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/rfc/example.html",
+      "inspected_source_blob": "974b833a3c4f5302ac00a624c51e9cece2574cec"
+    },
+    "open-design:examples:tweaks": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/tweaks/open-design.json",
+      "role": "interaction_study",
+      "observed": "Working side panel that restyles a sample page live.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/tweaks/example.html",
+      "inspected_source_blob": "adb8eebf9e1204f5e633b9c4382fef19f6d68aea"
+    },
+    "open-design:examples:velar-luxury-real-estate": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/velar-luxury-real-estate/open-design.json",
+      "role": "page_composition",
+      "observed": "One cinematic scroll scene with navigation and little copy; scripted.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/velar-luxury-real-estate/example.html",
+      "inspected_source_blob": "ff1829ac27dfa7dd3747804db8bd724054aca61f"
+    },
+    "open-design:examples:web-prototype-taste-brutalist": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/web-prototype-taste-brutalist/open-design.json",
+      "role": "page_composition",
+      "observed": "Six-section content page. Static, no scripted behavior.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/web-prototype-taste-brutalist/example.html",
+      "inspected_source_blob": "f125830b20eddbdb07470c226247fd4343895dba"
+    },
+    "open-design:examples:web-prototype-taste-soft": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/web-prototype-taste-soft/open-design.json",
+      "role": "page_composition",
+      "observed": "Four-section marketing page. Sections reveal on scroll; buttons do nothing.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/web-prototype-taste-soft/example.html",
+      "inspected_source_blob": "baabeb82e7b1bb8a71c7f70887edbaa347a6b75c"
+    },
+    "open-design:examples:webgl-caustic-pool": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-caustic-pool/open-design.json",
+      "role": "graphics_study",
+      "observed": "Full-screen shader with click ripples and one text block; not a page.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-caustic-pool/example.html",
+      "inspected_source_blob": "d21ec527c76949d03a4f97192c5a8cbef6fa2432"
+    },
+    "open-design:examples:webgl-liquid-iridescence": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-liquid-iridescence/open-design.json",
+      "role": "graphics_study",
+      "observed": "Full-screen shader that follows the pointer, with one text block; not a page.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-liquid-iridescence/example.html",
+      "inspected_source_blob": "8ef9a0ec97342a3c38ac26aaa83bd1a637d4996e"
+    },
+    "open-design:examples:webgl-liquid-metal": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-liquid-metal/open-design.json",
+      "role": "graphics_study",
+      "observed": "Full-screen shader with one text block; not a page.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-liquid-metal/example.html",
+      "inspected_source_blob": "085c4d6db65d6e227221d25acda890a227949829"
+    },
+    "open-design:examples:webgl-particle-galaxy": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-particle-galaxy/open-design.json",
+      "role": "graphics_study",
+      "observed": "Full-screen particle scene with a small readout; not a page.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-particle-galaxy/example.html",
+      "inspected_source_blob": "c91e318e2606535e03b0d4c5d622ce56b8361fc4"
+    },
+    "open-design:examples:webgl-pixel-reveal-gallery": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-pixel-reveal-gallery/open-design.json",
+      "role": "interaction_study",
+      "observed": "Pixel reveal for a set of images on scroll and click; one heading, no wider page. Loads Three.js and GSAP from a CDN.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-pixel-reveal-gallery/example.html",
+      "inspected_source_blob": "4bc9c351eb6d993c6fdda8df9581dbb1629ef8d7"
+    },
+    "open-design:examples:webgl-raymarched-hero": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-raymarched-hero/open-design.json",
+      "role": "graphics_study",
+      "observed": "Full-screen raymarched scene with one text block; not a page.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-raymarched-hero/example.html",
+      "inspected_source_blob": "150559079d37f826627f04fcfa315fd29610bafb"
+    },
+    "open-design:examples:wireframe-mobile-flow": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/wireframe-mobile-flow/open-design.json",
+      "role": "static_screens",
+      "observed": "Low-fidelity phone screens in one static page; no working navigation.",
+      "inspected_source_path": "packages/content/assets/open-design/examples/wireframe-mobile-flow/example.html",
+      "inspected_source_blob": "c01a1ef1aee5683faeaa1e611971bc7ad1c741b1"
+    },
+    "open-design:templates:blog-post": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/design-templates/blog-post/SKILL.md",
+      "role": "structural_recipe",
+      "observed": "Written page recipe; no implementation included.",
+      "inspected_source_path": "packages/content/assets/open-design/design-templates/blog-post/SKILL.md",
+      "inspected_source_blob": "2eed0aa73871faa09a21d4f31cfccf206e0039a2"
+    },
+    "open-design:templates:mobile-onboarding": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/design-templates/mobile-onboarding/SKILL.md",
+      "role": "structural_recipe",
+      "observed": "Written page recipe; no implementation included.",
+      "inspected_source_path": "packages/content/assets/open-design/design-templates/mobile-onboarding/SKILL.md",
+      "inspected_source_blob": "f1cfa518a83f01422ad5963b7079146f2ddc97a1"
+    },
+    "open-design:templates:pricing-page": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/design-templates/pricing-page/SKILL.md",
+      "role": "structural_recipe",
+      "observed": "Written page recipe; no implementation included.",
+      "inspected_source_path": "packages/content/assets/open-design/design-templates/pricing-page/SKILL.md",
+      "inspected_source_blob": "f3676adf90f767aaf24623829bedc16925460070"
+    },
+    "praxis:examples:aurora-kinetic-typography": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "d690e283c0c2c5c08ca36e41f9e577abb805f395",
+      "catalog_source_path": "catalog/examples/aurora-kinetic-typography.html",
+      "role": "technique_study",
+      "observed": "Working study of one typography technique.",
+      "inspected_source_path": "catalog/examples/aurora-kinetic-typography.html",
+      "inspected_source_blob": "53b8890fb3b6e0790ef5987b9a7bdd0ee58682f4"
+    },
+    "praxis:examples:caption-reveal": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+      "catalog_source_path": "catalog/examples/p1-interactions.html#caption-reveal",
+      "role": "interaction_study",
+      "observed": "Working study of one interaction.",
+      "inspected_source_path": "catalog/examples/p1-interactions.html",
+      "inspected_source_blob": "a2a68b9137745fe86ec53177b117cef33e5f8f2d"
+    },
+    "praxis:examples:directional-reveal": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "catalog_source_path": "catalog/examples/expressive-interactions.html#directional-reveal",
+      "role": "interaction_study",
+      "observed": "Working study of one interaction.",
+      "inspected_source_path": "catalog/examples/expressive-interactions.html",
+      "inspected_source_blob": "d7013ed46d9ab5ab2301cf2e66636b11863842f2"
+    },
+    "praxis:examples:expanding-gallery": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "catalog_source_path": "catalog/examples/expressive-interactions.html#expanding-gallery",
+      "role": "interaction_study",
+      "observed": "Working study of one interaction.",
+      "inspected_source_path": "catalog/examples/expressive-interactions.html",
+      "inspected_source_blob": "d7013ed46d9ab5ab2301cf2e66636b11863842f2"
+    },
+    "praxis:examples:forma-geometry-of-light": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e523838f78c3112be63e5e8a0bf881a4699ac0cf",
+      "catalog_source_path": "catalog/examples/forma-geometry-of-light.html",
+      "role": "graphics_study",
+      "observed": "Working study of one rendering approach.",
+      "inspected_source_path": "catalog/examples/forma-geometry-of-light.html",
+      "inspected_source_blob": "d36887f3f3bcafc43d908103b62b04d15c049d2a"
+    },
+    "praxis:examples:lumen-product-showcase": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e67528d589e52625443dee7e5120efe75dc76784",
+      "catalog_source_path": "catalog/examples/lumen-product-showcase.html",
+      "role": "complete_composition",
+      "observed": "Working full composition; study hierarchy, narrative and behavior together.",
+      "inspected_source_path": "catalog/examples/lumen-product-showcase.html",
+      "inspected_source_blob": "079c262fb2fe65cc710f537c81be8d4e0ff6d54f"
+    },
+    "praxis:examples:magnetic-control": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+      "catalog_source_path": "catalog/examples/p1-interactions.html#magnetic-control",
+      "role": "interaction_study",
+      "observed": "Working study of one interaction.",
+      "inspected_source_path": "catalog/examples/p1-interactions.html",
+      "inspected_source_blob": "a2a68b9137745fe86ec53177b117cef33e5f8f2d"
+    },
+    "praxis:examples:masked-glyph": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+      "catalog_source_path": "catalog/examples/p1-interactions.html#masked-glyph",
+      "role": "interaction_study",
+      "observed": "Working study of one interaction.",
+      "inspected_source_path": "catalog/examples/p1-interactions.html",
+      "inspected_source_blob": "a2a68b9137745fe86ec53177b117cef33e5f8f2d"
+    },
+    "praxis:examples:mercury-liquid-surface": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "b22ee5b14ca7c906dac8422541c684e112cd9eb3",
+      "catalog_source_path": "catalog/examples/mercury-liquid-surface.html",
+      "role": "graphics_study",
+      "observed": "Working study of one rendering approach.",
+      "inspected_source_path": "catalog/examples/mercury-liquid-surface.html",
+      "inspected_source_blob": "627052a5db39d7a6abae0b6957f9435510895288"
+    },
+    "praxis:examples:nebula-order-within-chaos": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "5b732413cd491dccc7c88a2bbe9c1d1a9bfae36b",
+      "catalog_source_path": "catalog/examples/nebula-order-within-chaos.html",
+      "role": "graphics_study",
+      "observed": "Working study of one rendering approach.",
+      "inspected_source_path": "catalog/examples/nebula-order-within-chaos.html",
+      "inspected_source_blob": "45ce700546cdbba54cd28520c33e5ec00ffb43ba"
+    },
+    "praxis:examples:noctiluca-observatory": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "7624d73819c58f97cee073314056c4a1e3378def",
+      "catalog_source_path": "catalog/examples/noctiluca-observatory.html",
+      "role": "complete_composition",
+      "observed": "Working full composition; study hierarchy, narrative and behavior together.",
+      "inspected_source_path": "catalog/examples/noctiluca-observatory.html",
+      "inspected_source_blob": "c4c041848a13a658a0fdf9f554f09bd429924766"
+    },
+    "praxis:examples:offset-creative-portfolio": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "c0e24c78339e3c8526eecdae11b78d72c07d44c4",
+      "catalog_source_path": "catalog/examples/offset-creative-portfolio.html",
+      "role": "complete_composition",
+      "observed": "Working full composition; study hierarchy, narrative and behavior together.",
+      "inspected_source_path": "catalog/examples/offset-creative-portfolio.html",
+      "inspected_source_blob": "2bb1e72d176bca642f4c0615cda6571564507eb7"
+    },
+    "praxis:examples:prism-optical-matter": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f91f0ee5f74bc8396ada33225a16c2142e220963",
+      "catalog_source_path": "catalog/examples/prism-optical-matter.html",
+      "role": "graphics_study",
+      "observed": "Working study of one rendering approach.",
+      "inspected_source_path": "catalog/examples/prism-optical-matter.html",
+      "inspected_source_blob": "171cb1c18a5266fbf8b5eeb4f5c43ceab764abae"
+    },
+    "praxis:examples:solstice-field-experience": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "eb8967459b90e0370412f3580cda7399e58e0483",
+      "catalog_source_path": "catalog/examples/solstice-field-experience.html",
+      "role": "complete_composition",
+      "observed": "Working full composition; study hierarchy, narrative and behavior together.",
+      "inspected_source_path": "catalog/examples/solstice-field-experience.html",
+      "inspected_source_blob": "5651fc8ded0fe6562f70112877e4b25c94c9cdef"
+    },
+    "praxis:examples:text-scramble": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "catalog_source_path": "catalog/examples/expressive-interactions.html#text-scramble",
+      "role": "interaction_study",
+      "observed": "Working study of one interaction.",
+      "inspected_source_path": "catalog/examples/expressive-interactions.html",
+      "inspected_source_blob": "d7013ed46d9ab5ab2301cf2e66636b11863842f2"
+    },
+    "praxis:examples:undertow-current-field": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "0783da5dcbd30cce47018af7988a6c0156b411bb",
+      "catalog_source_path": "catalog/examples/undertow-current-field.html",
+      "role": "graphics_study",
+      "observed": "Working study of one rendering approach.",
+      "inspected_source_path": "catalog/examples/undertow-current-field.html",
+      "inspected_source_blob": "78f99e38eef4d8a8cd4eb04d9bf8ae54b7b57f84"
+    },
+    "praxis:examples:vesper-living-atmosphere": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "c681ccc8f9f6c51d0b3c8b648a80f4dd733eb623",
+      "catalog_source_path": "catalog/examples/vesper-living-atmosphere.html",
+      "role": "graphics_study",
+      "observed": "Working study of one rendering approach.",
+      "inspected_source_path": "catalog/examples/vesper-living-atmosphere.html",
+      "inspected_source_blob": "ecb02a5eb85d689aa179e88001d0ba165b5030bd"
+    },
+    "praxis:styles:atmospheric-botanical-editorial": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "catalog_source_path": "catalog/art-direction/atmospheric-botanical-editorial.md",
+      "role": "art_direction",
+      "observed": "Written visual direction with exact palette and related examples.",
+      "inspected_source_path": "catalog/art-direction/atmospheric-botanical-editorial.md",
+      "inspected_source_blob": "9c4d93d68f6d1b75c198810a79369eefb2ac842a"
+    }
+  }
+}

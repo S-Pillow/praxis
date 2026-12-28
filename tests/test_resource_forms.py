@@ -103,6 +103,13 @@ class ResourceFormTests(unittest.TestCase):
         result = recommend('Optimize SQL migrations in the backend.', self.rows, form='example')
         self.assertEqual((result['selection_scope'], result['references']), ('non_visual_task', []))
 
+    def test_an_incidental_match_is_visible_to_the_agent(self):
+        result = recommend('A funeral home website that feels calm and dignified', self.rows, decision='direction', platform='web')
+        self.assertGreaterEqual(len(result['request_terms']), 4)
+        self.assertTrue(result['references'])
+        for row in result['references']:
+            self.assertEqual(row['matched_terms'], ['home'])
+
     def test_unreviewed_technology_is_disclosed(self):
         rows = [candidate('fixture:three', 'design_knowledge', 'Paper material in Three.js', 'SKILL.md')]
         item = recommend('Paper material. No WebGL.', rows, form='guide')['references'][0]
@@ -127,8 +134,14 @@ class ResourceFormTests(unittest.TestCase):
     def test_no_form_keeps_wire_output(self):
         result = recommend('An immersive WebGL caustic pool', self.rows, decision='graphics', platform='web')
         self.assertNotIn('resource_form', result)
+        self.assertEqual(result['request_terms'], ['immersive', 'webgl', 'caustic', 'pool'])
         for row in result['references']:
-            self.assertFalse({'resource_form', 'matched_terms', 'technology_unreviewed_for'} & set(row))
+            self.assertNotIn('technology_unreviewed_for', row)
+            self.assertLessEqual(set(row['matched_terms']), set(result['request_terms']))
+        ordinary = recommend('Build a financial dashboard', self.rows, platform='web')
+        self.assertNotIn('request_terms', ordinary)
+        for row in ordinary['references']:
+            self.assertFalse({'resource_form', 'practical_role', 'matched_terms'} & set(row))
 
     def test_cli_context_transport_and_invalid_form(self):
         proc = subprocess.run([sys.executable, str(ROOT / 'scripts/recommend_design.py'), '--form', 'example', '--limit', '1',

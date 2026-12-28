@@ -206,6 +206,31 @@ def load_technology_requirements(root=None):
     return {}
 
 
+PRACTICAL_ROLE_INDEX = "catalog/relations/practical-roles.json"
+
+
+def load_practical_roles(root=None):
+    root = Path(root) if root is not None else Path(__file__).resolve().parents[1]
+    try:
+        data = json.loads((root / PRACTICAL_ROLE_INDEX).read_text(encoding="utf-8"))
+        if data.get("version") == 1 and isinstance(data.get("records"), dict):
+            return data["records"]
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass
+    return {}
+
+
+def practical_role(entry, roles):
+    """Reviewed role of the exact pinned source; absent when not reviewed."""
+    item = roles.get(entry.get("catalog_id"))
+    if (not isinstance(item, dict) or entry.get("_implementation_path")
+            or any(entry.get(a) != item.get(b) for a, b in (
+                ("source_repo", "source_repo"), ("source_ref", "source_ref"),
+                ("source_path_or_key", "catalog_source_path")))):
+        return None
+    return {"role": item["role"], "observed": item["observed"]}
+
+
 def technology_conflict(entry, signals, requirements):
     excluded = technology_exclusions(signals)
     if not excluded:
@@ -876,15 +901,21 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
     matches = complementary_matches(ranked, primary, clauses, pool, fields, words, limit)
     selected = []
     advisory_links = load_advisory_links()
+    roles = load_practical_roles()
     for score, entry in matches:
         item = reference((decision or 'requested') + '_reference', entry, score)
-        if form is not None:
-            present = matched_words(words, fields(entry))
-            item['resource_form'] = dict(zip(('form', 'evidence'), resource_form(entry)))
-            item['matched_terms'] = [w for w in words if w in present]
-            if technology_exclusions(signals) and entry['catalog_id'] not in requirements:
-                # Absence of a recorded conflict is not evidence of compatibility.
-                item['technology_unreviewed_for'] = sorted(technology_exclusions(signals))
+        # Context for judging a reference; none of it affects selection or order.
+        kind = resource_form(entry)
+        if kind:
+            item['resource_form'] = dict(zip(('form', 'evidence'), kind))
+        reviewed = practical_role(entry, roles)
+        if reviewed:
+            item['practical_role'] = reviewed
+        present = matched_words(words, fields(entry))
+        item['matched_terms'] = [w for w in words if w in present]
+        if technology_exclusions(signals) and entry['catalog_id'] not in requirements and not entry.get('_implementation_path'):
+            # Absence of a recorded conflict is not evidence of compatibility.
+            item['technology_unreviewed_for'] = sorted(technology_exclusions(signals))
         # Additional source context only for focused decisions; retain the
         # ordinary wire contract and expose links when actual metadata exists.
         item['source_license'] = entry.get('source_license')
@@ -1034,13 +1065,15 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
     return {
         **({'decision': decision} if decision is not None else {}),
         # "applied" is false when a nonvisual task or focused repair takes precedence.
-        **({'resource_form': {'requested': form, 'applied': scope == 'resource_form',
-                               'request_terms': [w for w in words if w not in DECISION_GENERIC]}} if form is not None else {}),
+        **({'resource_form': {'requested': form, 'applied': scope == 'resource_form'}} if form is not None else {}),
         'task': task,
         'mode': mode,
         'platform': platform or 'unspecified',
         'catalog_records_searched': len(entries),
         'selection_scope': scope,
+        # Compare with each reference's matched_terms to spot incidental matches.
+        **({'request_terms': [w for w in words if w not in DECISION_GENERIC]}
+           if scope in ('decision_focused', 'resource_form') else {}),
         'task_signals': {
             'interface_priority': signals['priority'],
             'prohibited': [' '.join(item) for item in signals['prohibited']],
