@@ -1,58 +1,58 @@
 {
-  "status": "research-prototype-not-approved",
-  "framework_version": "8.11",
-  "canonical_docx_sha256": "5dd85d892c9ad6725aacda763aa567b87b7681cd9c4806537424baa504ba09f6",
-  "projection_sha256": "b7fe3fc32e6c2efbeda68af9ca7119bfdf138d16395ad663fcd3c9ba5415e4ba",
+  "status": "integration-candidate-not-release-qualified",
+  "framework_version": "8.12",
+  "canonical_docx_sha256": "ab0254a51dac238adc9c0fb567e21828afd0be8e20f0b76d1af334b9ae4567bf",
+  "projection_sha256": "ed01643faeb850a519e0ec043887417d118b39100af0f47c2f2c4b62b055cb56",
   "projection_command": "pandoc -f docx -t gfm --wrap=none",
-  "line_count": 1454,
+  "line_count": 1455,
   "partitions": {
     "overview": {
       "first_line": 1,
       "last_line": 10,
-      "sha256": "03c2ce9457c1ef718812b7c7bcde77f9aa109deee539260d38e2242624f71d36",
-      "bytes": 3532,
+      "sha256": "6d305ecc53bff4b3541a40d2b6ebed8e38200c2d0a42ec356c1e439c7ed4fdad",
+      "bytes": 3597,
       "path": "overview.md"
     },
     "operational-entry": {
       "first_line": 11,
       "last_line": 42,
-      "sha256": "750e5d05bbc8466b05e7edb352a92b928525d9fd638c74b527a7609865ee8c70",
-      "bytes": 11905,
+      "sha256": "4af9ca673b4d5fcd2000acb1712b5343f9ee9326c5703f16ce2ad84a6d2f0c78",
+      "bytes": 12092,
       "path": "operational-entry.md"
     },
     "maintenance": {
       "first_line": 43,
       "last_line": 58,
-      "sha256": "0724c0b68bc0b3264cd325968ffbe2b066e97a2750553e69df6c06698a13fd54",
-      "bytes": 7339,
+      "sha256": "3800b9b5e57ad158c8903b29c88924adaba19c43e03ecbcc0d8c3386cfde7ba8",
+      "bytes": 8034,
       "path": "maintenance.md"
     },
     "core/sections-1-4": {
       "first_line": 59,
       "last_line": 207,
-      "sha256": "60028e146b091165b309298efc984c27d35e423f9803ca4d0f96c2117eb12c82",
-      "bytes": 49564,
+      "sha256": "898bc0734dc53e598d9c3153855defaa78f4b0cad928ba07c0a366ce645b25c4",
+      "bytes": 54586,
       "path": "core/sections-1-4.md"
     },
     "core/sections-5-10": {
       "first_line": 208,
       "last_line": 589,
-      "sha256": "29c3465461495bc04da1040e542c811ca131195f3db7b46c27b540f617e81e20",
-      "bytes": 111539,
+      "sha256": "43a3317f689631d66354c00773dc3e9678f2a4f9123961537982e8bae3de0065",
+      "bytes": 115887,
       "path": "core/sections-5-10.md"
     },
     "paths/11-new-application": {
       "first_line": 590,
       "last_line": 613,
-      "sha256": "106aed898d1e4b87724ff232d45c4209436cdde4f3f080c51b59bf8cbcb76cb3",
-      "bytes": 4212,
+      "sha256": "f0d9d2ef8b0083b29b98358ceea366324a0f4a23a1387261fa65ce0ee0711972",
+      "bytes": 4313,
       "path": "paths/11-new-application.md"
     },
     "paths/12-existing-application": {
       "first_line": 614,
       "last_line": 639,
-      "sha256": "d8e08d7be5cfb85c944660b877052655de6b5f16de9473331becebbc3ed4aa4c",
-      "bytes": 5039,
+      "sha256": "6313f7bd333241d01a29cdc9f0cd176b6b04a9ed6c3e80a8907ff3ac5658a5af",
+      "bytes": 5046,
       "path": "paths/12-existing-application.md"
     },
     "paths/13-documentation": {
@@ -65,14 +65,14 @@
     "paths/14-ui": {
       "first_line": 695,
       "last_line": 840,
-      "sha256": "2cc29dae4cb241d8a6cc4eec8a633d24aff3a962ca5011f786fb81ad7651dbb0",
-      "bytes": 33715,
+      "sha256": "f3c0fb4f8bf904f8fb9c4a6ab782534085ee68c0f7c4ec67b1c4628e47f0232e",
+      "bytes": 34158,
       "path": "paths/14-ui.md"
     },
     "paths/15-evidence-integrity": {
       "first_line": 841,
       "last_line": 899,
-      "sha256": "3d1e7427559a1aa993b0929669109bcec7f19347a7d615cfd51c59825ca96eb1",
+      "sha256": "36a5d8753886e3fae858e39e0e0660151dcc96dc8e01a73e0cede022b3c28430",
       "bytes": 13499,
       "path": "paths/15-evidence-integrity.md"
     },
@@ -107,22 +107,22 @@
     "paths/20-release-reconciliation": {
       "first_line": 1064,
       "last_line": 1115,
-      "sha256": "15bf88779d013236abec2529456b9c617f6acda2b99ed0e8a0c958ab41689433",
-      "bytes": 6599,
+      "sha256": "d65f0fd7b3cdb5372525b6201d01fa6db25c98376812761b04f8d12a170e3942",
+      "bytes": 6385,
       "path": "paths/20-release-reconciliation.md"
     },
     "paths/21-orchestration-capability": {
       "first_line": 1116,
       "last_line": 1255,
-      "sha256": "1ad287892d1faa9ec25ab6db01f36b753142565d65cf8297ecf2a7e0105fb116",
-      "bytes": 30355,
+      "sha256": "e4e9792a83fd1c6ccc782d2e895ec5c878d9a120dcd62a3dcc35ac611273ba92",
+      "bytes": 30771,
       "path": "paths/21-orchestration-capability.md"
     },
     "shared/preflight": {
       "first_line": 1256,
       "last_line": 1281,
-      "sha256": "8631baf2f4d3991a5ed36cabf410e30be95b2a292ef9eed5e95b57189d5f69d5",
-      "bytes": 8883,
+      "sha256": "5410898093ec1607157500b96e1579bdc2e4fd2193ed1f13fb519be72f2c127c",
+      "bytes": 8977,
       "path": "shared/preflight.md"
     },
     "shared/project-control-record": {
@@ -142,8 +142,8 @@
     "shared/templates-t1-t8": {
       "first_line": 1347,
       "last_line": 1394,
-      "sha256": "085af08312d3403e632f60d2699b73c02b7b9df89931789a888f929bc44dcd0c",
-      "bytes": 9137,
+      "sha256": "33a64f247063c3f70bfebeca8027cac884ca59e57a1439d039e25f7f5140eb20",
+      "bytes": 9456,
       "path": "shared/templates-t1-t8.md"
     },
     "bottom-line": {
@@ -155,9 +155,9 @@
     },
     "changelog": {
       "first_line": 1403,
-      "last_line": 1454,
-      "sha256": "3cb05dbb4e581108180d36c9e57feaca35ae78d10025c2ccb0dd435c0af6f9f9",
-      "bytes": 75735,
+      "last_line": 1455,
+      "sha256": "1f562286480d4d944de45b4da92460c87cd0db0581513dfe829ab1ab1b17bd39",
+      "bytes": 77375,
       "path": "changelog.md"
     }
   },
@@ -165,8 +165,8 @@
     "s2": {
       "first_line": 84,
       "last_line": 107,
-      "sha256": "dbd9d8d49e9181abc348841652e63b1feecfae876487f3526bd996b538851e1d",
-      "bytes": 15312
+      "sha256": "bf10075f9dee28dface4ef1d8f5be58a02a58fda78739e0b8b965c7fa8709f13",
+      "bytes": 20327
     },
     "s3": {
       "first_line": 108,
@@ -177,8 +177,8 @@
     "s4": {
       "first_line": 138,
       "last_line": 207,
-      "sha256": "8c0d1cf39484c3def641a2947418ddfb1efdb42bfe57412a23a9376ae93e83ae",
-      "bytes": 21314
+      "sha256": "75f0d073ea0bbd7696006edea5b4ec08b349767a4fa49e8f5760352b8ac98523",
+      "bytes": 21321
     },
     "s4.2": {
       "first_line": 190,
@@ -189,7 +189,7 @@
     "s5-universal": {
       "first_line": 208,
       "last_line": 232,
-      "sha256": "1d0cfe3d055662ae2a76c3760dcabd9cb1d87204b208eb1d6c525aa5877b2d4c",
+      "sha256": "4804c0e3aadd5fc6b29d00708c93b50ac292a39bedc48f7ff6fe333821c3d5f2",
       "bytes": 17397
     },
     "s5.1": {
@@ -207,8 +207,8 @@
     "s5.3": {
       "first_line": 249,
       "last_line": 302,
-      "sha256": "1b6eda5a91e775480cba5251f17b8d12c39ebfab3aa405cf03ef492f27e1d271",
-      "bytes": 11705
+      "sha256": "6995296d186aa6e27cc6ab36468573d1b5f070f7bd8a9d80eabe6d8177289a4e",
+      "bytes": 12817
     },
     "s5.3-risk": {
       "first_line": 251,
@@ -255,8 +255,8 @@
     "s5.3-discretion": {
       "first_line": 285,
       "last_line": 302,
-      "sha256": "4b63dcefb2cfc50ece86e6e45be3e20aafffb251f12cfe5cca022d895cca7da5",
-      "bytes": 6183
+      "sha256": "5cdab26f3a77789f7b0eac26dc080cd7160b08f528e8192aa760d33aa6c62bfe",
+      "bytes": 7295
     },
     "s5.4": {
       "first_line": 303,
@@ -285,38 +285,38 @@
     "s8": {
       "first_line": 416,
       "last_line": 458,
-      "sha256": "143eb954209216143f979f2d6cbbcba4c6f5c39d2f2e740438b3704c3cacef3a",
-      "bytes": 10467
+      "sha256": "853c4de78c5d11307b28af21b75af7bc9be3a39a9593c068175c96a369431cb2",
+      "bytes": 12658
     },
     "s9.1": {
       "first_line": 463,
       "last_line": 473,
-      "sha256": "25709d7d5b145344126585fa63b8f3544fae9f05196ecb56d3f11d372b482e0b",
-      "bytes": 4018
+      "sha256": "44befbb3385f8ba5f23c74c210cdab60c8f083cb26c81db0e78f0acc5a221be9",
+      "bytes": 4062
     },
     "s9.2": {
       "first_line": 474,
       "last_line": 499,
-      "sha256": "72a6ab6b2e1b340766b006613e0ada181e618b092530f846a991c6cbe7bc6743",
-      "bytes": 4301
+      "sha256": "2935d9fdab88890351eb94092ae43e50ea064c792ef54da997ec0872145da6d0",
+      "bytes": 5193
     },
     "s9.3": {
       "first_line": 500,
       "last_line": 517,
-      "sha256": "c84341c3f2e0980b6f6b00e6dbd899a9c157363e5ef5392dee39be4f97c82017",
-      "bytes": 1863
+      "sha256": "bc4679078f84d97d3e6aaf18e649fcdcf8622cefb5f02a72104d6b1cc14b834f",
+      "bytes": 1774
     },
     "s9.4": {
       "first_line": 518,
       "last_line": 561,
-      "sha256": "4c352ac2de4c20d4719162caee4df6d447d4197b547c78f593a6cebea7cf39b9",
-      "bytes": 3301
+      "sha256": "52f486ab478f13e8d0404924eaef1259651a6babecf77b42a73d4f1c2701ec14",
+      "bytes": 3475
     },
     "s10": {
       "first_line": 562,
       "last_line": 589,
-      "sha256": "917fe8b79d9bbde26b9a4a09f77c0e6099c4d4173cf35c3dcfcf8829c286a281",
-      "bytes": 5507
+      "sha256": "69a9f56ee3ed1504848039bf2e5ab2fcaba691a323614ce1bdbc92bd46fa6d5b",
+      "bytes": 5531
     },
     "ch21.1": {
       "first_line": 1120,
@@ -327,8 +327,8 @@
     "ch21.2": {
       "first_line": 1140,
       "last_line": 1183,
-      "sha256": "eaa0d882109dcc8f06962cbde6c3fbe3f4f6a2ccc100f8bfb5b643536ddb8994",
-      "bytes": 9315
+      "sha256": "048dba2d713fcc50cc1f2852f58e7734da05a57127e483cd08c2efa22f6a75ff",
+      "bytes": 9638
     },
     "ch21.2a": {
       "first_line": 1184,
@@ -345,8 +345,8 @@
     "ch21.3": {
       "first_line": 1216,
       "last_line": 1233,
-      "sha256": "2bcc9a72e04e9d94702dca0ccef12f6376bc93c203d42236319814dca0d8dc73",
-      "bytes": 4553
+      "sha256": "9c148bbfe14c2ffac93567b7d8b909a01dff5bd6626c1b69ec6c31eae22712a7",
+      "bytes": 4646
     },
     "ch21.4": {
       "first_line": 1234,
@@ -357,8 +357,8 @@
     "preflight": {
       "first_line": 1260,
       "last_line": 1281,
-      "sha256": "76ae2523ca4c87b5491ac72c137e3f786061e75705e4aad517cb8cdbc54b22de",
-      "bytes": 7792
+      "sha256": "d9f7511be8d4ca872b73a807809a1f09620bf75db7f101fc1b56058ca026e33d",
+      "bytes": 7886
     },
     "pcr": {
       "first_line": 1282,
@@ -399,8 +399,8 @@
     "t1": {
       "first_line": 1347,
       "last_line": 1362,
-      "sha256": "b7a1ab3cfb95952d0fd95575c806d4d50efa0fc914f7f471a97e806383ab53ce",
-      "bytes": 4499
+      "sha256": "96953893ac76238df7e31c6cd05dc34a2c1715135468c1ff7e6b26f72d4ebf35",
+      "bytes": 4818
     },
     "t2": {
       "first_line": 1363,
@@ -447,106 +447,106 @@
     "s2/row/Intent before output": {
       "first_line": 92,
       "last_line": 92,
-      "sha256": "594146fbe101c06dc606a6cc239778cd3fe4b3669dbbdeb2111777f54d905bd8",
-      "bytes": 863,
+      "sha256": "6e411ed32a021ca27163bbe8be06178e152707356d1c936746956598b86174e1",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Discovery before design": {
       "first_line": 93,
       "last_line": 93,
-      "sha256": "e1b4e749420d29ece6a2f19d00acc289d6e1a28f239ea644c35da8cb75741bdf",
-      "bytes": 863,
+      "sha256": "0526b9a9c390d0d1ae5651d731f9fd74c609a32105f8c12535c3218556f1d5f2",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Requirements before implementation": {
       "first_line": 94,
       "last_line": 94,
-      "sha256": "7b6dfea3b9019bab1e78fa3292eebcac09883ac5aeadf2970f7adc7055cf6621",
-      "bytes": 863,
+      "sha256": "1347e153358c699c4f27991de53c6b658f099dc3fe90f04abf09cd238c0b2426",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Corrections have explicit persistence scope": {
       "first_line": 95,
       "last_line": 95,
-      "sha256": "2de3cfff5397ef60e50b8bb4bcd5ce5d01871648c57bd624e9d461be16f36147",
-      "bytes": 863,
+      "sha256": "df1fa6000f70b66b70433de9c7bb263533525ffe01cb25de65fbb1bf813b8cdb",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Scope is a contract": {
       "first_line": 96,
       "last_line": 96,
-      "sha256": "b339a5a1772017c847c8e7354cf04eb4132dc6a0383b39eafa3430b58d9c47e2",
-      "bytes": 863,
+      "sha256": "2a17875687c9ae9738acf376386eb51ebfee923d7a3ccb87caf512a141c50ea7",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Frontend/backend/artifact parity": {
       "first_line": 97,
       "last_line": 97,
-      "sha256": "e613be401ad29e8ec98286b9348ef013e79567d33e0e66acdbd6aabb72f8750e",
-      "bytes": 863,
+      "sha256": "3be0ec8d9a1826c8d590391c6a0e7188348b36c3ece9059373736898f1b0ced6",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Created records need an explicit lifecycle policy": {
       "first_line": 98,
       "last_line": 98,
-      "sha256": "27f7b233daa12a2bf905712da2bb0424178d57b7521531823a230b5e7eb6548b",
-      "bytes": 863,
+      "sha256": "9b96ece6734c55a0ba0dabc14c28d996c726f2dd9fd05dd531ef580968455c45",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Reports are claims, not truth": {
       "first_line": 99,
       "last_line": 99,
-      "sha256": "96985c3d67291add1f2a77382148baad7fe2ca978620a2c4269dfb3ee3c1b9cc",
-      "bytes": 863,
+      "sha256": "284a09820b587b1491cd9475f756f32c7358d26d766a26f17793e7002a5f09a0",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Stop condition is binding": {
       "first_line": 100,
       "last_line": 100,
-      "sha256": "26e757ec65a9a10bf193d1ca539b33c604f01a2f7e80a655e7c8703273e20aee",
-      "bytes": 863,
+      "sha256": "2a7cbce25464033f22d86dbfc130baafb05807c21cf785d9ba8571e6a7e62ece",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Update model before updater": {
       "first_line": 101,
       "last_line": 101,
-      "sha256": "242e884451489f683c7067172c63afc355c643717782c2689fde3d0c614318b2",
-      "bytes": 863,
+      "sha256": "3eba44ebfeb53683c54bc77a5431103dd45411dcff84d5222b32100bbfe782f2",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Preview is not production": {
       "first_line": 102,
       "last_line": 102,
-      "sha256": "dc6c6ebde521181a0bd09803b220d7f2fbcda1efddd29a06e2ab55a5d2bee3c3",
-      "bytes": 863,
+      "sha256": "acea594a1273bb489202dccbb61a4012952e96e2ab34082398d7eec561326923",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Generated fixes must be source-durable": {
       "first_line": 103,
       "last_line": 103,
-      "sha256": "461df0812f322b346a65bae3d51f3cc81858dc0e91c94ea0ea9f9b16e6a950e9",
-      "bytes": 863,
+      "sha256": "8dd59929f7601b54a9b17bc39ad2e1691f5d05a13772024dc806d24576dde69d",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Control objective over ritual": {
       "first_line": 104,
       "last_line": 104,
-      "sha256": "a1ee920b0d014d413401032df5e2179546ecef1bba06b664a1ecd069f9bd9046",
-      "bytes": 863,
+      "sha256": "a20c4057ac6ac3d359d00076a5cbe57215b327d405185d9d6e02c66e5d9aeb7e",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Routing authority stays explicit": {
       "first_line": 105,
       "last_line": 105,
-      "sha256": "2f583b557f426d010fb23e5e29188596d051e677670f818930911ad8dbc6f01b",
-      "bytes": 863,
+      "sha256": "7243da67cb838677beb8c3816c69b845d1947bc856d48182500b537819f48f4a",
+      "bytes": 1158,
       "context": "s2"
     },
     "s2/row/Reuse valid baselines": {
       "first_line": 106,
       "last_line": 106,
-      "sha256": "9b02d3d027bcb28d5c8173526c761156d6aaaa73c5d3eb0cad346e3c26158dc7",
-      "bytes": 863,
+      "sha256": "103a3f0d030b56a81200628344d3d76e56395e1c4cf0c1fba9b75f926cce5e0b",
+      "bytes": 1158,
       "context": "s2"
     },
     "s5-universal/row/Bounded authorization unit per prompt": {
@@ -608,7 +608,7 @@
     "s5-universal/row/No implicit updater": {
       "first_line": 222,
       "last_line": 222,
-      "sha256": "c7237969e1d0a67a53993c0d426d6c71cab92b545be65c5fd0956bf5c7bd6927",
+      "sha256": "4ed96966e7a2cf55c49c23f5b2354f8c478ae3e3043504f982cd71531df22ee7",
       "bytes": 865,
       "context": "s5-universal"
     },
@@ -888,6 +888,7 @@
     "step2": [
       "s2",
       "s5-universal",
+      "s5.3-discretion",
       "s5.4",
       "s6",
       "s7",
