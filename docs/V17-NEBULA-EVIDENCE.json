@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "parent": "2e64878590d80741a97debe56a0b737a12fb9cfb",
+  "source_commit": "5b732413cd491dccc7c88a2bbe9c1d1a9bfae36b",
+  "source_path": "catalog/examples/nebula-order-within-chaos.html",
+  "source_blob_sha1": "45ce700546cdbba54cd28520c33e5ec00ffb43ba",
+  "source_sha256": "db5cd860b4420ab87b8ec255aa7e9c631851b4f09ee6fd3433cf590fa6eda53d",
+  "new_ids": [
+    "praxis:examples:nebula-order-within-chaos"
+  ],
+  "scope": "Exact original previously shared particle reference; no rendering changes during adoption or third-party code/assets.",
+  "overlap_review": {
+    "basis": "Prior historical 5500-record audit and targeted 891-row screen, not fresh comprehensive current audit.",
+    "existing": [
+      "praxis:examples:forma-geometry-of-light",
+      "praxis:examples:aurora-kinetic-typography",
+      "praxis:examples:undertow-current-field",
+      "open-design:skills:shader-dev"
+    ],
+    "distinct_value": "Static seeded GPU input buffer and vertex shader spatial morphing, versus CPU Canvas advection and indexed 3D mesh rendering."
+  },
+  "diagnostic": {
+    "renderer": "Mesa llvmpipe OpenGL ES 3.2",
+    "shader_compile_link": "PASS",
+    "seed_node_checks": "PASS",
+    "changed_pixels_rgb_mean_absolute_delta_at_least_5_percent": {
+      "ring": 11.42,
+      "galaxy": 10.87,
+      "mid_morph": 11.07,
+      "dissolve": 14.79,
+      "repel": 11.67,
+      "attract": 11.25,
+      "orbit": 11.86,
+      "time": 11.59,
+      "low_count": 8.36,
+      "high_count": 10.81,
+      "same_input": 0
+    },
+    "particles": [
+      8000,
+      20000,
+      48000
+    ]
+  },
+  "local_browser": {
+    "webgl": "Unavailable",
+    "fallback": "PASS",
+    "narrow_layout": "PASS",
+    "no_js": "PASS",
+    "page_errors": []
+  },
+  "owner_observation": {
+    "statement": "My favorite one yet. Worked at all 3 quality settings across the different browsers.",
+    "date": "2026-12-27",
+    "browsers": "Chrome, Edge and Firefox desktop inferred from preceding context",
+    "classification": "Positive reported experience and relative creative preference; no direct renderer screenshot, browser builds, exact tested hash or criterion-level control results captured"
+  },
+  "prior_ci": {
+    "commit": "2e64878590d80741a97debe56a0b737a12fb9cfb",
+    "run": 52210762129,
+    "linux": "success",
+    "windows": "success"
+  },
+  "limits": [
+    "Hardware acceleration and sustained performance not independently confirmed",
+    "Safari, real mobile, AT, context recovery and individual controls not independently qualified"
+  ]
+}

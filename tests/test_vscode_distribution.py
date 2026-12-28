@@ -28,11 +28,11 @@ class VSCodeDistribution(unittest.TestCase):
         self.assertEqual({p[len(v.SOURCE):]: b for p, b in self.packaged.items() if p.startswith(v.SOURCE)}, source)
         self.assertEqual(self.identity['framework_version'], '8.11')
         self.assertEqual(len(self.identity['specialists']), 5)
-        self.assertEqual(self.identity['catalog_unique_records'], 5516)
+        self.assertEqual(self.identity['catalog_unique_records'], 5517)
         self.assertEqual(self.identity['package_state'], 'candidate')
         self.assertIsNone(self.identity['source_release'])
         for p, sha in {'framework': 'bd9d1b572f6da9343cdc36ca822dad40c38e7485',
-                       'catalog': '196d5cee1f199e29c8978041d860b3122ad8a4f5',
+                       'catalog': 'd94ee946a4e761808d6ab3d482ca8cffc0f87207',
                        'knowledge': 'b6d141ee130df8c6dfb584b007dcf8dc6df07359',
                        'skills/specialists.json': 'd612f41ca025915060acba0aa34410288bdc01de'}.items():
             self.assertEqual(core.git(ROOT, 'rev-parse', 'HEAD:' + p).decode().strip(), sha)

@@ -181,3 +181,8 @@ MERCURY candidate CI 52205289634 passed both hosts. Owner reports AURORA all qua
 ## FORMA adoption / NEBULA draft
 
 AURORA candidate CI 52208063369 passed both hosts. Owner reports FORMA all quality settings worked across browsers; exact recovered source indexed, expected 5,516 records. [FORMA](V17-FORMA.md); [NEBULA](V17-NEBULA-DRAFT.md) vertex-shader particle morphing draft, software rendering and static fallback diagnostics passed, actual browser experience pending. No release or new empirical sessions.
+
+
+## NEBULA adoption / SOLSTICE draft
+
+FORMA candidate CI 52210762129 passed both hosts. Owner reports NEBULA all quality settings worked across browsers and favorite so far; exact recovered source indexed, expected 5,517 records. [NEBULA](V17-NEBULA.md); [SOLSTICE](V17-SOLSTICE-DRAFT.md) complete cinematic composition draft, rendered illustrated fallback and chapter controls tested locally, GPU browser experience pending. No release or new empirical sessions.

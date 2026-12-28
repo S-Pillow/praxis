@@ -301,6 +301,18 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/forma-geometry-of-light.html']) != 'd36887f3f3bcafc43d908103b62b04d15c049d2a'):
             raise ValueError('FORMA spatial inventory or source identity mismatch')
         expected_count += 1
+    particle_path = 'catalog/entries/praxis-particle-examples.json'
+    if particle_path in files:
+        particles = json.loads(files[particle_path])
+        if (spatial_path not in files or len(particles) != 1
+                or particles[0]['catalog_id'] != 'praxis:examples:nebula-order-within-chaos'
+                or particles[0]['entry_type'] != 'example'
+                or particles[0]['source_repo'] != 'S-Pillow/praxis'
+                or particles[0]['source_ref'] != '5b732413cd491dccc7c88a2bbe9c1d1a9bfae36b'
+                or particles[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/nebula-order-within-chaos.html']) != '45ce700546cdbba54cd28520c33e5ec00ffb43ba'):
+            raise ValueError('NEBULA particle inventory or source identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

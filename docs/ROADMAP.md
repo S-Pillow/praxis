@@ -102,3 +102,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **FORMA adoption / NEBULA preparation:** AURORA candidate CI 52208063369 passed; owner reported FORMA desktop success at all quality settings. Exact FORMA source indexed (5,516 expected). [NEBULA draft](V17-NEBULA-DRAFT.md) introduces 48k vertex-shader particles and shape morphing; software diagnostic and static fallback passed; browser testing pending.
+
+
+**NEBULA adoption / SOLSTICE preparation:** FORMA candidate CI 52210762129 passed; owner reported NEBULA desktop success at all quality settings and favorite so far. Exact NEBULA source indexed (5,517 expected). [SOLSTICE draft](V17-SOLSTICE-DRAFT.md) combines narrative, typography, atmosphere and shared particle world; illustrated fallback browser checks passed; integrated WebGL experience pending.
