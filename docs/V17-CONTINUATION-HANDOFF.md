@@ -216,3 +216,6 @@ Full-shortlist trial predeclared, read-only; one safe swap at most, preserve fir
 
 
 Full-shortlist trial 98beb07 completed, prior repaired CI green. 96/98 individual shortlists unchanged, no target lost. Gallery gained at expense of OFFSET; music launch gained NEBULA. No runtime adoption because source role/portfolio group tradeoff remains. Next optional technology-path modeling; retain all evidence and revisit diversification only with utility evidence. P1 OPEN.
+
+
+Optional technology pilot: original AURORA preserved; isolated native CSS alternative with independently verified bytes, explicit path scope and fail-closed eligibility. No catalog count change or global filter relaxation. [Implementation](V17-OPTIONAL-TECHNOLOGY-AWARENESS.md). Candidate regression/coverage pending.

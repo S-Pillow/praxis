@@ -114,8 +114,8 @@ def trial(query, result, ids, data):
 def examine(query, rows, decision, platform, targets=()):
     result, ids, data = capture(query, rows, decision, platform)
     proposed, explanations = trial(query, result, ids, data)
-    actual = [r["catalog_id"] for r in runtime.recommend(query, rows, decision=decision,
-                                                       platform=platform)["references"]]
+    runtime_refs = runtime.recommend(query, rows, decision=decision, platform=platform)["references"]
+    actual = [r["catalog_id"] for r in runtime_refs]
     ranked = data.get("ranked", [])
     best = ranked[0][0] if ranked else 0
     def item(i, score, row):
@@ -126,7 +126,10 @@ def examine(query, rows, decision, platform, targets=()):
     target_scores = {r["catalog_id"]: item(i, s, r)
                      for i, (s, r) in enumerate(ranked, 1) if r["catalog_id"] in targets}
     return {"scope":result["selection_scope"], "signals":result["task_signals"], "selected":ids,
-            "trial":proposed, "runtime":actual, "clauses":explanations, "top8":top, "target_scores":target_scores,
+            "trial":proposed, "runtime":actual, "runtime_paths":[
+                {"catalog_id":r["catalog_id"], "source_path":r["source_path_or_key"],
+                 "path":r["implementation_path"]} for r in runtime_refs if r.get("implementation_path")],
+            "clauses":explanations, "top8":top, "target_scores":target_scores,
             "eligible_count":len(data.get("pool", [])), "half_best":best * rd.FILL_MIN_SHARE}
 
 def main():
@@ -173,9 +176,29 @@ def main():
                          "changed":sum(x["selected"] != x["trial"] for x in group),
                          "runtime_hits":sum(x["target"] in x["runtime"] for x in group),
                          "runtime_trial_mismatches":sum(x["runtime"] != x["trial"] for x in group)}
+    # Only the predeclared native-only scenario is intentionally changed by
+    # the separate optional-technology pilot. Verify the exact scoped source,
+    # retain the old comparator, and still reject all unrelated divergences.
+    intentional = []
+    unexpected = []
+    for r in results:
+        current = r["current"]
+        if r["case"] == "native-only" and r["decision"] in {"motion", "implementation"}:
+            paths = current["runtime_paths"]
+            if (len(paths) == 1 and paths[0]["catalog_id"] == "praxis:examples:aurora-kinetic-typography"
+                    and paths[0]["source_path"] == "catalog/examples/aurora-native.html"
+                    and paths[0]["path"]["path_id"] == "native-css"
+                    and paths[0]["path"]["excluded_technologies"] == ["webgl"]):
+                intentional.append({"case":r["case"],"decision":r["decision"],
+                                    "before":current["trial"],"after":current["runtime"],"path":paths[0]})
+            else:
+                unexpected.append({"case":r["case"],"decision":r["decision"],"reason":"missing scoped alternative"})
+        elif current["runtime"] != current["trial"] or current["runtime_paths"]:
+            unexpected.append({"case":r["case"],"decision":r["decision"],"reason":"unrelated divergence"})
     summary = {"commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
                "production_count":len(current),"single_counts":counts,
-               "runtime_mixed_mismatches":sum(r["current"]["runtime"] != r["current"]["trial"] for r in results),
+               "runtime_mixed_mismatches":len(unexpected),
+               "intentional_optional_path_changes":intentional,"unexpected_mixed_changes":unexpected,
                "mixed":[{"case":r["case"],"decision":r["decision"],"before":r["before"]["selected"],
                          "current":r["current"]["selected"],"trial":r["current"]["trial"],
                          "runtime":r["current"]["runtime"],
@@ -185,7 +208,7 @@ def main():
                         for r in results]}
     report = {"summary":summary,"mixed_details":results,"single_details":checks,
               "limitations":["Baseline comparator remains pinned; runtime selection is separately observed.","Clause segmentation is heuristic; no semantic or agent effectiveness claim.",
-                             "No technology exception or mandatory new lookup."]}
+                             "Optional native-only changes are explicitly classified; no global technology exception or mandatory new lookup."]}
     with args.out.open("x", encoding="utf-8") as f:
         json.dump(report,f,ensure_ascii=True,indent=2)
         f.write("\n")

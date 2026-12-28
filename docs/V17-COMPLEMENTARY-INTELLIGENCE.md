@@ -28,3 +28,6 @@ A separate full-shortlist diversification trial is defined in V17-SHORTLIST-DIVE
 
 
 Full-shortlist experiment completed without adoption: lexical coverage does not establish preservation of complete-example utility. See V17-SHORTLIST-DIVERSIFICATION.md for results and scope. Prior underfilled runtime retained; exact repaired benchmark CI green.
+
+
+Optional technology pilot tracked separately in V17-OPTIONAL-TECHNOLOGY-AWARENESS.md. The old complementary comparator remains frozen; exactly two native-only observations now have declared scoped-path expectations. No full-shortlist adoption.

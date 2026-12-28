@@ -126,3 +126,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Full-shortlist trial measured:** benchmark pin repair green; diversification recovered gallery but displaced complete portfolio reference, plus two individual shortlist changes. Trial retained, no runtime adoption. [Evidence](V17-SHORTLIST-DIVERSIFICATION.md). Next optional technology-path investigation; P1 open.
+
+
+**Optional technology awareness:** AURORA native-only pinned derivative and evidence-bound path selection in focused motion/implementation requests; unchanged catalog inventory and original renderer. [Pilot](V17-OPTIONAL-TECHNOLOGY-AWARENESS.md). No release; candidate verification pending.

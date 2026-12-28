@@ -30,8 +30,11 @@ class ComplementaryTests(unittest.TestCase):
 
     def test_explicit_prohibitions_and_nonvisual(self):
         q = "Make the headline shimmer with flowing colors using native CSS, no WebGL; keep the existing font and palette."
-        ids = [r["catalog_id"] for r in self.lookup(q, "motion")]
-        self.assertNotIn("praxis:examples:aurora-kinetic-typography", ids)
+        refs = self.lookup(q, "motion")
+        native = next(r for r in refs if r["catalog_id"] == "praxis:examples:aurora-kinetic-typography")
+        self.assertEqual(native["implementation_path"]["path_id"], "native-css")
+        self.assertEqual(native["source_path_or_key"], "catalog/examples/aurora-native.html")
+        self.assertNotIn("webgl", native["description"].lower())
         self.assertEqual(self.lookup("Optimize a SQL migration and database indexes for the backend.", "graphics"), [])
 
     def test_no_forced_fill(self):
