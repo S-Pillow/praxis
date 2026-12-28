@@ -176,3 +176,8 @@ VESPER candidate CI 52199360369 passed both hosts. Owner reports MERCURY worked 
 ## AURORA adoption / FORMA draft
 
 MERCURY candidate CI 52205289634 passed both hosts. Owner reports AURORA all quality settings worked across browsers and preferred WebGL for this specimen. Exact recovered source indexed, expected 5,515 records. [AURORA](V17-AURORA.md); [FORMA](V17-FORMA-DRAFT.md) actual indexed 3D mesh, material and camera draft, Mesa rendered diagnostic passed, browser experience pending. No release or new empirical sessions.
+
+
+## FORMA adoption / NEBULA draft
+
+AURORA candidate CI 52208063369 passed both hosts. Owner reports FORMA all quality settings worked across browsers; exact recovered source indexed, expected 5,516 records. [FORMA](V17-FORMA.md); [NEBULA](V17-NEBULA-DRAFT.md) vertex-shader particle morphing draft, software rendering and static fallback diagnostics passed, actual browser experience pending. No release or new empirical sessions.

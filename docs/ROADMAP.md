@@ -99,3 +99,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **AURORA adoption / FORMA preparation:** MERCURY candidate CI 52205289634 passed; owner preferred WebGL typography after positive cross-browser quality testing. Exact AURORA source indexed (5,515 expected). [FORMA draft](V17-FORMA-DRAFT.md) introduces actual 3D geometry and camera with software diagnostic and static fallback checks; browser testing pending.
+
+
+**FORMA adoption / NEBULA preparation:** AURORA candidate CI 52208063369 passed; owner reported FORMA desktop success at all quality settings. Exact FORMA source indexed (5,516 expected). [NEBULA draft](V17-NEBULA-DRAFT.md) introduces 48k vertex-shader particles and shape morphing; software diagnostic and static fallback passed; browser testing pending.

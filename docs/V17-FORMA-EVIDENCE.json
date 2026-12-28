@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "parent": "a8b4591bc6b2d4f3e2afee5f972708d047ed69eb",
+  "source_commit": "e523838f78c3112be63e5e8a0bf881a4699ac0cf",
+  "source_path": "catalog/examples/forma-geometry-of-light.html",
+  "source_blob_sha1": "d36887f3f3bcafc43d908103b62b04d15c049d2a",
+  "source_sha256": "13a65311c098295a3b3384b68a047abd90d3645ecfe5eeb22c15e51e21e88b1a",
+  "new_ids": [
+    "praxis:examples:forma-geometry-of-light"
+  ],
+  "scope": "Exact original previously shared 3D reference; no rendering changes during adoption, no third-party code/assets or physical material realism claim.",
+  "overlap_review": {
+    "basis": "Prior historical 5500-record audit and targeted 891-row screen, not fresh comprehensive current audit.",
+    "existing": [
+      "praxis:examples:mercury-liquid-surface",
+      "praxis:examples:prism-optical-matter",
+      "praxis:examples:vesper-living-atmosphere",
+      "open-design:skills:shader-dev"
+    ],
+    "distinct_value": "Actual indexed geometry, projection, depth, tessellation and user camera control rather than flat procedural shading."
+  },
+  "diagnostic": {
+    "renderer": "Mesa llvmpipe OpenGL ES 3.2",
+    "shader_compile_link": "PASS",
+    "geometry_node_checks": "PASS",
+    "changed_pixels_rgb_mean_absolute_delta_at_least_5_percent": {
+      "orbit": 13.5,
+      "relief": 9.39,
+      "gold": 11.86,
+      "ceramic_plus_fold": 14.69,
+      "fold": 13.59,
+      "zoom": 10.82,
+      "same_input": 0
+    },
+    "triangles": [
+      3840,
+      8064,
+      15360
+    ]
+  },
+  "local_browser": {
+    "webgl": "Unavailable",
+    "fallback": "PASS",
+    "narrow_layout": "PASS",
+    "no_js": "PASS",
+    "page_errors": []
+  },
+  "owner_observation": {
+    "statement": "Worked at all 3 quality settings across the different browsers.",
+    "date": "2026-12-27",
+    "browsers": "Chrome, Edge and Firefox desktop inferred from preceding context",
+    "classification": "Positive reported experience; no direct renderer screenshot, browser builds, exact tested hash or criterion-level control results captured"
+  },
+  "prior_ci": {
+    "commit": "a8b4591bc6b2d4f3e2afee5f972708d047ed69eb",
+    "run": 52208063369,
+    "linux": "success",
+    "windows": "success"
+  },
+  "limits": [
+    "Hardware acceleration and sustained performance not independently confirmed",
+    "Safari, real mobile, AT, context recovery and individual controls not independently qualified"
+  ]
+}

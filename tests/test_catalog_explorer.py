@@ -17,9 +17,9 @@ spec.loader.exec_module(mod)
 
 class FullCatalogExplorerTests(unittest.TestCase):
     def test_real_catalog_and_no_preview_fallback(self):
-        self.assertEqual(len(mod.ROWS), 5515)
-        self.assertEqual(len(mod.INDEX), 5515)
-        self.assertEqual(sum(mod.COUNTS.values()), 5515)
+        self.assertEqual(len(mod.ROWS), 5516)
+        self.assertEqual(len(mod.INDEX), 5516)
+        self.assertEqual(sum(mod.COUNTS.values()), 5516)
         self.assertEqual(mod.search()['dataset'], 'full')
         self.assertNotIn('sample-entries.json', SERVER.read_text())
 
@@ -27,14 +27,14 @@ class FullCatalogExplorerTests(unittest.TestCase):
         ids = []
         for offset in range(0, len(mod.ROWS), 48):
             page = mod.search(limit=48, offset=offset)
-            self.assertEqual(page['total'], 5515)
-            self.assertEqual(page['matches'], 5515)
+            self.assertEqual(page['total'], 5516)
+            self.assertEqual(page['matches'], 5516)
             ids.extend(row['catalog_id'] for row in page['results'])
-            self.assertEqual(page['has_more'], offset + len(page['results']) < 5515)
-        self.assertEqual(len(ids), 5515)
-        self.assertEqual(len(set(ids)), 5515)
-        self.assertFalse(mod.search(offset=5515)['has_more'])
-        self.assertEqual(mod.search(offset=5515)['results'], [])
+            self.assertEqual(page['has_more'], offset + len(page['results']) < 5516)
+        self.assertEqual(len(ids), 5516)
+        self.assertEqual(len(set(ids)), 5516)
+        self.assertFalse(mod.search(offset=5516)['has_more'])
+        self.assertEqual(mod.search(offset=5516)['results'], [])
 
     def test_preferred_default_and_real_provenance(self):
         rows = mod.search(limit=12)['results']

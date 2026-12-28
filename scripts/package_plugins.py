@@ -289,6 +289,18 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/aurora-kinetic-typography.html']) != '53b8890fb3b6e0790ef5987b9a7bdd0ee58682f4'):
             raise ValueError('AURORA typography inventory or source identity mismatch')
         expected_count += 1
+    spatial_path = 'catalog/entries/praxis-spatial-examples.json'
+    if spatial_path in files:
+        spatial = json.loads(files[spatial_path])
+        if (typography_path not in files or len(spatial) != 1
+                or spatial[0]['catalog_id'] != 'praxis:examples:forma-geometry-of-light'
+                or spatial[0]['entry_type'] != 'example'
+                or spatial[0]['source_repo'] != 'S-Pillow/praxis'
+                or spatial[0]['source_ref'] != 'e523838f78c3112be63e5e8a0bf881a4699ac0cf'
+                or spatial[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/forma-geometry-of-light.html']) != 'd36887f3f3bcafc43d908103b62b04d15c049d2a'):
+            raise ValueError('FORMA spatial inventory or source identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {
