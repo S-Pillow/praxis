@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "scope": "Reviewed first-party implementation paths; not additional catalog records or technology approvals. Only separately pinned independent alternatives may enter constraint-aware focused retrieval. Missing or unverified paths are ineligible.",
+  "records": {
+    "praxis:examples:aurora-kinetic-typography": {
+      "source_repo": "S-Pillow/praxis",
+      "parent_source_ref": "d690e283c0c2c5c08ca36e41f9e577abb805f395",
+      "parent_source_path": "catalog/examples/aurora-kinetic-typography.html",
+      "parent_sha256": "81b3fd5ef3a44cbc2bfaa7557f5111b959f07df496d4fabd8d4fcd129bac3077",
+      "paths": [
+        {
+          "path_id": "native-css",
+          "relationship": "alternative",
+          "independent": true,
+          "required_technologies": [
+            "HTML",
+            "CSS"
+          ],
+          "supported_exclusions": [
+            "webgl",
+            "webgl1"
+          ],
+          "decisions": [
+            "motion",
+            "implementation"
+          ],
+          "source_ref": "8f7c98978e4fc7b6b2f3566ac7799a2e13be1acd",
+          "source_path": "catalog/examples/aurora-native.html",
+          "sha256": "615fea37cca196f5bd2545a5583843b5dc96833c05e2dbba3436a7f2664caa88",
+          "evidence_status": "source_inspected",
+          "description": "Native CSS kinetic typography: live HTML headline shimmer with flowing colors, moving luminous bands, spectral gradient text, metallic and warm color treatments, opt-in animation, static mode and native radio and checkbox controls. Adapt to the existing font and palette.",
+          "keywords": [
+            "native CSS animated text fill",
+            "headline shimmer with flowing colors",
+            "moving luminous colors inside letters",
+            "animated gradient typography",
+            "shifting rainbow gradient headline",
+            "CSS gradient animation",
+            "live HTML text",
+            "native motion controls",
+            "kinetic typography",
+            "reduced motion"
+          ],
+          "limitations": [
+            "Focused derivative of the original, not the exact owner-tested dual-renderer page. No pointer-position interaction or shader color field.",
+            "Palette selection and opt-in animation require CSS :has() and text background clipping; unsupported features retain static readable text.",
+            "Adapt existing font, palette and motion constraints. No cross-browser or assistive-technology qualification claimed."
+          ]
+        },
+        {
+          "path_id": "shader-paint",
+          "relationship": "optional_enhancement",
+          "independent": false,
+          "required_technologies": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Canvas 2D",
+            "WebGL"
+          ],
+          "description": "Original optional shader-painted glyph mask; use original source only when those technologies are suitable."
+        },
+        {
+          "path_id": "static-type",
+          "relationship": "fallback",
+          "independent": false,
+          "required_technologies": [
+            "HTML",
+            "CSS"
+          ],
+          "description": "Readable live text with a static gradient or solid color under reduced motion, forced colors or unsupported clipping. Not equivalent to animated shader paint."
+        }
+      ]
+    }
+  }
+}

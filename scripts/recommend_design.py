@@ -5,7 +5,9 @@ Invoked by a skill-aware agent for the user's normal UI request. It neither
 edits a project nor installs tools, approves designs, or grants asset rights.
 """
 import argparse
+import hashlib
 import json
+from pathlib import Path
 import re
 
 if __package__:
@@ -501,6 +503,106 @@ def complementary_matches(ranked, selected, clauses, pool, fields, words, limit)
     return chosen
 
 
+IMPLEMENTATION_PATH_INDEX = "catalog/relations/implementation-paths.json"
+
+
+def load_implementation_paths(root=None):
+    """Optional local, versioned first-party evidence; absence is fail-closed."""
+    root = Path(root) if root is not None else Path(__file__).resolve().parents[1]
+    try:
+        data = json.loads((root / IMPLEMENTATION_PATH_INDEX).read_text(encoding="utf-8"))
+        if data.get("version") == 1 and isinstance(data.get("records"), dict):
+            return data["records"]
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass
+    return {}
+
+
+def scoped_implementation(entry, signals, decision, mode, links, root=None):
+    """Return an independently usable, pinned alternative, never waive a conflict.
+
+    Pilot: exact single-token technology exclusions explicitly reviewed for a
+    first-party source. Unknown/mixed exclusions, missing files, changed
+    identities and unsupported decision scopes retain the normal exclusion.
+    """
+    root = Path(root) if root is not None else Path(__file__).resolve().parents[1]
+    prohibited = signals.get("prohibited") or []
+    if mode != "build" or not prohibited or any(len(p) != 1 for p in prohibited):
+        return None
+    requested = {p[0] for p in prohibited}
+    record = links.get(entry.get("catalog_id"))
+    if not isinstance(record, dict):
+        return None
+    if (entry.get("source_repo") != "S-Pillow/praxis"
+            or entry.get("source_repo") != record.get("source_repo")
+            or entry.get("source_ref") != record.get("parent_source_ref")
+            or entry.get("source_path_or_key") != record.get("parent_source_path")
+            or entry.get("entry_type") != "example"
+            or entry.get("evidence_status") != "source_inspected"
+            or entry.get("redistribution_status") != "reference_only"):
+        return None
+
+    def verified(path, digest):
+        if (not isinstance(path, str) or
+                not re.fullmatch(r"catalog/examples/[a-z0-9-]+\.html", path)
+                or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)):
+            return False
+        try:
+            source = root / path
+            return (source.resolve().is_relative_to(root.resolve())
+                    and hashlib.sha256(source.read_bytes()).hexdigest() == digest)
+        except OSError:
+            return False
+
+    if not verified(record.get("parent_source_path"), record.get("parent_sha256")):
+        return None
+    paths = record.get("paths")
+    if not isinstance(paths, list):
+        return None
+    alternatives = []
+    for item in paths:
+        if not isinstance(item, dict) or item.get("relationship") != "alternative" or item.get("independent") is not True:
+            continue
+        if item.get("evidence_status") != "source_inspected":
+            continue
+        def strings(key):
+            value = item.get(key)
+            return value if isinstance(value, list) and all(isinstance(x, str) and x for x in value) else []
+        exclusions = set(strings("supported_exclusions"))
+        required = strings("required_technologies")
+        keywords = strings("keywords")
+        limitations = strings("limitations")
+        if (decision not in strings("decisions") or not requested <= exclusions
+                or not required or not keywords or not limitations
+                or not isinstance(item.get("description"), str) or not item["description"]
+                or not isinstance(item.get("path_id"), str) or not item["path_id"]
+                or not isinstance(item.get("source_ref"), str)
+                or not re.fullmatch(r"[0-9a-f]{40}", item["source_ref"])
+                or item.get("source_path") == record["parent_source_path"]
+                or not verified(item.get("source_path"), item.get("sha256"))):
+            continue
+        # Only path-specific positive evidence participates in ranking.
+        projected = {**entry, "description": item["description"],
+                     "keywords": keywords + required, "source_ref": item["source_ref"],
+                     "source_path_or_key": item["source_path"],
+                     "source_url": f'https://github.com/{entry["source_repo"]}/blob/{item["source_ref"]}/{item["source_path"]}',
+                     "preview_reference": item["source_path"], "related_entry_ids": [],
+                     "compatibility_restrictions": list(entry.get("compatibility_restrictions", [])) + limitations,
+                     "_implementation_path": {
+                         "path_id": item["path_id"], "relationship": "alternative",
+                         "parent_source_ref": entry["source_ref"],
+                         "parent_source_path": entry["source_path_or_key"],
+                         "required_technologies": required,
+                         "excluded_technologies": sorted(requested),
+                         "source_sha256": item["sha256"],
+                         "scope": "Only the pinned independent alternative is suggested; do not use the prohibited renderer or copy the original dual-renderer implementation. Preserve existing project constraints. Not technology approval."
+                     }}
+        if not conflicts_with_task(projected, signals, focused=True):
+            alternatives.append(projected)
+    # Do not guess between multiple paths; expand only after evidence and policy review.
+    return alternatives[0] if len(alternatives) == 1 else None
+
+
 def decision_references(decision, entries, mode, platform, signals, words, limit, task=None):
     """Rank within one agent-selected material decision using existing BM25."""
     words = [word for word in words if word not in DECISION_GENERIC]
@@ -516,6 +618,7 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
                                          if str(k).casefold() not in DECISION_GENERIC]})
 
     pool = []
+    paths = load_implementation_paths() if signals.get('prohibited') else {}
     for e in entries:
         kind = e.get('entry_type')
         icon = e.get('catalog_id', '').startswith(ICON_PREFIXES)
@@ -542,7 +645,9 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
         if not compatible(e, platform, signals['priority'], signals['frameworks']):
             continue
         if conflicts_with_task(e, signals, focused=True):
-            continue
+            e = scoped_implementation(e, signals, decision, mode, paths)
+            if e is None:
+                continue
         pool.append(e)
     clauses = complementary_clauses(task, decision, signals, words, limit)
     ranked = rank_entries(' '.join(words), pool, limit=len(pool) if clauses else limit, fields=fields)
@@ -560,6 +665,8 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
         item['source_license'] = entry.get('source_license')
         item['specialist_use'] = entry.get('specialist_use')
         item['preview_reference'] = entry.get('preview_reference')
+        if entry.get('_implementation_path'):
+            item['implementation_path'] = entry['_implementation_path']
         if entry.get('related_entry_ids'):
             item['related_entry_ids'] = list(entry['related_entry_ids'])
         advisory = advisory_context(entry, advisory_links)
