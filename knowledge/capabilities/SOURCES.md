@@ -516,3 +516,17 @@ Original synthesis in [mobile AI and health](mobile-ai-health.md) covers MOB-C06
 | M37 | [reference 1](https://developer.apple.com/documentation/healthkit/authorizing-access-to-health-data); HealthKit authorization | Official search observed; dated document pointer only; actual capability and policy unverified |
 | M38 | [reference 1](https://developer.android.com/health-and-fitness/health-connect/get-started); [reference 2](https://developer.android.com/health-and-fitness/health-connect/architecture); Health Connect | Official page and search observed; dated document pointer only; actual capability and policy unverified |
 | M39 | [reference 1](https://support.google.com/googleplay/android-developer/answer/14738291); [reference 2](https://support.google.com/googleplay/android-developer/answer/16679511); Health declaration/policy | Official search observed; dated document pointer only; actual capability and policy unverified |
+
+## MOT-02 supplementary source
+
+### MOT-02 L01
+- **Official url:** https://github.com/LottieFiles/motion-design-skill/tree/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb
+- **Revision or version:** d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb; skill metadata 1.0.0
+- **Inspected path:** LICENSE cf29711a87aa93532c1253aa71c8c9815938abe2; director/motion-personality.md 63e319397123f15169af44e3da904d32fd8a34c9; director/disney-principles.md 4e573031d960aaf69aeea9aa42a2d00a1985afcc; reference/troubleshooting.md dbae0ebed28c920893393d9210661c1c4e27bf64. The full 18-file review is recorded in issue #39.
+- **Observation date:** 2026-12-28
+- **Authority:** Maintainer repository / pinned Git source
+- **License scope:** MIT root, Copyright (c) 2025 LottieFiles. No text, table, code or asset reused.
+- **Evidence state:** pinned source body inspected
+- **Claim or candidate:** Topic lead for motion character, optional supporting action and symptom-led critique in UX-M02, UX-M05 and UX-M16. The wording, examples and causes there are original.
+- **Limitations:** Not adopted: fixed duration, overshoot, stagger and density tables; required layers; bans on linear or opacity-only motion; emotion, color and industry mappings; the hosted export service. The source's own limits conflict in places, and none is an accessibility or performance standard.
+- **Revisit trigger:** A concrete motion gap or an intended reuse of upstream content

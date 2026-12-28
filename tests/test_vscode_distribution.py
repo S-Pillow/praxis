@@ -33,7 +33,7 @@ class VSCodeDistribution(unittest.TestCase):
         self.assertIsNone(self.identity['source_release'])
         for p, sha in {'framework': 'bd9d1b572f6da9343cdc36ca822dad40c38e7485',
                        'catalog': '237390b9f3d1f22b46b98498ba8cbe3e778eaf07',
-                       'knowledge': 'b6d141ee130df8c6dfb584b007dcf8dc6df07359',
+                       'knowledge': 'cf31815244adf39a330c4cd349bfbc9ea7f9704d',
                        'skills/specialists.json': 'd612f41ca025915060acba0aa34410288bdc01de'}.items():
             self.assertEqual(core.git(ROOT, 'rev-parse', 'HEAD:' + p).decode().strip(), sha)
 

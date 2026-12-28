@@ -37,6 +37,22 @@ Original conditional Praxis advisory guidance. Use only when the current UI/UX d
 
 **Evidence plan:** For material distinctive design, where capable independent observation is warranted and available, first show the actual rendered experience without the author's rationale: ask what it communicates, what draws attention, whether motion and interaction are coherent and product-specific. Then disclose the approved design thesis, constraints and references and assess fidelity. Record observer identity, actual context and limits; do not treat independent taste as authority to downgrade approved expression. Self-review remains self-review; missing required independent or temporal evidence stays pending. Reuse smallest useful Chapter 14 evidence; before/active/after states and intermediate screenshots can identify alignment/occlusion, while short recording/live observer shows timing and pacing; instrumentation checks input and frame timing, state effects, cleanup; actual target observes supported device. For 3D include selected views, picking/reset and fallback. For scroll include movement both ways, jump and deep link. For reduced motion show complete experience. Use independent review where required; no self-review relabeling. Record baseline/current artifact identity, target, expected/observed, method, observer, limits and material correction. Recheck only affected current evidence after changes, preserve unaffected evidence with justification. If observer unavailable, leave required evidence pending, not a fabricated visual pass. Source: P02–03, P08, G15–18; ORC-D14 (original synthesis from the supplementary review; upstream [SuperEGM comprehension method](https://github.com/gsVAM/SuperEGM/blob/fd5f1133e1f962c60483c53dd1470dfc71bd19ca/agents/comprehension.md), not evidence of visual efficacy); use existing B1/B2, QA-D13–15 and conditional QA-01 continuity only if adopted.
 
+### When movement feels wrong
+
+Watch the actual moment first. One symptom has several possible causes, so test the likeliest, change one thing, and look again. Removing motion is a valid correction. Do not add layers by reflex.
+
+| It feels | Possible causes to tell apart | A first change to try |
+| --- | --- | --- |
+| Robotic | Everything starts and stops together; one speed for every distance; no relation between parts | Give the focal part its own timing before touching curves |
+| Sluggish | Feedback waits for animation; too long for a frequent action; a slow start rather than a slow finish | Respond immediately, then shorten |
+| Abrupt | Too much distance for the time; no settling; content appears before its container | Reduce distance before adding time |
+| Flat | No focal event; every section uses the same entrance; motion unrelated to the product | Remove the repeated entrance and give one event meaning |
+| Distracting | Movement near something being read; ambient motion competing with the task; it never rests | Stop or remove the least useful motion |
+| Inconsistent | The same action moves differently; opposite origins; mixed settling | Apply the shared vocabulary from UX-M02 |
+| Janky | Layout work, oversized graphics, too much at once, or a slow device; not a curve problem | Measure on the target under UX-M14 before restyling |
+
+Judge an operating surface on the fiftieth use, not the first. Accessibility and truthful state come before any of these. Lead: [MOT-02 L01](../../../knowledge/capabilities/SOURCES.md#mot-02-supplementary-source).
+
 ## Motion contract worksheet — optional existing field expansion
 
 Use only material fields from existing Chapter 14 and T1/direct controls. This is not a new mandatory template.

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_TREES = {
     'framework': 'bd9d1b572f6da9343cdc36ca822dad40c38e7485',
     'catalog': '237390b9f3d1f22b46b98498ba8cbe3e778eaf07',
-    'knowledge': 'b6d141ee130df8c6dfb584b007dcf8dc6df07359',
+    'knowledge': 'cf31815244adf39a330c4cd349bfbc9ea7f9704d',
     'research': 'c08827a01f24455050fe699aa9b34e2e6663c9fd',
     'skills/specialists.json': 'd612f41ca025915060acba0aa34410288bdc01de',
     'docs/PRD.md': '36e7805c78d800e11220002d4e40002f66996a3c',
@@ -24,7 +24,7 @@ BASE_SKILLS = {
     'aipf-ui-ux': '355d609b83e4a924ed4c815f195906af7c06401e',
     'architecture': '89cbb3cfbed9785f0a8f363a0bbb72630a7894b4',
     'devops-reliability': '6c28e66e9de84fbe07013dc1bc403cc9617bad64',
-    'praxis': 'ce05033f28ead5c87a41acc99ee92419001ff7ae',
+    'praxis': 'be2a2be3e623ce822e27f999064552c0c8c416a8',
     'qa-engineering-quality': 'd5d72cf8e53cff5d87f3ff8447af9447dfcd9cb9',
     'security-privacy': '54533e95d549e377ab7150f15eeefefa88a050e3',
 }
