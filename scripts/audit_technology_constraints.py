@@ -32,7 +32,12 @@ def main():
     observations=[]
     for case in spec["cases"]:
         now=assess(case,rd,rows,current=True)
-        observations.append({"id":case["id"],"query":case["query"],"before":old[case["id"]],"after":now})
+        # Exclusions are checked on the live runtime. The unchanged-baseline
+        # comparison isolates later word-form credit, measured separately.
+        live_weight,rd.WORD_FORM_WEIGHT=rd.WORD_FORM_WEIGHT,0
+        isolated=assess(case,rd,rows,current=True)["ids"]
+        rd.WORD_FORM_WEIGHT=live_weight
+        observations.append({"id":case["id"],"query":case["query"],"before":old[case["id"]],"after":now,"isolated_ids":isolated})
     by_id={r["id"]:r for r in observations}
     aurora="praxis:examples:aurora-kinetic-typography"
     metal="open-design:examples:webgl-liquid-metal"
@@ -84,7 +89,7 @@ def main():
                         for r in observations if r["before"]["ids"]!=r["after"]["ids"] or r["id"]=="no-js-typography"],
              "invariant_issues":sum(len(r["after"]["invariant_issues"]) for r in observations),
              "intentional_accessibility_correction":by_id["accessible-console"]["after"]["scope"]=="focused_accessibility_correction" and bool(by_id["accessible-console"]["after"]["references"]) and all(x["entry_type"]=="guideline" for x in by_id["accessible-console"]["after"]["references"]),
-             "unconstrained_changed":[r["id"] for r in observations if r["id"]!="accessible-console" and not r["before"]["signals"]["prohibited"] and r["before"]["ids"]!=r["after"]["ids"]]}
+             "unconstrained_changed":[r["id"] for r in observations if r["id"]!="accessible-console" and not r["before"]["signals"]["prohibited"] and r["before"]["ids"]!=r["isolated_ids"]]}
     with args.out.open("x",encoding="utf-8") as f:
         json.dump({"summary":summary,"observations":observations,
                    "limits":["Only reviewed requirements and explicit positive metadata are screened; unknown dependencies remain unknown.",

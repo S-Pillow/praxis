@@ -136,6 +136,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
+    # This diagnostic isolates its own policy against an earlier snapshot. Later
+    # word-form credit is measured separately by audit_word_forms.py.
+    runtime.WORD_FORM_WEIGHT = 0
     current = load_catalog()
     previous = read_parent("a22ab7421900c8339a2da7ea990f1d48b8a9bad7")
     spec = load("docs/V17-CREATIVE-COVERAGE-PROBES.json")

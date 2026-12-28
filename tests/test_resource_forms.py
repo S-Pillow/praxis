@@ -42,11 +42,13 @@ class ResourceFormTests(unittest.TestCase):
             candidate('fixture:rule', 'guideline', cls.name, 'rules.csv#row=2', use='audit'),
         ]
 
-    def test_missed_portfolio_guide_is_reachable_without_changing_default(self):
+    def test_portfolio_guide_leads_when_a_guide_is_requested(self):
         task = ('Explain the editorial sequencing and chapter structure of a photography studio portfolio; '
                 'I need guidance, not a finished website.')
         guide = 'mengto:knowledge:web-design:editorial-portfolio-chapters'
-        self.assertNotIn(guide, ids(recommend(task, self.rows, decision='composition', platform='web')))
+        # Word-form credit later brought the guide into the default shortlist,
+        # behind a product-table row; the explicit form still puts it first.
+        self.assertNotEqual(ids(recommend(task, self.rows, decision='composition', platform='web'))[0], guide)
         result = recommend(task, self.rows, decision='composition', platform='web', form='guide')
         self.assertEqual(ids(result)[0], guide)
         self.assertEqual(result['selection_scope'], 'resource_form')

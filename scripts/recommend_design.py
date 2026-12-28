@@ -7,6 +7,8 @@ edits a project nor installs tools, approves designs, or grants asset rights.
 import argparse
 import hashlib
 import json
+import math
+from collections import Counter
 from pathlib import Path
 import re
 
@@ -124,7 +126,15 @@ NEGATION = re.compile(
     # (e.g. "keyboard navigation and reduced motion required"). Do not
     # interpret an explicitly negated requirement as a positive boundary.
     r"|,\s*(?![^,.;:!?]*\b(?:no|not|never|avoid|avoiding|without)\b)"
-    r"(?=[a-z][a-z0-9 -]*\s+required\s*(?:[,.;:!?]|$))|$)")
+    r"(?=[a-z][a-z0-9 -]*\s+required\s*(?:[,.;:!?]|$))"
+    # A stated want ("and I need a calm layout") is a new affirmative clause.
+    r"|(?:,|\band\b)\s*(?:and\s+)?(?:i|we)\s+(?:want|need|prefer|would like)\s+"
+    r"(?!(?:no|not|never|nothing|to avoid|avoid|without)\b)\w"
+    # So is an instruction or an accessibility requirement after a comma. A later
+    # "or" means the comma separates prohibited items, so the scope continues.
+    r"|,\s*(?:(?:use|prefer|show|provide|support|include)\s+(?!(?:no|not)\b)\w"
+    r"|(?:responsive|(?:fully )?accessible|keyboard[ -](?:accessible|accessibility|navigation|navigable|operable|support)"
+    r"|reduced[ -]motion|high[ -]contrast|screen[ -]reader)\b)(?![^.;:!?]*\bor\b)|$)")
 NEGATED_FILLER = frozenset('''use using introduce introducing add adding any change changing
 apply applying include including rely relying want new more extra'''.split())
 # A generic head noun stands for its modifier: "dark mode" prohibits dark grounds.
@@ -481,6 +491,12 @@ def conflicts_with_task(entry, signals, focused=False, technology_requirements=N
     return False
 
 
+def needs_unknown_framework(entry, frameworks):
+    """Framework-specific guidance applies only to a framework the task names."""
+    labels = {str(p).casefold() for p in entry.get('platforms', [])} & FRAMEWORK_LABELS.keys()
+    return bool(labels) and not labels & frameworks
+
+
 def compatible(entry, platform, priority=None, frameworks=frozenset()):
     """Delivery-platform fit; source labels such as "iOS/Android/React Native"
     are normalized. A mobile-priority web interface may use mobile guidance."""
@@ -544,6 +560,69 @@ def reference(role, entry, score):
     return result
 
 
+# Another form of a requested word is weaker evidence than the word itself.
+WORD_FORM_WEIGHT = 0.5
+
+
+def word_form(term):
+    """Fold plural and third-person endings only ("scrolls" and "scroll")."""
+    if len(term) > 4 and term.endswith('ies'):
+        return term[:-3] + 'y'
+    if len(term) > 4 and term.endswith('ie'):
+        return term[:-2] + 'y'
+    if len(term) > 4 and term.endswith(('xes', 'shes', 'sses')):
+        return term[:-2]
+    if len(term) > 3 and term.endswith('s') and not term.endswith('ss'):
+        return term[:-1]
+    return term
+
+
+def matched_words(words, tokens):
+    """Request words present in a record exactly or as another word form."""
+    tokens = set(tokens)
+    forms = {word_form(t) for t in tokens} if WORD_FORM_WEIGHT else set()
+    return {w for w in words if w in tokens or word_form(w) in forms}
+
+
+def rank_word_forms(query, entries, limit, fields):
+    """The catalog BM25 with additive word-form credit, for focused lookups.
+
+    An exact match scores exactly as in rank_entries, so no record loses score.
+    Another form of the word counts only where the exact word is absent, at
+    half weight and the lower inverse frequency of the whole word family.
+    """
+    q = list(dict.fromkeys(terms(query)))
+    docs = [Counter(fields(e)) for e in entries]
+    if not q or not docs:
+        return []
+    families = []
+    for doc in docs:
+        family = Counter()
+        for term, count in doc.items():
+            family[word_form(term)] += count
+        families.append(family)
+    exact_df = Counter(t for doc in docs for t in doc)
+    family_df = Counter(t for family in families for t in family)
+    sizes = [sum(doc.values()) for doc in docs]
+    average = sum(sizes) / len(docs)
+    k1, b = 1.2, 0.75
+    ranked = []
+    for entry, doc, family, size in zip(entries, docs, families, sizes):
+        score = 0.0
+        for term in q:
+            tf, df, weight = doc[term], exact_df[term], 1.0
+            if not tf:
+                tf, df, weight = family[word_form(term)], family_df[word_form(term)], WORD_FORM_WEIGHT
+            if not tf:
+                continue
+            idf = math.log(1 + (len(docs) - df + 0.5) / (df + 0.5))
+            score += weight * idf * (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * size / (average or 1)))
+        if score:
+            ranked.append((round(score, 6), entry))
+    ranked.sort(key=lambda pair: (-pair[0], pair[1]['catalog_id']))
+    return ranked[:max(0, limit)]
+
+
 COMPLEMENTARY_DECISIONS = frozenset({"composition", "graphics", "motion", "interaction"})
 
 
@@ -576,31 +655,31 @@ def complementary_matches(ranked, selected, clauses, pool, fields, words, limit)
     for q in clauses:
         if len(chosen) >= limit:
             break
-        local = rank_entries(" ".join(q), pool, limit=len(pool), fields=fields)
+        local = rank_word_forms(" ".join(q), pool, limit=len(pool), fields=fields)
         if not local:
             continue
         scores = {entry["catalog_id"]: score for score, entry in local}
         best, entry = local[0]
         cid = entry["catalog_id"]
-        matched = set(q) & set(fields(entry))
+        matched = matched_words(q, fields(entry))
         incumbent = max((scores.get(x, 0) for x in ids), default=0)
         if (cid not in ids and cid in full_by_id and len(matched) >= 2
                 and len(matched) >= 0.5 * len(q) and incumbent < 0.5 * best):
             chosen.append(full_by_id[cid])
             ids.add(cid)
     if len(chosen) < limit:
-        covered = set().union(*(set(fields(entry)) for _, entry in chosen))
+        covered = set().union(*(matched_words(words, fields(entry)) for _, entry in chosen))
         for score, entry in ranked:
             if len(chosen) >= limit or score < ranked[0][0] / 3:
                 break
             cid = entry["catalog_id"]
             if cid in ids:
                 continue
-            matched = set(words) & set(fields(entry))
+            matched = matched_words(words, fields(entry))
             if len(matched - covered) >= 2:
                 chosen.append((score, entry))
                 ids.add(cid)
-                covered.update(fields(entry))
+                covered.update(matched)
     return chosen
 
 
@@ -775,11 +854,7 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
             continue
         if DECISION_IDENTITY.get(kind) in signals['preserved']:
             continue
-        labels = {str(p).casefold() for p in e.get('platforms', [])}
-        # Explicit framework-dependent metadata requires a known matching
-        # framework, even when the delivery platform is unspecified.
-        framework_labels = labels & FRAMEWORK_LABELS.keys()
-        if framework_labels and not framework_labels & signals['frameworks']:
+        if needs_unknown_framework(e, signals['frameworks']):
             continue
         if not compatible(e, platform, signals['priority'], signals['frameworks']):
             continue
@@ -789,11 +864,11 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
                 continue
         pool.append(e)
     clauses = complementary_clauses(task, decision, signals, words, limit)
-    ranked = rank_entries(' '.join(words), pool, limit=len(pool) if clauses or form else limit, fields=fields)
+    ranked = rank_word_forms(' '.join(words), pool, limit=len(pool) if clauses or form else limit, fields=fields)
     if form is not None and len(set(words)) >= 3:
         # A narrower pool makes one incidental shared word more likely to rank
         # first. Return nothing rather than an unrelated resource of the right form.
-        ranked = [(s, e) for s, e in ranked if len(set(words) & set(fields(e))) >= 2]
+        ranked = [(s, e) for s, e in ranked if len(matched_words(words, fields(e))) >= 2]
     if not ranked:
         return []
     primary = [(score, entry) for score, entry in ranked[:limit]
@@ -804,7 +879,7 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
     for score, entry in matches:
         item = reference((decision or 'requested') + '_reference', entry, score)
         if form is not None:
-            present = set(fields(entry))
+            present = matched_words(words, fields(entry))
             item['resource_form'] = dict(zip(('form', 'evidence'), resource_form(entry)))
             item['matched_terms'] = [w for w in words if w in present]
             if technology_exclusions(signals) and entry['catalog_id'] not in requirements:
@@ -943,6 +1018,7 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
                     and e.get('evidence_status') == 'source_inspected'
                     and e.get('specialist_use') in uses
                     and compatible(e, platform, signals['priority'], signals['frameworks'])
+                    and not needs_unknown_framework(e, signals['frameworks'])
                     and not conflicts_with_task(e, signals, technology_requirements=requirements)]
             ranked = rank_entries(' '.join(words), pool, limit=limit if fill else 1, fields=fields)
             if role == 'design_reference':

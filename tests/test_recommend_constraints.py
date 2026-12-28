@@ -180,8 +180,13 @@ class RecommendCliTests(unittest.TestCase):
                                                    platform='web', limit=3)))
         self.assertEqual(expected['catalog_records_searched'], 5518)
         self.assertEqual([r['catalog_id'] for r in expected['references']], [
-            'uupm:styles:claymorphism-mobile', 'uupm:colors:33', 'uupm:typography:9',
+            # Formerly claymorphism-mobile and a font pairing: the trailing
+            # "responsive keyboard accessible reduced motion" was read as
+            # prohibited (#40). It is a requirement, so a reduced-motion
+            # guideline now belongs in the shortlist.
+            'uupm:styles:accessible-and-ethical', 'uupm:colors:33', 'uupm:ux-guidelines:9',
         ])
+        self.assertEqual(expected['task_signals']['prohibited'], ['assets', 'dependencies'])
         self.assertIn('\u2192', json.dumps(expected, ensure_ascii=False))
         for encoding in ('cp1252', 'utf-8'):
             with self.subTest(encoding=encoding):

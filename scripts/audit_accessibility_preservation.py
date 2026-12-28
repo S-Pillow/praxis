@@ -41,12 +41,17 @@ def main():
         ok=scope==case["focused"] and (not scope or (bool(after["references"]) and all(r["entry_type"]=="guideline" for r in after["references"])))
         fresh.append({"case":case,"before":compact(before),"after":compact(after),"pass":ok,
                       "ordinary_unchanged":old.recommend(case["query"],rows,platform="web")==rd.recommend(case["query"],rows,platform="web")})
+    # This diagnostic isolates its own policy against an earlier snapshot. Later
+    # word-form credit is measured separately by audit_word_forms.py.
+    live_weight=rd.WORD_FORM_WEIGHT
+    rd.WORD_FORM_WEIGHT=0
     frozen=[]
     for case in load("docs/V17-MIXED-INTENT-PROBES.json")["cases"]:
         before=assess(case,old,rows,current=True)
         after=assess(case,rd,rows,current=True)
         changed=before!=after
         frozen.append({"id":case["id"],"changed":changed,"before":before,"after":after})
+    rd.WORD_FORM_WEIGHT=live_weight
     changed=[r["id"] for r in frozen if r["changed"]]
     target=next(r for r in frozen if r["id"]=="accessible-console")
     summary={"commit":git("rev-parse","HEAD").decode().strip(),"baseline":parent,
