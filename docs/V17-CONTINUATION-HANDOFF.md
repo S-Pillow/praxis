@@ -156,3 +156,8 @@ Original inline WebGL1 fragment shader, generated 256x256 texture with displaced
 ## PRISM owner-tested WebGL reference
 
 Prior documentation checkpoint CI 52190555182 passed. Owner reported all three quality settings work across desktop browsers; Firefox screenshot confirms active WebGL and High 1724×841, 94% refraction. Exact draft source f91f0ee5f74bc8396ada33225a16c2142e220963, blob 171cb1c18a5266fbf8b5eeb4f5c43ceab764abae retained without modification; one catalog entry, expected 5,512 records. See V17-PRISM-EVIDENCE.json for attribution, inferred browser names and remaining limitations. Candidate CI pending; next coverage reconciliation and differentiated graphics examples, no release or new empirical allowance.
+
+
+## VESPER organic shader draft
+
+PRISM exact candidate CI 52193224716 passed. See [VESPER draft](V17-VESPER-DRAFT.md). Texture-free procedural shader, two palettes, capped quality; Mesa diagnostic and browser fallback passed. Browser WebGL unavailable locally, owner experience pending. Catalog remains 5,512; no new empirical sessions or release.

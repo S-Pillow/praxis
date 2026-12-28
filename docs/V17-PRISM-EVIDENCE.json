@@ -61,5 +61,11 @@
     "Safari, physical mobile, AT and detailed control/context-loss/offscreen verification pending",
     "Owner screenshot not a temporal recording",
     "No new empirical agent trial or release"
-  ]
+  ],
+  "candidate_ci": {
+    "commit": "b9439e4261e8b134a0b7b635eb598f14c99bff1d",
+    "run": 52193224716,
+    "linux": "success",
+    "windows": "success"
+  }
 }

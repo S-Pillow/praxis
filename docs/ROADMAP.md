@@ -87,3 +87,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **PRISM WebGL reference:** owner reports all quality modes work across desktop browsers; Firefox screenshot confirms active WebGL. Exact draft indexed as one original reference (5,512 expected). See [PRISM](V17-PRISM.md). Prior CI passed; candidate CI pending. No release.
+
+
+**Organic shader preparation:** PRISM exact candidate CI 52193224716 passed both hosts. VESPER texture-free fBm/domain-warp atmosphere draft, Mesa rendered parameter diagnostics and browser fallback passed; actual browser WebGL pending before adoption. [Draft evidence](V17-VESPER-DRAFT.md). Catalog remains 5,512.

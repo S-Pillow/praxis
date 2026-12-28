@@ -9,3 +9,7 @@ Existing shader, fluid displacement and MengTo cursor ripple knowledge plus UX-M
 Local Chromium context creation unavailable; static fallback, mobile fallback layout and no-JS passed. Mesa software GLES compiled/linked and rendered actual shaders: time 28.89%, strength 22.99%, mode 29.54%, center 40.88% changed pixels at luminance delta >=5; same input 0%. Diagnostic only. Owner reports all three quality settings work across desktop browsers; Firefox screenshot confirms WebGL active, High, 1724×841 (1,449,884 pixels), Refraction at 94%, visible spectral texture displacement. Chrome and Edge are inferred from preceding desktop browser context. This supports adopting the exact source as a reference; not general compatibility, GPU acceleration or performance qualification. Browser builds and per-control, context recovery, Safari/mobile/AT, sustained performance remain unverified.
 
 One new example with ten phrases and four relationships; expected 5,512 live records, historical 5,500 unchanged. Candidate CI pending. No new empirical session, main integration or release; canonical AIPF unchanged.
+
+## Candidate closure
+
+Exact candidate b9439e4261e8b134a0b7b635eb598f14c99bff1d passed [CI 52193224716](https://github.com/S-Pillow/praxis/actions/runs/52193224716) on Linux and Windows. Remaining browser and device limitations unchanged.
