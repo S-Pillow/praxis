@@ -10,6 +10,8 @@ on:
       - 'scripts/audit_mixed_intent.py'
       - 'scripts/audit_technology_constraints.py'
       - 'scripts/audit_accessibility_preservation.py'
+      - 'scripts/audit_resource_forms.py'
+      - 'docs/V17-RESOURCE-FORM-PROBES.json'
       - 'docs/V17-ACCESSIBILITY-PRESERVATION-PROBES.json'
       - 'catalog/relations/technology-requirements.json'
       - 'catalog/relations/implementation-paths.json'
@@ -66,6 +68,8 @@ jobs:
           else
             echo "Preservation snapshot catalog differs; preserve prior evidence and declare new replay."
           fi
+      - name: Replay explicit resource-form cases
+        run: python scripts/audit_resource_forms.py --out /tmp/praxis-resource-forms.json
       - name: Preserve complete diagnostic
         uses: actions/upload-artifact@v4
         with:
@@ -77,6 +81,7 @@ jobs:
             /tmp/praxis-mixed-intent.json
             /tmp/praxis-technology-constraints.json
             /tmp/praxis-accessibility-preservation.json
+            /tmp/praxis-resource-forms.json
           if-no-files-found: error
       - name: Verify tracked source unchanged
         run: git diff --exit-code -- .

@@ -92,6 +92,15 @@ DECISION_IDENTITY = {
     'brand_reference': 'direction', 'palette': 'palette',
     'font_pairing': 'typography', 'font_family': 'typography',
 }
+# The agent may also state which form of resource it needs. A form is read from
+# the declared type and the shape of the pinned source, never from topical words
+# in a name or description, and is not a quality or readiness judgment.
+RESOURCE_FORMS = ('guide', 'example', 'template', 'art-direction', 'criteria')
+ART_DIRECTION_TYPES = frozenset({'theme', 'style', 'design_system', 'brand_reference', 'illustration_style'})
+# A focused accessibility repair may still ask to learn or inspect something,
+# but never receives a replacement look or page structure, and receives only
+# criteria once the request protects the existing identity.
+REPAIR_FORMS = frozenset({'guide', 'example', 'criteria'})
 # Extra guidelines must score at least half of the best match to fill the budget.
 FILL_MIN_SHARE = 0.5
 TOKEN_ROLES = frozenset({
@@ -212,15 +221,32 @@ def technology_conflict(entry, signals, requirements):
     return technology_overlap(excluded, present)
 
 
+# "Guidance, not a finished website" declines a kind of deliverable. It is not a
+# design prohibition. Limited to the contrastive "not a ..." form: "do not use a
+# template", "not a landing page" and "not a dark page" remain prohibitions.
+_DELIVERABLE = (r'(?:(?:finished|complete|completed|full|whole|working|live|runnable|final)\s+)*'
+                r'(?:website|site|page|app|application|template|example|guide|demo|mockup|prototype|implementation)')
+RESOURCE_DISCLAIMER = re.compile(
+    rf'\bnot\s+an?\s+{_DELIVERABLE}(?:\s+or\s+(?:an?\s+)?{_DELIVERABLE})*'
+    r'(?=\s*(?:[,.;:!?]|$|\b(?:and|but|just|only|because|while)\b))')
+
+
+def declined_deliverable_terms(text):
+    return list(dict.fromkeys(t for m in RESOURCE_DISCLAIMER.finditer(text.lower())
+                              for t in terms(m.group(0)) if t not in {'not', 'or'}))
+
+
 def negation_scopes(text):
     """Split negated phrases into prohibited items and limits on exclusive reliance.
 
     "Do not use dark mode or glassmorphism" prohibits both items. "Without
     relying on colour alone" limits reliance: colour stays allowed with an
     additional cue. A negated statement about something absent ("no existing
-    brand") is neither.
+    brand") is neither. A declined deliverable ("not a finished website") is
+    not a prohibition either.
     """
     prohibited, reliance = [], []
+    text = RESOURCE_DISCLAIMER.sub(';', text.lower())
     for match in NEGATION.finditer(LOOK_AND_FEEL.sub('look_and_feel', normalize_technology_spelling(text.lower()))):
         preserving = False
         for part in re.split(r',|\bor\b|\bnor\b|\band\b', match.group('scope')):
@@ -370,6 +396,7 @@ def analyse_task(task):
     return {
         'prohibited': prohibited,
         'reliance': reliance,
+        'disclaimed': declined_deliverable_terms(task),
         'priority': interface_priority(task),
         'preserved': preserved,
         'requested': requested,
@@ -385,6 +412,7 @@ def query_terms(task, signals=None):
     text = PRIORITY_FIRST['desktop'].sub('desktop', normalize_technology_spelling(str(task).lower()) if technology_exclusions(signals) else str(task).lower())
     text = re.sub(r'\be-commerce\b', 'ecommerce', text)
     excluded = {t for item in signals.get('prohibited', ()) for t in item}
+    excluded |= set(signals.get('disclaimed', ()))
     excluded |= PLATFORM_CONTEXT
     excluded |= AMBIGUOUS_TERMS - set(signals.get('ambiguous_kept', AMBIGUOUS_TERMS))
     found = []
@@ -676,8 +704,39 @@ def scoped_implementation(entry, signals, decision, mode, links, root=None):
     return alternatives[0] if len(alternatives) == 1 else None
 
 
-def decision_references(decision, entries, mode, platform, signals, words, limit, task=None):
-    """Rank within one agent-selected material decision using existing BM25."""
+def resource_form(entry):
+    """Return (form, evidence) from declared type and pinned source shape.
+
+    Records whose source is a data row (product, reasoning or icon tables) have
+    no form of their own and return None instead of an invented label.
+    """
+    kind = entry.get('entry_type')
+    path = str(entry.get('source_path_or_key', '')).split('#', 1)[0].casefold()
+    if kind in ('guideline', 'anti_pattern'):
+        return 'criteria', 'declared guideline or anti-pattern'
+    if kind == 'design_knowledge' and path.endswith('.md'):
+        if entry.get('specialist_use') in ('audit', 'critique'):
+            return 'criteria', 'review document at the pinned source path'
+        return 'guide', 'instruction document at the pinned source path'
+    if kind == 'example':
+        if path.endswith('.html'):
+            return 'example', 'HTML source at the pinned source path'
+        return 'example', 'example manifest at the pinned source path; open the preview before relying on it as working'
+    if kind == 'template':
+        if path.endswith('.md'):
+            return 'template', 'written template recipe; no standalone implementation verified'
+        return 'template', 'structural pattern row; no implementation'
+    if kind in ART_DIRECTION_TYPES:
+        return 'art-direction', 'declared visual direction type'
+    return None
+
+
+def decision_references(decision, entries, mode, platform, signals, words, limit, task=None, form=None):
+    """Rank within one agent-selected decision and/or resource form using existing BM25.
+
+    An explicit form replaces the decision's type scope: it states what kind of
+    resource is wanted, and never falls back to another kind.
+    """
     words = [word for word in words if word not in DECISION_GENERIC]
     if not words:
         return []
@@ -696,7 +755,10 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
     for e in entries:
         kind = e.get('entry_type')
         icon = e.get('catalog_id', '').startswith(ICON_PREFIXES)
-        if kind not in DECISION_TYPES[decision] or icon != (decision == 'icons'):
+        if form is not None:
+            if (resource_form(e) or (None,))[0] != form:
+                continue
+        elif kind not in DECISION_TYPES[decision] or icon != (decision == 'icons'):
             continue
         if e.get('evidence_status') != 'source_inspected':
             continue
@@ -706,6 +768,9 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
                 uses.add('build')
         else:
             uses = {'build', 'critique', 'multiple'} if mode == 'critique' else {mode, 'multiple'}
+        if form is not None:
+            # Asking for a form already separates review from build material.
+            uses = {'build', 'critique', 'audit', 'multiple'}
         if e.get('specialist_use') not in uses:
             continue
         if DECISION_IDENTITY.get(kind) in signals['preserved']:
@@ -724,7 +789,11 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
                 continue
         pool.append(e)
     clauses = complementary_clauses(task, decision, signals, words, limit)
-    ranked = rank_entries(' '.join(words), pool, limit=len(pool) if clauses else limit, fields=fields)
+    ranked = rank_entries(' '.join(words), pool, limit=len(pool) if clauses or form else limit, fields=fields)
+    if form is not None and len(set(words)) >= 3:
+        # A narrower pool makes one incidental shared word more likely to rank
+        # first. Return nothing rather than an unrelated resource of the right form.
+        ranked = [(s, e) for s, e in ranked if len(set(words) & set(fields(e))) >= 2]
     if not ranked:
         return []
     primary = [(score, entry) for score, entry in ranked[:limit]
@@ -733,7 +802,14 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
     selected = []
     advisory_links = load_advisory_links()
     for score, entry in matches:
-        item = reference(decision + '_reference', entry, score)
+        item = reference((decision or 'requested') + '_reference', entry, score)
+        if form is not None:
+            present = set(fields(entry))
+            item['resource_form'] = dict(zip(('form', 'evidence'), resource_form(entry)))
+            item['matched_terms'] = [w for w in words if w in present]
+            if technology_exclusions(signals) and entry['catalog_id'] not in requirements:
+                # Absence of a recorded conflict is not evidence of compatibility.
+                item['technology_unreviewed_for'] = sorted(technology_exclusions(signals))
         # Additional source context only for focused decisions; retain the
         # ordinary wire contract and expose links when actual metadata exists.
         item['source_license'] = entry.get('source_license')
@@ -792,12 +868,14 @@ def preservation_only_style_mentions(task, signals):
     return saw_style
 
 
-def recommend(task, entries, mode='build', platform=None, limit=3, decision=None):
+def recommend(task, entries, mode='build', platform=None, limit=3, decision=None, form=None):
     """Return a small topical shortlist, not approved design decisions."""
     if mode not in GROUPS:
         raise ValueError('unsupported mode')
     if decision is not None and decision not in DECISION_TYPES:
         raise ValueError('unsupported decision')
+    if form is not None and form not in RESOURCE_FORMS:
+        raise ValueError('unsupported resource form')
     if platform not in {None, 'web', 'mobile', 'desktop'}:
         raise ValueError('unsupported platform')
     if not 1 <= limit <= 5:
@@ -823,7 +901,11 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
     visual_direction = mode != 'critique' or bool(VISUAL_DIRECTION_CUES.search(lowered))
     scope = ('non_visual_task' if non_visual
              else 'focused_accessibility_correction' if focused_a11y_fix else 'normal')
-    if words and decision is not None and not focused_a11y_fix:
+    if words and form is not None and (not focused_a11y_fix or form == 'criteria'
+                                       or (form in REPAIR_FORMS and not preserved)):
+        scope = 'resource_form'
+        selected = decision_references(decision, entries, mode, platform, signals, words, limit, task=task, form=form)
+    elif words and decision is not None and not focused_a11y_fix:
         scope = 'decision_focused'
         selected = decision_references(decision, entries, mode, platform, signals, words, limit, task=task)
     elif words:
@@ -875,6 +957,9 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
                 break
     return {
         **({'decision': decision} if decision is not None else {}),
+        # "applied" is false when a nonvisual task or focused repair takes precedence.
+        **({'resource_form': {'requested': form, 'applied': scope == 'resource_form',
+                               'request_terms': [w for w in words if w not in DECISION_GENERIC]}} if form is not None else {}),
         'task': task,
         'mode': mode,
         'platform': platform or 'unspecified',
@@ -906,6 +991,8 @@ def main():
     parser.add_argument('--mode', choices=GROUPS, default='build')
     parser.add_argument('--decision', choices=DECISION_TYPES,
                         help='Optional agent-selected focus for the same initial lookup')
+    parser.add_argument('--form', choices=RESOURCE_FORMS,
+                        help='Optional kind of resource wanted from the same lookup; no other kind is substituted')
     parser.add_argument('--platform', choices=['web', 'mobile', 'desktop'])
     parser.add_argument('--limit', type=int, default=3, help='Maximum results, 1–5')
     args = parser.parse_args()
@@ -918,7 +1005,7 @@ def main():
         # An absent catalog must never look like an empty recommendation.
         parser.exit(1, 'error: catalog entries not found\n')
     print(json.dumps(recommend(args.task, entries, args.mode,
-                               args.platform, args.limit, args.decision), ensure_ascii=True, indent=2))
+                               args.platform, args.limit, args.decision, args.form), ensure_ascii=True, indent=2))
 
 
 if __name__ == '__main__':
