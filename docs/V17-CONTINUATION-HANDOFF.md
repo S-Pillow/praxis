@@ -250,3 +250,7 @@ Preservation candidate 1bf2882 failed negated-change control on both CI hosts; 1
 
 
 822ebc0 preservation repair green on both hosts and coverage. Knowledge utility da1b150 diagnostic passed: 10/11 role-bearing probes plus nonvisual abstention, three editorial swaps lose required composition role, music-release no declared role loss. Research-only; next explicit resource-form retrieval and optional role context, not universal priority. Evidence in V17-KNOWLEDGE-UTILITY-EVIDENCE.json.
+
+## Explicit resource-form discovery
+
+Optional agent-selected `--form` on the existing lookup (guide, example, template, art-direction, criteria), derived from declared type and pinned source shape. Missed portfolio guide now reachable; no shortlist change in 102 no-form comparisons. 19/21 frozen cases, two word-form misses retained. "Not a finished website" no longer parsed as a design prohibition. Local Linux suites passed at 55351e0; GitHub CI pending. Next word-form matching, dependency evidence for guides, then practical agent observation. See V17-RESOURCE-FORMS.md.

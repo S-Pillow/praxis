@@ -153,3 +153,5 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Knowledge utility measured:** 23 reviewed profiles and one alternate path; 10/11 role-bearing requests, nonvisual control passed. Portfolio guide missed; role loss detected in prior editorial swaps. Next explicit resource-form discovery; no runtime adoption. Preservation repair green.
+
+**Explicit resource-form discovery:** agents can state the kind of resource wanted in the same focused lookup; no substitution, quota or default change. Missed editorial portfolio guide recovered. Word-form matching gap measured and left for a separate comparison. [Record](V17-RESOURCE-FORMS.md). Candidate CI pending; no release.

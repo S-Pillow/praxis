@@ -1,0 +1,1017 @@
+{
+  "summary": {
+    "commit": "55351e078ee8de3d7a4815f859d19633a9c8df0a",
+    "baseline": "fb8917adb2d057826d001469afc829e1e97f9f8e",
+    "catalog_count": 5518,
+    "source_inspected_by_form": {
+      "guide": 322,
+      "criteria": 198,
+      "art-direction": 352,
+      "example": 210,
+      "template": 148,
+      "none": 797
+    },
+    "cases": 21,
+    "cases_clean": 19,
+    "case_problems": {
+      "scroll-method": [
+        "unexpected_empty",
+        "target_missed"
+      ],
+      "word-entrance-method": [
+        "target_missed"
+      ]
+    },
+    "targeted": 13,
+    "target_hits_with_form": 11,
+    "target_hits_without_form": 9,
+    "parser_cases": 8,
+    "parser_pass": 7,
+    "no_form_comparisons": 102,
+    "no_form_changes": [
+      {
+        "case": "portfolio-guidance",
+        "decision": null,
+        "before": [
+          "hallmark:theme:studio",
+          "uupm:colors:53",
+          "uupm:typography:44"
+        ],
+        "after": [
+          "hallmark:theme:studio",
+          "uupm:colors:53",
+          "uupm:typography:44"
+        ],
+        "signals_before": [
+          "finished"
+        ],
+        "signals_after": []
+      },
+      {
+        "case": "portfolio-guidance",
+        "decision": "composition",
+        "before": [
+          "uupm:products:53",
+          "open-design:examples:html-ppt-zhangzara-studio",
+          "uupm:ui-reasoning:53"
+        ],
+        "after": [
+          "uupm:products:53",
+          "open-design:examples:html-ppt-zhangzara-studio",
+          "uupm:ui-reasoning:53"
+        ],
+        "signals_before": [
+          "finished"
+        ],
+        "signals_after": []
+      }
+    ],
+    "transfer_requests": 130,
+    "transfer_empty": {
+      "template": 10,
+      "criteria": 21,
+      "art-direction": 5,
+      "guide": 4,
+      "example": 4
+    }
+  },
+  "observations": [
+    {
+      "case": {
+        "id": "portfolio-guidance",
+        "query": "Explain the editorial sequencing and chapter structure of a photography studio portfolio; I need guidance, not a finished website.",
+        "form": "guide",
+        "decision": "composition",
+        "platform": "web",
+        "targets": [
+          "mengto:knowledge:web-design:editorial-portfolio-chapters"
+        ],
+        "origin": "V17-KNOWLEDGE-UTILITY-PROBES (the retained miss)"
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "mengto:knowledge:web-design:editorial-portfolio-chapters",
+          "entry_type": "design_knowledge",
+          "relevance_score": 14.340533,
+          "resource_form": {
+            "form": "guide",
+            "evidence": "instruction document at the pinned source path"
+          },
+          "matched_terms": [
+            "editorial",
+            "studio",
+            "portfolio"
+          ]
+        },
+        {
+          "catalog_id": "open-design:skills:after-hours-editorial-template",
+          "entry_type": "design_knowledge",
+          "relevance_score": 8.140892,
+          "resource_form": {
+            "form": "guide",
+            "evidence": "instruction document at the pinned source path"
+          },
+          "matched_terms": [
+            "editorial",
+            "chapter"
+          ]
+        },
+        {
+          "catalog_id": "open-design:skills:editorial-burgundy-principles-template",
+          "entry_type": "design_knowledge",
+          "relevance_score": 8.009148,
+          "resource_form": {
+            "form": "guide",
+            "evidence": "instruction document at the pinned source path"
+          },
+          "matched_terms": [
+            "editorial",
+            "studio"
+          ]
+        }
+      ],
+      "without_form": [
+        "uupm:products:53",
+        "open-design:examples:html-ppt-zhangzara-studio",
+        "uupm:ui-reasoning:53"
+      ]
+    },
+    {
+      "case": {
+        "id": "scroll-method",
+        "query": "How should I choreograph a pinned product story as the reader scrolls? Point me at the method.",
+        "form": "guide",
+        "decision": "motion",
+        "platform": "web",
+        "targets": [
+          "mengto:knowledge:web-design:gsap-scrolltrigger-storytelling"
+        ]
+      },
+      "problems": [
+        "unexpected_empty",
+        "target_missed"
+      ],
+      "scope": "resource_form",
+      "references": [],
+      "without_form": [
+        "uupm:ux-guidelines:42",
+        "hallmark:knowledge:brand-truth",
+        "open-design:examples:hps-memphis-pop"
+      ]
+    },
+    {
+      "case": {
+        "id": "word-entrance-method",
+        "query": "Explain how words can fade and rise into place as they enter the viewport.",
+        "form": "guide",
+        "decision": "motion",
+        "platform": "web",
+        "targets": [
+          "mengto:knowledge:web-design:staggered-word-reveal"
+        ]
+      },
+      "problems": [
+        "target_missed"
+      ],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "mengto:knowledge:web-design:animation-on-scroll",
+          "entry_type": "design_knowledge",
+          "relevance_score": 9.529455,
+          "resource_form": {
+            "form": "guide",
+            "evidence": "instruction document at the pinned source path"
+          },
+          "matched_terms": [
+            "enter",
+            "viewport"
+          ]
+        },
+        {
+          "catalog_id": "mengto:knowledge:web-design:masked-reveal",
+          "entry_type": "design_knowledge",
+          "relevance_score": 9.228206,
+          "resource_form": {
+            "form": "guide",
+            "evidence": "instruction document at the pinned source path"
+          },
+          "matched_terms": [
+            "enter",
+            "viewport"
+          ]
+        },
+        {
+          "catalog_id": "mengto:knowledge:web-design:progressive-blur",
+          "entry_type": "design_knowledge",
+          "relevance_score": 8.431698,
+          "resource_form": {
+            "form": "guide",
+            "evidence": "instruction document at the pinned source path"
+          },
+          "matched_terms": [
+            "fade",
+            "viewport"
+          ]
+        }
+      ],
+      "without_form": [
+        "mengto:knowledge:codex:audit-verify-explain-grade-5",
+        "uupm:ux-guidelines:120",
+        "mengto:knowledge:web-design:animation-on-scroll"
+      ]
+    },
+    {
+      "case": {
+        "id": "shader-method",
+        "query": "Teach me fluid simulation and ray marching shader technique.",
+        "form": "guide",
+        "decision": "graphics",
+        "platform": "web",
+        "targets": [
+          "open-design:skills:shader-dev"
+        ]
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "open-design:skills:shader-dev",
+          "entry_type": "design_knowledge",
+          "relevance_score": 30.809971,
+          "resource_form": {
+            "form": "guide",
+            "evidence": "instruction document at the pinned source path"
+          },
+          "matched_terms": [
+            "fluid",
+            "simulation",
+            "ray",
+            "marching",
+            "shader"
+          ]
+        }
+      ],
+      "without_form": [
+        "open-design:skills:shader-dev",
+        "open-design:examples:webgl-raymarched-hero"
+      ]
+    },
+    {
+      "case": {
+        "id": "gallery-working",
+        "query": "A working gallery where a thumbnail expands into the full image and returns focus to its tile.",
+        "form": "example",
+        "decision": "interaction",
+        "platform": "web",
+        "targets": [
+          "praxis:examples:expanding-gallery"
+        ]
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "praxis:examples:expanding-gallery",
+          "entry_type": "example",
+          "relevance_score": 39.788818,
+          "resource_form": {
+            "form": "example",
+            "evidence": "HTML source at the pinned source path"
+          },
+          "matched_terms": [
+            "gallery",
+            "thumbnail",
+            "expands",
+            "full",
+            "image",
+            "returns",
+            "focus",
+            "tile"
+          ]
+        }
+      ],
+      "without_form": [
+        "praxis:examples:expanding-gallery"
+      ]
+    },
+    {
+      "case": {
+        "id": "particles-working",
+        "query": "Something I can open and inspect: particles that morph between ordered shapes and chaos.",
+        "form": "example",
+        "decision": "graphics",
+        "platform": "web",
+        "targets": [
+          "praxis:examples:nebula-order-within-chaos"
+        ]
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "praxis:examples:nebula-order-within-chaos",
+          "entry_type": "example",
+          "relevance_score": 29.385649,
+          "resource_form": {
+            "form": "example",
+            "evidence": "HTML source at the pinned source path"
+          },
+          "matched_terms": [
+            "particles",
+            "morph",
+            "between",
+            "shapes",
+            "chaos"
+          ]
+        }
+      ],
+      "without_form": [
+        "praxis:examples:nebula-order-within-chaos",
+        "mengto:knowledge:3d:3d-orbit-inspect-demo"
+      ]
+    },
+    {
+      "case": {
+        "id": "metal-working",
+        "query": "An inspectable liquid metallic surface with changing reflections.",
+        "form": "example",
+        "decision": "graphics",
+        "platform": "web",
+        "targets": [
+          "praxis:examples:mercury-liquid-surface"
+        ]
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "praxis:examples:mercury-liquid-surface",
+          "entry_type": "example",
+          "relevance_score": 25.750056,
+          "resource_form": {
+            "form": "example",
+            "evidence": "HTML source at the pinned source path"
+          },
+          "matched_terms": [
+            "liquid",
+            "metallic",
+            "surface",
+            "reflections"
+          ]
+        }
+      ],
+      "without_form": [
+        "praxis:examples:mercury-liquid-surface",
+        "mengto:knowledge:web-design:liquid-metal-border",
+        "open-design:examples:webgl-liquid-metal"
+      ]
+    },
+    {
+      "case": {
+        "id": "native-heading-working",
+        "query": "A working heading with flowing gradient colors with no JavaScript.",
+        "form": "example",
+        "decision": "motion",
+        "platform": "web",
+        "targets": [
+          "praxis:examples:aurora-kinetic-typography"
+        ],
+        "required_path": "native-css"
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "praxis:examples:aurora-kinetic-typography",
+          "entry_type": "example",
+          "relevance_score": 18.202374,
+          "resource_form": {
+            "form": "example",
+            "evidence": "HTML source at the pinned source path"
+          },
+          "matched_terms": [
+            "flowing",
+            "gradient",
+            "color"
+          ]
+        }
+      ],
+      "without_form": [
+        "praxis:examples:aurora-kinetic-typography",
+        "uupm:ux-guidelines:39",
+        "uupm:ux-guidelines:77"
+      ]
+    },
+    {
+      "case": {
+        "id": "article-skeleton",
+        "query": "Article skeleton with an author byline, pull quotes and related posts.",
+        "form": "template",
+        "decision": "composition",
+        "platform": "web",
+        "targets": [
+          "open-design:templates:blog-post"
+        ]
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "open-design:templates:blog-post",
+          "entry_type": "template",
+          "relevance_score": 33.132902,
+          "resource_form": {
+            "form": "template",
+            "evidence": "written template recipe; no standalone implementation verified"
+          },
+          "matched_terms": [
+            "article",
+            "author",
+            "byline",
+            "pull",
+            "quotes",
+            "related",
+            "posts"
+          ]
+        }
+      ],
+      "without_form": [
+        "open-design:examples:blog-post",
+        "open-design:templates:blog-post",
+        "uupm:products:67"
+      ]
+    },
+    {
+      "case": {
+        "id": "onboarding-skeleton",
+        "query": "Starting structure for a three-screen mobile onboarding flow with sign in choices.",
+        "form": "template",
+        "decision": "composition",
+        "platform": "mobile",
+        "targets": [
+          "open-design:templates:mobile-onboarding"
+        ]
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "open-design:templates:mobile-onboarding",
+          "entry_type": "template",
+          "relevance_score": 29.831575,
+          "resource_form": {
+            "form": "template",
+            "evidence": "written template recipe; no standalone implementation verified"
+          },
+          "matched_terms": [
+            "three",
+            "mobile",
+            "onboarding",
+            "flow",
+            "sign"
+          ]
+        },
+        {
+          "catalog_id": "open-design:templates:wireframe-mobile-flow",
+          "entry_type": "template",
+          "relevance_score": 15.400362,
+          "resource_form": {
+            "form": "template",
+            "evidence": "written template recipe; no standalone implementation verified"
+          },
+          "matched_terms": [
+            "mobile",
+            "onboarding",
+            "flow"
+          ]
+        }
+      ],
+      "without_form": [
+        "open-design:templates:mobile-onboarding",
+        "open-design:examples:mobile-onboarding",
+        "open-design:examples:wireframe-mobile-flow"
+      ]
+    },
+    {
+      "case": {
+        "id": "pricing-skeleton",
+        "query": "Pricing page skeleton with plan comparison and a recommended tier.",
+        "form": "template",
+        "decision": "composition",
+        "platform": "web",
+        "targets": [
+          "open-design:templates:pricing-page"
+        ]
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "open-design:templates:pricing-page",
+          "entry_type": "template",
+          "relevance_score": 21.588221,
+          "resource_form": {
+            "form": "template",
+            "evidence": "written template recipe; no standalone implementation verified"
+          },
+          "matched_terms": [
+            "pricing",
+            "plan",
+            "comparison",
+            "recommended"
+          ]
+        },
+        {
+          "catalog_id": "uupm:landing:pricing-page-cta",
+          "entry_type": "template",
+          "relevance_score": 11.953521,
+          "resource_form": {
+            "form": "template",
+            "evidence": "structural pattern row; no implementation"
+          },
+          "matched_terms": [
+            "pricing",
+            "comparison"
+          ]
+        }
+      ],
+      "without_form": [
+        "open-design:templates:pricing-page",
+        "open-design:examples:pricing-page",
+        "uupm:landing:pricing-page-cta"
+      ]
+    },
+    {
+      "case": {
+        "id": "botanical-art",
+        "query": "Forest charcoal, warm ivory and restrained sage, botanical editorial mood.",
+        "form": "art-direction",
+        "decision": null,
+        "platform": "web",
+        "targets": [
+          "praxis:styles:atmospheric-botanical-editorial"
+        ]
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "praxis:styles:atmospheric-botanical-editorial",
+          "entry_type": "style",
+          "relevance_score": 45.670522,
+          "resource_form": {
+            "form": "art-direction",
+            "evidence": "declared visual direction type"
+          },
+          "matched_terms": [
+            "forest",
+            "charcoal",
+            "warm",
+            "ivory",
+            "sage",
+            "botanical",
+            "editorial"
+          ]
+        }
+      ],
+      "without_form": [
+        "praxis:styles:atmospheric-botanical-editorial",
+        "uupm:colors:138",
+        "uupm:typography:61"
+      ]
+    },
+    {
+      "case": {
+        "id": "label-art",
+        "query": "Raw brutalist mood for an underground music label.",
+        "form": "art-direction",
+        "decision": "direction",
+        "platform": "web",
+        "targets": []
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "hallmark:theme:overprint",
+          "entry_type": "theme",
+          "relevance_score": 10.724026,
+          "resource_form": {
+            "form": "art-direction",
+            "evidence": "declared visual direction type"
+          },
+          "matched_terms": [
+            "music",
+            "label"
+          ]
+        },
+        {
+          "catalog_id": "hallmark:theme:brutal",
+          "entry_type": "theme",
+          "relevance_score": 10.674701,
+          "resource_form": {
+            "form": "art-direction",
+            "evidence": "declared visual direction type"
+          },
+          "matched_terms": [
+            "raw",
+            "brutalist"
+          ]
+        }
+      ],
+      "without_form": [
+        "uupm:typography:17",
+        "uupm:colors:138",
+        "hallmark:theme:overprint"
+      ]
+    },
+    {
+      "case": {
+        "id": "dialog-criteria",
+        "query": "What should I check for keyboard focus and dismissal in a modal dialog?",
+        "form": "criteria",
+        "decision": "verification",
+        "platform": "web",
+        "targets": []
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "uupm:ux-guidelines:28",
+          "entry_type": "guideline",
+          "relevance_score": 12.241891,
+          "resource_form": {
+            "form": "criteria",
+            "evidence": "declared guideline or anti-pattern"
+          },
+          "matched_terms": [
+            "keyboard",
+            "focus",
+            "modal"
+          ]
+        },
+        {
+          "catalog_id": "uupm:ux-guidelines:41",
+          "entry_type": "guideline",
+          "relevance_score": 7.826961,
+          "resource_form": {
+            "form": "criteria",
+            "evidence": "declared guideline or anti-pattern"
+          },
+          "matched_terms": [
+            "keyboard",
+            "focus"
+          ]
+        },
+        {
+          "catalog_id": "uupm:ux-guidelines:101",
+          "entry_type": "guideline",
+          "relevance_score": 7.057709,
+          "resource_form": {
+            "form": "criteria",
+            "evidence": "declared guideline or anti-pattern"
+          },
+          "matched_terms": [
+            "keyboard",
+            "focus"
+          ]
+        }
+      ],
+      "without_form": [
+        "uupm:ux-guidelines:28"
+      ]
+    },
+    {
+      "case": {
+        "id": "slop-criteria",
+        "query": "How do I judge whether a landing page looks like generic AI design slop?",
+        "form": "criteria",
+        "decision": "verification",
+        "platform": "web",
+        "targets": [
+          "mengto:knowledge:ui:audit-ai-design-slop"
+        ]
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "mengto:knowledge:ui:audit-ai-design-slop",
+          "entry_type": "design_knowledge",
+          "relevance_score": 10.36963,
+          "resource_form": {
+            "form": "criteria",
+            "evidence": "review document at the pinned source path"
+          },
+          "matched_terms": [
+            "generic",
+            "slop"
+          ]
+        }
+      ],
+      "without_form": [
+        "mengto:knowledge:ui:no-ai-design-slop",
+        "open-design:skills:plan-design-review",
+        "open-design:skills:taste-skill"
+      ]
+    },
+    {
+      "case": {
+        "id": "cross-scope-template",
+        "query": "A dashboard skeleton with sidebar navigation and metric cards.",
+        "form": "template",
+        "decision": "interaction",
+        "platform": "web",
+        "targets": [],
+        "note": "Template is outside the interaction decision scope; an explicit form must still be honored."
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "open-design:templates:dashboard",
+          "entry_type": "template",
+          "relevance_score": 21.347384,
+          "resource_form": {
+            "form": "template",
+            "evidence": "written template recipe; no standalone implementation verified"
+          },
+          "matched_terms": [
+            "dashboard",
+            "sidebar",
+            "metric",
+            "cards"
+          ]
+        },
+        {
+          "catalog_id": "open-design:templates:docs-page",
+          "entry_type": "template",
+          "relevance_score": 10.711758,
+          "resource_form": {
+            "form": "template",
+            "evidence": "written template recipe; no standalone implementation verified"
+          },
+          "matched_terms": [
+            "sidebar",
+            "navigation"
+          ]
+        }
+      ],
+      "without_form": [
+        "open-design:examples:dashboard",
+        "uupm:products:7",
+        "open-design:examples:social-media-matrix-tracker-template"
+      ]
+    },
+    {
+      "case": {
+        "id": "no-match",
+        "query": "Calibrating hydroponic nutrient pumps and peristaltic dosing.",
+        "form": "guide",
+        "decision": "composition",
+        "platform": "web",
+        "targets": [],
+        "expect": "empty"
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [],
+      "without_form": []
+    },
+    {
+      "case": {
+        "id": "nonvisual",
+        "query": "Optimize SQL migrations and database indexes in the backend.",
+        "form": "example",
+        "decision": "graphics",
+        "platform": "web",
+        "targets": [],
+        "expect": "empty"
+      },
+      "problems": [],
+      "scope": "non_visual_task",
+      "references": [],
+      "without_form": []
+    },
+    {
+      "case": {
+        "id": "focused-repair-art",
+        "query": "Correct keyboard focus without changing the typography.",
+        "form": "art-direction",
+        "decision": "verification",
+        "platform": "web",
+        "targets": [],
+        "expect": "focused_guideline",
+        "note": "A replacement look must not enter a focused accessibility repair."
+      },
+      "problems": [],
+      "scope": "focused_accessibility_correction",
+      "references": [
+        {
+          "catalog_id": "uupm:ux-guidelines:28",
+          "entry_type": "guideline",
+          "relevance_score": 7.881382,
+          "resource_form": null,
+          "matched_terms": null
+        }
+      ],
+      "without_form": [
+        "uupm:ux-guidelines:28"
+      ]
+    },
+    {
+      "case": {
+        "id": "preserved-identity-art",
+        "query": "Add a settings panel. Keep the existing theme, palette and typography.",
+        "form": "art-direction",
+        "decision": "direction",
+        "platform": "web",
+        "targets": [],
+        "expect": "no_identity_replacement"
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [],
+      "without_form": []
+    },
+    {
+      "case": {
+        "id": "excluded-technology",
+        "query": "An inspectable particle field that morphs, no WebGL.",
+        "form": "example",
+        "decision": "graphics",
+        "platform": "web",
+        "targets": [],
+        "expect": "no_webgl"
+      },
+      "problems": [],
+      "scope": "resource_form",
+      "references": [
+        {
+          "catalog_id": "praxis:examples:undertow-current-field",
+          "entry_type": "example",
+          "relevance_score": 13.66952,
+          "resource_form": {
+            "form": "example",
+            "evidence": "HTML source at the pinned source path"
+          },
+          "matched_terms": [
+            "particle",
+            "field"
+          ]
+        }
+      ],
+      "without_form": [
+        "praxis:examples:undertow-current-field",
+        "mengto:knowledge:web-design:build-interactive-particle-trail",
+        "open-design:examples:3d-object-glb"
+      ]
+    }
+  ],
+  "parser": [
+    {
+      "case": {
+        "text": "I need guidance, not a finished website.",
+        "prohibited": [],
+        "absent": [
+          "finished"
+        ]
+      },
+      "prohibited": [],
+      "query_terms": [
+        "guidance"
+      ],
+      "pass": true
+    },
+    {
+      "case": {
+        "text": "No parallax, and I want notes, not a complete working demo.",
+        "prohibited": [
+          "parallax"
+        ],
+        "absent": [
+          "complete",
+          "working",
+          "demo"
+        ]
+      },
+      "prohibited": [
+        "parallax",
+        "notes"
+      ],
+      "query_terms": [],
+      "pass": false
+    },
+    {
+      "case": {
+        "text": "A palette study, not a template.",
+        "prohibited": [],
+        "absent": [
+          "template"
+        ]
+      },
+      "prohibited": [],
+      "query_terms": [
+        "palette",
+        "study"
+      ],
+      "pass": true
+    },
+    {
+      "case": {
+        "text": "Do not use a template.",
+        "prohibited": [
+          "template"
+        ],
+        "absent": [
+          "template"
+        ]
+      },
+      "prohibited": [
+        "template"
+      ],
+      "query_terms": [],
+      "pass": true
+    },
+    {
+      "case": {
+        "text": "No templates.",
+        "prohibited": [
+          "templates"
+        ],
+        "absent": [
+          "templates"
+        ]
+      },
+      "prohibited": [
+        "templates"
+      ],
+      "query_terms": [],
+      "pass": true
+    },
+    {
+      "case": {
+        "text": "A dashboard, not a landing page.",
+        "prohibited": [
+          "landing"
+        ],
+        "absent": [
+          "landing"
+        ]
+      },
+      "prohibited": [
+        "landing"
+      ],
+      "query_terms": [
+        "dashboard"
+      ],
+      "pass": true
+    },
+    {
+      "case": {
+        "text": "Editorial, not a dark page.",
+        "prohibited": [
+          "dark"
+        ],
+        "absent": [
+          "dark"
+        ]
+      },
+      "prohibited": [
+        "dark"
+      ],
+      "query_terms": [
+        "editorial"
+      ],
+      "pass": true
+    },
+    {
+      "case": {
+        "text": "Do not use dark mode or glassmorphism.",
+        "prohibited": [
+          "dark mode",
+          "glassmorphism"
+        ],
+        "absent": [
+          "dark",
+          "glassmorphism"
+        ]
+      },
+      "prohibited": [
+        "dark mode",
+        "glassmorphism"
+      ],
+      "query_terms": [],
+      "pass": true
+    }
+  ],
+  "limits": [
+    "Form matches are not relevance, quality, licensing or readiness judgments.",
+    "Probe author is also the implementer.",
+    "No agent session was run."
+  ]
+}
