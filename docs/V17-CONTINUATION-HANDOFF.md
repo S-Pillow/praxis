@@ -236,3 +236,6 @@ Technology constraint candidate: four source-reviewed full-reference requirement
 
 
 Technology candidate 9507a7a passed both CI hosts and coverage, but source review confirmed replacement conflicts beyond initial four-record scope. Expand reviewed index to 35 exact records (all 17 first-party interactive examples, 15 Open Design WebGL examples, two replacement examples, MengTo metal guide); retain runtime and catalog entries unchanged. Whole-cohort replay and CI pending. Accessibility routing remains separate.
+
+
+35-record technology candidate green; all 12 targeted checks passed, further paper-material renderer evidence gap recorded. Preservation-aware accessibility candidate stages focused-only routing fix for style nouns in preservation clauses. Ordinary recommendation unchanged. 13 new controls, replay 26 frozen requests, only accessible-console may change. See V17-ACCESSIBILITY-PRESERVATION.md. CI pending.

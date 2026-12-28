@@ -83,15 +83,16 @@ def main():
                                   for x in r["after"]["references"] if x.get("implementation_path")]}
                         for r in observations if r["before"]["ids"]!=r["after"]["ids"] or r["id"]=="no-js-typography"],
              "invariant_issues":sum(len(r["after"]["invariant_issues"]) for r in observations),
-             "unconstrained_changed":[r["id"] for r in observations if not r["before"]["signals"]["prohibited"] and r["before"]["ids"]!=r["after"]["ids"]]}
+             "intentional_accessibility_correction":by_id["accessible-console"]["after"]["scope"]=="focused_accessibility_correction" and bool(by_id["accessible-console"]["after"]["references"]) and all(x["entry_type"]=="guideline" for x in by_id["accessible-console"]["after"]["references"]),
+             "unconstrained_changed":[r["id"] for r in observations if r["id"]!="accessible-console" and not r["before"]["signals"]["prohibited"] and r["before"]["ids"]!=r["after"]["ids"]]}
     with args.out.open("x",encoding="utf-8") as f:
         json.dump({"summary":summary,"observations":observations,
                    "limits":["Only reviewed requirements and explicit positive metadata are screened; unknown dependencies remain unknown.",
-                             "No source execution or compatibility certification; no accessibility routing change.",
+                             "No source execution or compatibility certification; one declared accessibility routing correction tested separately.",
                              "No independent human judgments or empirical agent sessions."]},f,indent=2)
         f.write("\n")
     print("TECHNOLOGY_CONSTRAINT_SUMMARY="+json.dumps(summary,separators=(",",":")))
-    if not all(checks.values()) or known_conflicts or summary["invariant_issues"] or summary["unconstrained_changed"]:
+    if not all(checks.values()) or known_conflicts or summary["invariant_issues"] or summary["unconstrained_changed"] or not summary["intentional_accessibility_correction"]:
         raise AssertionError("Technology candidate violated reviewed constraints or unchanged unconstrained baseline")
 
 if __name__ == "__main__":

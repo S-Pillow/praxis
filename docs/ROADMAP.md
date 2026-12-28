@@ -144,3 +144,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Technology evidence expansion:** initial 9507a7a green; replacement source conflicts motivate cohort review rather than per-example suppression. 35 source-bound records, no runtime/catalog entry changes. [Evidence](V17-TECHNOLOGY-CONSTRAINTS.md). Candidate validation pending.
+
+
+**Preservation-aware accessibility:** 35-record technology cohort green, additional dependency gap retained. Focused correction distinguishes protected style nouns from active style requests, preserves ordinary routing. [Candidate](V17-ACCESSIBILITY-PRESERVATION.md). No release.
