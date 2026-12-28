@@ -1,0 +1,33 @@
+name: V17 practical relevance investigation
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev/v17-intelligent-autonomy]
+    paths:
+      - 'scripts/audit_practical_relevance.py'
+      - 'docs/V17-PRACTICAL-RELEVANCE-PROBES.json'
+      - '.github/workflows/v17-practical-relevance.yml'
+permissions:
+  contents: read
+jobs:
+  relevance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Evaluate phrase-level practical relevance experiment
+        run: python scripts/audit_practical_relevance.py --out /tmp/praxis-practical-relevance.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v17-practical-relevance-${{ github.sha }}
+          path: /tmp/praxis-practical-relevance.json
+          if-no-files-found: warn
+      - name: Verify tracked source unchanged
+        run: git diff --exit-code -- .

@@ -261,3 +261,10 @@ Optional agent-selected `--form` on the existing lookup (guide, example, templat
 ## Independent review continuation
 
 Claude's 17-commit ac5d6bc checkpoint verified; all three CI workflows passed, no publication. Retain resource forms, word credit, roles, engineering examples and other implemented packages. Reopen practical utility: original editorial-exhibition lost OFFSET in three live focuses despite 25/28 separate mixed-intent groups. Technology presence is partial, not proof of absence. Scoped candidate corrects technology disclosure and form-only preservation parity, with live replay of 26 mixed cases, 18 earlier focuses, 13 repair controls and five form-only controls. No ranker/entry changes. Final release boundary and installed-host qualification remain open. See V17-INDEPENDENT-REVIEW.md.
+
+
+## Candidate verification and practical relevance continuation
+
+Exact d36c4ee coverage 52267936920 passed: full live runtime 25/28 groups, 19/19 controls, 13/13 preservation, 5/5 form-only, zero invariant issues and no unexpected selection changes against ac5d6bc. Word credit 0.5 retained, 97/98 original and 91/98 mechanically altered targets, 12/13 explicit-form targets; 12/12 technology checks. Catalog validation 52267945886 passed both hosts. Release PR validation state at capture: completed/success. Exact log summaries preserved in V17-LIVE-RUNTIME-EVIDENCE.json. No release authorization.
+
+Practical relevance: read-only score decomposition and bounded phrase experiment; preserve word matching, no automatic swapping or role quotas. 196 original/mechanical known queries, 26 mixed requests, 18 earlier focuses, 11 new practical-review cases. See V17-PRACTICAL-RELEVANCE.md.

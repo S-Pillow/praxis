@@ -161,3 +161,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Independent review and continuation:** `ac5d6bc` green on both regression hosts and coverage. Seven implemented packages do not imply release acceptance. P1 technology-specific disclosure, full live mixed/repair replay and practical-utility investigation (editorial-exhibition composition loss); final publication boundary remains open. [Review and candidate](V17-INDEPENDENT-REVIEW.md). No version, merge or release.
+
+
+**Practical relevance investigation:** exact live runtime verified at d36c4ee; read-only phrase-level scoring experiment against the full live ranker. Preserve word matching and constraints. [Protocol](V17-PRACTICAL-RELEVANCE.md). No runtime adoption or release.

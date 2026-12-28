@@ -49,3 +49,9 @@ Outside v1.7 by earlier decision: Review Parity, Marketplace publication, new sp
 ## Review reconciliation
 
 All seven packages have implementation work, not blanket final acceptance. See [independent review](V17-INDEPENDENT-REVIEW.md) for residual constraints, the original editorial-exhibition regression, and release-boundary limitations. The historical accessibility replay was skipped on changed relations; the new live-runtime diagnostic executes the original cases without disabling word credit. No release authorization.
+
+
+## Candidate verification and practical relevance continuation
+
+Exact d36c4ee coverage 52267936920 passed: full live runtime 25/28 groups, 19/19 controls, 13/13 preservation, 5/5 form-only, zero invariant issues and no unexpected selection changes against ac5d6bc. Word credit 0.5 retained, 97/98 original and 91/98 mechanically altered targets, 12/13 explicit-form targets; 12/12 technology checks. Catalog validation 52267945886 passed both hosts. Release PR validation state at capture: completed/success. Exact log summaries preserved in V17-LIVE-RUNTIME-EVIDENCE.json. No release authorization.
+Practical relevance investigation now proceeds separately, see V17-PRACTICAL-RELEVANCE.md. No production ranking change.
