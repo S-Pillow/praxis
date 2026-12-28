@@ -230,3 +230,6 @@ Optional-path evidence commit 9a2b6be passed both regression hosts. AURORA Nativ
 
 
 Mixed-intent assessment 03dff73 completed: current 23/28 illustrative groups, 13/18 full-group requests, 17/19 automated checks; +3 net groups over pre-refinement. Only two scoped native selections changed vs pre-optional. Manual source review exposes pre-existing WebGL-family/metadata leaks and no-JS/no-CSS source conflicts; preserved-typography accessibility routing also missed. P1 OPEN; prioritize explicit constraint correctness, then narrow repair routing. No runtime or corpus changes. Evidence V17-MIXED-INTENT-EVIDENCE.json.
+
+
+Technology constraint candidate: four source-reviewed full-reference requirements, directional WebGL family handling, verified AURORA no-JS alternative. Frozen 26-case replay, prior creative/complementary checks and exact source pins. Scope limited; unknown dependencies remain unknown. Accessibility routing separate. See V17-TECHNOLOGY-CONSTRAINTS.md. Candidate CI pending.

@@ -1,0 +1,15 @@
+# V17 technology intelligence and constraint correctness — bounded candidate
+
+Dependency: mixed-intent assessment 03dff73 passed both CI hosts and coverage. Its evidence identified two upstream WebGL2 implementations returned for no-WebGL, original AURORA returned for no-JavaScript, and CSS-bearing UNDERTOW returned for no-WebGL/no-CSS. Preserve frozen probes, evidence, and successful optional-path and complementary runtime.
+
+## Implementation
+
+Directional technology family handling: WebGL excludes WebGL1 and WebGL2; a specific version does not imply exclusion of the other version. Generic unversioned WebGL evidence remains conservative for version-specific exclusions unless reviewed version evidence disambiguates it. Recognize spaced/hyphenated version forms, JS/JavaScript and Canvas 2D spelling in the existing negation parser. Technology terms are not preferences or approval. Do not infer WebGL from Canvas 2D, CSS, JavaScript or Three.js in general.
+
+Add catalog/relations/technology-requirements.json with four inspected full-source records: original AURORA, UNDERTOW, Open Design Liquid Metal and Liquid Iridescence. Bind exact catalog source repo/ref/path; evidence identifies pinned inspected source blobs. Upstream sources not redistributed. Distinguish full-source technology presence from mandatory dependency of every possible derivative. Apply reviewed evidence and positive metadata within existing conflict filtering, not relevance scoring. Unreviewed records remain unknown, not certified compatible. No broad dependency scan or generalized solver in this increment.
+
+Expand AURORA's existing independently pinned native CSS alternative to explicit JavaScript and WebGL2 exclusion where the original conflicts, including combinations of reviewed single-token exclusions. CSS remains required, unsupported/unknown or mixed effect exclusions cannot select the derivative. Original HTML and all 5,518 catalog records unchanged. Exact recommender identity dde6d0a4f4a8ea7252e0ac3ffc14493216ea7e345031c5007a1e781171254365 reviewed and test pin updated; original historical benchmark and raw-output assertions untouched. Catalog tree pin updated for two relation sidecars only.
+
+## Validation
+
+Replay 26 frozen mixed-intent cases against exact preserved pre-change observations, explicitly test both known upstream examples excluded, UNDERTOW excluded from compound CSS restriction, native CSS source selected for no-JS, original native paths retained, and directional family/alias/source identity negative controls. No changes to unconstrained mixed shortlists allowed in this increment. Run existing creative, complementary and diversification diagnostics and regression CI; prior frozen assessment remains unchanged. Report all replacement references and review actual compatibility; a passed narrow check does not prove all dependencies known. Preserve original 98 individual probes, eighteen previous mixed focuses and 26 fresh cases. Accessibility correction routing remains separate. No release, canonical AIPF change or new agent sessions.

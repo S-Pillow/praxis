@@ -138,3 +138,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Mixed-intent results:** 23/28 illustrative knowledge groups vs 20/28 before refinement, 17/19 automated controls. Source review exposed incompatibilities beyond narrow controls; next P1 constraint correctness (technology requirements/families and scoped alternatives), then preservation-aware accessibility repair routing. [Evidence](V17-MIXED-INTENT-ASSESSMENT.md). No runtime change, release or agent evaluation.
+
+
+**Technology constraint intelligence:** directional WebGL versions, four pinned source requirements and AURORA script-free alternative for JavaScript exclusion. No catalog count change. [Candidate](V17-TECHNOLOGY-CONSTRAINTS.md); frozen replay and CI pending.

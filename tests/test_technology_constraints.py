@@ -1,0 +1,72 @@
+"""Source-pinned exclusion evidence and directional technology families."""
+import copy
+import hashlib
+import unittest
+from scripts import recommend_design as rd
+from scripts.search_catalog import ROOT, load_catalog, lookup_id
+
+AURORA = "praxis:examples:aurora-kinetic-typography"
+UNDERTOW = "praxis:examples:undertow-current-field"
+METAL = "open-design:examples:webgl-liquid-metal"
+IRIDESCENCE = "open-design:examples:webgl-liquid-iridescence"
+
+class TechnologyConstraints(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = load_catalog()
+        cls.index = rd.load_technology_requirements()
+
+    def conflicts(self, cid, q):
+        return rd.technology_conflict(lookup_id(cid, self.rows), rd.analyse_task(q), self.index)
+
+    def test_evidence_identity(self):
+        self.assertEqual(set(self.index), {AURORA, UNDERTOW, METAL, IRIDESCENCE})
+        for cid, e in self.index.items():
+            row = lookup_id(cid, self.rows)
+            self.assertEqual((row["source_repo"],row["source_ref"],row["source_path_or_key"]),
+                             (e["source_repo"],e["source_ref"],e["catalog_source_path"]))
+            if e["source_repo"] == "S-Pillow/praxis":
+                data = (ROOT / e["inspected_source_path"]).read_bytes()
+                self.assertEqual(hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest(), e["inspected_source_blob"])
+
+    def test_family_direction_and_non_equivalence(self):
+        for cid in (METAL, IRIDESCENCE):
+            self.assertTrue(self.conflicts(cid, "No WebGL."))
+            self.assertTrue(self.conflicts(cid, "No WebGL 2.0."))
+            self.assertFalse(self.conflicts(cid, "No WebGL1."))
+        self.assertTrue(self.conflicts(AURORA, "No WebGL 1."))
+        self.assertFalse(self.conflicts(AURORA, "No WebGL2."))
+        self.assertFalse(self.conflicts(UNDERTOW, "No WebGL."))
+        self.assertTrue(self.conflicts(UNDERTOW, "No Canvas 2D."))
+        self.assertTrue(self.conflicts(UNDERTOW, "No CSS."))
+        self.assertTrue(self.conflicts(AURORA, "No JS."))
+        self.assertFalse(rd.technology_overlap({"webgl"},{"css","canvas2d","javascript"}))
+        self.assertFalse(rd.technology_overlap({"webgl1"},{"webgl2"}))
+
+    def test_metadata_evidence_not_attached_to_stale_source(self):
+        row = copy.deepcopy(lookup_id(METAL,self.rows))
+        row["source_ref"] = "0"*40
+        self.assertFalse(rd.technology_conflict(row,rd.analyse_task("No WebGL."),self.index))
+        self.assertTrue(rd.technology_conflict(lookup_id(IRIDESCENCE,self.rows),rd.analyse_task("No WebGL."),{}))
+
+    def test_known_conflicts_excluded_in_real_retrieval(self):
+        q = "Make a reflective liquid metal material shader. No WebGL."
+        ids = {r["catalog_id"] for r in rd.recommend(q,self.rows,decision="graphics",platform="web")["references"]}
+        self.assertFalse(ids & {METAL,IRIDESCENCE,"praxis:examples:mercury-liquid-surface"})
+        q = "Make the headline shimmer with flowing colors. No WebGL or CSS."
+        ids = {r["catalog_id"] for r in rd.recommend(q,self.rows,decision="motion",platform="web")["references"]}
+        self.assertFalse(ids & {AURORA,UNDERTOW})
+
+    def test_script_free_alternative(self):
+        for exclusion in ("JavaScript","JS","JavaScript or WebGL"):
+            q = "Give the headline a flowing gradient with no "+exclusion+". Keep the current typeface."
+            refs = rd.recommend(q,self.rows,decision="motion",platform="web")["references"]
+            native = next(r for r in refs if r["catalog_id"] == AURORA)
+            self.assertEqual(native["source_path_or_key"],"catalog/examples/aurora-native.html")
+            self.assertEqual(native["implementation_path"]["required_technologies"],["HTML","CSS"])
+            self.assertIn("javascript",native["implementation_path"]["excluded_technologies"])
+        refs = rd.recommend("AURORA kinetic typography. No JavaScript or CSS.",self.rows,decision="motion",platform="web")["references"]
+        self.assertNotIn(AURORA,[r["catalog_id"] for r in refs])
+
+if __name__ == "__main__":
+    unittest.main()

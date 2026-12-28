@@ -8,6 +8,9 @@ on:
       - 'scripts/audit_complementary_selection.py'
       - 'scripts/audit_shortlist_diversification.py'
       - 'scripts/audit_mixed_intent.py'
+      - 'scripts/audit_technology_constraints.py'
+      - 'catalog/relations/technology-requirements.json'
+      - 'catalog/relations/implementation-paths.json'
       - 'docs/V17-MIXED-INTENT-PROBES.json'
       - 'docs/V17-DIVERSIFICATION-PROBES.json'
       - 'scripts/recommend_design.py'
@@ -51,6 +54,8 @@ jobs:
           else
             echo "Frozen mixed-intent snapshot differs; preserve prior evidence and declare a new assessment before replay."
           fi
+      - name: Replay technology constraint cases
+        run: python scripts/audit_technology_constraints.py --out /tmp/praxis-technology-constraints.json
       - name: Preserve complete diagnostic
         uses: actions/upload-artifact@v4
         with:
@@ -60,6 +65,7 @@ jobs:
             /tmp/praxis-complementary-selection.json
             /tmp/praxis-shortlist-diversification.json
             /tmp/praxis-mixed-intent.json
+            /tmp/praxis-technology-constraints.json
           if-no-files-found: error
       - name: Verify tracked source unchanged
         run: git diff --exit-code -- .
