@@ -38,12 +38,15 @@ class InstructionEffectiveness(unittest.TestCase):
                            'reread Sections 5–10'):
                 self.assertIn(phrase, entry)
             route = 'how-to-use.md'
-        elif version == '8.11':
+        elif version in ('8.11', '8.12'):
             for phrase in ('framework/references/operational-entry.md', 'before any target observation',
                            'scripts/framework_delivery.py', 'framework/references/canonical.md',
                            'a previous packet or receipt does not prove retained context'):
                 self.assertIn(phrase, entry)
             self.assertNotIn('reread Sections 5–10', entry)
+            if version == '8.12':
+                self.assertIn('Section 5.3 Bounded execution discretion and continuity before classifying, making or delegating', entry)
+                self.assertIn('Managed does not legalize an invalid authorization shape', entry)
             route = 'operational-entry.md'
         else:
             self.fail('Unqualified framework version: ' + version)

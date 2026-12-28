@@ -173,3 +173,8 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Publication boundary:** packaged-resource preflight 3188e5e green across all seven resource roots on Linux/Windows. Scoped release guard revalidation after draft readback and before publication; offline late-change controls. [Candidate](V17-PUBLICATION-BOUNDARY.md). No release or owner environment changes; actual installed host and live release approval remain unqualified.
+
+
+## AIPF v8.12 adoption (candidate)
+
+Owner-authorized sequence: publication-boundary baseline 216fb27a2c46084aa42e36cd33aadf8b85913b62, tree 33ce0e699e75145e14b71725877248c0f9683ce3, green catalog run 52271293566 and release PR validation 52271293567 on both OS; candidate/publish skipped. No material baseline failures identified. Exact supplied DOCX SHA-256 ab0254a51dac238adc9c0fb567e21828afd0be8e20f0b76d1af334b9ae4567bf; generated Markdown ed01643faeb850a519e0ec043887417d118b39100af0f47c2f2c4b62b055cb56. Existing v8.11 projection was reproduced byte-for-byte with Pandoc before migration. The canonical source document is not edited; repository continues to distribute its verified projection, not the original DOCX. See [adoption impact and verification](V17-AIPF-812-ADOPTION.md). Installed-host empirical work remains held; no release/merge/version change. Prior evidence is retained at its proven scope, not promoted to v8.12 host qualification.

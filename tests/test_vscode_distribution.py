@@ -26,12 +26,12 @@ class VSCodeDistribution(unittest.TestCase):
     def test_exact_snapshot_and_protected_core(self):
         _, _, source = core.snapshot(ROOT, 'HEAD')
         self.assertEqual({p[len(v.SOURCE):]: b for p, b in self.packaged.items() if p.startswith(v.SOURCE)}, source)
-        self.assertEqual(self.identity['framework_version'], '8.11')
+        self.assertEqual(self.identity['framework_version'], '8.12')
         self.assertEqual(len(self.identity['specialists']), 5)
         self.assertEqual(self.identity['catalog_unique_records'], 5518)
         self.assertEqual(self.identity['package_state'], 'candidate')
         self.assertIsNone(self.identity['source_release'])
-        for p, sha in {'framework': 'bd9d1b572f6da9343cdc36ca822dad40c38e7485',
+        for p, sha in {'framework': '096a6a8cfb6f4bfcf554450cc1c942475ff90974',
                        'catalog': '0078d3edfe7d7a36011a46a98bc6a210816cd75b',
                        'knowledge': 'cf31815244adf39a330c4cd349bfbc9ea7f9704d',
                        'skills/specialists.json': 'd612f41ca025915060acba0aa34410288bdc01de'}.items():
@@ -91,7 +91,7 @@ class VSCodeDistribution(unittest.TestCase):
                 '--task', 'ui-build', '--chapter', '14', '--request', 'Build a financial dashboard with clear data tables',
                 '--platform', 'web'], cwd=checkout, capture_output=True, check=True, timeout=90)
             obj = json.loads(result.stdout)
-            self.assertEqual(obj['framework_version'], '8.11')
+            self.assertEqual(obj['framework_version'], '8.12')
             specialist = obj['specialists'][0]
             self.assertEqual(specialist['lookup_status'], 'completed')
             ids = [r['catalog_id'] for r in specialist['lookup']['references']]

@@ -71,3 +71,6 @@ On Windows, extract into a short root such as `C:\PX`; never skip files on extra
 See [v1.6.0 qualification and release closure](releases/1.6.0.md), [v1.5.0 qualification and release closure](releases/1.5.0.md) and [historical v1.4.1 scope](releases/1.4.1.md). The GitHub release was completed with owner-accepted native limitations; final artifact verification did not include a new native installation on every host. Further host qualification and Marketplace publication require separate decisions.
 
 Current v1.6.0 package and publication evidence: [verified release record](releases/1.6.0.md). Prior native observations do not establish a new installation or universal host support.
+
+
+For an unreleased v1.7 development candidate adopting v8.12, use the actual candidate identity and current [framework delivery](FRAMEWORK-DELIVERY.md); published v1.6.0 still uses v8.11. Do not infer installed-host qualification from extracted-package preflight.

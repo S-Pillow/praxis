@@ -15,3 +15,8 @@ This is sequential observation, not an atomic compare-and-publish transaction; r
 ## Validation
 
 Extend the existing simulated GitHub test fixture with separate main/tag state, remote attempt and a callback immediately after draft asset download. Test main and tag movement, environment removal, missing or changed approval, remote attempt change, candidate artifact drift, changed draft body and extra asset. In each case require no publication PATCH, retained draft and blocked receipt. Preserve before-write denial assertions and positive single-publication test; extend positive receipt assertion. Add approval test to release PR workflow path filters. Full catalog and release PR regressions must pass on both hosts; candidate and publish jobs must remain skipped on PR. Exact current candidate CI pending. No real release is required or authorized for these tests.
+
+
+## Verified before AIPF adoption
+
+216fb27 exact tree 33ce0e699e75145e14b71725877248c0f9683ce3 passed catalog run 52271293566 and release PR validation 52271293567 on both hosts, including all nine late-change tests. Candidate and publish jobs skipped. Exact baseline evidence retained with AIPF adoption. No actual release/approval; live approval remains unqualified. The release guard remains unchanged during the framework migration.

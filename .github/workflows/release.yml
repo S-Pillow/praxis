@@ -4,7 +4,7 @@ on:
     tags: ['v*']
   pull_request:
     branches: [main]
-    paths: ['.github/workflows/release.yml', 'scripts/release_guard.py', 'tests/test_release_guard.py', 'tests/test_release_approval.py', 'docs/RELEASING.md']
+    paths: ['.github/workflows/release.yml', 'scripts/release_guard.py', 'tests/test_release_guard.py', 'tests/test_release_approval.py', 'docs/RELEASING.md', 'framework/**', 'scripts/framework_delivery.py', 'scripts/package_*.py', 'packaging/**']
   workflow_dispatch:
     inputs:
       tag:

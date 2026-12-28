@@ -9,7 +9,7 @@ from scripts.praxis_context import ROOT, resolve, retrieve, verify_framework
 
 class PraxisIntegrationTests(unittest.TestCase):
     def test_complete_canonical_projection(self):
-        self.assertEqual(verify_framework(), '8.11')
+        self.assertEqual(verify_framework(), '8.12')
         manifest = json.loads((ROOT/'framework/projection-manifest.json').read_text(encoding="utf-8"))
         self.assertEqual(len(manifest['files']), 22)
         self.assertEqual([e['first_line'] for e in manifest['files']][0], 1)

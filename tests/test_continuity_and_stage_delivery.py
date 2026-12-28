@@ -52,7 +52,8 @@ class HeldTextTests(unittest.TestCase):
             self.assertFalse(lines(plan) & (lines(pre) | lines(treat)))
 
     def test_unknown_stale_or_misplaced_held_plans_are_rejected(self):
-        for held in (['0' * 64], [self.full.id], [self.pre.id, self.pre.id]):
+        prior_v811 = 'cd829ae8a4d5e71f9f21c2c53ef5b5cf2d80955da586f7813990ac2820bfff25'
+        for held in (['0' * 64], [prior_v811], [self.full.id], [self.pre.id, self.pre.id]):
             with self.subTest(held=held), self.assertRaises(ValueError):
                 d.make_plan(self.p, 'route', held=held, **self.kw)
         with self.assertRaises(ValueError):
@@ -81,7 +82,7 @@ class HeldTextTests(unittest.TestCase):
         summary = plan(*route)
         first = run('page', *route, '--plan-id', summary['plan_id'], '--page', '1')
         self.assertEqual(first.returncode, 0, first.stderr)
-        self.assertTrue(first.stdout.startswith(b'BEGIN AIPF 8.11'))
+        self.assertTrue(first.stdout.startswith(b'BEGIN AIPF 8.12'))
         seen = json.dumps([{'page': 1, 'raw_hex': first.stdout.hex()}]).encode()
         recovered = json.loads(run('recover', *route, '--plan-id', summary['plan_id'], stdin=seen).stdout)
         self.assertEqual((recovered['verified_ordered_prefix'], recovered['next_page']), (1, 2))

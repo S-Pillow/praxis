@@ -1,6 +1,6 @@
 # Praxis — Architecture
 
-**Current-source addendum:** the owner-approved logical architecture below remains the baseline. The consolidated candidate retains the five specialist registry identities and exact incorporated AIPF v8.11. The source navigation and delivery adapters implement the [Operational entry](../framework/references/operational-entry.md), not a second framework. No canonical rule text is modified. The numbered workflow below describes logical responsibilities, not a permission to inspect target state before v8.11 prerequisites. See [candidate record](releases/next-candidate.md).
+**Current-source addendum:** the owner-approved logical architecture below remains the baseline. The consolidated candidate retains the five specialist registry identities and exact incorporated AIPF v8.12. The source navigation and delivery adapters implement the [Operational entry](../framework/references/operational-entry.md), not a second framework. No canonical rule text is modified. The numbered workflow below describes logical responsibilities, not a permission to inspect target state before v8.12 prerequisites. See [v8.12 adoption](V17-AIPF-812-ADOPTION.md); earlier candidate records are historical.
 
 Version: 0.1 | Status: Owner-approved logical architecture (2026-11-24); v1.4.0 integration description reconciled 2026-11-27
 

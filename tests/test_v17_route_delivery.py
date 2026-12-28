@@ -21,7 +21,7 @@ class RouteTests(unittest.TestCase):
     def lines(self, plan):
         return [n for a, b in plan.ranges for n in range(a, b+1)]
 
-    def test_legacy_startup_identity_unchanged(self):
+    def test_current_startup_uses_prerequisite_ranges(self):
         p = d.make_plan(self.p, 'prerequisites', baseline='12', chapter21='inactive')
         self.assertEqual(p.ranges, self.p.ranges('prerequisites', '12', 'inactive'))
 
@@ -29,6 +29,19 @@ class RouteTests(unittest.TestCase):
         p = d.make_plan(self.p, 'treatment', baseline='12', role='direct', batch=True)
         self.assertEqual(p.ranges, ((463,473),(474,499),(518,561)))
         self.assertFalse(p.summary()['authority_or_read_receipt'])
+
+    def test_batch_is_compact_only_but_proposed_batch_can_read_treatment(self):
+        # Transport is not a semantic eligibility decision.
+        proposal = d.make_plan(self.p, 'treatment', baseline='12', role='direct', batch=True)
+        self.assertTrue(set(range(518,562)) <= set(self.lines(proposal)))
+        compact = self.route(batch=True)
+        self.assertTrue(set(range(518,562)) <= set(self.lines(compact)))
+        with self.assertRaisesRegex(ValueError, 'Managed treatment cannot authorize a batch'):
+            self.route(treatment='managed', batch=True)
+        managed = self.route(treatment='managed')  # one coherent objective; procedural steps are not a batch
+        self.assertTrue(set(range(281,303)) <= set(self.lines(managed)))
+        self.assertFalse(set(range(518,562)) & set(self.lines(managed)))
+        self.assertFalse(managed.summary()['authority_or_read_receipt'])
 
     def test_direct_route_and_dedup(self):
         p = self.route(views=['s7', 's7/row/Negative-action verification', 's5.4'])
@@ -54,7 +67,8 @@ class RouteTests(unittest.TestCase):
     def test_conflicting_route_inputs(self):
         for kw in ({'role':'builder'}, {'role':'prompt-agent'}, {'groups':['orchestration']},
                    {'chapters':['11']}, {'views':['paths/11-new-application']},
-                   {'views':['ch21.2']}, {'visual':True}, {'views':['unknown']}):
+                   {'views':['ch21.2']}, {'visual':True}, {'views':['unknown']},
+                   {'treatment':'managed', 'batch':True}):
             with self.subTest(kw=kw), self.assertRaises(ValueError):
                 self.route(**kw)
 
@@ -104,10 +118,12 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(len(self.lines(q)),len(set(self.lines(q))))
 
     def test_conditional_validation(self):
-        for kw in ({'conditions':['unknown']},{'conditions':['rollback','rollback']},
-                   {'conditions':['stop-conflict']}):
+        for kw in ({'conditions':['unknown']},{'conditions':['rollback','rollback']}):
             with self.subTest(kw=kw), self.assertRaises(ValueError):
                 self.route(**kw)
+        local = self.route(conditions=['stop-conflict'])
+        self.assertTrue(set(range(233,249)) <= set(self.lines(local)))
+        self.assertFalse(set(range(1064,1116)) & set(self.lines(local)))
         p = self.route(chapters=['20'],conditions=['stop-conflict'])
         self.assertTrue(set(range(233,249)) <= set(self.lines(p)))
         self.assertTrue(set(range(1064,1116)) <= set(self.lines(p)))
