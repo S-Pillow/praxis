@@ -108,3 +108,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **SOLSTICE adoption:** NEBULA candidate CI 52216354137 passed; positive owner experience, exact SOLSTICE source indexed (5,518 expected). [Evidence](V17-SOLSTICE.md). Next comprehensive retrieval coverage reassessment; no release.
+
+
+**P1 creative vocabulary:** previous candidate passed coverage and both CI hosts. 29 source-backed keyword appends, unchanged 5,518 records, exact parent comparison and holdout diagnostic. [Refinement](V17-CREATIVE-VOCABULARY-REFINEMENT.md). No ranker changes or release.

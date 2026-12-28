@@ -59,6 +59,7 @@ def audit_mixed(case, entries):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path, help="New report file; never overwrite")
+    parser.add_argument("--verify-refinement", action="store_true", help="Compare the declared metadata-only candidate and holdouts against its exact parent")
     args = parser.parse_args()
     rows = load_catalog()
     index = {r["catalog_id"]: r for r in rows}
@@ -112,7 +113,42 @@ def main():
         "mixed": [{"id": x["id"], "focused": x["focused"], "cross_focus_group_hits": x["cross_focus_group_hits"]} for x in mixed],
         "gap_observations": current["gap_observations"]
     }
+    refinement_path = ROOT / "docs/V17-CREATIVE-VOCABULARY-REFINEMENT.json"
+    holdout_report = []
+    if args.verify_refinement:
+        refinement = coverage.load_json(refinement_path)
+        # Reconstruct the exact pre-refinement catalog using the pinned parent.
+        # Ranker and recommendation functions are unchanged in this increment.
+        parent = refinement["parent"]
+        previous_rows = []
+        for name in sorted(current["dataset_blobs"]):
+            raw = subprocess.check_output(["git", "show", parent + ":catalog/entries/" + name], cwd=ROOT)
+            previous_rows.extend(json.loads(raw))
+        previous_index = {row["catalog_id"]: row for row in previous_rows}
+        if set(previous_index) != set(index) or len(previous_rows) != len(rows):
+            raise ValueError("Metadata-only refinement changed inventory")
+        ledger = {item["catalog_id"]: item for item in refinement["changes"]}
+        for cid, previous in previous_index.items():
+            expected = dict(previous)
+            if cid in ledger:
+                expected["keywords"] = previous["keywords"] + ledger[cid]["added_keywords"]
+            if index[cid] != expected:
+                raise ValueError("Unapproved metadata delta: " + cid)
+        for case in refinement["holdout"]:
+            for query in case["queries"]:
+                probe_case = {**case, "id": case["target"] + ":" + str(len(holdout_report)), "plain": query}
+                holdout_report.append({"query": query, "target": case["target"],
+                                       "before": coverage.probe(probe_case, "plain", previous_rows, focused=True),
+                                       "after": coverage.probe(probe_case, "plain", rows, focused=True)})
+        summary["holdout"] = {
+            "before": summarize([item["before"] for item in holdout_report], ("typed", "broad", "focused")),
+            "after": summarize([item["after"] for item in holdout_report], ("typed", "broad", "focused")),
+            "count": len(holdout_report),
+            "metadata_only_delta": "PASS",
+            "parent": parent
+        }
     report = {
+        "holdout_observations": holdout_report,
         "version": 2, "summary": summary, "original_current_audit": current,
         "new_spec": new, "new_observations": observations, "mixed_observations": mixed,
         "unresolved_relations": unresolved,

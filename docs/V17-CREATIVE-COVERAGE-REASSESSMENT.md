@@ -6,3 +6,8 @@ Run from repository root:
 `python scripts/audit_creative_coverage.py --out /tmp/praxis-creative-coverage.json`
 
 The isolated, read-only dev-branch GitHub Actions diagnostic retains complete observations as an artifact and logs the compact summary with exact commit/tree. It does not modify the production ranker, existing CI gates, historical research or canonical AIPF. Reference group hits are illustrative rather than exhaustive; assess returned IDs and constraints before adopting any repairs. Distinguish corpus reach, metadata retrieval, source implementation and real agent effectiveness. No agent evaluation allowance consumed. Initial current report pending execution; preserve all misses.
+
+
+## Completed first audit
+
+Exact a22ab74 diagnostic passed, 5,518 exact-ID hits, no unresolved relationships. Historical probes current typed 48/48, broad 46/48, focused 46/48; new creative typed 32/36, broad 31/36, focused 30/36. The exact logged summary and run/artifact provenance are retained in V17-CREATIVE-COVERAGE-PRE-REFINEMENT.json. See [P1 refinement](V17-CREATIVE-VOCABULARY-REFINEMENT.md) for bounded next pass.

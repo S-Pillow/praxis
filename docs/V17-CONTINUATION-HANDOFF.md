@@ -191,3 +191,8 @@ FORMA candidate CI 52210762129 passed both hosts. Owner reports NEBULA all quali
 ## SOLSTICE adoption / coverage reassessment
 
 NEBULA candidate CI 52216354137 passed both hosts. Owner reported SOLSTICE looks and works amazing on all browsers; exact recovered source indexed, expected 5,518 records. [SOLSTICE](V17-SOLSTICE.md). Renderer selection and individual quality settings not captured in owner report. Next current coverage diagnostics against frozen baseline and new creative requests; no release or new empirical sessions.
+
+
+## P1 creative vocabulary refinement
+
+SOLSTICE candidate a22ab74 passed both CI jobs and coverage. Exact diagnostic summary preserved; 29 keyword appends across seven examples, 14 holdout queries, inventory unchanged. Replay full diagnostics and holdout against parent, then assess remaining misses. Explicit no-WebGL restriction unchanged; path-specific alternatives separate. See V17-CREATIVE-VOCABULARY-REFINEMENT.md. Candidate checks pending.
