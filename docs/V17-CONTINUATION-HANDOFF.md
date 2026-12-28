@@ -219,3 +219,6 @@ Full-shortlist trial 98beb07 completed, prior repaired CI green. 96/98 individua
 
 
 Optional technology pilot: original AURORA preserved; isolated native CSS alternative with independently verified bytes, explicit path scope and fail-closed eligibility. No catalog count change or global filter relaxation. [Implementation](V17-OPTIONAL-TECHNOLOGY-AWARENESS.md). Candidate regression/coverage pending.
+
+
+Optional technology pilot f62127c coverage passed: 2/2 native-only focuses select the separately pinned HTML/CSS derivative; 98/98 individual shortlists preserved, zero unexpected mixed changes. Exact evidence in V17-OPTIONAL-TECHNOLOGY-EVIDENCE.json. Regression CI status recorded in pilot documentation. Continue independent mixed-intent assessment; no full-list swap adoption.

@@ -129,3 +129,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Optional technology awareness:** AURORA native-only pinned derivative and evidence-bound path selection in focused motion/implementation requests; unchanged catalog inventory and original renderer. [Pilot](V17-OPTIONAL-TECHNOLOGY-AWARENESS.md). No release; candidate verification pending.
+
+
+**Optional technology pilot measured:** coverage passed both native-only focuses and preserved 98 individual shortlists. Source-bound alternative, no global filter relaxation. [Results](V17-OPTIONAL-TECHNOLOGY-AWARENESS.md). Candidate CI tracked separately; next independent mixed-intent assessment.
