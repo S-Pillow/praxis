@@ -196,3 +196,6 @@ NEBULA candidate CI 52216354137 passed both hosts. Owner reported SOLSTICE looks
 ## P1 creative vocabulary refinement
 
 SOLSTICE candidate a22ab74 passed both CI jobs and coverage. Exact diagnostic summary preserved; 29 keyword appends across seven examples, 14 holdout queries, inventory unchanged. Replay full diagnostics and holdout against parent, then assess remaining misses. Explicit no-WebGL restriction unchanged; path-specific alternatives separate. See V17-CREATIVE-VOCABULARY-REFINEMENT.md. Candidate checks pending.
+
+
+P1 result: candidate 921b34b coverage passed; all 36 creative probes hit all scopes, alternate focused 14/14, but three mixed scenarios lost complementary references. P1 OPEN. See V17-CREATIVE-VOCABULARY-REFINEMENT.md and exact post-refinement summary. Investigate score cutoff and optional technology paths before acceptance.

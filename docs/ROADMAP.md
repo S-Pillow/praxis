@@ -111,3 +111,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **P1 creative vocabulary:** previous candidate passed coverage and both CI hosts. 29 source-backed keyword appends, unchanged 5,518 records, exact parent comparison and holdout diagnostic. [Refinement](V17-CREATIVE-VOCABULARY-REFINEMENT.md). No ranker changes or release.
+
+
+**P1 measured, still open:** 36/36 original creative queries in each retrieval scope; alternate focused 14/14. Mixed composition regressions prevent closure. Next bounded complementary discovery investigation. [Results](V17-CREATIVE-VOCABULARY-REFINEMENT.md).

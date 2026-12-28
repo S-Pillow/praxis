@@ -9,3 +9,12 @@ Replay original 48 technical/plain queries, 36 new creative queries, four histor
 Coverage and regression CI pending for the candidate. Reassess results before choosing further metadata or ranking changes. 
 
 Reproduce the specific before/after check on this candidate using `python scripts/audit_creative_coverage.py --verify-refinement --out /tmp/praxis-creative-refinement.json` with the declared parent available in Git. The default audit remains usable on later catalogs; the workflow enables the strict ledger comparison only on a direct child of the declared parent.
+
+
+## Measured outcome — exact candidate 921b34b
+
+Coverage [run 52227547540](https://github.com/S-Pillow/praxis/actions/runs/52227547540) passed. Exact logged summary retained in V17-CREATIVE-COVERAGE-POST-REFINEMENT.json; full artifact 18022652652. Inventory 5,518, exact-ID 5,518, zero broken relationships, declared metadata-only delta PASS. Original creative typed/broad/focused 32/31/30 of 36 → 36/36/36 of 36. Alternate 14 phrasings typed/broad/focused 9/4/4 → 14/11/14. Historical typed/broad/focused remain 48/46/46 of 48; word-scroll broad rank 10 → 11. Retain three unrestricted alternate misses and two historical focused misses.
+
+**P1 OPEN — provisional metadata candidate, not final acceptance.** Mixed immersive-brand lost separate NEBULA and narrative guide, product-inspection lost MERCURY/LUMEN, organic-optics lost VESPER and related optical example. Explicit no-WebGL still excludes AURORA, and expanding gallery still missed in mixed portfolio. Accessibility correction, nonvisual and quiet article controls retain appropriate scope. Hypothesis: relative half-best-score cutoff suppresses complementary references after keyword enrichment; inspect actual eligible candidates and score margins before adopting a targeted change. Do not simply relax all constraints or fill every shortlist. Next: isolate score-level cause, test bounded complementary coverage and explicit optional implementation paths separately, preserve original and alternate probes plus mixed regressions. No more tuning to the alternate set. No empirical agent or release claim.
+
+Regression CI for exact code candidate [52227551596](https://github.com/S-Pillow/praxis/actions/runs/52227551596): validate success; validate-windows in_progress at observation. Documentation checkpoint must not inherit exact-commit CI claims.

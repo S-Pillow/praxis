@@ -1,0 +1,1169 @@
+{
+  "provenance": {
+    "run": 52227547540,
+    "job": 161507565458,
+    "artifact": 18022652652,
+    "artifact_sha256": "c0cd104b080b811a73a4d1b3789a0e6771162f01b077a4edf1f391f7493bb8de",
+    "method": "Exact parsed summary from workflow logs; full report retained in workflow artifact."
+  },
+  "summary": {
+    "commit": "921b34bce80ba3d1c9280c56f515fc6f7ead72bb",
+    "tree": "69433426696e31582123318f385557584547c961",
+    "production_count": 5518,
+    "exact_id_hits": 5518,
+    "dataset_count": 44,
+    "type_counts": {
+      "chart_type": 25,
+      "design_knowledge": 2370,
+      "design_system": 198,
+      "example": 210,
+      "font_family": 1934,
+      "font_pairing": 74,
+      "guideline": 196,
+      "illustration_style": 14,
+      "motion_preset": 17,
+      "palette": 192,
+      "style": 90,
+      "template": 148,
+      "theme": 50
+    },
+    "evidence_counts": {
+      "candidate_unverified": 45,
+      "reported_by_upstream": 3446,
+      "source_inspected": 2027
+    },
+    "source_counts": {
+      "MengTo/Skills": 137,
+      "Nutlope/hallmark": 54,
+      "S-Pillow/praxis": 18,
+      "feimacode/open-design-agent-kit": 702,
+      "nextlevelbuilder/ui-ux-pro-max-skill": 4562,
+      "pbakaus/impeccable": 45
+    },
+    "first_party_count": 18,
+    "first_party_example_count": 17,
+    "baseline_probes": {
+      "typed": {
+        "hits": 47,
+        "total": 48,
+        "by_form": {
+          "technical": {
+            "hits": 24,
+            "total": 24
+          },
+          "plain": {
+            "hits": 23,
+            "total": 24
+          }
+        },
+        "misses": [
+          {
+            "case_id": "magnetic-motion",
+            "form": "plain",
+            "rank": null
+          }
+        ]
+      },
+      "broad": {
+        "hits": 44,
+        "total": 48,
+        "by_form": {
+          "technical": {
+            "hits": 23,
+            "total": 24
+          },
+          "plain": {
+            "hits": 21,
+            "total": 24
+          }
+        },
+        "misses": [
+          {
+            "case_id": "word-scroll",
+            "form": "plain",
+            "rank": 9
+          },
+          {
+            "case_id": "magnetic-motion",
+            "form": "plain",
+            "rank": null
+          },
+          {
+            "case_id": "stagger-list",
+            "form": "plain",
+            "rank": 132
+          },
+          {
+            "case_id": "theme-editorial",
+            "form": "technical",
+            "rank": 8
+          }
+        ]
+      }
+    },
+    "current_original_probes": {
+      "typed": {
+        "hits": 48,
+        "total": 48,
+        "by_form": {
+          "technical": {
+            "hits": 24,
+            "total": 24
+          },
+          "plain": {
+            "hits": 24,
+            "total": 24
+          }
+        },
+        "misses": []
+      },
+      "broad": {
+        "hits": 46,
+        "total": 48,
+        "by_form": {
+          "technical": {
+            "hits": 23,
+            "total": 24
+          },
+          "plain": {
+            "hits": 23,
+            "total": 24
+          }
+        },
+        "misses": [
+          {
+            "case_id": "word-scroll",
+            "form": "plain",
+            "rank": 11
+          },
+          {
+            "case_id": "theme-editorial",
+            "form": "technical",
+            "rank": 8
+          }
+        ]
+      },
+      "focused": {
+        "hits": 46,
+        "total": 48,
+        "by_form": {
+          "technical": {
+            "hits": 23,
+            "total": 24
+          },
+          "plain": {
+            "hits": 23,
+            "total": 24
+          }
+        },
+        "misses": [
+          {
+            "case_id": "word-scroll",
+            "form": "plain",
+            "rank": null
+          },
+          {
+            "case_id": "theme-editorial",
+            "form": "technical",
+            "rank": null
+          }
+        ]
+      }
+    },
+    "new_creative_probes": {
+      "typed": {
+        "hits": 36,
+        "total": 36,
+        "by_form": {
+          "technical": {
+            "hits": 18,
+            "total": 18
+          },
+          "plain": {
+            "hits": 18,
+            "total": 18
+          }
+        },
+        "misses": []
+      },
+      "broad": {
+        "hits": 36,
+        "total": 36,
+        "by_form": {
+          "technical": {
+            "hits": 18,
+            "total": 18
+          },
+          "plain": {
+            "hits": 18,
+            "total": 18
+          }
+        },
+        "misses": []
+      },
+      "focused": {
+        "hits": 36,
+        "total": 36,
+        "by_form": {
+          "technical": {
+            "hits": 18,
+            "total": 18
+          },
+          "plain": {
+            "hits": 18,
+            "total": 18
+          }
+        },
+        "misses": []
+      }
+    },
+    "changed_baseline_ranks": [
+      {
+        "case_id": "gradient-static",
+        "form": "technical",
+        "scope": "typed",
+        "before": 1,
+        "after": 2
+      },
+      {
+        "case_id": "gradient-static",
+        "form": "technical",
+        "scope": "broad",
+        "before": 3,
+        "after": 4
+      },
+      {
+        "case_id": "gradient-animated",
+        "form": "technical",
+        "scope": "typed",
+        "before": 1,
+        "after": 2
+      },
+      {
+        "case_id": "gradient-animated",
+        "form": "technical",
+        "scope": "broad",
+        "before": 1,
+        "after": 2
+      },
+      {
+        "case_id": "shared-element",
+        "form": "technical",
+        "scope": "typed",
+        "before": 1,
+        "after": 2
+      },
+      {
+        "case_id": "shared-element",
+        "form": "technical",
+        "scope": "broad",
+        "before": 2,
+        "after": 3
+      },
+      {
+        "case_id": "word-scroll",
+        "form": "plain",
+        "scope": "broad",
+        "before": 9,
+        "after": 11
+      },
+      {
+        "case_id": "magnetic-motion",
+        "form": "plain",
+        "scope": "typed",
+        "before": null,
+        "after": 1
+      },
+      {
+        "case_id": "magnetic-motion",
+        "form": "plain",
+        "scope": "broad",
+        "before": null,
+        "after": 2
+      },
+      {
+        "case_id": "stagger-list",
+        "form": "plain",
+        "scope": "typed",
+        "before": 2,
+        "after": 1
+      },
+      {
+        "case_id": "stagger-list",
+        "form": "plain",
+        "scope": "broad",
+        "before": 132,
+        "after": 1
+      }
+    ],
+    "genre_delta": {
+      "presentation": 1,
+      "editorial": 6,
+      "commerce_conversion": 1,
+      "product_operations": 0,
+      "mobile": 0,
+      "portfolio_showcase": 3,
+      "documentation_education": 0,
+      "motion_media": 10,
+      "immersive_graphics": 9,
+      "wireframe_prototype": 0,
+      "interactive_controls": 10
+    },
+    "technique_delta": {
+      "hover_reveal": 2,
+      "masked_text": 1,
+      "text_animation": 2,
+      "expressive_controls": 1,
+      "scroll_choreography": 3,
+      "advanced_graphics": 6,
+      "design_judgment": 4,
+      "interaction_state": 8
+    },
+    "unresolved_relation_count": 0,
+    "first_party_unresolved": [],
+    "mixed": [
+      {
+        "id": "immersive-brand",
+        "focused": [
+          {
+            "decision": "composition",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [
+                "direction",
+                "palette",
+                "typography"
+              ],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "group_hits": {
+              "narrative": [
+                "praxis:examples:solstice-field-experience"
+              ],
+              "typography": [],
+              "particles": [
+                "praxis:examples:solstice-field-experience"
+              ]
+            }
+          },
+          {
+            "decision": "graphics",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [
+                "direction",
+                "palette",
+                "typography"
+              ],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "group_hits": {
+              "narrative": [
+                "praxis:examples:solstice-field-experience"
+              ],
+              "typography": [],
+              "particles": [
+                "praxis:examples:solstice-field-experience"
+              ]
+            }
+          },
+          {
+            "decision": "motion",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [
+                "direction",
+                "palette",
+                "typography"
+              ],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "group_hits": {
+              "narrative": [
+                "praxis:examples:solstice-field-experience"
+              ],
+              "typography": [],
+              "particles": [
+                "praxis:examples:solstice-field-experience"
+              ]
+            }
+          }
+        ],
+        "cross_focus_group_hits": {
+          "narrative": [
+            "praxis:examples:solstice-field-experience"
+          ],
+          "typography": [],
+          "particles": [
+            "praxis:examples:solstice-field-experience"
+          ]
+        }
+      },
+      {
+        "id": "product-inspection",
+        "focused": [
+          {
+            "decision": "composition",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "group_hits": {
+              "composition": [],
+              "geometry": [
+                "praxis:examples:forma-geometry-of-light"
+              ],
+              "material": []
+            }
+          },
+          {
+            "decision": "graphics",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "group_hits": {
+              "composition": [],
+              "geometry": [
+                "praxis:examples:forma-geometry-of-light"
+              ],
+              "material": []
+            }
+          },
+          {
+            "decision": "interaction",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "group_hits": {
+              "composition": [],
+              "geometry": [
+                "praxis:examples:forma-geometry-of-light"
+              ],
+              "material": []
+            }
+          }
+        ],
+        "cross_focus_group_hits": {
+          "composition": [],
+          "geometry": [
+            "praxis:examples:forma-geometry-of-light"
+          ],
+          "material": []
+        }
+      },
+      {
+        "id": "editorial-exhibition",
+        "focused": [
+          {
+            "decision": "composition",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [
+                "typography"
+              ],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "praxis:examples:directional-reveal",
+              "mengto:knowledge:web-design:editorial-portfolio-chapters",
+              "praxis:examples:offset-creative-portfolio"
+            ],
+            "group_hits": {
+              "portfolio": [
+                "praxis:examples:offset-creative-portfolio"
+              ],
+              "gallery": [],
+              "reveal": [
+                "praxis:examples:directional-reveal"
+              ]
+            }
+          },
+          {
+            "decision": "interaction",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [
+                "typography"
+              ],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "praxis:examples:directional-reveal",
+              "mengto:knowledge:web-design:editorial-portfolio-chapters",
+              "praxis:examples:offset-creative-portfolio"
+            ],
+            "group_hits": {
+              "portfolio": [
+                "praxis:examples:offset-creative-portfolio"
+              ],
+              "gallery": [],
+              "reveal": [
+                "praxis:examples:directional-reveal"
+              ]
+            }
+          },
+          {
+            "decision": "motion",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [
+                "typography"
+              ],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "praxis:examples:directional-reveal",
+              "mengto:knowledge:web-design:editorial-portfolio-chapters",
+              "praxis:examples:offset-creative-portfolio"
+            ],
+            "group_hits": {
+              "portfolio": [
+                "praxis:examples:offset-creative-portfolio"
+              ],
+              "gallery": [],
+              "reveal": [
+                "praxis:examples:directional-reveal"
+              ]
+            }
+          }
+        ],
+        "cross_focus_group_hits": {
+          "portfolio": [
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "gallery": [],
+          "reveal": [
+            "praxis:examples:directional-reveal"
+          ]
+        }
+      },
+      {
+        "id": "organic-optics",
+        "focused": [
+          {
+            "decision": "graphics",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "praxis:examples:prism-optical-matter"
+            ],
+            "group_hits": {
+              "atmosphere": [],
+              "optics": [
+                "praxis:examples:prism-optical-matter"
+              ]
+            }
+          },
+          {
+            "decision": "composition",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "praxis:examples:prism-optical-matter"
+            ],
+            "group_hits": {
+              "atmosphere": [],
+              "optics": [
+                "praxis:examples:prism-optical-matter"
+              ]
+            }
+          }
+        ],
+        "cross_focus_group_hits": {
+          "atmosphere": [],
+          "optics": [
+            "praxis:examples:prism-optical-matter"
+          ]
+        }
+      },
+      {
+        "id": "native-only",
+        "focused": [
+          {
+            "decision": "motion",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl"
+              ],
+              "preserved_identity": [
+                "palette",
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "open-design:skills:color-expert",
+              "praxis:examples:offset-creative-portfolio",
+              "uupm:ux-guidelines:50"
+            ],
+            "group_hits": {
+              "native_typography": []
+            }
+          },
+          {
+            "decision": "implementation",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl"
+              ],
+              "preserved_identity": [
+                "palette",
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "open-design:skills:color-expert",
+              "praxis:examples:offset-creative-portfolio",
+              "uupm:ux-guidelines:50"
+            ],
+            "group_hits": {
+              "native_typography": []
+            }
+          }
+        ],
+        "cross_focus_group_hits": {
+          "native_typography": []
+        }
+      },
+      {
+        "id": "motion-accessibility",
+        "focused": [
+          {
+            "decision": "verification",
+            "scope": "focused_accessibility_correction",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [
+                "direction",
+                "palette",
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "uupm:ux-guidelines:9"
+            ],
+            "group_hits": {
+              "story": []
+            }
+          },
+          {
+            "decision": "interaction",
+            "scope": "focused_accessibility_correction",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [
+                "direction",
+                "palette",
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "uupm:ux-guidelines:9"
+            ],
+            "group_hits": {
+              "story": []
+            }
+          }
+        ],
+        "cross_focus_group_hits": {
+          "story": []
+        }
+      },
+      {
+        "id": "nonvisual",
+        "focused": [
+          {
+            "decision": "graphics",
+            "scope": "non_visual_task",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "top3": [],
+            "group_hits": {}
+          }
+        ],
+        "cross_focus_group_hits": {}
+      },
+      {
+        "id": "genre-diversity",
+        "focused": [
+          {
+            "decision": "composition",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "decorative animation"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "open-design:templates:blog-post"
+            ],
+            "group_hits": {
+              "article": [
+                "open-design:templates:blog-post"
+              ]
+            }
+          },
+          {
+            "decision": "direction",
+            "scope": "decision_focused",
+            "catalog_records_searched": 5518,
+            "task_signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "decorative animation"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "top3": [
+              "uupm:styles:editorial-grid-magazine",
+              "uupm:typography:14",
+              "praxis:styles:atmospheric-botanical-editorial"
+            ],
+            "group_hits": {
+              "article": []
+            }
+          }
+        ],
+        "cross_focus_group_hits": {
+          "article": [
+            "open-design:templates:blog-post"
+          ]
+        }
+      }
+    ],
+    "gap_observations": [
+      {
+        "case_id": "caption-hover",
+        "typed_top5": [
+          "praxis:examples:caption-reveal",
+          "open-design:examples:orbit-general",
+          "open-design:examples:social-carousel",
+          "open-design:examples:3d-scene",
+          "open-design:examples:image-poster"
+        ],
+        "broad_top5": [
+          "praxis:examples:caption-reveal",
+          "hallmark:theme:vantage",
+          "open-design:skills:image-to-code-skill",
+          "open-design:skills:reference-design-contract",
+          "uupm:font-family:1486"
+        ],
+        "focused_top3": [
+          "praxis:examples:caption-reveal"
+        ],
+        "focused_scope": "decision_focused"
+      },
+      {
+        "case_id": "masked-glyph",
+        "typed_top5": [
+          "praxis:examples:masked-glyph",
+          "open-design:examples:velar-luxury-real-estate",
+          "open-design:examples:html-ppt-obsidian-claude-gradient",
+          "open-design:examples:adr",
+          "open-design:examples:sprite-animation"
+        ],
+        "broad_top5": [
+          "praxis:examples:masked-glyph",
+          "uupm:phosphor-icon:box-arrow-up",
+          "uupm:colors:192",
+          "uupm:motion:5",
+          "uupm:phosphor-icon:newspaper-clipping"
+        ],
+        "focused_top3": [
+          "praxis:examples:masked-glyph"
+        ],
+        "focused_scope": "decision_focused"
+      },
+      {
+        "case_id": "magnetic-button",
+        "typed_top5": [
+          "praxis:examples:magnetic-control",
+          "praxis:examples:directional-reveal",
+          "praxis:examples:caption-reveal",
+          "open-design:examples:web-prototype-taste-soft",
+          "open-design:examples:webgl-horizontal-parallax"
+        ],
+        "broad_top5": [
+          "praxis:examples:magnetic-control",
+          "uupm:ux-guidelines:4",
+          "uupm:icons:2",
+          "uupm:motion:3",
+          "uupm:app-interface:9"
+        ],
+        "focused_top3": [
+          "praxis:examples:magnetic-control"
+        ],
+        "focused_scope": "decision_focused"
+      },
+      {
+        "case_id": "portfolio-showcase",
+        "typed_top5": [
+          "uupm:landing:portfolio-grid",
+          "open-design:templates:hyperframes",
+          "uupm:landing:hero-centric-design",
+          "open-design:templates:html-ppt",
+          "open-design:templates:html-ppt-zhangzara-studio"
+        ],
+        "broad_top5": [
+          "mengto:knowledge:web-design:editorial-portfolio-chapters",
+          "open-design:skills:portfolio-share-pack",
+          "uupm:products:53",
+          "open-design:skills:portfolio-site",
+          "uupm:products:11"
+        ],
+        "focused_top3": [
+          "mengto:knowledge:web-design:editorial-portfolio-chapters",
+          "uupm:products:53",
+          "uupm:products:11"
+        ],
+        "focused_scope": "decision_focused"
+      }
+    ],
+    "holdout": {
+      "before": {
+        "typed": {
+          "hits": 9,
+          "total": 14,
+          "by_form": {
+            "technical": {
+              "hits": 0,
+              "total": 0
+            },
+            "plain": {
+              "hits": 9,
+              "total": 14
+            }
+          },
+          "misses": [
+            {
+              "case_id": "praxis:examples:undertow-current-field:1",
+              "form": "plain",
+              "rank": 12
+            },
+            {
+              "case_id": "praxis:examples:aurora-kinetic-typography:4",
+              "form": "plain",
+              "rank": 14
+            },
+            {
+              "case_id": "praxis:examples:aurora-kinetic-typography:5",
+              "form": "plain",
+              "rank": 9
+            },
+            {
+              "case_id": "praxis:examples:solstice-field-experience:11",
+              "form": "plain",
+              "rank": 8
+            },
+            {
+              "case_id": "praxis:examples:expanding-gallery:12",
+              "form": "plain",
+              "rank": null
+            }
+          ]
+        },
+        "broad": {
+          "hits": 4,
+          "total": 14,
+          "by_form": {
+            "technical": {
+              "hits": 0,
+              "total": 0
+            },
+            "plain": {
+              "hits": 4,
+              "total": 14
+            }
+          },
+          "misses": [
+            {
+              "case_id": "praxis:examples:undertow-current-field:0",
+              "form": "plain",
+              "rank": 22
+            },
+            {
+              "case_id": "praxis:examples:undertow-current-field:1",
+              "form": "plain",
+              "rank": 207
+            },
+            {
+              "case_id": "praxis:examples:aurora-kinetic-typography:4",
+              "form": "plain",
+              "rank": 57
+            },
+            {
+              "case_id": "praxis:examples:aurora-kinetic-typography:5",
+              "form": "plain",
+              "rank": 134
+            },
+            {
+              "case_id": "praxis:examples:forma-geometry-of-light:6",
+              "form": "plain",
+              "rank": 77
+            },
+            {
+              "case_id": "praxis:examples:nebula-order-within-chaos:8",
+              "form": "plain",
+              "rank": 68
+            },
+            {
+              "case_id": "praxis:examples:nebula-order-within-chaos:9",
+              "form": "plain",
+              "rank": 17
+            },
+            {
+              "case_id": "praxis:examples:solstice-field-experience:10",
+              "form": "plain",
+              "rank": 32
+            },
+            {
+              "case_id": "praxis:examples:solstice-field-experience:11",
+              "form": "plain",
+              "rank": 11
+            },
+            {
+              "case_id": "praxis:examples:expanding-gallery:12",
+              "form": "plain",
+              "rank": null
+            }
+          ]
+        },
+        "focused": {
+          "hits": 4,
+          "total": 14,
+          "by_form": {
+            "technical": {
+              "hits": 0,
+              "total": 0
+            },
+            "plain": {
+              "hits": 4,
+              "total": 14
+            }
+          },
+          "misses": [
+            {
+              "case_id": "praxis:examples:undertow-current-field:0",
+              "form": "plain",
+              "rank": null
+            },
+            {
+              "case_id": "praxis:examples:undertow-current-field:1",
+              "form": "plain",
+              "rank": null
+            },
+            {
+              "case_id": "praxis:examples:aurora-kinetic-typography:4",
+              "form": "plain",
+              "rank": null
+            },
+            {
+              "case_id": "praxis:examples:aurora-kinetic-typography:5",
+              "form": "plain",
+              "rank": null
+            },
+            {
+              "case_id": "praxis:examples:forma-geometry-of-light:6",
+              "form": "plain",
+              "rank": null
+            },
+            {
+              "case_id": "praxis:examples:nebula-order-within-chaos:8",
+              "form": "plain",
+              "rank": null
+            },
+            {
+              "case_id": "praxis:examples:nebula-order-within-chaos:9",
+              "form": "plain",
+              "rank": null
+            },
+            {
+              "case_id": "praxis:examples:solstice-field-experience:10",
+              "form": "plain",
+              "rank": null
+            },
+            {
+              "case_id": "praxis:examples:solstice-field-experience:11",
+              "form": "plain",
+              "rank": null
+            },
+            {
+              "case_id": "praxis:examples:expanding-gallery:12",
+              "form": "plain",
+              "rank": null
+            }
+          ]
+        }
+      },
+      "after": {
+        "typed": {
+          "hits": 14,
+          "total": 14,
+          "by_form": {
+            "technical": {
+              "hits": 0,
+              "total": 0
+            },
+            "plain": {
+              "hits": 14,
+              "total": 14
+            }
+          },
+          "misses": []
+        },
+        "broad": {
+          "hits": 11,
+          "total": 14,
+          "by_form": {
+            "technical": {
+              "hits": 0,
+              "total": 0
+            },
+            "plain": {
+              "hits": 11,
+              "total": 14
+            }
+          },
+          "misses": [
+            {
+              "case_id": "praxis:examples:undertow-current-field:1",
+              "form": "plain",
+              "rank": 8
+            },
+            {
+              "case_id": "praxis:examples:nebula-order-within-chaos:9",
+              "form": "plain",
+              "rank": 12
+            },
+            {
+              "case_id": "praxis:examples:expanding-gallery:12",
+              "form": "plain",
+              "rank": 8
+            }
+          ]
+        },
+        "focused": {
+          "hits": 14,
+          "total": 14,
+          "by_form": {
+            "technical": {
+              "hits": 0,
+              "total": 0
+            },
+            "plain": {
+              "hits": 14,
+              "total": 14
+            }
+          },
+          "misses": []
+        }
+      },
+      "count": 14,
+      "metadata_only_delta": "PASS",
+      "parent": "a22ab7421900c8339a2da7ea990f1d48b8a9bad7"
+    }
+  }
+}
