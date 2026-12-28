@@ -233,3 +233,6 @@ Mixed-intent assessment 03dff73 completed: current 23/28 illustrative groups, 13
 
 
 Technology constraint candidate: four source-reviewed full-reference requirements, directional WebGL family handling, verified AURORA no-JS alternative. Frozen 26-case replay, prior creative/complementary checks and exact source pins. Scope limited; unknown dependencies remain unknown. Accessibility routing separate. See V17-TECHNOLOGY-CONSTRAINTS.md. Candidate CI pending.
+
+
+Technology candidate 9507a7a passed both CI hosts and coverage, but source review confirmed replacement conflicts beyond initial four-record scope. Expand reviewed index to 35 exact records (all 17 first-party interactive examples, 15 Open Design WebGL examples, two replacement examples, MengTo metal guide); retain runtime and catalog entries unchanged. Whole-cohort replay and CI pending. Accessibility routing remains separate.

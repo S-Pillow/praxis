@@ -141,3 +141,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Technology constraint intelligence:** directional WebGL versions, four pinned source requirements and AURORA script-free alternative for JavaScript exclusion. No catalog count change. [Candidate](V17-TECHNOLOGY-CONSTRAINTS.md); frozen replay and CI pending.
+
+
+**Technology evidence expansion:** initial 9507a7a green; replacement source conflicts motivate cohort review rather than per-example suppression. 35 source-bound records, no runtime/catalog entry changes. [Evidence](V17-TECHNOLOGY-CONSTRAINTS.md). Candidate validation pending.

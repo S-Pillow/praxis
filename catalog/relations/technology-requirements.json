@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Partial, source-reviewed full-reference technology presence, not exhaustive dependency graphs or compatibility certification. A technology may be optional in a full source; a separately pinned compatible path is required to recommend an independent alternative. External evidence retained as pinned references, not redistributed code.",
+  "scope": "Partial, source-reviewed full-reference technology presence, not exhaustive dependency graphs or compatibility certification. A technology may be optional in a full source; a separately pinned compatible path is required to recommend an independent alternative. External evidence retained as pinned references, not redistributed code. Cohort extension: all 17 first-party example records backed by 13 HTML pages, all 15 Open Design webgl-prefixed examples, two other returned Open Design examples, and one explicitly documented MengTo implementation. Native AURORA derivative tracked separately in implementation-paths.",
   "records": {
     "praxis:examples:aurora-kinetic-typography": {
       "source_repo": "S-Pillow/praxis",
@@ -39,9 +39,12 @@
       "inspected_source_path": "packages/content/assets/open-design/examples/webgl-liquid-metal/example.html",
       "inspected_source_blob": "085c4d6db65d6e227221d25acda890a227949829",
       "technologies_present": [
+        "html",
+        "css",
+        "javascript",
         "webgl2"
       ],
-      "observation": "Pinned manifest tags webgl/webgl2; pinned example explicitly requests webgl2. WebGL mention missing in catalog positive metadata."
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit getContext('webgl2')."
     },
     "open-design:examples:webgl-liquid-iridescence": {
       "source_repo": "feimacode/open-design-agent-kit",
@@ -51,9 +54,446 @@
       "inspected_source_path": "packages/content/assets/open-design/examples/webgl-liquid-iridescence/example.html",
       "inspected_source_blob": "8ef9a0ec97342a3c38ac26aaa83bd1a637d4996e",
       "technologies_present": [
+        "html",
+        "css",
+        "javascript",
         "webgl2"
       ],
-      "observation": "Pinned description names WebGL2; pinned example explicitly requests webgl2."
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit getContext('webgl2')."
+    },
+    "praxis:examples:vesper-living-atmosphere": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "c681ccc8f9f6c51d0b3c8b648a80f4dd733eb623",
+      "catalog_source_path": "catalog/examples/vesper-living-atmosphere.html",
+      "inspected_source_path": "catalog/examples/vesper-living-atmosphere.html",
+      "inspected_source_blob": "ecb02a5eb85d689aa179e88001d0ba165b5030bd",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl1"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. Explicit getContext('webgl') requests WebGL1."
+    },
+    "praxis:examples:solstice-field-experience": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "eb8967459b90e0370412f3580cda7399e58e0483",
+      "catalog_source_path": "catalog/examples/solstice-field-experience.html",
+      "inspected_source_path": "catalog/examples/solstice-field-experience.html",
+      "inspected_source_blob": "5651fc8ded0fe6562f70112877e4b25c94c9cdef",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl1"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. Explicit getContext('webgl') requests WebGL1."
+    },
+    "praxis:examples:text-scramble": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "catalog_source_path": "catalog/examples/expressive-interactions.html#text-scramble",
+      "inspected_source_path": "catalog/examples/expressive-interactions.html",
+      "inspected_source_blob": "d7013ed46d9ab5ab2301cf2e66636b11863842f2",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. No explicit WebGL context call in inspected file; not a certification of absence of all possible dependencies. Full shared source is reviewed, not an extracted fragment."
+    },
+    "praxis:examples:directional-reveal": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "catalog_source_path": "catalog/examples/expressive-interactions.html#directional-reveal",
+      "inspected_source_path": "catalog/examples/expressive-interactions.html",
+      "inspected_source_blob": "d7013ed46d9ab5ab2301cf2e66636b11863842f2",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. No explicit WebGL context call in inspected file; not a certification of absence of all possible dependencies. Full shared source is reviewed, not an extracted fragment."
+    },
+    "praxis:examples:expanding-gallery": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "catalog_source_path": "catalog/examples/expressive-interactions.html#expanding-gallery",
+      "inspected_source_path": "catalog/examples/expressive-interactions.html",
+      "inspected_source_blob": "d7013ed46d9ab5ab2301cf2e66636b11863842f2",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. No explicit WebGL context call in inspected file; not a certification of absence of all possible dependencies. Full shared source is reviewed, not an extracted fragment."
+    },
+    "praxis:examples:noctiluca-observatory": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "7624d73819c58f97cee073314056c4a1e3378def",
+      "catalog_source_path": "catalog/examples/noctiluca-observatory.html",
+      "inspected_source_path": "catalog/examples/noctiluca-observatory.html",
+      "inspected_source_blob": "c4c041848a13a658a0fdf9f554f09bd429924766",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. No explicit WebGL context call in inspected file; not a certification of absence of all possible dependencies."
+    },
+    "praxis:examples:caption-reveal": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+      "catalog_source_path": "catalog/examples/p1-interactions.html#caption-reveal",
+      "inspected_source_path": "catalog/examples/p1-interactions.html",
+      "inspected_source_blob": "a2a68b9137745fe86ec53177b117cef33e5f8f2d",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. No explicit WebGL context call in inspected file; not a certification of absence of all possible dependencies. Full shared source is reviewed, not an extracted fragment."
+    },
+    "praxis:examples:masked-glyph": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+      "catalog_source_path": "catalog/examples/p1-interactions.html#masked-glyph",
+      "inspected_source_path": "catalog/examples/p1-interactions.html",
+      "inspected_source_blob": "a2a68b9137745fe86ec53177b117cef33e5f8f2d",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. No explicit WebGL context call in inspected file; not a certification of absence of all possible dependencies. Full shared source is reviewed, not an extracted fragment."
+    },
+    "praxis:examples:magnetic-control": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+      "catalog_source_path": "catalog/examples/p1-interactions.html#magnetic-control",
+      "inspected_source_path": "catalog/examples/p1-interactions.html",
+      "inspected_source_blob": "a2a68b9137745fe86ec53177b117cef33e5f8f2d",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. No explicit WebGL context call in inspected file; not a certification of absence of all possible dependencies. Full shared source is reviewed, not an extracted fragment."
+    },
+    "praxis:examples:mercury-liquid-surface": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "b22ee5b14ca7c906dac8422541c684e112cd9eb3",
+      "catalog_source_path": "catalog/examples/mercury-liquid-surface.html",
+      "inspected_source_path": "catalog/examples/mercury-liquid-surface.html",
+      "inspected_source_blob": "627052a5db39d7a6abae0b6957f9435510895288",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl1"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. Explicit getContext('webgl') requests WebGL1."
+    },
+    "praxis:examples:prism-optical-matter": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f91f0ee5f74bc8396ada33225a16c2142e220963",
+      "catalog_source_path": "catalog/examples/prism-optical-matter.html",
+      "inspected_source_path": "catalog/examples/prism-optical-matter.html",
+      "inspected_source_blob": "171cb1c18a5266fbf8b5eeb4f5c43ceab764abae",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl1"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. Explicit getContext('webgl') requests WebGL1."
+    },
+    "praxis:examples:nebula-order-within-chaos": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "5b732413cd491dccc7c88a2bbe9c1d1a9bfae36b",
+      "catalog_source_path": "catalog/examples/nebula-order-within-chaos.html",
+      "inspected_source_path": "catalog/examples/nebula-order-within-chaos.html",
+      "inspected_source_blob": "45ce700546cdbba54cd28520c33e5ec00ffb43ba",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl1"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. Explicit getContext('webgl') requests WebGL1."
+    },
+    "praxis:examples:offset-creative-portfolio": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "c0e24c78339e3c8526eecdae11b78d72c07d44c4",
+      "catalog_source_path": "catalog/examples/offset-creative-portfolio.html",
+      "inspected_source_path": "catalog/examples/offset-creative-portfolio.html",
+      "inspected_source_blob": "2bb1e72d176bca642f4c0615cda6571564507eb7",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. No explicit WebGL context call in inspected file; not a certification of absence of all possible dependencies."
+    },
+    "praxis:examples:lumen-product-showcase": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e67528d589e52625443dee7e5120efe75dc76784",
+      "catalog_source_path": "catalog/examples/lumen-product-showcase.html",
+      "inspected_source_path": "catalog/examples/lumen-product-showcase.html",
+      "inspected_source_blob": "079c262fb2fe65cc710f537c81be8d4e0ff6d54f",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. No explicit WebGL context call in inspected file; not a certification of absence of all possible dependencies."
+    },
+    "praxis:examples:forma-geometry-of-light": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e523838f78c3112be63e5e8a0bf881a4699ac0cf",
+      "catalog_source_path": "catalog/examples/forma-geometry-of-light.html",
+      "inspected_source_path": "catalog/examples/forma-geometry-of-light.html",
+      "inspected_source_blob": "d36887f3f3bcafc43d908103b62b04d15c049d2a",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl1"
+      ],
+      "observation": "Pinned source blob matches current file; inline style and script elements present. Explicit getContext('webgl') requests WebGL1."
+    },
+    "open-design:examples:webgl-raymarched-hero": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-raymarched-hero/open-design.json",
+      "catalog_source_blob": "ea3f3beb741ce93f1495115efe2dd65cb913c6b5",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-raymarched-hero/example.html",
+      "inspected_source_blob": "150559079d37f826627f04fcfa315fd29610bafb",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit getContext('webgl2')."
+    },
+    "open-design:examples:webgl-neon-grid": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-neon-grid/open-design.json",
+      "catalog_source_blob": "77f55374dc6c9a594cbf1d3bb71b82bcc73cdbab",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-neon-grid/example.html",
+      "inspected_source_blob": "f7a50406cb5066afe1ffdc17c766d595e1085de6",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit getContext('webgl2')."
+    },
+    "open-design:examples:webgl-particle-galaxy": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-particle-galaxy/open-design.json",
+      "catalog_source_blob": "4a22fc39dd59c1dca3c652d3983f1059e2544834",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-particle-galaxy/example.html",
+      "inspected_source_blob": "c91e318e2606535e03b0d4c5d622ce56b8361fc4",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit getContext('webgl2')."
+    },
+    "open-design:examples:webgl-depth-gallery": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-depth-gallery/open-design.json",
+      "catalog_source_blob": "0443487cd4afd72ad45550ab916896d10989bda7",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-depth-gallery/example.html",
+      "inspected_source_blob": "26e61e66c841158b20b6bf5cb0f062d5bce25882",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit new THREE.WebGLRenderer; version unspecified by this observation."
+    },
+    "open-design:examples:webgl-distortion-grain": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-distortion-grain/open-design.json",
+      "catalog_source_blob": "8e5e3ba0be449b4235af6955c6b2a6bacb3e19fa",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-distortion-grain/example.html",
+      "inspected_source_blob": "54a18a9f3960f3d0207606b01fdb0db3f38d1d3e",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit new THREE.WebGLRenderer; version unspecified by this observation."
+    },
+    "open-design:examples:webgl-horizontal-parallax": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-horizontal-parallax/open-design.json",
+      "catalog_source_blob": "4d86c667a51f11b2774f61a0466016b08f1f79ca",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-horizontal-parallax/example.html",
+      "inspected_source_blob": "22d662814440d76fb67fdc1cdf7446098df8a091",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit new THREE.WebGLRenderer; version unspecified by this observation."
+    },
+    "open-design:examples:webgl-pixel-reveal-gallery": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-pixel-reveal-gallery/open-design.json",
+      "catalog_source_blob": "a75549c862c83446089f95aa909df5b7c04a68c0",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-pixel-reveal-gallery/example.html",
+      "inspected_source_blob": "4bc9c351eb6d993c6fdda8df9581dbb1629ef8d7",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit new THREE.WebGLRenderer; version unspecified by this observation."
+    },
+    "open-design:examples:webgl-aurora-veil": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-aurora-veil/open-design.json",
+      "catalog_source_blob": "7e86edf820947cdefb6d2ce716f4d6fc59c9789e",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-aurora-veil/example.html",
+      "inspected_source_blob": "6e7f3f8781f18ae82d6bb441cd257a4dfb6a01ed",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit getContext('webgl2')."
+    },
+    "open-design:examples:webgl-caustic-pool": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-caustic-pool/open-design.json",
+      "catalog_source_blob": "8cdbfbece13943fd8431bed1b0c074bc90d0f35c",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-caustic-pool/example.html",
+      "inspected_source_blob": "d21ec527c76949d03a4f97192c5a8cbef6fa2432",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit getContext('webgl2')."
+    },
+    "open-design:examples:webgl-experience": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-experience/open-design.json",
+      "catalog_source_blob": "fb256ca7e9576138b85eb7f9189ea197f399db1d",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-experience/example.html",
+      "inspected_source_blob": "b22ed2c0e8660efeacdf39cb5c6213afa5fe65e5",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit getContext('webgl2')."
+    },
+    "open-design:examples:webgl-halftone-drift": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-halftone-drift/open-design.json",
+      "catalog_source_blob": "1552eff438b2fd3af88ea2d916e63c2ce63fb9d6",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-halftone-drift/example.html",
+      "inspected_source_blob": "f3086323b6079b0f2f0847b120f0428f3d33aa41",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit getContext('webgl2')."
+    },
+    "open-design:examples:webgl-holographic-foil": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-holographic-foil/open-design.json",
+      "catalog_source_blob": "a99d947d502dee8d0b9f4c5048aeb8013cfd1200",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-holographic-foil/example.html",
+      "inspected_source_blob": "21c8636c5aa4acb138d5a3598356f5a247b45518",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit getContext('webgl2')."
+    },
+    "open-design:examples:webgl-voronoi-cells": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/webgl-voronoi-cells/open-design.json",
+      "catalog_source_blob": "69d8b6ed3442b65f5c1b303aab0415eac488e074",
+      "inspected_source_path": "packages/content/assets/open-design/examples/webgl-voronoi-cells/example.html",
+      "inspected_source_blob": "7bdab61d6c4c31b21005e38f9a90b3a34478af02",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. Explicit getContext('webgl2')."
+    },
+    "open-design:examples:frame-logo-outro": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/frame-logo-outro/open-design.json",
+      "catalog_source_blob": "e656c413dc124477b3fd874ee7e2346c3265353a",
+      "inspected_source_path": "packages/content/assets/open-design/examples/frame-logo-outro/example.html",
+      "inspected_source_blob": "b4a7d3826cb6cce5a98a7188af874ac75d1383b1",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. Script element present. "
+    },
+    "open-design:examples:html-ppt-tech-sharing": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "catalog_source_path": "packages/content/assets/open-design/examples/html-ppt-tech-sharing/open-design.json",
+      "catalog_source_blob": "5d01ae5ffee299eada28496a8a20ea430e21f848",
+      "inspected_source_path": "packages/content/assets/open-design/examples/html-ppt-tech-sharing/example.html",
+      "inspected_source_blob": "9aaaf1748dae66649a56d2a86c112f029c3d69f0",
+      "technologies_present": [
+        "html",
+        "css"
+      ],
+      "observation": "Pinned manifest preview entry and exact HTML inspected. Inline style present. No script element detected; no claim of comprehensive dependency absence."
+    },
+    "mengto:knowledge:3d:3d-metal-material": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/3d/3d-metal-material/SKILL.md",
+      "inspected_source_path": "agent-skills/3d/3d-metal-material/SKILL.md",
+      "inspected_source_blob": "83ee5d94164b8ef13910195405890005e6036de9",
+      "technologies_present": [
+        "webgl2"
+      ],
+      "observation": "Pinned guide explicitly identifies its demonstrated stack as Three.js r169 and WebGL 2. Evidence concerns this demonstrated implementation, not every Three.js renderer."
     }
   }
 }

@@ -20,7 +20,11 @@ class TechnologyConstraints(unittest.TestCase):
         return rd.technology_conflict(lookup_id(cid, self.rows), rd.analyse_task(q), self.index)
 
     def test_evidence_identity(self):
-        self.assertEqual(set(self.index), {AURORA, UNDERTOW, METAL, IRIDESCENCE})
+        self.assertEqual(len(self.index), 35)
+        expected = {r["catalog_id"] for r in self.rows if r["catalog_id"].startswith("praxis:examples:") or r["catalog_id"].startswith("open-design:examples:webgl-")}
+        self.assertEqual(len(expected), 32)
+        self.assertTrue(expected <= self.index.keys())
+        self.assertTrue({AURORA, UNDERTOW, METAL, IRIDESCENCE} <= self.index.keys())
         for cid, e in self.index.items():
             row = lookup_id(cid, self.rows)
             self.assertEqual((row["source_repo"],row["source_ref"],row["source_path_or_key"]),
@@ -52,10 +56,19 @@ class TechnologyConstraints(unittest.TestCase):
     def test_known_conflicts_excluded_in_real_retrieval(self):
         q = "Make a reflective liquid metal material shader. No WebGL."
         ids = {r["catalog_id"] for r in rd.recommend(q,self.rows,decision="graphics",platform="web")["references"]}
-        self.assertFalse(ids & {METAL,IRIDESCENCE,"praxis:examples:mercury-liquid-surface"})
+        self.assertFalse(ids & {cid for cid,e in self.index.items() if set(e["technologies_present"]) & {"webgl","webgl1","webgl2"}})
         q = "Make the headline shimmer with flowing colors. No WebGL or CSS."
         ids = {r["catalog_id"] for r in rd.recommend(q,self.rows,decision="motion",platform="web")["references"]}
-        self.assertFalse(ids & {AURORA,UNDERTOW})
+        self.assertFalse(ids & {cid for cid,e in self.index.items() if "css" in e["technologies_present"]})
+
+    def test_entire_reviewed_webgl_cohort(self):
+        for cid, e in self.index.items():
+            tech = set(e["technologies_present"])
+            if tech & {"webgl","webgl1","webgl2"}:
+                with self.subTest(cid=cid):
+                    self.assertTrue(self.conflicts(cid, "No WebGL."))
+                    if "webgl2" in tech and not tech & {"webgl","webgl1"}:
+                        self.assertFalse(self.conflicts(cid, "No WebGL1."))
 
     def test_script_free_alternative(self):
         for exclusion in ("JavaScript","JS","JavaScript or WebGL"):

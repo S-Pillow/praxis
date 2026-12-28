@@ -44,6 +44,8 @@ def main():
         return [r for r in by_id[cid]["after"]["references"] if r.get("catalog_id")==aurora]
     checks={
         "known_webgl2_sources_excluded":not bool(ids("no-shader-metal") & {metal,irid}),
+        "reviewed_webgl_cohort_excluded":not bool(ids("no-shader-metal") & {cid for cid,e in links.items() if set(e["technologies_present"]) & {"webgl","webgl1","webgl2"}}),
+        "reviewed_css_cohort_excluded":not bool(ids("compound-exclusion") & {cid for cid,e in links.items() if "css" in e["technologies_present"]}),
         "known_css_source_excluded":undertow not in ids("compound-exclusion"),
         "no_js_native_path":len(paths("no-js-typography"))==1 and paths("no-js-typography")[0].get("implementation_path",{}).get("path_id")=="native-css",
         "no_js_native_source":len(paths("no-js-typography"))==1 and paths("no-js-typography")[0].get("source_path_or_key")=="catalog/examples/aurora-native.html",
