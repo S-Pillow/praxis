@@ -17,7 +17,7 @@ Original conditional decision guidance; apply only within approved project inten
 - **Disqualifiers / stop:** Do not retry deterministic validation failures or indefinitely; do not convert unknown response to success.
 - **Alternatives and consequences:** Fail fast, degrade explicitly or use bounded retry with backoff/jitter when safe. Isolate failure at responsibility boundary rather than multiplying infrastructure.
 - **Implementation implications:** Classify failure, deadlines, retry eligibility and idempotency; set observable terminal state and recover/reconcile uncertain results. Keep error messages actionable.
-- **Verification / revisit:** Inject timeout, malformed response and exhausted budget; assert no prohibited downstream action and accurate result state.
+- **Verification / revisit:** Inject timeout, malformed response and exhausted budget; assert no prohibited downstream action and accurate result state. Also perform a later unrelated save and confirm the failed change did not become durable: [worked example](../../../knowledge/engineering-examples/OPERATION-INTEGRITY.md#a-failed-change-leaks-into-a-later-save). Report a committed effect separately from a failed follow-on step: [worked example](../../../knowledge/engineering-examples/OPERATION-INTEGRITY.md#the-change-committed-but-the-next-step-failed).
 - **Provenance:** P1,P2,K3 (original synthesis; no upstream content copied). **Maintenance:** stable.
 
 ## A21
