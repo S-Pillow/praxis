@@ -750,6 +750,39 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
     return selected
 
 
+def preservation_only_style_mentions(task, signals):
+    """For focused repair, distinguish protected style nouns from active requests.
+
+    Preserve the ordinary recommendation route and conservative new-design
+    guards. A style mention is passive only in an explicit preservation
+    segment (or its continuation), and only for protected identity groups.
+    """
+    if not signals["preserved"] or signals["requested"]:
+        return False
+    saw_style = False
+    for clause in CLAUSE_SPLIT.split(LOOK_AND_FEEL.sub("look_and_feel", task.lower())):
+        preserving = False
+        for part in re.split(r",|\band\b", clause):
+            words = set(terms(part))
+            active = bool(REQUEST_CUES.search(part) or
+                          (re.search(r"\b(?:change|alter|modify|replace|adjust|revise|switch)\b", part)
+                           and not NEGATED_CHANGE.search(part)))
+            # A new repair action does not inherit a prior preservation cue.
+            if active or (words & CORRECTION_CUES and not PRESERVE_CUES.search(part)):
+                preserving = False
+            elif PRESERVE_CUES.search(part) or NEGATED_CHANGE.search(part):
+                preserving = True
+            if not words & EXPLICIT_STYLE_CUES:
+                continue
+            saw_style = True
+            groups = identity_groups(part)
+            if (active or not preserving or not groups
+                    or not groups <= signals["preserved"]
+                    or words & {"rebrand", "restyle"}):
+                return False
+    return saw_style
+
+
 def recommend(task, entries, mode='build', platform=None, limit=3, decision=None):
     """Return a small topical shortlist, not approved design decisions."""
     if mode not in GROUPS:
@@ -774,7 +807,8 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
         and task_words.intersection(CORRECTION_CUES)
         and not task_words.intersection(NEW_DESIGN_CUES)
         and not MAKE_NEW.search(lowered)
-        and not task_words.intersection(EXPLICIT_STYLE_CUES)
+        and (not task_words.intersection(EXPLICIT_STYLE_CUES)
+             or (decision is not None and preservation_only_style_mentions(task, signals)))
     )
     preserved = signals['preserved']
     visual_direction = mode != 'critique' or bool(VISUAL_DIRECTION_CUES.search(lowered))
