@@ -247,3 +247,6 @@ Preservation candidate 1bf2882 failed negated-change control on both CI hosts; 1
 ## Knowledge utility investigation
 
 23 source-bound research profiles, plus native AURORA path; coarse declared-type labels kept separate. 12 frozen role probes and historical swap audit. No ranker, catalog or selection changes. See V17-KNOWLEDGE-UTILITY.md. Accessibility repair validated separately.
+
+
+822ebc0 preservation repair green on both hosts and coverage. Knowledge utility da1b150 diagnostic passed: 10/11 role-bearing probes plus nonvisual abstention, three editorial swaps lose required composition role, music-release no declared role loss. Research-only; next explicit resource-form retrieval and optional role context, not universal priority. Evidence in V17-KNOWLEDGE-UTILITY-EVIDENCE.json.

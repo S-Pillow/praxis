@@ -150,3 +150,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Knowledge utility:** initial research-only practical role profiles and 12 frozen probes; revisit role loss in historical diversification without imposing quotas or modifying selection. [Investigation](V17-KNOWLEDGE-UTILITY.md).
+
+
+**Knowledge utility measured:** 23 reviewed profiles and one alternate path; 10/11 role-bearing requests, nonvisual control passed. Portfolio guide missed; role loss detected in prior editorial swaps. Next explicit resource-form discovery; no runtime adoption. Preservation repair green.

@@ -1,0 +1,588 @@
+{
+  "provenance": {
+    "commit": "da1b150fca68cc3a8736b1fe1cda05330529717b",
+    "run": 52247836519,
+    "job": 161571923141,
+    "artifact": 18030412173,
+    "digest": "sha256:fae578e270d3a9b9518d6407c80f9fc0c6ca4b6f31d67dada440f2f1d8f4a2da",
+    "regression_checks": [
+      {
+        "name": "validate-windows",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/S-Pillow/praxis/actions/runs/52247843403/job/161571946581"
+      },
+      {
+        "name": "validate",
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/S-Pillow/praxis/actions/runs/52247843403/job/161571946218"
+      },
+      {
+        "name": "utility",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/S-Pillow/praxis/actions/runs/52247836519/job/161571923141"
+      }
+    ]
+  },
+  "summary": {
+    "commit": "da1b150fca68cc3a8736b1fe1cda05330529717b",
+    "catalog_count": 5518,
+    "declared_types": {
+      "design_knowledge": 2370,
+      "theme": 50,
+      "illustration_style": 14,
+      "design_system": 198,
+      "example": 210,
+      "template": 148,
+      "style": 90,
+      "guideline": 196,
+      "chart_type": 25,
+      "palette": 192,
+      "font_family": 1934,
+      "motion_preset": 17,
+      "font_pairing": 74
+    },
+    "reviewed_profiles": 23,
+    "reviewed_scoped_paths": 1,
+    "fresh_count": 12,
+    "role_hits": 11,
+    "fresh": [
+      {
+        "case": {
+          "id": "full-portfolio",
+          "query": "Create a complete creative studio portfolio with filterable projects, editorial hierarchy and a gallery that expands into details.",
+          "decision": "composition",
+          "platform": "web",
+          "reviewed_roles": [
+            "complete_composition"
+          ],
+          "declared_roles": [],
+          "controls": []
+        },
+        "scope": "decision_focused",
+        "references": [
+          {
+            "id": "praxis:examples:offset-creative-portfolio",
+            "role": "complete_composition",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "open-design:examples:html-ppt-zhangzara-studio",
+            "role": "example_unspecified",
+            "basis": "declared_type"
+          },
+          {
+            "id": "uupm:products:11",
+            "role": "knowledge_unspecified",
+            "basis": "declared_type"
+          }
+        ],
+        "missing_roles": [],
+        "controls_pass": true
+      },
+      {
+        "case": {
+          "id": "portfolio-guidance",
+          "query": "Explain the editorial sequencing and chapter structure of a photography studio portfolio; I need guidance, not a finished website.",
+          "decision": "composition",
+          "platform": "web",
+          "reviewed_roles": [
+            "technique_guide"
+          ],
+          "declared_roles": [],
+          "controls": []
+        },
+        "scope": "decision_focused",
+        "references": [
+          {
+            "id": "uupm:products:53",
+            "role": "knowledge_unspecified",
+            "basis": "declared_type"
+          },
+          {
+            "id": "open-design:examples:html-ppt-zhangzara-studio",
+            "role": "example_unspecified",
+            "basis": "declared_type"
+          },
+          {
+            "id": "uupm:ui-reasoning:53",
+            "role": "knowledge_unspecified",
+            "basis": "declared_type"
+          }
+        ],
+        "missing_roles": [
+          "technique_guide"
+        ],
+        "controls_pass": true
+      },
+      {
+        "case": {
+          "id": "gallery-behavior",
+          "query": "Show the behavior of a thumbnail that expands into a full image and returns focus to its original tile.",
+          "decision": "interaction",
+          "platform": "web",
+          "reviewed_roles": [
+            "interaction_study"
+          ],
+          "declared_roles": [],
+          "controls": []
+        },
+        "scope": "decision_focused",
+        "references": [
+          {
+            "id": "praxis:examples:expanding-gallery",
+            "role": "interaction_study",
+            "basis": "reviewed_source"
+          }
+        ],
+        "missing_roles": [],
+        "controls_pass": true
+      },
+      {
+        "case": {
+          "id": "product-structure",
+          "query": "Build a pricing page structure with plan comparison, a recommended tier, and expandable questions.",
+          "decision": "composition",
+          "platform": "web",
+          "reviewed_roles": [
+            "structural_recipe"
+          ],
+          "declared_roles": [],
+          "controls": []
+        },
+        "scope": "decision_focused",
+        "references": [
+          {
+            "id": "open-design:templates:pricing-page",
+            "role": "structural_recipe",
+            "basis": "reviewed_source"
+          }
+        ],
+        "missing_roles": [],
+        "controls_pass": true
+      },
+      {
+        "case": {
+          "id": "reading-structure",
+          "query": "Plan an article layout with an author byline, narrow reading column, pull quotes and related posts.",
+          "decision": "composition",
+          "platform": "web",
+          "reviewed_roles": [
+            "structural_recipe"
+          ],
+          "declared_roles": [],
+          "controls": []
+        },
+        "scope": "decision_focused",
+        "references": [
+          {
+            "id": "open-design:templates:blog-post",
+            "role": "structural_recipe",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "open-design:examples:blog-post",
+            "role": "example_unspecified",
+            "basis": "declared_type"
+          }
+        ],
+        "missing_roles": [],
+        "controls_pass": true
+      },
+      {
+        "case": {
+          "id": "mobile-structure",
+          "query": "Design a three-screen mobile onboarding flow with sign in choices and progress dots.",
+          "decision": "composition",
+          "platform": "mobile",
+          "reviewed_roles": [
+            "structural_recipe"
+          ],
+          "declared_roles": [],
+          "controls": []
+        },
+        "scope": "decision_focused",
+        "references": [
+          {
+            "id": "open-design:templates:mobile-onboarding",
+            "role": "structural_recipe",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "open-design:examples:mobile-onboarding",
+            "role": "example_unspecified",
+            "basis": "declared_type"
+          }
+        ],
+        "missing_roles": [],
+        "controls_pass": true
+      },
+      {
+        "case": {
+          "id": "visual-language",
+          "query": "Art direction with forest charcoal, warm ivory and restrained sage, botanical editorial.",
+          "decision": "direction",
+          "platform": "web",
+          "reviewed_roles": [
+            "art_direction"
+          ],
+          "declared_roles": [],
+          "controls": []
+        },
+        "scope": "decision_focused",
+        "references": [
+          {
+            "id": "praxis:styles:atmospheric-botanical-editorial",
+            "role": "art_direction",
+            "basis": "reviewed_source"
+          }
+        ],
+        "missing_roles": [],
+        "controls_pass": true
+      },
+      {
+        "case": {
+          "id": "material-rendering",
+          "query": "Inspect how a liquid metallic surface reacts to lighting and changes its reflections.",
+          "decision": "graphics",
+          "platform": "web",
+          "reviewed_roles": [
+            "graphics_study"
+          ],
+          "declared_roles": [],
+          "controls": []
+        },
+        "scope": "decision_focused",
+        "references": [
+          {
+            "id": "praxis:examples:mercury-liquid-surface",
+            "role": "graphics_study",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "mengto:knowledge:web-design:liquid-metal-border",
+            "role": "knowledge_unspecified",
+            "basis": "declared_type"
+          },
+          {
+            "id": "open-design:examples:webgl-liquid-metal",
+            "role": "example_unspecified",
+            "basis": "declared_type"
+          }
+        ],
+        "missing_roles": [],
+        "controls_pass": true
+      },
+      {
+        "case": {
+          "id": "gradient-technique",
+          "query": "Study how a native CSS gradient moves inside live headline lettering.",
+          "decision": "motion",
+          "platform": "web",
+          "reviewed_roles": [
+            "technique_study"
+          ],
+          "declared_roles": [],
+          "controls": []
+        },
+        "scope": "decision_focused",
+        "references": [
+          {
+            "id": "praxis:examples:aurora-kinetic-typography",
+            "role": "technique_study",
+            "basis": "reviewed_source"
+          }
+        ],
+        "missing_roles": [],
+        "controls_pass": true
+      },
+      {
+        "case": {
+          "id": "compatible-path",
+          "query": "Give the heading flowing gradient colors with no JavaScript. Preserve existing typography.",
+          "decision": "motion",
+          "platform": "web",
+          "reviewed_roles": [
+            "independent_implementation"
+          ],
+          "declared_roles": [],
+          "controls": []
+        },
+        "scope": "decision_focused",
+        "references": [
+          {
+            "id": "praxis:examples:aurora-kinetic-typography",
+            "role": "independent_implementation",
+            "basis": "reviewed_path"
+          }
+        ],
+        "missing_roles": [],
+        "controls_pass": true
+      },
+      {
+        "case": {
+          "id": "focused-repair",
+          "query": "Correct keyboard focus without changing the typography.",
+          "decision": "verification",
+          "platform": "web",
+          "reviewed_roles": [],
+          "declared_roles": [
+            "verification_guidance"
+          ],
+          "controls": []
+        },
+        "scope": "focused_accessibility_correction",
+        "references": [
+          {
+            "id": "uupm:ux-guidelines:28",
+            "role": "verification_guidance",
+            "basis": "declared_type"
+          }
+        ],
+        "missing_roles": [],
+        "controls_pass": true
+      },
+      {
+        "case": {
+          "id": "backend",
+          "query": "Optimize SQL migrations and database indexes in the backend.",
+          "decision": "graphics",
+          "platform": "web",
+          "reviewed_roles": [],
+          "declared_roles": [],
+          "controls": [
+            "empty"
+          ]
+        },
+        "scope": "non_visual_task",
+        "references": [],
+        "missing_roles": [],
+        "controls_pass": true
+      }
+    ],
+    "historical_swaps": [
+      {
+        "case": "editorial-exhibition",
+        "decision": "composition",
+        "before": [
+          {
+            "id": "praxis:examples:directional-reveal",
+            "role": "interaction_study",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "role": "technique_guide",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "praxis:examples:offset-creative-portfolio",
+            "role": "complete_composition",
+            "basis": "reviewed_source"
+          }
+        ],
+        "after": [
+          {
+            "id": "praxis:examples:directional-reveal",
+            "role": "interaction_study",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "role": "technique_guide",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "praxis:examples:expanding-gallery",
+            "role": "interaction_study",
+            "basis": "reviewed_source"
+          }
+        ],
+        "required_roles": [
+          "complete_composition"
+        ],
+        "lost_required_roles": [
+          "complete_composition"
+        ],
+        "trial_review": "reject_role_loss",
+        "replacement": {
+          "added": "praxis:examples:expanding-gallery",
+          "removed": "praxis:examples:offset-creative-portfolio",
+          "score": 17.491274,
+          "removed_score": 18.464553,
+          "gained_clauses": [
+            2
+          ],
+          "lost_clauses": []
+        }
+      },
+      {
+        "case": "editorial-exhibition",
+        "decision": "interaction",
+        "before": [
+          {
+            "id": "praxis:examples:directional-reveal",
+            "role": "interaction_study",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "role": "technique_guide",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "praxis:examples:offset-creative-portfolio",
+            "role": "complete_composition",
+            "basis": "reviewed_source"
+          }
+        ],
+        "after": [
+          {
+            "id": "praxis:examples:directional-reveal",
+            "role": "interaction_study",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "role": "technique_guide",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "praxis:examples:expanding-gallery",
+            "role": "interaction_study",
+            "basis": "reviewed_source"
+          }
+        ],
+        "required_roles": [
+          "complete_composition"
+        ],
+        "lost_required_roles": [
+          "complete_composition"
+        ],
+        "trial_review": "reject_role_loss",
+        "replacement": {
+          "added": "praxis:examples:expanding-gallery",
+          "removed": "praxis:examples:offset-creative-portfolio",
+          "score": 16.956247,
+          "removed_score": 18.303993,
+          "gained_clauses": [
+            2
+          ],
+          "lost_clauses": []
+        }
+      },
+      {
+        "case": "editorial-exhibition",
+        "decision": "motion",
+        "before": [
+          {
+            "id": "praxis:examples:directional-reveal",
+            "role": "interaction_study",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "role": "technique_guide",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "praxis:examples:offset-creative-portfolio",
+            "role": "complete_composition",
+            "basis": "reviewed_source"
+          }
+        ],
+        "after": [
+          {
+            "id": "praxis:examples:directional-reveal",
+            "role": "interaction_study",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "role": "technique_guide",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "praxis:examples:expanding-gallery",
+            "role": "interaction_study",
+            "basis": "reviewed_source"
+          }
+        ],
+        "required_roles": [
+          "complete_composition"
+        ],
+        "lost_required_roles": [
+          "complete_composition"
+        ],
+        "trial_review": "reject_role_loss",
+        "replacement": {
+          "added": "praxis:examples:expanding-gallery",
+          "removed": "praxis:examples:offset-creative-portfolio",
+          "score": 17.44528,
+          "removed_score": 18.700434,
+          "gained_clauses": [
+            2
+          ],
+          "lost_clauses": []
+        }
+      },
+      {
+        "case": "music-release",
+        "decision": "motion",
+        "before": [
+          {
+            "id": "praxis:examples:solstice-field-experience",
+            "role": "complete_composition",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "praxis:examples:aurora-kinetic-typography",
+            "role": "technique_study",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "open-design:examples:html-ppt-zhangzara-broadside",
+            "role": "presentation_reference",
+            "basis": "reviewed_source"
+          }
+        ],
+        "after": [
+          {
+            "id": "praxis:examples:solstice-field-experience",
+            "role": "complete_composition",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "praxis:examples:aurora-kinetic-typography",
+            "role": "technique_study",
+            "basis": "reviewed_source"
+          },
+          {
+            "id": "praxis:examples:nebula-order-within-chaos",
+            "role": "graphics_study",
+            "basis": "reviewed_source"
+          }
+        ],
+        "required_roles": [
+          "complete_composition",
+          "technique_study"
+        ],
+        "lost_required_roles": [],
+        "trial_review": "no_required_role_loss_detected",
+        "replacement": {
+          "added": "praxis:examples:nebula-order-within-chaos",
+          "removed": "open-design:examples:html-ppt-zhangzara-broadside",
+          "score": 15.538428,
+          "removed_score": 18.08501,
+          "gained_clauses": [
+            2
+          ],
+          "lost_clauses": []
+        }
+      }
+    ],
+    "historical_role_loss_count": 3
+  }
+}
