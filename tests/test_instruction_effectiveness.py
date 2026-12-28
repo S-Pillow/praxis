@@ -125,7 +125,7 @@ class InstructionEffectiveness(unittest.TestCase):
                 if key == 'task':
                     self.assertEqual(payload['mode'], 'build')
                     self.assertEqual(payload['platform'], 'web')
-                    self.assertEqual(payload['catalog_records_searched'], 5511)
+                    self.assertEqual(payload['catalog_records_searched'], 5512)
                     self.assertLessEqual(len(payload['references']), 3)
                 else:
                     self.assertLessEqual(len(payload['results']), 1)

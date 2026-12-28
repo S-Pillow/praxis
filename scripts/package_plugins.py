@@ -241,6 +241,18 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/undertow-current-field.html']) != '78f99e38eef4d8a8cd4eb04d9bf8ae54b7b57f84'):
             raise ValueError('UNDERTOW current field inventory or source identity mismatch')
         expected_count += 1
+    optical_path = 'catalog/entries/praxis-optical-examples.json'
+    if optical_path in files:
+        optical = json.loads(files[optical_path])
+        if (current_field_path not in files or len(optical) != 1
+                or optical[0]['catalog_id'] != 'praxis:examples:prism-optical-matter'
+                or optical[0]['entry_type'] != 'example'
+                or optical[0]['source_repo'] != 'S-Pillow/praxis'
+                or optical[0]['source_ref'] != 'f91f0ee5f74bc8396ada33225a16c2142e220963'
+                or optical[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/prism-optical-matter.html']) != '171cb1c18a5266fbf8b5eeb4f5c43ceab764abae'):
+            raise ValueError('PRISM optical inventory or source identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.11', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

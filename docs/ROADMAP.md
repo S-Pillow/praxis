@@ -84,3 +84,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **GPU graphics preparation:** UNDERTOW candidate CI 52187812087 passed both hosts and owner reported positive desktop testing in Chrome/Edge/Firefox. PRISM standalone WebGL shader draft created outside repository; Mesa software shader diagnostic passed; browser WebGL unavailable in local runner, static fallback verified. Actual browser testing pending before catalog adoption. See continuation handoff. Catalog remains 5,511.
+
+
+**PRISM WebGL reference:** owner reports all quality modes work across desktop browsers; Firefox screenshot confirms active WebGL. Exact draft indexed as one original reference (5,512 expected). See [PRISM](V17-PRISM.md). Prior CI passed; candidate CI pending. No release.
