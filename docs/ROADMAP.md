@@ -135,3 +135,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Mixed-intent assessment:** AURORA Native owner feedback reconciled; prior regression CI green. Frozen author-generated queries across creative, functional and constrained intents, three paired stages, read-only diagnostic. [Assessment](V17-MIXED-INTENT-ASSESSMENT.md). No runtime change or release.
+
+
+**Mixed-intent results:** 23/28 illustrative knowledge groups vs 20/28 before refinement, 17/19 automated controls. Source review exposed incompatibilities beyond narrow controls; next P1 constraint correctness (technology requirements/families and scoped alternatives), then preservation-aware accessibility repair routing. [Evidence](V17-MIXED-INTENT-ASSESSMENT.md). No runtime change, release or agent evaluation.

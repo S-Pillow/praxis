@@ -227,3 +227,6 @@ Optional technology pilot f62127c coverage passed: 2/2 native-only focuses selec
 ## Mixed-intent assessment
 
 Optional-path evidence commit 9a2b6be passed both regression hosts. AURORA Native owner feedback positive, including slow subtle color change; exact derivative unchanged. Predeclared fresh mixed-intent cases in V17-MIXED-INTENT-PROBES.json; compare pinned pre-refinement, pre-optional and current stages using unchanged search/advisory dependencies. No ranking or catalog changes, no new agent sessions. Actual independent evaluator remains outstanding.
+
+
+Mixed-intent assessment 03dff73 completed: current 23/28 illustrative groups, 13/18 full-group requests, 17/19 automated checks; +3 net groups over pre-refinement. Only two scoped native selections changed vs pre-optional. Manual source review exposes pre-existing WebGL-family/metadata leaks and no-JS/no-CSS source conflicts; preserved-typography accessibility routing also missed. P1 OPEN; prioritize explicit constraint correctness, then narrow repair routing. No runtime or corpus changes. Evidence V17-MIXED-INTENT-EVIDENCE.json.
