@@ -132,3 +132,6 @@ Prioritize V17-05/#40 mixed-constraint correctness and decision-aware retrieval 
 
 
 **Optional technology pilot measured:** coverage passed both native-only focuses and preserved 98 individual shortlists. Source-bound alternative, no global filter relaxation. [Results](V17-OPTIONAL-TECHNOLOGY-AWARENESS.md). Candidate CI tracked separately; next independent mixed-intent assessment.
+
+
+**Mixed-intent assessment:** AURORA Native owner feedback reconciled; prior regression CI green. Frozen author-generated queries across creative, functional and constrained intents, three paired stages, read-only diagnostic. [Assessment](V17-MIXED-INTENT-ASSESSMENT.md). No runtime change or release.

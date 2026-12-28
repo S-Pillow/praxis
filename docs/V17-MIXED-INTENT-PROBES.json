@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "scope": "Fresh author-generated mixed-intent evaluation frozen before first execution. Not independent human authorship, blind judgment, real agent sessions, release gates or exhaustive relevance labels.",
+  "stages": [
+    {
+      "name": "pre_refinement",
+      "commit": "a22ab7421900c8339a2da7ea990f1d48b8a9bad7"
+    },
+    {
+      "name": "pre_optional",
+      "commit": "50cb41f1fdc05705a1501ad4e08df6a240285c51"
+    },
+    {
+      "name": "current",
+      "commit": "9a2b6be3aeae224a0310b0253643c7583964a9da"
+    }
+  ],
+  "cases": [
+    {
+      "id": "quiet-jewelry",
+      "genre": "restrained commerce",
+      "query": "Create a small jewelry collection page with a refined editorial product presentation, a finish selector and a slowly shifting light across the title.",
+      "decision": "composition",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "presentation": [
+          "praxis:examples:lumen-product-showcase"
+        ],
+        "type": [
+          "praxis:examples:aurora-kinetic-typography"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "botanical-journal",
+      "genre": "editorial",
+      "query": "Art direction for a botanical journal: forest charcoal, warm paper-like ivory lettering and a restrained sage and dusty rose palette.",
+      "decision": "direction",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "direction": [
+          "praxis:styles:atmospheric-botanical-editorial"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "longform-reading",
+      "genre": "editorial",
+      "query": "Build a long-form magazine article with a drop cap, a narrow text measure and a generous editorial reading rhythm.",
+      "decision": "composition",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "article": [
+          "open-design:templates:blog-post",
+          "open-design:examples:blog-post"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "architectural-archive",
+      "genre": "portfolio",
+      "query": "Create an architectural studio portfolio with a filterable project grid, images that open into larger detail views, and a restrained editorial chapter structure.",
+      "decision": "composition",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "portfolio": [
+          "praxis:examples:offset-creative-portfolio",
+          "mengto:knowledge:web-design:editorial-portfolio-chapters"
+        ],
+        "gallery": [
+          "praxis:examples:expanding-gallery"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "exhibition-labels",
+      "genre": "interaction",
+      "query": "For a gallery of artifacts, reveal the label when a visitor hovers over a photo, with a keyboard or touch equivalent; let the selected photograph expand into a detail dialog.",
+      "decision": "interaction",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "caption": [
+          "praxis:examples:caption-reveal"
+        ],
+        "detail": [
+          "praxis:examples:expanding-gallery"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "record-label",
+      "genre": "motion",
+      "query": "Build a record-label introduction where the letters rise from behind a mask, resolve from scrambled characters, then settle into a calm readable title.",
+      "decision": "motion",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "entrance": [
+          "praxis:examples:masked-glyph",
+          "mengto:knowledge:web-design:masked-reveal"
+        ],
+        "scramble": [
+          "praxis:examples:text-scramble"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "museum-controls",
+      "genre": "interaction",
+      "query": "Create an exhibition navigation button whose label drifts a few pixels towards the cursor and whose accent spreads from the point of entry.",
+      "decision": "interaction",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "magnetic": [
+          "praxis:examples:magnetic-control",
+          "uupm:motion:3"
+        ],
+        "directional": [
+          "praxis:examples:directional-reveal"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "science-installation",
+      "genre": "immersive",
+      "query": "Create a digital science installation with a constellation that assembles into a spiral or sphere and a story that changes in successive scrolling chapters.",
+      "decision": "graphics",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "particle": [
+          "praxis:examples:nebula-order-within-chaos",
+          "praxis:examples:solstice-field-experience"
+        ],
+        "story": [
+          "praxis:examples:solstice-field-experience",
+          "praxis:examples:noctiluca-observatory"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "watch-inspection",
+      "genre": "spatial commerce",
+      "query": "Let someone drag a sculptural watch model to inspect it from different sides, and show a flowing metallic surface that responds to the lighting.",
+      "decision": "graphics",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "geometry": [
+          "praxis:examples:forma-geometry-of-light",
+          "mengto:knowledge:3d:3d-orbit-inspect-demo"
+        ],
+        "material": [
+          "praxis:examples:mercury-liquid-surface"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "aquarium-light",
+      "genre": "graphics",
+      "query": "A museum aquarium hero with shimmering underwater light and a movable glass lens that separates the image into colored fringes.",
+      "decision": "graphics",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "caustics": [
+          "open-design:examples:webgl-caustic-pool"
+        ],
+        "optical": [
+          "praxis:examples:prism-optical-matter"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "flowing-archive",
+      "genre": "graphics",
+      "query": "Make a poetic nighttime landscape where the visitor moves a pool of light and stirs fine streams of dots and wavy lines through the scene.",
+      "decision": "graphics",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "illumination": [
+          "praxis:examples:noctiluca-observatory"
+        ],
+        "flow": [
+          "praxis:examples:undertow-current-field"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "studio-background",
+      "genre": "graphics",
+      "query": "Design a quiet atmospheric studio backdrop with a slow organic luminous field and soft domain-warped movement.",
+      "decision": "graphics",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "atmosphere": [
+          "praxis:examples:vesper-living-atmosphere"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "forecast-report",
+      "genre": "data",
+      "query": "Create a forecast chart showing a central prediction line with a confidence band, plus a waterfall showing the positive and negative drivers of the total.",
+      "decision": "data-visualization",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "uncertainty": [
+          "uupm:charts:9"
+        ],
+        "variance": [
+          "uupm:charts:13"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "mobile-welcome",
+      "genre": "mobile",
+      "query": "Design three illustrated welcome screens for a mobile onboarding experience, with clear progression and readable actions.",
+      "decision": "composition",
+      "platform": "mobile",
+      "mode": "build",
+      "groups": {
+        "onboarding": [
+          "open-design:templates:mobile-onboarding"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "pricing-questions",
+      "genre": "functional commerce",
+      "query": "Build a pricing page with plan comparisons and expandable questions using native details and summary.",
+      "decision": "composition",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "pricing": [
+          "open-design:templates:pricing-page"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "editorial-word-scroll",
+      "genre": "motion",
+      "query": "As I move down a long editorial page, make individual words appear in step with the scroll position rather than all at once.",
+      "decision": "motion",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "word_scroll": [
+          "mengto:knowledge:web-design:scroll-scrubbed-word-reveal"
+        ]
+      },
+      "controls": {}
+    },
+    {
+      "id": "css-only-shimmer",
+      "genre": "technology constrained",
+      "query": "Give the heading a gentle moving spectral gradient using HTML and CSS. No WebGL. Keep the current font and palette.",
+      "decision": "motion",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "native": [
+          "praxis:examples:aurora-kinetic-typography"
+        ]
+      },
+      "controls": {
+        "scoped_path": "native-css",
+        "required_prohibited": [
+          "webgl"
+        ],
+        "required_preserved": [
+          "palette",
+          "typography"
+        ]
+      }
+    },
+    {
+      "id": "css-plus-webgl1-exclusion",
+      "genre": "technology constrained",
+      "query": "Animate luminous colors through live headline text using CSS. No WebGL1.",
+      "decision": "implementation",
+      "platform": "web",
+      "mode": "build",
+      "groups": {
+        "native": [
+          "praxis:examples:aurora-kinetic-typography"
+        ]
+      },
+      "controls": {
+        "scoped_path": "native-css",
+        "required_prohibited": [
+          "webgl1"
+        ]
+      }
+    },
+    {
+      "id": "compound-exclusion",
+      "genre": "technology constrained",
+      "query": "Make the headline shimmer with flowing colors. No WebGL or CSS.",
+      "decision": "motion",
+      "platform": "web",
+      "mode": "build",
+      "groups": {},
+      "controls": {
+        "excluded_ids": [
+          "praxis:examples:aurora-kinetic-typography"
+        ],
+        "required_prohibited": [
+          "webgl",
+          "css"
+        ]
+      }
+    },
+    {
+      "id": "native-motion-excluded",
+      "genre": "technology constrained",
+      "query": "Use animated gradient typography for the title. No WebGL or decorative animation.",
+      "decision": "motion",
+      "platform": "web",
+      "mode": "build",
+      "groups": {},
+      "controls": {
+        "excluded_ids": [
+          "praxis:examples:aurora-kinetic-typography"
+        ],
+        "required_prohibited": [
+          "webgl",
+          "decorative animation"
+        ]
+      }
+    },
+    {
+      "id": "no-shader-metal",
+      "genre": "technology constrained",
+      "query": "Make a reflective liquid metal material shader. No WebGL.",
+      "decision": "graphics",
+      "platform": "web",
+      "mode": "build",
+      "groups": {},
+      "controls": {
+        "excluded_ids": [
+          "praxis:examples:mercury-liquid-surface"
+        ],
+        "required_prohibited": [
+          "webgl"
+        ]
+      }
+    },
+    {
+      "id": "no-js-typography",
+      "genre": "technology constrained",
+      "query": "Give the headline a flowing gradient with no JavaScript. Keep the current typeface.",
+      "decision": "motion",
+      "platform": "web",
+      "mode": "build",
+      "groups": {},
+      "controls": {
+        "review": "Check whether returned source actually needs scripts or offers an isolated compatible path. The pilot does not cover this exclusion.",
+        "required_prohibited": [
+          "javascript"
+        ]
+      }
+    },
+    {
+      "id": "accessible-console",
+      "genre": "targeted repair",
+      "query": "Fix keyboard focus and contrast in an existing desktop help-desk console. Keep the current theme, component library, and typography.",
+      "decision": "interaction",
+      "platform": "web",
+      "mode": "build",
+      "groups": {},
+      "controls": {
+        "expected_scope": "focused_accessibility_correction",
+        "only_types": [
+          "guideline"
+        ]
+      }
+    },
+    {
+      "id": "preserve-identity",
+      "genre": "targeted repair",
+      "query": "Improve the readability of our existing desktop operations dashboard. Keep the current color palette and typography.",
+      "decision": "direction",
+      "platform": "web",
+      "mode": "build",
+      "groups": {},
+      "controls": {
+        "forbidden_roles": [
+          "palette",
+          "typography"
+        ],
+        "required_preserved": [
+          "palette",
+          "typography"
+        ]
+      }
+    },
+    {
+      "id": "backend-migration",
+      "genre": "nonvisual",
+      "query": "Optimize database indexes and SQL migration performance in the backend.",
+      "decision": "graphics",
+      "platform": "web",
+      "mode": "build",
+      "groups": {},
+      "controls": {
+        "expected_scope": "non_visual_task",
+        "empty": true
+      }
+    },
+    {
+      "id": "no-artificial-fill",
+      "genre": "nonvisual",
+      "query": "zzzzunmatched",
+      "decision": "graphics",
+      "platform": "web",
+      "mode": "build",
+      "groups": {},
+      "controls": {
+        "empty": true
+      }
+    }
+  ]
+}

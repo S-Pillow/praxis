@@ -222,3 +222,8 @@ Optional technology pilot: original AURORA preserved; isolated native CSS altern
 
 
 Optional technology pilot f62127c coverage passed: 2/2 native-only focuses select the separately pinned HTML/CSS derivative; 98/98 individual shortlists preserved, zero unexpected mixed changes. Exact evidence in V17-OPTIONAL-TECHNOLOGY-EVIDENCE.json. Regression CI status recorded in pilot documentation. Continue independent mixed-intent assessment; no full-list swap adoption.
+
+
+## Mixed-intent assessment
+
+Optional-path evidence commit 9a2b6be passed both regression hosts. AURORA Native owner feedback positive, including slow subtle color change; exact derivative unchanged. Predeclared fresh mixed-intent cases in V17-MIXED-INTENT-PROBES.json; compare pinned pre-refinement, pre-optional and current stages using unchanged search/advisory dependencies. No ranking or catalog changes, no new agent sessions. Actual independent evaluator remains outstanding.
