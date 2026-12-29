@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SECTION / Anatomy of a solid</title>
+<style>
+:root{color-scheme:dark;--ink:#e9eeed;--muted:#a9bdc1;--accent:#efb773;--line:#31464d;background:#0c171d;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:1150px;margin:auto;padding:clamp(18px,4vw,56px)}header{display:flex;justify-content:space-between;gap:1em;border-bottom:1px solid var(--line);padding-bottom:16px;font-size:12px;letter-spacing:.14em}h1{font-size:clamp(44px,8vw,104px);line-height:.9;letter-spacing:-.065em;margin:34px 0 16px}p{max-width:65ch;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,290px);gap:24px;margin-top:32px}.stage{border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#233c44,#101e25 72%);min-width:0}canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:pan-y}.panel{border-top:1px solid var(--line);padding:16px 0}label{display:block;margin-top:18px}input[type=range]{width:100%;accent-color:var(--accent)}button{font:inherit;background:#22373f;color:var(--ink);border:1px solid #5b777e;padding:10px 16px;border-radius:4px;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}output{color:var(--accent);font-variant-numeric:tabular-nums}.legend{font-size:13px;color:var(--muted);padding:12px 18px;border-top:1px solid var(--line)}.fallback{padding:28px}.fallback svg{max-width:300px;width:100%}@media(max-width:720px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><span>PRAXIS / GRAPHICS STUDIES</span><span>01 / SECTION</span></header>
+<h1>Anatomy<br>of a solid.</h1><p>Move a geometric cutting plane through a concentric mechanical assembly. The cross-section is calculated from the geometry, not painted over an image.</p>
+<div class="layout">
+<section class="stage" aria-label="Interactive geometric cross section">
+<canvas id="view" width="960" height="720" hidden role="img" aria-label="Projected layered spherical solid with a movable cut plane"></canvas>
+<div id="fallback" class="fallback"><svg viewBox="0 0 260 170" role="img" aria-label="Diagram of three concentric spherical layers"><circle cx="125" cy="85" r="72" fill="#557c87"/><circle cx="125" cy="85" r="48" fill="#efb773"/><circle cx="125" cy="85" r="23" fill="#713f38"/><path d="M125 8V162" stroke="white" stroke-dasharray="4 5"/></svg><p>Static layer diagram. Enable JavaScript and Canvas 2D for interactive clipping.</p></div>
+<div class="legend">Outer shell / copper liner / ceramic core. The cut face uses the actual plane-sphere intersection radius.</div>
+</section>
+<section class="panel"><h2>Section controls</h2><fieldset id="controls" disabled style="border:0;padding:0;margin:0">
+<label for="depth">Plane position <output id="depthValue" for="depth">0.20</output></label><input id="depth" type="range" min="-0.95" max="0.95" step="0.01" value="0.20">
+<label for="orbit">Camera azimuth <output id="orbitValue" for="orbit">28°</output></label><input id="orbit" type="range" min="-60" max="60" step="1" value="28">
+<label for="tilt">Camera elevation <output id="tiltValue" for="tilt">18°</output></label><input id="tilt" type="range" min="-35" max="35" step="1" value="18">
+<label><input id="section" type="checkbox" checked> Show cut surface</label><p><button id="reset" type="button">Reset study</button></p></fieldset>
+<p>Keyboard: use the range controls with arrow keys, Home and End. No continuous animation or network dependency.</p>
+</section></div></main>
+<script>
+'use strict';
+// Original Praxis implementation; conceptual reference: three.js webgl_clipping.html.
+// No upstream code or assets copied. Orthographic CPU projection, not WebGL.
+(()=>{
+const canvas=document.getElementById('view'),ctx=canvas.getContext('2d');
+if(!ctx)return;
+const get=id=>document.getElementById(id);
+const layers=[{r:1,color:[80,133,147]},{r:.73,color:[218,150,79]},{r:.41,color:[157,83,67]}];
+const rad=Math.PI/180, n=72,m=36;
+const mesh=[];
+for(let i=0;i<m;i++)for(let j=0;j<n;j++){
+ const point=(a,b)=>[Math.sin(a)*Math.cos(b),Math.cos(a),Math.sin(a)*Math.sin(b)];
+ const a=i*Math.PI/m,b=j*2*Math.PI/n,c=(i+1)*Math.PI/m,d=(j+1)*2*Math.PI/n;
+ const p=point(a,b),q=point(c,b),r=point(c,d),s=point(a,d);mesh.push([p,q,r],[p,r,s]);
+}
+// Sutherland-Hodgman clipping against x <= plane.
+function clip(poly,plane){
+ const out=[];
+ for(let i=0;i<poly.length;i++){
+  const a=poly[i],b=poly[(i+1)%poly.length],ai=a[0]<=plane,bi=b[0]<=plane;
+  if(ai)out.push(a);
+  if(ai!==bi){const t=(plane-a[0])/(b[0]-a[0]);out.push([plane,a[1]+t*(b[1]-a[1]),a[2]+t*(b[2]-a[2])]);}
+ }
+ return out;
+}
+function render(){
+ const plane=Number(get('depth').value),yaw=Number(get('orbit').value)*rad,pitch=Number(get('tilt').value)*rad;
+ get('depthValue').textContent=plane.toFixed(2);get('orbitValue').textContent=get('orbit').value+'°';get('tiltValue').textContent=get('tilt').value+'°';
+ // Camera always looks from the positive x side, allowing the section face to be visible.
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const project=([x,y,z])=>{const h=-sy*x+cy*z,d=cy*x+sy*z;return [480+285*h,360-285*(cp*y-sp*d),sp*y+cp*d];};
+ ctx.clearRect(0,0,960,720);
+ const faces=[];
+ for(const layer of layers){
+  for(const tri of mesh){
+   const p=tri.map(v=>v.map(k=>k*layer.r)),poly=clip(p,plane);
+   if(poly.length<3)continue;
+   const center=tri.reduce((a,v)=>a.map((k,i)=>k+v[i]/3),[0,0,0]);
+   const light=Math.max(0,center[0]*.45+center[1]*.7+center[2]*.55);
+   const shade=.32+.68*light;
+   const points=poly.map(project);
+   faces.push({points,z:points.reduce((a,p)=>a+p[2],0)/points.length,color:layer.color.map(x=>Math.round(x*shade))});
+  }
+ }
+ faces.sort((a,b)=>a.z-b.z);
+ for(const face of faces){ctx.beginPath();face.points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle='rgb('+face.color.join(',')+')';ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.6;ctx.stroke();}
+ // Analytic nested cut disks, far-to-near radial layers on a shared plane.
+ if(get('section').checked)for(const layer of layers){
+  if(Math.abs(plane)>=layer.r)continue;
+  const radius=Math.sqrt(layer.r*layer.r-plane*plane);
+  ctx.beginPath();for(let i=0;i<=120;i++){const a=i*2*Math.PI/120,p=project([plane,radius*Math.cos(a),radius*Math.sin(a)]);if(i)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1]);}
+  ctx.closePath();ctx.fillStyle='rgb('+layer.color.join(',')+')';ctx.fill();ctx.strokeStyle='#e9eeed';ctx.lineWidth=1.2;ctx.stroke();
+ }
+}
+for(const id of ['depth','orbit','tilt','section'])get(id).addEventListener('input',render);
+get('reset').addEventListener('click',()=>{get('depth').value='.20';get('orbit').value='28';get('tilt').value='18';get('section').checked=true;render();});
+render();canvas.hidden=false;get('fallback').hidden=true;get('controls').disabled=false;
+})();
+</script>
+</body></html>
