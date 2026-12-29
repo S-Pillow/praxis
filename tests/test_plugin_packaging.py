@@ -30,6 +30,29 @@ BASE_SKILLS = {
 }
 
 
+def assert_catalog_extension(test, root, commit):
+    # Freeze every old blob except the explicitly extended technology index.
+    # Compare the old index semantically, including every original record.
+    baseline = '0078d3edfe7d7a36011a46a98bc6a210816cd75b'
+    def inventory(ref):
+        return {item.split(b'\t', 1)[1]: item.split(b'\t', 1)[0]
+                for item in p.git(root, 'ls-tree', '-r', '-z', ref).split(b'\0') if item}
+    old = inventory(baseline)
+    new = inventory(commit + ':catalog')
+    additions = {b'entries/praxis-cutaway-examples.json', b'examples/section-geometric-cutaway.html'}
+    test.assertEqual(set(new) - set(old), additions)
+    test.assertEqual(set(old) - set(new), set())
+    relation = b'relations/technology-requirements.json'
+    test.assertEqual({k:v for k,v in new.items() if k in old and k != relation},
+                     {k:v for k,v in old.items() if k != relation})
+    before = json.loads(p.git(root, 'show', baseline + ':relations/technology-requirements.json'))
+    after = json.loads(p.git(root, 'show', commit + ':catalog/relations/technology-requirements.json'))
+    item = after['records'].pop('praxis:examples:section-geometric-cutaway')
+    test.assertEqual(item['inspected_source_blob'], '796ac0bc510acad807cdf1057193e6313d223e08')
+    test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d'])
+    test.assertEqual(after, before)
+
+
 class ArchiveSafety(unittest.TestCase):
     def test_path_guard(self):
         for name in ('../x', '/x', 'a/../b', 'a\\b', 'C:/x', '.git/config', 'a//b', 'a\0b'):
@@ -113,7 +136,9 @@ class CommittedPackageQualification(unittest.TestCase):
     def test_protected_source_and_skill_bodies(self):
         for path, sha in BASE_TREES.items():
             with self.subTest(path=path):
-                if path == 'research':
+                if path == 'catalog':
+                    assert_catalog_extension(self, ROOT, self.commit)
+                elif path == 'research':
                     # Permit the explicitly authorized Creative Toolbox subtree only.
                     # Compare every original immediate tree entry (mode, name, object ID).
                     original = p.git(ROOT, 'ls-tree', '-z', sha).split(b'\0')
@@ -150,7 +175,7 @@ class CommittedPackageQualification(unittest.TestCase):
         for row in meta['source_files']:
             data = self.source[row['path']]
             self.assertEqual((row['bytes'], row['git_blob_sha1'], row['sha256']), (len(data), p.blob_sha(data), p.digest(data)))
-        self.assertEqual(meta['catalog_unique_records'], 5518)
+        self.assertEqual(meta['catalog_unique_records'], 5519)
         self.assertEqual(meta['illustrative_starter_records'], 9)
         self.assertEqual(meta['framework_version'], '8.12')
         self.assertEqual(len(meta['specialists']), 5)

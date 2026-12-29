@@ -28,14 +28,18 @@ class VSCodeDistribution(unittest.TestCase):
         self.assertEqual({p[len(v.SOURCE):]: b for p, b in self.packaged.items() if p.startswith(v.SOURCE)}, source)
         self.assertEqual(self.identity['framework_version'], '8.12')
         self.assertEqual(len(self.identity['specialists']), 5)
-        self.assertEqual(self.identity['catalog_unique_records'], 5518)
+        self.assertEqual(self.identity['catalog_unique_records'], 5519)
         self.assertEqual(self.identity['package_state'], 'candidate')
         self.assertIsNone(self.identity['source_release'])
         for p, sha in {'framework': '096a6a8cfb6f4bfcf554450cc1c942475ff90974',
                        'catalog': '0078d3edfe7d7a36011a46a98bc6a210816cd75b',
                        'knowledge': 'cf31815244adf39a330c4cd349bfbc9ea7f9704d',
                        'skills/specialists.json': 'd612f41ca025915060acba0aa34410288bdc01de'}.items():
-            self.assertEqual(core.git(ROOT, 'rev-parse', 'HEAD:' + p).decode().strip(), sha)
+            if p == 'catalog':
+                from tests.test_plugin_packaging import assert_catalog_extension
+                assert_catalog_extension(self, ROOT, 'HEAD')
+            else:
+                self.assertEqual(core.git(ROOT, 'rev-parse', 'HEAD:' + p).decode().strip(), sha)
 
     def test_explicit_only_manifest(self):
         manifest = json.loads(self.packaged['package.json'])

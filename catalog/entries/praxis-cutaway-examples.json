@@ -1,0 +1,50 @@
+[
+  {
+    "catalog_id": "praxis:examples:section-geometric-cutaway",
+    "entry_type": "example",
+    "original_name": "SECTION Anatomy of a Solid",
+    "normalized_name": "SECTION geometric cutaway",
+    "description": "Original offline Canvas 2D study of real geometric clipping of procedural concentric triangulated spheres, analytic cut faces, adjustable clipping plane, layered material cross section, orthographic camera azimuth and elevation, keyboard controls and static diagram fallback. CPU painter sorting, not WebGL or CAD boolean geometry.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/b60fadbb12603f9609f735c3a23c4852d695c2d1/catalog/examples/section-geometric-cutaway.html",
+    "source_path_or_key": "catalog/examples/section-geometric-cutaway.html",
+    "source_ref": "b60fadbb12603f9609f735c3a23c4852d695c2d1",
+    "verified_at": "2026-12-29",
+    "source_license": "Apache-2.0 repository; original Praxis code, no external libraries or assets",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/b60fadbb12603f9609f735c3a23c4852d695c2d1/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "reference_only",
+    "attribution_requirements": "Retain source identity and license notices.",
+    "upstream_dependencies": [],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/section-geometric-cutaway.html",
+    "compatibility_restrictions": [
+      "Requires JavaScript and Canvas 2D for interactive rendering; static diagram is not equivalent",
+      "Painter depth sorting is approximate; no shadow clipping or CAD-grade boolean"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "geometric clipping plane",
+      "interactive cutaway",
+      "cross section of a solid",
+      "slice through layered material",
+      "inspect inside a 3D object",
+      "movable section plane",
+      "orthographic camera orbit",
+      "analytical plane sphere intersection",
+      "procedural triangulated geometry",
+      "no WebGL",
+      "CPU rendering",
+      "keyboard range controls"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:forma-geometry-of-light"
+    ],
+    "review_notes": "Original source committed; conceptual reference Three.js webgl_clipping.html at 6b5476eac1df93b549aa3667671dbf80b0da71e1; no upstream code copied. Browser verification pending.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

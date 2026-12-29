@@ -325,6 +325,18 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/solstice-field-experience.html']) != '5651fc8ded0fe6562f70112877e4b25c94c9cdef'):
             raise ValueError('SOLSTICE cinematic inventory or source identity mismatch')
         expected_count += 1
+    section_path = 'catalog/entries/praxis-cutaway-examples.json'
+    if section_path in files:
+        rows = json.loads(files[section_path])
+        if (len(rows) != 1 or rows[0]['catalog_id'] != 'praxis:examples:section-geometric-cutaway'
+                or rows[0]['source_repo'] != 'S-Pillow/praxis'
+                or rows[0]['source_ref'] != 'b60fadbb12603f9609f735c3a23c4852d695c2d1'
+                or rows[0]['source_path_or_key'] != 'catalog/examples/section-geometric-cutaway.html'
+                or rows[0]['entry_type'] != 'example'
+                or rows[0]['redistribution_status'] != 'reference_only'
+                or blob_sha(files['catalog/examples/section-geometric-cutaway.html']) != '796ac0bc510acad807cdf1057193e6313d223e08'):
+            raise ValueError('SECTION reference inventory or source identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.12', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

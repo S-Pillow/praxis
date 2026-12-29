@@ -559,7 +559,7 @@
         "javascript",
         "webgl"
       ],
-      "observation": "Pinned instruction document inspected; its method renders with WebGL: \"Three.js r169 \u00b7 WebGL \u00b7 GLSL\". Full dependency list not established."
+      "observation": "Pinned instruction document inspected; its method renders with WebGL: \"Three.js r169 · WebGL · GLSL\". Full dependency list not established."
     },
     "mengto:knowledge:3d:3d-underwater-god-rays": {
       "source_repo": "MengTo/Skills",
@@ -729,6 +729,20 @@
         "webgl"
       ],
       "observation": "Pinned instruction document and its bundled demo inspected; the demo constructs \"new THREE.WebGLRenderer(...)\". Full dependency list not established."
+    },
+    "praxis:examples:section-geometric-cutaway": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "b60fadbb12603f9609f735c3a23c4852d695c2d1",
+      "catalog_source_path": "catalog/examples/section-geometric-cutaway.html",
+      "inspected_source_path": "catalog/examples/section-geometric-cutaway.html",
+      "inspected_source_blob": "796ac0bc510acad807cdf1057193e6313d223e08",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d"
+      ],
+      "observation": "Inline HTML, CSS and JavaScript request Canvas 2D. No WebGL or external dependencies. Static diagram not equivalent to interactive rendering."
     }
   }
 }
