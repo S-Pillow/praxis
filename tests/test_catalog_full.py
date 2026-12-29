@@ -21,6 +21,7 @@ PINNED = {
     "MengTo/Skills": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
 }
 EXPECTED_DATASET_COUNTS = {
+    "mengto-landscape-examples.json": 1,
     "praxis-cutaway-examples.json": 1,
     "praxis-cinematic-examples.json": 1,
     "praxis-particle-examples.json": 1,
@@ -86,7 +87,7 @@ class PopulatedCatalogTests(unittest.TestCase):
 
     def test_source_inventory_count(self):
         self.assertEqual(len(self.entries), sum(EXPECTED_DATASET_COUNTS.values()))
-        self.assertEqual(len(self.entries), 5519)
+        self.assertEqual(len(self.entries), 5520)
 
     def test_unique_ids_and_pinned_sources(self):
         self.assertEqual(len(self.by_id), len(self.entries))
@@ -151,8 +152,14 @@ class PopulatedCatalogTests(unittest.TestCase):
             self.assertTrue(x["license_evidence_url"].startswith("https://github.com/"))
 
     def test_no_unreviewed_redistribution(self):
-        for x in self.entries:
-            self.assertNotEqual(x["redistribution_status"], "approved_for_bundle", x["catalog_id"])
+        self.assertEqual({x["catalog_id"] for x in self.entries if x["redistribution_status"] == "approved_for_bundle"},
+                         {'mengto:examples:threejs-landscape'})
+        row = self.by_id['mengto:examples:threejs-landscape']
+        self.assertEqual(row['preview_reference'], 'catalog/examples/mengto-landscape/index.html')
+        self.assertEqual(row['source_ref'], '3cc93458c4949c39a04e938ea7892a1d6d3d40bf')
+        self.assertEqual(row['asset_license_status'], 'not_applicable')
+        for name in ('index.html', 'assets/three.min.js', 'LICENSE-MENGTO.txt', 'LICENSE-THREE.txt'):
+            self.assertTrue((ROOT / 'catalog/examples/mengto-landscape/' / name).is_file())
         self.assertFalse(list((ROOT / "catalog").rglob("*.ttf")), "bundled fonts not reviewed")
         self.assertFalse(list((ROOT / "catalog").rglob("*.webp")), "bundled image not reviewed")
         self.assertFalse(list((ROOT / "catalog").rglob("*.svg")), "bundled SVG not reviewed")

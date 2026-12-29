@@ -337,6 +337,27 @@ def source_identity(files, commit, tree, version, state):
                 or blob_sha(files['catalog/examples/section-geometric-cutaway.html']) != '796ac0bc510acad807cdf1057193e6313d223e08'):
             raise ValueError('SECTION reference inventory or source identity mismatch')
         expected_count += 1
+    landscape_path = 'catalog/entries/mengto-landscape-examples.json'
+    if landscape_path in files:
+        rows = json.loads(files[landscape_path])
+        expected_blobs = {
+            'catalog/examples/mengto-landscape/index.html': '0596646ee26bf7bba7393023f1bd748d732c3023',
+            'catalog/examples/mengto-landscape/assets/three.min.js': '4494cf4e8d37049896b6051da6edfe44a83355af',
+            'catalog/examples/mengto-landscape/LICENSE-MENGTO.txt': 'b3a5f823a69b4b010f92930ac09e8a776daf65c6',
+            'catalog/examples/mengto-landscape/LICENSE-THREE.txt': 'd07e209686512b9ac93d7df5481a4a6f622093e7',
+            'catalog/examples/mengto-landscape/README.md': '4d5e800c1a663229a24e25f5d18ca111beda1212',
+        }
+        if (section_path not in files or len(rows) != 1
+                or rows[0]['catalog_id'] != 'mengto:examples:threejs-landscape'
+                or rows[0]['source_repo'] != 'MengTo/Skills'
+                or rows[0]['source_ref'] != '3cc93458c4949c39a04e938ea7892a1d6d3d40bf'
+                or rows[0]['source_path_or_key'] != 'agent-skills/web-design/threejs-landscape/demo/index.html'
+                or rows[0]['preview_reference'] != 'catalog/examples/mengto-landscape/index.html'
+                or rows[0]['entry_type'] != 'example'
+                or rows[0]['redistribution_status'] != 'approved_for_bundle'
+                or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
+            raise ValueError('MengTo landscape inventory, source or license identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.12', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

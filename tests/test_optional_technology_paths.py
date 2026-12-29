@@ -37,7 +37,7 @@ class OptionalTechnologyTests(unittest.TestCase):
             self.assertNotIn(forbidden, text)
         for expected in ("background-clip:text", "@keyframes flow", "prefers-reduced-motion", "forced-colors", "type=\"checkbox\""):
             self.assertIn(expected, text)
-        self.assertEqual(len(self.rows), 5519)
+        self.assertEqual(len(self.rows), 5520)
 
     def test_constrained_retrieval_uses_only_pinned_derivative(self):
         for decision in ("motion", "implementation"):

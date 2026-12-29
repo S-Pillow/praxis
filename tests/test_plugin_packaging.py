@@ -40,6 +40,7 @@ def assert_catalog_extension(test, root, commit):
     old = inventory(baseline)
     new = inventory(commit + ':catalog')
     additions = {b'entries/praxis-cutaway-examples.json', b'examples/section-geometric-cutaway.html'}
+    additions |= {b'entries/mengto-landscape-examples.json', b'examples/mengto-landscape/index.html', b'examples/mengto-landscape/assets/three.min.js', b'examples/mengto-landscape/LICENSE-MENGTO.txt', b'examples/mengto-landscape/LICENSE-THREE.txt', b'examples/mengto-landscape/README.md'}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
     relations = {b'relations/technology-requirements.json', b'relations/practical-roles.json'}
@@ -50,12 +51,18 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:section-geometric-cutaway')
     test.assertEqual(item['inspected_source_blob'], '796ac0bc510acad807cdf1057193e6313d223e08')
     test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d'])
+    landscape = after['records'].pop('mengto:examples:threejs-landscape')
+    test.assertEqual(landscape['inspected_source_blob'], '0596646ee26bf7bba7393023f1bd748d732c3023')
+    test.assertEqual(landscape['technologies_present'], ['html','css','javascript','canvas2d','webgl'])
     test.assertEqual(after, before)
     before = json.loads(p.git(root, 'show', baseline + ':relations/practical-roles.json'))
     after = json.loads(p.git(root, 'show', commit + ':catalog/relations/practical-roles.json'))
     item = after['records'].pop('praxis:examples:section-geometric-cutaway')
     test.assertEqual(item['inspected_source_blob'], '796ac0bc510acad807cdf1057193e6313d223e08')
     test.assertEqual(item['role'], 'graphics_study')
+    landscape = after['records'].pop('mengto:examples:threejs-landscape')
+    test.assertEqual(landscape['inspected_source_blob'], '0596646ee26bf7bba7393023f1bd748d732c3023')
+    test.assertEqual(landscape['role'], 'graphics_study')
     test.assertEqual(after, before)
 
 
@@ -181,7 +188,7 @@ class CommittedPackageQualification(unittest.TestCase):
         for row in meta['source_files']:
             data = self.source[row['path']]
             self.assertEqual((row['bytes'], row['git_blob_sha1'], row['sha256']), (len(data), p.blob_sha(data), p.digest(data)))
-        self.assertEqual(meta['catalog_unique_records'], 5519)
+        self.assertEqual(meta['catalog_unique_records'], 5520)
         self.assertEqual(meta['illustrative_starter_records'], 9)
         self.assertEqual(meta['framework_version'], '8.12')
         self.assertEqual(len(meta['specialists']), 5)

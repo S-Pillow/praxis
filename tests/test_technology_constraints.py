@@ -20,7 +20,7 @@ class TechnologyConstraints(unittest.TestCase):
         return rd.technology_conflict(lookup_id(cid, self.rows), rd.analyse_task(q), self.index)
 
     def test_evidence_identity(self):
-        self.assertEqual(len(self.index), 54)
+        self.assertEqual(len(self.index), 55)
         expected = {r["catalog_id"] for r in self.rows if r["catalog_id"].startswith("praxis:examples:") or r["catalog_id"].startswith("open-design:examples:webgl-")}
         self.assertEqual(len(expected), 33)
         self.assertTrue(expected <= self.index.keys())

@@ -17,9 +17,9 @@ spec.loader.exec_module(mod)
 
 class FullCatalogExplorerTests(unittest.TestCase):
     def test_real_catalog_and_no_preview_fallback(self):
-        self.assertEqual(len(mod.ROWS), 5519)
-        self.assertEqual(len(mod.INDEX), 5519)
-        self.assertEqual(sum(mod.COUNTS.values()), 5519)
+        self.assertEqual(len(mod.ROWS), 5520)
+        self.assertEqual(len(mod.INDEX), 5520)
+        self.assertEqual(sum(mod.COUNTS.values()), 5520)
         self.assertEqual(mod.search()['dataset'], 'full')
         self.assertNotIn('sample-entries.json', SERVER.read_text())
 
@@ -27,14 +27,14 @@ class FullCatalogExplorerTests(unittest.TestCase):
         ids = []
         for offset in range(0, len(mod.ROWS), 48):
             page = mod.search(limit=48, offset=offset)
-            self.assertEqual(page['total'], 5519)
-            self.assertEqual(page['matches'], 5519)
+            self.assertEqual(page['total'], 5520)
+            self.assertEqual(page['matches'], 5520)
             ids.extend(row['catalog_id'] for row in page['results'])
-            self.assertEqual(page['has_more'], offset + len(page['results']) < 5519)
-        self.assertEqual(len(ids), 5519)
-        self.assertEqual(len(set(ids)), 5519)
-        self.assertFalse(mod.search(offset=5519)['has_more'])
-        self.assertEqual(mod.search(offset=5519)['results'], [])
+            self.assertEqual(page['has_more'], offset + len(page['results']) < 5520)
+        self.assertEqual(len(ids), 5520)
+        self.assertEqual(len(set(ids)), 5520)
+        self.assertFalse(mod.search(offset=5520)['has_more'])
+        self.assertEqual(mod.search(offset=5520)['results'], [])
 
     def test_preferred_default_and_real_provenance(self):
         rows = mod.search(limit=12)['results']
@@ -42,7 +42,8 @@ class FullCatalogExplorerTests(unittest.TestCase):
         self.assertEqual(rows[0]['catalog_id'], 'hallmark:theme:editorial')
         for row in rows:
             self.assertIn(row['source_ref'], row['source_url'])
-            self.assertNotEqual(row['redistribution_status'], 'approved_for_bundle')
+            if row['redistribution_status'] == 'approved_for_bundle':
+                self.assertEqual(row['catalog_id'], 'mengto:examples:threejs-landscape')
             self.assertIn(row['evidence_status'], ('source_inspected', 'candidate_unverified', 'reported_by_upstream'))
 
     def test_search_matches_and_category_pagination(self):

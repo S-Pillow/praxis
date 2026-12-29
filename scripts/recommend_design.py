@@ -609,6 +609,9 @@ def reference(role, entry, score):
         'compatibility_restrictions': entry.get('compatibility_restrictions', []),
         'relevance_score': score,
     }
+    # Expose an explicitly cleared local resource without altering ranking or upstream identity.
+    if entry.get('redistribution_status') == 'approved_for_bundle' and entry.get('preview_reference'):
+        result['preview_reference'] = entry['preview_reference']
     token_excerpt = exact_tokens(entry)
     if token_excerpt:
         result['source_tokens_excerpt'] = token_excerpt

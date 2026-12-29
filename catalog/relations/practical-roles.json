@@ -447,6 +447,15 @@
       "observed": "Source implements a focused geometric clipping study with projected triangular surfaces and analytic section disks. Painter sorting is approximate; not a full composition, WebGL renderer, or CAD boolean. Independent browser verification pending.",
       "inspected_source_path": "catalog/examples/section-geometric-cutaway.html",
       "inspected_source_blob": "796ac0bc510acad807cdf1057193e6313d223e08"
+    },
+    "mengto:examples:threejs-landscape": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/web-design/threejs-landscape/demo/index.html",
+      "inspected_source_path": "agent-skills/web-design/threejs-landscape/demo/index.html",
+      "inspected_source_blob": "0596646ee26bf7bba7393023f1bd748d732c3023",
+      "role": "graphics_study",
+      "observed": "Original self-contained landscape renderer with procedural terrain, instanced grass and time-of-day controls; not a complete website or verified GPU/accessibility qualification."
     }
   }
 }

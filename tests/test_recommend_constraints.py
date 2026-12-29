@@ -178,7 +178,7 @@ class RecommendCliTests(unittest.TestCase):
         # Compare the entire wire object with the recommendation before serialization.
         expected = json.loads(json.dumps(recommend(query, load_catalog(), mode='build',
                                                    platform='web', limit=3)))
-        self.assertEqual(expected['catalog_records_searched'], 5519)
+        self.assertEqual(expected['catalog_records_searched'], 5520)
         self.assertEqual([r['catalog_id'] for r in expected['references']], [
             # Formerly claymorphism-mobile and a font pairing: the trailing
             # "responsive keyboard accessible reduced motion" was read as
