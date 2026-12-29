@@ -113,7 +113,18 @@ class CommittedPackageQualification(unittest.TestCase):
     def test_protected_source_and_skill_bodies(self):
         for path, sha in BASE_TREES.items():
             with self.subTest(path=path):
-                self.assertEqual(p.git(ROOT, 'rev-parse', self.commit + ':' + path).decode().strip(), sha)
+                if path == 'research':
+                    # Permit the explicitly authorized Creative Toolbox subtree only.
+                    # Compare every original immediate tree entry (mode, name, object ID).
+                    original = p.git(ROOT, 'ls-tree', '-z', sha).split(b'\0')
+                    current = p.git(ROOT, 'ls-tree', '-z', self.commit + ':research').split(b'\0')
+                    extension = b'\tv17-creative-toolbox'
+                    allowed = [item for item in current if item.endswith(extension)]
+                    self.assertLessEqual(len(allowed), 1)
+                    self.assertTrue(all(item.startswith(b'040000 tree ') for item in allowed))
+                    self.assertEqual([item for item in current if item not in allowed], original)
+                else:
+                    self.assertEqual(p.git(ROOT, 'rev-parse', self.commit + ':' + path).decode().strip(), sha)
         for skill, sha in BASE_SKILLS.items():
             data = self.source['skills/' + skill + '/SKILL.md']
             lines = data.splitlines(keepends=True)
