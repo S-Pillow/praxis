@@ -1,0 +1,129 @@
+{
+  "baseline": "08213b741050e60ba9bd038ccf6f54fcb7697899",
+  "tree": "4841d9725a817f892d2c4b1c1836ead3bdd71600",
+  "status": "inputs frozen; baseline outputs pending",
+  "limit": 5,
+  "probes": [
+    {
+      "id": "CTP01",
+      "query": "Make enormous letters stand upright on rocky ground with long shadows",
+      "decision": "graphics",
+      "form": null
+    },
+    {
+      "id": "CTP02",
+      "query": "Pull the camera back from ground level until an entire planet is visible",
+      "decision": "graphics",
+      "form": null
+    },
+    {
+      "id": "CTP03",
+      "query": "Create a glowing blue edge around a planet",
+      "decision": "graphics",
+      "form": null
+    },
+    {
+      "id": "CTP04",
+      "query": "Let visitors drag to see inside a solid object",
+      "decision": "interaction",
+      "form": null
+    },
+    {
+      "id": "CTP05",
+      "query": "Make glass distort the scenery behind it",
+      "decision": "graphics",
+      "form": null
+    },
+    {
+      "id": "CTP06",
+      "query": "Create moving patterns of sunlight underwater",
+      "decision": "graphics",
+      "form": null
+    },
+    {
+      "id": "CTP07",
+      "query": "Make thousands of particles drift through a scene",
+      "decision": "graphics",
+      "form": null
+    },
+    {
+      "id": "CTP08",
+      "query": "Coordinate camera movement, lighting and text in one sequence",
+      "decision": "motion",
+      "form": null
+    },
+    {
+      "id": "CTP09",
+      "query": "Reverse a transition midway without jumping when switching rapidly",
+      "decision": "motion",
+      "form": null
+    },
+    {
+      "id": "CTP10",
+      "query": "Make drag movement retain momentum when released",
+      "decision": "interaction",
+      "form": null
+    },
+    {
+      "id": "CTP11",
+      "query": "Make typography arrive in coordinated waves",
+      "decision": "motion",
+      "form": null
+    },
+    {
+      "id": "CTP12",
+      "query": "Make animated gradient text rather than a static gradient",
+      "decision": "motion",
+      "form": null
+    },
+    {
+      "id": "CTP13",
+      "query": "Reveal an image on hover with keyboard and touch alternatives",
+      "decision": "interaction",
+      "form": null
+    },
+    {
+      "id": "CTP14",
+      "query": "Find a complete immersive template adaptable to another industry",
+      "decision": "composition",
+      "form": "template"
+    },
+    {
+      "id": "CTP15",
+      "query": "Design a restrained professional dashboard",
+      "decision": "composition",
+      "form": null
+    },
+    {
+      "id": "CTP16",
+      "query": "Create an immersive website without JavaScript or WebGL",
+      "decision": "graphics",
+      "form": null
+    },
+    {
+      "id": "CTP17",
+      "query": "No parallax; preserve keyboard access and reduced motion",
+      "decision": "motion",
+      "form": null
+    },
+    {
+      "id": "CTP18",
+      "query": "Preserve existing visual identity while fixing keyboard access",
+      "decision": "interaction",
+      "form": null
+    },
+    {
+      "id": "CTP19",
+      "query": "Correct a backend authorization check without UI changes",
+      "decision": null,
+      "form": null
+    },
+    {
+      "id": "CTP20",
+      "query": "Find an example of a qzxvplm fictional technique",
+      "decision": "graphics",
+      "form": null
+    }
+  ],
+  "assessment": "Review actual source usefulness, compatibility, rights and form; no mandatory lookup, rank quota or score. CTP19 nonvisual abstention; CTP20 inspect no-match or weak match. Do not treat results as verified implementations."
+}

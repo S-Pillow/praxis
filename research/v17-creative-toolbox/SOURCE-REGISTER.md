@@ -54,3 +54,8 @@ Existing Open Design, MengTo, Hallmark, Impeccable, UI UX Pro Max, original Prax
 Stable item ID; repo/url/commit/tree/path/blob, inspected range/date; concrete sample form and run route; technique assertions with source evidence; preferred concepts/aliases/plain-language intent/subregion; existing overlap IDs/cards and disposition (duplicate/enrich/link/new/reference-only/exclude); rights evidence by code/asset/font/shader/dependency, notices; technology requirements and alternatives; preview/behavior checks; adaptations; reviewer/limitations; exact commit and tests. Retain negative findings and missing paths. Status initially candidate/source-inspected only. No blanket eligibility or quality claim.
 
 First batch: actual catalog baseline and loader location, full relevant tree inventory for Three/Drei Vanilla/Dream Loop/Immersive Section, motion inventory Jatraa/Emil, exact item rights and frozen probes, then first sample + vocabulary slice. Continue promising repos in priority order, revisit for missed example paths. Update this register with actual evidence, not merely repeated intentions.
+
+
+## E. Second-pass checkpoint
+
+See [CT-01/02 evidence](CT-01-02-CHECKPOINT.md) and [frozen probe inputs](CT-PROBES.json). Original pins and earlier observations remain unchanged.
