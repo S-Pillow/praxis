@@ -42,14 +42,20 @@ def assert_catalog_extension(test, root, commit):
     additions = {b'entries/praxis-cutaway-examples.json', b'examples/section-geometric-cutaway.html'}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
-    relation = b'relations/technology-requirements.json'
-    test.assertEqual({k:v for k,v in new.items() if k in old and k != relation},
-                     {k:v for k,v in old.items() if k != relation})
+    relations = {b'relations/technology-requirements.json', b'relations/practical-roles.json'}
+    test.assertEqual({k:v for k,v in new.items() if k in old and k not in relations},
+                     {k:v for k,v in old.items() if k not in relations})
     before = json.loads(p.git(root, 'show', baseline + ':relations/technology-requirements.json'))
     after = json.loads(p.git(root, 'show', commit + ':catalog/relations/technology-requirements.json'))
     item = after['records'].pop('praxis:examples:section-geometric-cutaway')
     test.assertEqual(item['inspected_source_blob'], '796ac0bc510acad807cdf1057193e6313d223e08')
     test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d'])
+    test.assertEqual(after, before)
+    before = json.loads(p.git(root, 'show', baseline + ':relations/practical-roles.json'))
+    after = json.loads(p.git(root, 'show', commit + ':catalog/relations/practical-roles.json'))
+    item = after['records'].pop('praxis:examples:section-geometric-cutaway')
+    test.assertEqual(item['inspected_source_blob'], '796ac0bc510acad807cdf1057193e6313d223e08')
+    test.assertEqual(item['role'], 'graphics_study')
     test.assertEqual(after, before)
 
 

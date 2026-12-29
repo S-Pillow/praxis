@@ -18,7 +18,7 @@ class PracticalRoleTests(unittest.TestCase):
 
     def test_records_are_bound_to_the_catalog_source(self):
         self.assertEqual(rd.load_practical_roles(), self.records)
-        self.assertEqual(len(self.records), 47)
+        self.assertEqual(len(self.records), 48)
         for cid, item in self.records.items():
             row = lookup_id(cid, self.rows)
             self.assertIn(item['role'], self.data['roles'])

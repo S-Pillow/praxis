@@ -438,6 +438,15 @@
       "observed": "Written visual direction with exact palette and related examples.",
       "inspected_source_path": "catalog/art-direction/atmospheric-botanical-editorial.md",
       "inspected_source_blob": "9c4d93d68f6d1b75c198810a79369eefb2ac842a"
+    },
+    "praxis:examples:section-geometric-cutaway": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "b60fadbb12603f9609f735c3a23c4852d695c2d1",
+      "catalog_source_path": "catalog/examples/section-geometric-cutaway.html",
+      "role": "graphics_study",
+      "observed": "Source implements a focused geometric clipping study with projected triangular surfaces and analytic section disks. Painter sorting is approximate; not a full composition, WebGL renderer, or CAD boolean. Independent browser verification pending.",
+      "inspected_source_path": "catalog/examples/section-geometric-cutaway.html",
+      "inspected_source_blob": "796ac0bc510acad807cdf1057193e6313d223e08"
     }
   }
 }
