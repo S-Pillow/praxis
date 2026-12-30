@@ -132,6 +132,11 @@ test('OVERTURE: every control agrees, the same path both ways, and a touch takes
   await page.mouse.move(500, 200); await page.mouse.wheel(0, 200); await page.waitForTimeout(500); assert.equal(await page.textContent('#play'), 'Play', 'scrolling takes over'); const held = await time(); await page.waitForTimeout(400); assert.equal(await time(), held);
   assert.deepEqual(faults, []);
 });
+test('OVERTURE: Play starts from the beginning even when the first frame is older than the click', {skip}, async () => {
+  // Firefox does this on every click; here each frame is made 40 ms older so that any browser shows it.
+  const {page} = await open('overture-timeline-scene', {viewport: {width: 760, height: 520}, init: () => { const real = requestAnimationFrame; window.requestAnimationFrame = f => real(t => f(t - 40)); }});
+  await page.click('#play'); await page.waitForFunction(() => +document.getElementById('scrub').value > 1, null, {timeout: 15000}); assert.equal(await page.textContent('#play'), 'Pause');
+});
 test('OVERTURE: stills with reduced motion, a plan without WebGL', {skip}, async () => {
   const calm = await open('overture-timeline-scene', {...still, viewport: {width: 760, height: 520}}), picture = async t => { await calm.page.locator('#scrub').fill(String(t)); await calm.page.waitForTimeout(400); return (await calm.page.locator('#canvas').screenshot()).toString('base64'); };
   assert.equal(await picture(35), await picture(50), 'one still for the whole chapter'); assert.notEqual(await picture(50), await picture(60)); assert.equal(await calm.page.textContent('#play'), 'Next'); await calm.page.click('#play'); await calm.page.waitForTimeout(300); assert.equal(await calm.page.locator('li[aria-current] button').textContent(), 'Dusk'); assert.deepEqual(calm.faults, []);

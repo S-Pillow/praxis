@@ -702,7 +702,7 @@
     },
     "praxis:examples:hawser-gesture-sheet": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "d632b9101edd3605d2fc75a97981676733d97787",
+      "source_ref": "3a9cd863e37245d971ca10322b5f0ca46bcbaea5",
       "catalog_source_path": "catalog/examples/hawser-gesture-sheet/app.mjs",
       "inspected_source_path": "catalog/examples/hawser-gesture-sheet/app.mjs",
       "inspected_source_blob": "975c7f7181400a375ff8b9a92643d9debeca245d",
@@ -711,7 +711,7 @@
     },
     "praxis:examples:relay-shared-continuity": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "d632b9101edd3605d2fc75a97981676733d97787",
+      "source_ref": "3a9cd863e37245d971ca10322b5f0ca46bcbaea5",
       "catalog_source_path": "catalog/examples/relay-shared-continuity/app.mjs",
       "inspected_source_path": "catalog/examples/relay-shared-continuity/app.mjs",
       "inspected_source_blob": "e12338067e67c576de9c0c3a61867b5e34e618c6",
@@ -720,7 +720,7 @@
     },
     "praxis:examples:overture-timeline-scene": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "d632b9101edd3605d2fc75a97981676733d97787",
+      "source_ref": "3a9cd863e37245d971ca10322b5f0ca46bcbaea5",
       "catalog_source_path": "catalog/examples/overture-timeline-scene/score.mjs",
       "inspected_source_path": "catalog/examples/overture-timeline-scene/score.mjs",
       "inspected_source_blob": "9982748c2eaef4b5875ccc6bc972a5296021bf56",
@@ -729,7 +729,7 @@
     },
     "praxis:examples:reversal-interruption-bench": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "d632b9101edd3605d2fc75a97981676733d97787",
+      "source_ref": "3a9cd863e37245d971ca10322b5f0ca46bcbaea5",
       "catalog_source_path": "catalog/examples/reversal-interruption-bench/app.mjs",
       "inspected_source_path": "catalog/examples/reversal-interruption-bench/app.mjs",
       "inspected_source_blob": "d9ead5fc38b947590a521b50a4f8f52eb436b4b0",
