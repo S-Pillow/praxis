@@ -59,6 +59,31 @@ jobs:
           name: ct-browser-${{ github.sha }}
           path: ${{ runner.temp }}/shots
           if-no-files-found: warn
+  typography-firefox:
+    # Same suite in Firefox. The integration branch runs every suite this way and replaces this job.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser tooling and a display outside the source tree
+        run: |
+          mkdir -p "$RUNNER_TEMP/browser" && cd "$RUNNER_TEMP/browser"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps firefox
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libgl1
+      - name: Run the typography samples in Firefox
+        env:
+          PLAYWRIGHT_DIR: ${{ runner.temp }}/browser
+          PRAXIS_REQUIRE_BROWSER: '1'
+          NODE_OPTIONS: --require ${{ github.workspace }}/tests/creative-toolbox/firefox.cjs
+        run: xvfb-run -a -s "-screen 0 1600x1200x24" node --test tests/creative-toolbox/typography.test.mjs
   regression:
     strategy:
       fail-fast: false
