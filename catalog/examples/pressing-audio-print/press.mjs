@@ -42,7 +42,7 @@ function start() {
       await audio(); if (mine !== job || disposed) return;
       const opened = await openSong(context, await blob(), {onEnd: finished, onPause: () => { say('Paused.'); buttons(); }}); if (mine !== job || disposed) return opened.close();
       deck = opened; mark(which); begin(deck.duration || MIC_SECONDS, title); deck.node.connect(gain); deck.node.connect(tap.node); await deck.play(); say('Printing ' + title + '.'); go();
-    } catch (error) { if (mine === job && !disposed) { release(); mark(''); say(error.message); } }
+    } catch (error) { if (mine === job && !disposed) { release(); mark(''); say(which === 'groove' ? 'The built-in groove could not be played in this browser. Try another browser.' : error.message); } }
     if (!disposed) buttons();
   }
   async function microphone() {
