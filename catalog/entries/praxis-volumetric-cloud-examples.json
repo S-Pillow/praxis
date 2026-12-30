@@ -1,0 +1,60 @@
+[
+  {
+    "catalog_id": "praxis:examples:cumulus-volumetric-clouds",
+    "entry_type": "example",
+    "original_name": "CUMULUS",
+    "normalized_name": "CUMULUS volumetric clouds you can fly through",
+    "description": "Mountain peaks above a sea of cloud that you can sink through, look up at or thin out. Clouds are a raymarched density with self-shading, sun glow and shadows on the ground, and they hide or reveal solid objects by true depth. Cover, sun height and flight height are adjustable. Reusable clouds.mjs draws them into any Three.js scene.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/a2e9800d09433bdf96f04059815be25b86b07a9b/catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
+    "source_path_or_key": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
+    "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/a2e9800d09433bdf96f04059815be25b86b07a9b/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/cumulus-volumetric-clouds/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-three-r182 and shared-volume-pass folders",
+      "Needs WebGL2 with half-float render targets; a still drawing is shown without WebGL2",
+      "One flat layer in kilometres; no rain, storms or curved planet; sky is a simple color blend",
+      "Costly per pixel: lower scale or steps on slow graphics cards; drawn at half size and refined when still",
+      "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "volumetric clouds",
+      "real clouds",
+      "fly through clouds",
+      "sea of clouds",
+      "above the clouds",
+      "inside a cloud",
+      "raymarching",
+      "raymarched volume",
+      "cloud density",
+      "cloud shadows",
+      "mountain peaks above clouds",
+      "sunset clouds",
+      "overcast sky",
+      "scattered clouds",
+      "3D noise",
+      "light scattering in clouds",
+      "volumetric rendering"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:ascent-atmosphere"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering: zero cover draws no cloud, a wall two metres away hides the layer and a distant wall is hidden by it, every control, keyboard, drag, opt-in flight with hold, live reduced-motion change, repeated unmount and mount, lost context, no-WebGL drawing and phone layout.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

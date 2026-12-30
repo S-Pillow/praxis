@@ -147,3 +147,7 @@ Catalog 5,547 combined. Sources, checks and limits: [record](../research/v17-cre
 ## Motion and interaction samples added — 30 December 2026
 
 HAWSER, RELAY, OVERTURE and REVERSAL, with shared motion code; catalog 5,551 combined. See [record](../research/v17-creative-toolbox/MOTION-INTERACTION.md). CT-04 is not closed until the parallel phase branches are combined and checked together.
+
+## Environment samples added
+
+Catalog 5,555 combined. Rights, limits and findings: [record](../research/v17-creative-toolbox/ENVIRONMENTS.md). v1.7 is not ready to release.

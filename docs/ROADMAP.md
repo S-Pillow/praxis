@@ -253,3 +253,7 @@ HEFT, TETHER and ATRIUM; catalog 5,547 combined. See [record](../research/v17-cr
 ## Motion and interaction samples added — 30 December 2026
 
 HAWSER, RELAY, OVERTURE and REVERSAL, with shared motion code; catalog 5,551 combined. See [record](../research/v17-creative-toolbox/MOTION-INTERACTION.md). CT-04 is not closed until the parallel phase branches are combined and checked together.
+
+## Environment samples added — 30 December 2026
+
+CUMULUS (clouds), NAVE (light shafts), MELD (shapes that melt together) and SEACHANGE (one place becoming another); catalog 5,555 combined. See [record](../research/v17-creative-toolbox/ENVIRONMENTS.md).

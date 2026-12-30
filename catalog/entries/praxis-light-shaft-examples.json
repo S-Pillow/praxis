@@ -1,0 +1,60 @@
+[
+  {
+    "catalog_id": "praxis:examples:nave-light-shafts",
+    "entry_type": "example",
+    "original_name": "NAVE",
+    "normalized_name": "NAVE sunbeams through stained glass in dusty air",
+    "description": "A stone hall where sunlight through colored windows is visible in the dusty air. Shafts take the color of each pane, piers cut gaps in them, and the floor shows the same pattern. Glass, dust and time of day are adjustable. Reusable shafts.mjs adds volumetric light from one spotlight to any Three.js scene; marked meshes tint the light instead of blocking it.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/a2e9800d09433bdf96f04059815be25b86b07a9b/catalog/examples/nave-light-shafts/shafts.mjs",
+    "source_path_or_key": "catalog/examples/nave-light-shafts/shafts.mjs",
+    "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/a2e9800d09433bdf96f04059815be25b86b07a9b/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/nave-light-shafts/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-three-r182 and shared-volume-pass folders",
+      "Needs WebGL2 with half-float render targets; a still drawing is shown without WebGL2",
+      "One shadow-casting spotlight makes shafts; no bounced light between surfaces, only a fixed fill color",
+      "The hall is invented and has no doors, people or furniture",
+      "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "light shafts",
+      "god rays",
+      "sunbeams",
+      "volumetric light",
+      "volumetric fog",
+      "dusty air",
+      "light through windows",
+      "stained glass",
+      "colored light on the floor",
+      "crepuscular rays",
+      "cathedral interior",
+      "church hall",
+      "architectural interior",
+      "smoke in the air",
+      "haze",
+      "atmospheric interior",
+      "time of day lighting"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:cumulus-volumetric-clouds"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering: red and blue glass color the picture accordingly, light behind a slab stays below 5 percent of the open side, dust brightens the air, every control, keyboard, drag, opt-in day with stop and end, live reduced-motion change, repeated unmount and mount, lost context, no-WebGL drawing and phone layout.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]
