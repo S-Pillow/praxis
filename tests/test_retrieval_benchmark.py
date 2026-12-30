@@ -268,7 +268,7 @@ class RetrievalBenchmarkBaselineTests(unittest.TestCase):
         self.assertEqual(expected["environment"]["retrieval_scripts_sha256"]["recommend"],
                          "c054c1adf6fa24be6723c8f344942ef0157df00fe42d86a3daef736bc288ab53")
         expected["environment"]["retrieval_scripts_sha256"]["recommend"] = (
-            "9a2ad65862c2387a86b1b21f1d31d52f92b97160e0ecf36487562dd0b8d74854")
+            "ab6ec2a0f9b30313e56e254ce77dca0ee44939eda3ae4aa4e9fe450b7e397651")
         # V17-07 exact-ID lookup is opt-in; ordinary search outputs remain frozen.
         self.assertEqual(expected["environment"]["retrieval_scripts_sha256"]["search"], "f3a5c885cb510f55769d94999f93a2c0a7752bf45f52050aa3c2397808a0c128")
         expected["environment"]["retrieval_scripts_sha256"]["search"] = "6627d862b2ac1a05b574e2a3e9b7087d76c5a17a84c2db605aface330232fe2f"
