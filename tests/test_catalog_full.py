@@ -91,10 +91,13 @@ class PopulatedCatalogTests(unittest.TestCase):
             if x["catalog_id"] == 'praxis:examples:ascent-atmosphere':
                 expected = '659eea1638920617e2837c367abf05cd7de5e1dd'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
+            if x["catalog_id"] == 'praxis:examples:pressing-audio-print':
+                expected = '01490a98c5466b71e4cc462ff93af9193da1dac1'
+                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:examples:tidebell-generative-soundscape':
                 expected = '5675645271c2dcbb223b378b549fd1c6f0c1d1d4'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
-            if x["catalog_id"] in {'praxis:examples:detent-interface-sounds', 'praxis:examples:pressing-audio-print'}:
+            if x["catalog_id"] in {'praxis:examples:detent-interface-sounds'}:
                 expected = '5a23f2542d9d5c79734578f7233ca01531d989c8'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:examples:landscape-motion-optional':

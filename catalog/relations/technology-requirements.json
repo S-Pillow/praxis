@@ -861,10 +861,10 @@
     },
     "praxis:examples:pressing-audio-print": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "5a23f2542d9d5c79734578f7233ca01531d989c8",
+      "source_ref": "01490a98c5466b71e4cc462ff93af9193da1dac1",
       "catalog_source_path": "catalog/examples/pressing-audio-print/listen.mjs",
       "inspected_source_path": "catalog/examples/pressing-audio-print/listen.mjs",
-      "inspected_source_blob": "1181588e034d8eee0cc56f5a007324a4d5f8db57",
+      "inspected_source_blob": "f754247cd6a3cecea021f3eca89495c6d60275e0",
       "technologies_present": [
         "html",
         "css",

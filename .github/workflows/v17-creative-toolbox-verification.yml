@@ -90,6 +90,7 @@ jobs:
           node --check catalog/examples/ascent-atmosphere/scene.mjs
           node --check catalog/examples/detent-interface-sounds/timer.mjs
           node --check catalog/examples/detent-interface-sounds/ui-sound.mjs
+          node --check catalog/examples/pressing-audio-print/deck.mjs
           node --check catalog/examples/pressing-audio-print/listen.mjs
           node --check catalog/examples/pressing-audio-print/press.mjs
           node --check catalog/examples/pressing-audio-print/print.mjs

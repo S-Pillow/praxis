@@ -408,7 +408,7 @@ def source_identity(files, commit, tree, version, state):
         'praxis-planet-atmosphere-examples': '659eea1638920617e2837c367abf05cd7de5e1dd',
         'praxis-soundscape-examples': '5675645271c2dcbb223b378b549fd1c6f0c1d1d4',
         'praxis-interface-sound-examples': '5a23f2542d9d5c79734578f7233ca01531d989c8',
-        'praxis-audio-reactive-examples': '5a23f2542d9d5c79734578f7233ca01531d989c8',
+        'praxis-audio-reactive-examples': '01490a98c5466b71e4cc462ff93af9193da1dac1',
     }
     for name, catalog_id, source, blobs in (
         ('praxis-boolean-examples', 'praxis:examples:carve-boolean-solid', 'carve-boolean-solid/solid.mjs', {
@@ -458,10 +458,11 @@ def source_identity(files, commit, tree, version, state):
             'detent-interface-sounds/ui-sound.mjs': '78bd09df1bfcc1b51b41d7e7beb2fe342b90db2c',
         }),
         ('praxis-audio-reactive-examples', 'praxis:examples:pressing-audio-print', 'pressing-audio-print/listen.mjs', {
-            'pressing-audio-print/README.md': 'aa14c343ff62c340ac2796b1205b6829316b42e0',
-            'pressing-audio-print/index.html': '665d62ec11f8d63248f5fd0dbe52da1eb2755dad',
-            'pressing-audio-print/listen.mjs': '1181588e034d8eee0cc56f5a007324a4d5f8db57',
-            'pressing-audio-print/press.mjs': '934bc8f62ebbc9882786b3ced5e36ee6d7bc4f38',
+            'pressing-audio-print/README.md': '0dbe9340f275b589c95706f832829458e75a728b',
+            'pressing-audio-print/deck.mjs': '126c35b5689ab59b89f9f50426f08dcc95dfcfb5',
+            'pressing-audio-print/index.html': '1fe8059c7c118dec042659c01acb8dfa57209365',
+            'pressing-audio-print/listen.mjs': 'f754247cd6a3cecea021f3eca89495c6d60275e0',
+            'pressing-audio-print/press.mjs': '32d2789d1f43f56bc292107fa5934bcb9d5dd7a7',
             'pressing-audio-print/print.mjs': 'd981a8c4a59c71c4e4067335f2bb4bb17c2896d0',
         }),
     ):
