@@ -875,7 +875,7 @@
     },
     "praxis:examples:trace-reference-object": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "3727d2296eab0e818f253d644dddf58e71e64937",
+      "source_ref": "ec63faa366748165f50cc5856e2db386fda73d6d",
       "catalog_source_path": "catalog/examples/trace-reference-object/trace.mjs",
       "inspected_source_path": "catalog/examples/trace-reference-object/trace.mjs",
       "inspected_source_blob": "edb7ee2e9fc7db6ca990764d3e4d289974f0241b",
@@ -1077,7 +1077,7 @@
     },
     "praxis:examples:tare-model-weight": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "3ff6704855c6595dedd9738049da8c71c21616c8",
+      "source_ref": "ec63faa366748165f50cc5856e2db386fda73d6d",
       "catalog_source_path": "catalog/examples/tare-model-weight/tare.mjs",
       "inspected_source_path": "catalog/examples/tare-model-weight/tare.mjs",
       "inspected_source_blob": "57507b50b0ee7aa9991c1ed319b63e10c4a42fe7",
@@ -1218,7 +1218,7 @@
     },
     "praxis:examples:meld-distance-sculpture": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+      "source_ref": "ec63faa366748165f50cc5856e2db386fda73d6d",
       "catalog_source_path": "catalog/examples/meld-distance-sculpture/sculpt.mjs",
       "inspected_source_path": "catalog/examples/meld-distance-sculpture/sculpt.mjs",
       "inspected_source_blob": "ace8c7849f9a85277df87d6193ecc05e7a8f346d",

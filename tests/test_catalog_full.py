@@ -88,12 +88,6 @@ class PopulatedCatalogTests(unittest.TestCase):
             if x["catalog_id"] == 'praxis:examples:section-geometric-cutaway':
                 expected = 'b60fadbb12603f9609f735c3a23c4852d695c2d1'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
-            if x["catalog_id"] in {'praxis:examples:meld-distance-sculpture'}:
-                expected = 'a2e9800d09433bdf96f04059815be25b86b07a9b'
-                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
-            if x["catalog_id"] in {'praxis:examples:trace-reference-object'}:
-                expected = '3727d2296eab0e818f253d644dddf58e71e64937'
-                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in {'praxis:examples:cadence-text-motion', 'praxis:examples:elastic-variable-type', 'praxis:examples:slipstream-text-flow', 'praxis:examples:monolith-lettering', 'praxis:examples:folio-editorial'}:
                 expected = 'a324679a9c8871642e2bfd3c307833d697539d52'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
@@ -102,9 +96,6 @@ class PopulatedCatalogTests(unittest.TestCase):
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:templates:adit-descent':
                 expected = '93445ebf7a91b551a1906c1dd0cda0c8ad889519'
-            if x["catalog_id"] == 'praxis:examples:tare-model-weight':
-                expected = '3ff6704855c6595dedd9738049da8c71c21616c8'
-                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in {'praxis:examples:heft-rigid-bodies', 'praxis:examples:tether-balanced-mobile', 'praxis:examples:atrium-walkable-gallery'}:
                 expected = '5a2a3620bfa6805f19f2dd19e7479ff1a6c11a6c' if x["catalog_id"] == 'praxis:examples:atrium-walkable-gallery' else '6366ca6696ed86d61cbdfd06cf78525f13e8c122'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
@@ -125,6 +116,9 @@ class PopulatedCatalogTests(unittest.TestCase):
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in {'praxis:examples:ascent-atmosphere', 'praxis:examples:carve-boolean-solid', 'praxis:examples:cumulus-volumetric-clouds', 'praxis:examples:doorway-portal', 'praxis:examples:filament-procedural-lamp', 'praxis:examples:glasswork-refraction', 'praxis:examples:nave-light-shafts', 'praxis:examples:seachange-environment-transition', 'praxis:examples:wake-particle-trails'}:
                 expected = 'e11f14a639a3613e5cbe752002e1e56b679ec8c4'
+                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
+            if x["catalog_id"] in {'praxis:examples:tare-model-weight', 'praxis:examples:trace-reference-object', 'praxis:examples:meld-distance-sculpture'}:
+                expected = 'ec63faa366748165f50cc5856e2db386fda73d6d'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in expressive_ids:
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
