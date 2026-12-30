@@ -109,8 +109,10 @@ function start() {
   on($('split'), 'pointermove', e => { if ($('split').hasPointerCapture(e.pointerId)) { const r = canvas.getBoundingClientRect(); cut((e.clientX - r.left) / r.width); } });
   on($('split'), 'keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey) return; const to = {ArrowLeft: split - .05, ArrowDown: split - .05, ArrowRight: split + .05, ArrowUp: split + .05, Home: 0, End: 1}[e.key]; if (to !== undefined) { e.preventDefault(); cut(to); } });
   const look = (dx, dy) => { view.yaw -= dx; view.pitch = Math.max(-1.2, Math.min(1.4, view.pitch + dy)); redraw(); };
-  on(canvas, 'pointerdown', e => canvas.setPointerCapture(e.pointerId));
-  on(canvas, 'pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) look(e.movementX * .008, e.movementY * .006); });
+  // Firefox reports no movementX for a finger, so the distance comes from the position. A second finger is left to pinch-zoom.
+  let grip = null;
+  on(canvas, 'pointerdown', e => { if (!e.isPrimary) return; canvas.setPointerCapture(e.pointerId); grip = [e.clientX, e.clientY]; });
+  on(canvas, 'pointermove', e => { if (e.isPrimary && canvas.hasPointerCapture(e.pointerId)) { const dx = e.clientX - grip[0], dy = e.clientY - grip[1]; grip = [e.clientX, e.clientY]; look(dx * .008, dy * .006); } });
   on(canvas, 'keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey) return; const step = {ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1]}[e.key]; if (step) { e.preventDefault(); look(...step); } });
   on(canvas, 'webglcontextlost', e => { e.preventDefault(); lost = true; ++turn; $('controls').disabled = true; status.textContent = 'The graphics context was lost. Reload the page to continue.'; });
 

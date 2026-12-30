@@ -3,7 +3,7 @@
 <style>
 :root{color-scheme:light;--ink:#18231f;--wall:#c4ccc4;--mark:#1f3fbf;background:var(--wall);color:var(--ink);font:16px/1.4 Optima,Candara,"Noto Sans",source-sans-pro,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;grid-template-columns:264px minmax(0,1fr)}
-.stage{position:relative;min-height:100vh;overflow:hidden;order:2}canvas,.still{position:absolute;inset:0;width:100%;height:100%;display:block}canvas{cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}
+.stage{position:relative;min-height:100vh;overflow:hidden;order:2}canvas,.still{position:absolute;inset:0;width:100%;height:100%;display:block}canvas{cursor:grab;touch-action:pinch-zoom}canvas:active{cursor:grabbing}
 #dot{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--mark);border:2px solid #fff;pointer-events:none}
 #status:not(:empty){position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:min(42ch,calc(100% - 32px));padding:18px 22px;background:#fff;margin:0}
 fieldset{border:0;margin:0;padding:28px 24px;display:flex;flex-direction:column;gap:20px;min-width:0}

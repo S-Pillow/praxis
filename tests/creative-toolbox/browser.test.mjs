@@ -229,7 +229,7 @@ const swipe = async (page, [x, y], [dx, dy]) => {
   for (let i = 1; i <= 10; i++) await touch('touchMove', [{x: x + dx * i, y: y + dy * i}]);
   await touch('touchEnd', []); await page.waitForTimeout(250);
 };
-const TURNED_BY_TOUCH = ['ascent-atmosphere', 'carve-boolean-solid', 'cumulus-volumetric-clouds', 'doorway-portal', 'filament-procedural-lamp', 'glasswork-refraction', 'nave-light-shafts', 'seachange-environment-transition', 'wake-particle-trails'];
+const TURNED_BY_TOUCH = ['ascent-atmosphere', 'carve-boolean-solid', 'cumulus-volumetric-clouds', 'doorway-portal', 'filament-procedural-lamp', 'glasswork-refraction', 'meld-distance-sculpture', 'nave-light-shafts', 'seachange-environment-transition', 'tare-model-weight', 'trace-reference-object', 'wake-particle-trails'];
 test('phones: a finger on the picture drives it in every direction, and there is always room beside it to scroll', {skip}, async () => {
   const chromiumOnly = browser.browserType().name() === 'chromium';
   for (const size of [phone.viewport, {width: 844, height: 390}]) for (const sample of TURNED_BY_TOUCH) {
@@ -240,22 +240,23 @@ test('phones: a finger on the picture drives it in every direction, and there is
       const view = document.getElementById('view'), still = document.getElementById('still'), end = document.documentElement.scrollHeight - innerHeight;
       view.hidden = false; if (still) still.style.display = 'none';
       window.seen = {}; for (const type of ['pointermove', 'pointercancel', 'pointerup']) view.addEventListener(type, () => { seen[type] = (seen[type] || 0) + 1; });
+      const scrolls = e => { for (; e; e = e.parentElement) if (!/auto|pan-y|manipulation/.test(getComputedStyle(e).touchAction)) return false; return true; };
       let room = 1;
       for (let top = 0; top <= end; top += 40) {
         scrollTo(0, top); let free = 0, all = 0;
-        for (let y = 5; y < innerHeight; y += 10) for (let x = 10; x < innerWidth; x += 20) { all++; if (document.elementFromPoint(x, y) !== view) free++; }
+        for (let y = 5; y < innerHeight; y += 10) for (let x = 10; x < innerWidth; x += 20) { all++; if (scrolls(document.elementFromPoint(x, y))) free++; }
         room = Math.min(room, free / all);
       }
-      scrollTo(0, 0);
+      view.scrollIntoView({block: 'center'}); window.top0 = scrollY; const box = view.getBoundingClientRect();
       const on = (x, y) => document.elementFromPoint(x, y) === view; let at = null;
-      for (let y = innerHeight - 10; y > 70 && !at; y -= 10) for (const x of [60, 195, 330]) if (on(x, y) && on(x, y - 30) && on(x, y - 60)) { at = [x, y]; break; }
+      for (let y = innerHeight - 10; y > 70 && !at; y -= 10) for (const x of [.15, .5, .85].map(part => Math.round(box.left + box.width * part))) if (on(x, y) && on(x, y - 30) && on(x, y - 60)) { at = [x, y]; break; }
       return {touch: getComputedStyle(view).touchAction, end, room, at};
     });
     const name = `${sample} at ${size.width}x${size.height}`;
     assert.equal(found.touch, 'pinch-zoom', name); assert.ok(found.end === 0 || found.room > .2, `${name}: ${found.room} left to scroll with`); assert.ok(found.at, name);
     if (chromiumOnly) {
       await swipe(page, found.at, [0, -6]);
-      assert.deepEqual(await page.evaluate(() => ({...seen, top: scrollY})), {pointermove: 10, pointerup: 1, top: 0}, name);
+      assert.deepEqual(await page.evaluate(() => ({...seen, scrolled: scrollY - top0})), {pointermove: 10, pointerup: 1, scrolled: 0}, name);
     }
     await context.close();
   }
@@ -269,6 +270,17 @@ test('CARVE and WAKE: an upward finger drag changes the picture, and CARVE still
     if (sample.startsWith('carve')) { await swipe(page, [195, 700], [0, -20]); assert.ok(await page.evaluate(() => scrollY) > 50, 'the page scrolls from outside the picture'); }
     assert.deepEqual(faults, []); await close();
   }
+});
+test('TRACE on a phone: a finger moves a point, and swiping the picture around it scrolls', {skip}, async t => {
+  if (browser.browserType().name() !== 'chromium') return t.skip('needs the Chromium protocol to drag a finger');
+  const {page, faults, close} = await open('trace-reference-object/index.html', {...phone, deviceScaleFactor: 1});
+  const dot = page.locator('#sheet .dot').nth(4), place = () => dot.evaluate(e => +e.getAttribute('cy')); await dot.scrollIntoViewIfNeeded();
+  const box = await dot.boundingBox(), old = await place(), top = await page.evaluate(() => scrollY);
+  await swipe(page, [box.x + box.width / 2, box.y + box.height / 2], [0, 3]);
+  assert.notEqual(await place(), old, 'the point moved'); assert.equal(await page.evaluate(() => scrollY), top, 'the page did not');
+  await page.evaluate(() => scrollTo(0, 0)); const sheet = await page.locator('#sheet').boundingBox();
+  await swipe(page, [sheet.x + 8, sheet.y + sheet.height - 12], [0, -15]); assert.ok(await page.evaluate(() => scrollY) > 50, 'the page scrolls from the picture');
+  assert.deepEqual(faults, []); await close();
 });
 test('dragging does not rely on movementX, which Firefox leaves at zero for a finger', () => {
   for (const sample of TURNED_BY_TOUCH) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'catalog/examples', sample, 'scene.mjs'), 'utf8'), /\.movement[XY]/, sample);

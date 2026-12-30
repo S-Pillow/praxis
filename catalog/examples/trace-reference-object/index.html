@@ -6,10 +6,10 @@
 header{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;padding:26px clamp(16px,3vw,40px) 18px}h1{font-size:46px;font-weight:600;line-height:.9;letter-spacing:-.04em;margin:0}header p{margin:0;color:var(--soft);max-width:52ch;flex:1 1 280px}
 .pair{display:grid;grid-template-columns:1fr 1fr;min-height:440px;border-block:1px solid var(--rule)}.pane{position:relative;overflow:hidden;min-width:0}.pane+.pane{border-left:1px solid var(--rule)}
 .pane h2{position:absolute;z-index:1;left:clamp(16px,3vw,40px);top:14px;margin:0;font-size:16px;font-weight:600}
-.sheet{position:absolute;inset:50px 16px 16px}.sheet svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;overflow:visible}
+.sheet{position:absolute;inset:50px 16px 16px}.sheet svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 .line{fill:none;stroke:var(--mark);stroke-width:2;vector-effect:non-scaling-stroke}.axis{stroke:var(--ink);stroke-width:1;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
-.dot{fill:#fff;stroke:var(--mark);stroke-width:2;vector-effect:non-scaling-stroke;cursor:move}.dot:focus{outline:none;fill:var(--mark);stroke:var(--ink);stroke-width:3}
-#view{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}#view:active{cursor:grabbing}#view:focus-visible{outline:3px solid var(--mark);outline-offset:-4px}
+.dot{fill:#fff;stroke:var(--mark);stroke-width:2;vector-effect:non-scaling-stroke;cursor:move;touch-action:none}.dot:focus{outline:none;fill:var(--mark);stroke:var(--ink);stroke-width:3}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pinch-zoom}#view:active{cursor:grabbing}#view:focus-visible{outline:3px solid var(--mark);outline-offset:-4px}
 #status{position:absolute;left:16px;right:16px;bottom:16px;margin:0;padding:14px 18px;background:#fff;z-index:2}#status:empty{display:none}
 .under{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:24px 44px;padding:22px clamp(16px,3vw,40px) 30px}
 fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:end}.pick{display:flex;flex-wrap:wrap;gap:6px}.pick label{position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}

@@ -11,4 +11,6 @@ The owner's review of `de86d33` was checked by reproducing each finding, then th
 
 Checked in Chromium with software rendering, and by touch drags in Firefox 162 through WebDriver. Not checked on a physical phone or in Safari.
 
-TARE, TRACE and MELD also measure some drags with `movementX`; they were outside this change.
+## Follow-up: TARE, TRACE and MELD
+
+The same two drag faults were in these three, and are fixed the same way. In TRACE, only the points now hold a finger back from scrolling, not the whole picture around them. Otherwise the two panes together would leave almost no room to scroll on a phone held sideways.

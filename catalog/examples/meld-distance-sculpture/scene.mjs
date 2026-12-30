@@ -52,14 +52,17 @@ function start() {
   on($('reset'), 'click', () => { drift(false); clock = 0; tilt = .1; pieces = FIGURE(); for (const [id, v] of Object.entries(DEFAULTS)) $(id).value = v; document.querySelector('input[value=porcelain]').checked = true; choose(0); });
   const spin = (x, y) => { const v = Number($('turn').value) + x; $('turn').value = ((v + 180) % 360 + 360) % 360 - 180; tilt = T.MathUtils.clamp(tilt + y, -.12, 1.1); redraw(); };
   const aim = e => { const box = canvas.getBoundingClientRect(); spot.set((e.clientX - box.left) / box.width * 2 - 1, 1 - (e.clientY - box.top) / box.height * 2); caster.setFromCamera(spot, camera); };
-  let held = false;
+  // Firefox reports no movementX for a finger, so the distance comes from the position. A second finger is left to pinch-zoom.
+  let held = false, grip = null;
   on(canvas, 'pointerdown', e => {
-    canvas.setPointerCapture(e.pointerId); settle(); figure.set(pieces, Number($('soft').value) / 100); aim(e); const found = figure.pick(caster.ray); held = !!found;
+    if (!e.isPrimary) return;
+    canvas.setPointerCapture(e.pointerId); grip = [e.clientX, e.clientY]; settle(); figure.set(pieces, Number($('soft').value) / 100); aim(e); const found = figure.pick(caster.ray); held = !!found;
     if (found) { choose(found.index); plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(touch), found.point); offset.copy(pieces[chosen].at).sub(found.point); }
   });
   on(canvas, 'pointermove', e => {
-    if (!canvas.hasPointerCapture(e.pointerId)) return;
-    if (!held) return spin(e.movementX * -.4, e.movementY * .005);
+    if (!e.isPrimary || !canvas.hasPointerCapture(e.pointerId)) return;
+    const dx = e.clientX - grip[0], dy = e.clientY - grip[1]; grip = [e.clientX, e.clientY];
+    if (!held) return spin(dx * -.4, dy * .005);
     aim(e); if (caster.ray.intersectPlane(plane, touch)) { pieces[chosen].at.copy(touch).add(offset); keep(pieces[chosen]); redraw(); }
   });
   on(canvas, 'keydown', e => {
