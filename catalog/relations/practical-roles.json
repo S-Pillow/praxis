@@ -522,7 +522,7 @@
     },
     "praxis:examples:cadence-text-motion": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "source_ref": "e4e1ab3c7c75fa2b2df9acc2358cb8125f30f425",
       "catalog_source_path": "catalog/examples/cadence-text-motion/cadence.mjs",
       "inspected_source_path": "catalog/examples/cadence-text-motion/cadence.mjs",
       "inspected_source_blob": "7fc1d30bb4ea808b08f205bccbc624772a2d0af8",
@@ -531,16 +531,16 @@
     },
     "praxis:examples:elastic-variable-type": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "source_ref": "e4e1ab3c7c75fa2b2df9acc2358cb8125f30f425",
       "catalog_source_path": "catalog/examples/elastic-variable-type/elastic.mjs",
       "inspected_source_path": "catalog/examples/elastic-variable-type/elastic.mjs",
-      "inspected_source_blob": "8e5a93d5d04fc16bbdcc3e3b9a578789387d28db",
+      "inspected_source_blob": "e948c224eada69d9eb63decd296e447842ade6b8",
       "role": "interaction_study",
       "observed": "Variable font module with a poster, input and menu demonstration; not a complete website."
     },
     "praxis:examples:slipstream-text-flow": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "source_ref": "e4e1ab3c7c75fa2b2df9acc2358cb8125f30f425",
       "catalog_source_path": "catalog/examples/slipstream-text-flow/flow.mjs",
       "inspected_source_path": "catalog/examples/slipstream-text-flow/flow.mjs",
       "inspected_source_blob": "500b696f573f2c51ab2889b8d9f52c9b070fe140",
@@ -549,7 +549,7 @@
     },
     "praxis:examples:monolith-lettering": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "source_ref": "e4e1ab3c7c75fa2b2df9acc2358cb8125f30f425",
       "catalog_source_path": "catalog/examples/monolith-lettering/lettering.mjs",
       "inspected_source_path": "catalog/examples/monolith-lettering/lettering.mjs",
       "inspected_source_blob": "a01804f4e578649c07bb9a568cb4ffc6804ab973",
@@ -558,10 +558,10 @@
     },
     "praxis:examples:folio-editorial": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "source_ref": "e4e1ab3c7c75fa2b2df9acc2358cb8125f30f425",
       "catalog_source_path": "catalog/examples/folio-editorial/index.html",
       "inspected_source_path": "catalog/examples/folio-editorial/index.html",
-      "inspected_source_blob": "a2602b3a3abd59af4ccf02fcb416d00e99557525",
+      "inspected_source_blob": "79b5e097cbc4b0117a66998b5a6fd9abf996f776",
       "role": "page_layout",
       "observed": "One complete static article page; no navigation, listing or site structure."
     }

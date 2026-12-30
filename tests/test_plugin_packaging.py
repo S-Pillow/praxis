@@ -169,10 +169,10 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d','webgl2'])
     for cid, blob, expected in (
         ('praxis:examples:cadence-text-motion', '7fc1d30bb4ea808b08f205bccbc624772a2d0af8', ['html', 'css', 'javascript']),
-        ('praxis:examples:elastic-variable-type', '8e5a93d5d04fc16bbdcc3e3b9a578789387d28db', ['html', 'css', 'javascript']),
+        ('praxis:examples:elastic-variable-type', 'e948c224eada69d9eb63decd296e447842ade6b8', ['html', 'css', 'javascript']),
         ('praxis:examples:slipstream-text-flow', '500b696f573f2c51ab2889b8d9f52c9b070fe140', ['html', 'css', 'javascript', 'canvas2d']),
         ('praxis:examples:monolith-lettering', 'a01804f4e578649c07bb9a568cb4ffc6804ab973', ['html', 'css', 'javascript', 'canvas2d', 'webgl2']),
-        ('praxis:examples:folio-editorial', 'a2602b3a3abd59af4ccf02fcb416d00e99557525', ['html', 'css']),
+        ('praxis:examples:folio-editorial', '79b5e097cbc4b0117a66998b5a6fd9abf996f776', ['html', 'css']),
     ):
         item = after['records'].pop(cid)
         test.assertEqual(item['inspected_source_blob'], blob)
@@ -209,10 +209,10 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['role'], 'graphics_study')
     for cid, blob, expected in (
         ('praxis:examples:cadence-text-motion', '7fc1d30bb4ea808b08f205bccbc624772a2d0af8', 'technique_study'),
-        ('praxis:examples:elastic-variable-type', '8e5a93d5d04fc16bbdcc3e3b9a578789387d28db', 'interaction_study'),
+        ('praxis:examples:elastic-variable-type', 'e948c224eada69d9eb63decd296e447842ade6b8', 'interaction_study'),
         ('praxis:examples:slipstream-text-flow', '500b696f573f2c51ab2889b8d9f52c9b070fe140', 'interaction_study'),
         ('praxis:examples:monolith-lettering', 'a01804f4e578649c07bb9a568cb4ffc6804ab973', 'graphics_study'),
-        ('praxis:examples:folio-editorial', 'a2602b3a3abd59af4ccf02fcb416d00e99557525', 'page_layout'),
+        ('praxis:examples:folio-editorial', '79b5e097cbc4b0117a66998b5a6fd9abf996f776', 'page_layout'),
     ):
         item = after['records'].pop(cid)
         test.assertEqual(item['inspected_source_blob'], blob)
