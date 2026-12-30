@@ -59,7 +59,8 @@ class DecisionFocusTests(unittest.TestCase):
         result = recommend(task, self.rows, platform='web')
         samples = result['runnable_samples']
         self.assertEqual(samples[0]['catalog_id'], 'praxis:examples:outbound-star-flight')
-        self.assertLessEqual(len(samples), 2)
+        # A complete website template stays beside the single effect.
+        self.assertEqual([s['catalog_id'] for s in samples[1:]], ['praxis:templates:adit-descent'])
         for sample in samples:
             self.assertTrue((ROOT / sample['open']).is_file(), sample['open'])
             self.assertGreaterEqual(len(sample['matched_terms']), 2)
@@ -109,6 +110,21 @@ class DecisionFocusTests(unittest.TestCase):
         # "site" is not a building site, "you" is not Material You, and "open" is not a museum.
         self.assertEqual(self.picks('Build a site for people that shows how you work together'), {})
         self.assertNotIn('Formwork', self.picks('Create a site for a tennis coach').values())
+
+    def test_words_with_several_meanings_need_their_phrase(self):
+        for task in ('Landing page for a coworking space', 'Create a site for a parking space company',
+                     'Build a review widget with star ratings', 'Build a website for a Samsung Galaxy repair shop',
+                     'Create documentation for a component library', 'Build a drag and drop form builder',
+                     'Make a website for a German software company', 'Build a product tour for new users'):
+            with self.subTest(task=task):
+                self.assertIsNone(named_subject(task, task.lower().split()))
+                self.assertFalse({'Rim', 'Space Tech / Aerospace', 'Construction/Architecture',
+                                  'Language Learning App', 'Travel/Tourism Agency'} & set(self.picks(task).values()))
+        for task, palette in (('Make an outer space hero for a club website', 'Space Tech / Aerospace'),
+                              ('A page where you fly through the stars to the galaxy', 'Space Tech / Aerospace'),
+                              ('Create an app to learn Spanish words', 'Language Learning App')):
+            with self.subTest(task=task):
+                self.assertEqual(self.picks(task).get('palette'), palette)
 
     def test_main_subject_is_the_first_one_named(self):
         for task, subject in (("a children's hospital charity with games", 'charity'),

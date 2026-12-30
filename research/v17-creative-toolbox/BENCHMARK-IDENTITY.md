@@ -16,4 +16,4 @@ An ordinary build lookup now adds a separate `runnable_samples` list. The refere
 
 ## Directions, palettes and fonts chosen by subject
 
-An ordinary build lookup now chooses its direction, palette and font by the subject of the request. All frozen historical results stayed the same, including scores. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 be94ffac92698894a4f1206144eaa15c05e0cd54839092c2e1f462a11a68b641.
+An ordinary build lookup now chooses its direction, palette and font by the subject of the request. All frozen historical results stayed the same, including scores. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 4f46c2d926a5439d6284144b170e15d740a7f8bd38f91c65f418c100ebd1d594.
