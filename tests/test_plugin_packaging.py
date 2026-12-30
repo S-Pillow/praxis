@@ -78,6 +78,19 @@ def assert_catalog_extension(test, root, commit):
         'examples/ascent-atmosphere/lib/bruneton-atmosphere.module.js',
         'examples/ascent-atmosphere/lib/build.mjs',
         'examples/ascent-atmosphere/scene.mjs',
+        'entries/praxis-procedural-object-examples.json',
+        'entries/praxis-reference-object-examples.json',
+        'examples/shared-object-kit/README.md',
+        'examples/shared-object-kit/glb.mjs',
+        'examples/shared-object-kit/shapes.mjs',
+        'examples/filament-procedural-lamp/README.md',
+        'examples/filament-procedural-lamp/index.html',
+        'examples/filament-procedural-lamp/lamp.mjs',
+        'examples/filament-procedural-lamp/scene.mjs',
+        'examples/trace-reference-object/README.md',
+        'examples/trace-reference-object/index.html',
+        'examples/trace-reference-object/scene.mjs',
+        'examples/trace-reference-object/trace.mjs',
     )}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
@@ -104,6 +117,12 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:ascent-atmosphere')
     test.assertEqual(item['inspected_source_blob'], '73715bdfe71c76126615e3894cdb92f8e9467a0d')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:filament-procedural-lamp')
+    test.assertEqual(item['inspected_source_blob'], '54d8edbec9396b370f80527052479c5e1313f72b')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:trace-reference-object')
+    test.assertEqual(item['inspected_source_blob'], 'edb7ee2e9fc7db6ca990764d3e4d289974f0241b')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d','webgl2'])
@@ -127,6 +146,12 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:ascent-atmosphere')
     test.assertEqual(item['inspected_source_blob'], '73715bdfe71c76126615e3894cdb92f8e9467a0d')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:filament-procedural-lamp')
+    test.assertEqual(item['inspected_source_blob'], '54d8edbec9396b370f80527052479c5e1313f72b')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:trace-reference-object')
+    test.assertEqual(item['inspected_source_blob'], 'edb7ee2e9fc7db6ca990764d3e4d289974f0241b')
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')

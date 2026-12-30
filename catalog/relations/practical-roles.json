@@ -501,6 +501,24 @@
       "inspected_source_blob": "73715bdfe71c76126615e3894cdb92f8e9467a0d",
       "role": "graphics_study",
       "observed": "Focused atmosphere and planet study with a reusable module; not a complete website, globe viewer or scientific tool."
+    },
+    "praxis:examples:filament-procedural-lamp": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "3727d2296eab0e818f253d644dddf58e71e64937",
+      "catalog_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
+      "inspected_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
+      "inspected_source_blob": "54d8edbec9396b370f80527052479c5e1313f72b",
+      "role": "graphics_study",
+      "observed": "Focused parametric object study with a reusable lamp module and shared geometry kit; not a complete product page, configurator or CAD tool."
+    },
+    "praxis:examples:trace-reference-object": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "3727d2296eab0e818f253d644dddf58e71e64937",
+      "catalog_source_path": "catalog/examples/trace-reference-object/trace.mjs",
+      "inspected_source_path": "catalog/examples/trace-reference-object/trace.mjs",
+      "inspected_source_blob": "edb7ee2e9fc7db6ca990764d3e4d289974f0241b",
+      "role": "graphics_study",
+      "observed": "Focused picture-to-object study limited to spun and flat shapes; not photogrammetry, a machine-learning reconstruction or a complete website."
     }
   }
 }

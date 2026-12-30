@@ -404,6 +404,12 @@ def source_identity(files, commit, tree, version, state):
         'catalog/examples/shared-three-r182/LICENSE-THREE.txt': 'cf781430404b0ae0ba7d8dea3457a3515dd7c9b9',
         'catalog/examples/shared-three-r182/README.md': 'a098ec77a6955bb2cc8dd45a02e9086106795ef2',
     }
+    # Original geometry helpers shared by the two object samples.
+    object_kit = {
+        'shared-object-kit/README.md': 'a211b4efea19678a6cefff9748e14e726fa41878',
+        'shared-object-kit/glb.mjs': '6c7517ba4a3f19a3247e8722422f69c4758f675c',
+        'shared-object-kit/shapes.mjs': '7d79e465621b5d4ae0dc9add4c77ca9e5e0e8e93',
+    }
     for name, catalog_id, source, blobs in (
         ('praxis-boolean-examples', 'praxis:examples:carve-boolean-solid', 'carve-boolean-solid/solid.mjs', {
             'carve-boolean-solid/LICENSE-BVH-CSG.txt': '8a8c70c7a41d7e1e9c6fa5b7bdcb16fa6872dba3',
@@ -436,6 +442,20 @@ def source_identity(files, commit, tree, version, state):
             'ascent-atmosphere/lib/build.mjs': '5d2e51894082244f45495930c695cd6f87932a1c',
             'ascent-atmosphere/scene.mjs': 'd28c0d5e21c30795019e026ec38857a7e52cbf38',
         }),
+        ('praxis-procedural-object-examples', 'praxis:examples:filament-procedural-lamp', 'filament-procedural-lamp/lamp.mjs', {
+            **object_kit,
+            'filament-procedural-lamp/README.md': 'c127838669d572d7c365e58d6491179023d0f821',
+            'filament-procedural-lamp/index.html': 'fd6128c68c98f459e93c5188e8b0bc97b63f6fa3',
+            'filament-procedural-lamp/lamp.mjs': '54d8edbec9396b370f80527052479c5e1313f72b',
+            'filament-procedural-lamp/scene.mjs': '76ac0512f24133b7c17890ec2e1bb027e394a07e',
+        }),
+        ('praxis-reference-object-examples', 'praxis:examples:trace-reference-object', 'trace-reference-object/trace.mjs', {
+            **object_kit,
+            'trace-reference-object/README.md': '5ce3f4dd38bf815df90b3752facbc9a8e27ec903',
+            'trace-reference-object/index.html': 'febcc185b8c2a5b67f2d63b88eb7801e24dba7b5',
+            'trace-reference-object/scene.mjs': '0da3c98229eff5921d0a86981b155c809b45b9d4',
+            'trace-reference-object/trace.mjs': 'edb7ee2e9fc7db6ca990764d3e4d289974f0241b',
+        }),
     ):
         entry_path = 'catalog/entries/' + name + '.json'
         if entry_path not in files:
@@ -444,7 +464,11 @@ def source_identity(files, commit, tree, version, state):
         expected_blobs = {**shared_r182, **{'catalog/examples/' + path: sha for path, sha in blobs.items()}}
         if (len(rows) != 1 or rows[0]['catalog_id'] != catalog_id
                 or rows[0]['source_repo'] != 'S-Pillow/praxis'
-                or rows[0]['source_ref'] != ('659eea1638920617e2837c367abf05cd7de5e1dd' if name == 'praxis-planet-atmosphere-examples' else '0317c09b9936ed1f3e87c37c3f70075ff79d0da7')
+                or rows[0]['source_ref'] != {
+                    'praxis-planet-atmosphere-examples': '659eea1638920617e2837c367abf05cd7de5e1dd',
+                    'praxis-procedural-object-examples': '3727d2296eab0e818f253d644dddf58e71e64937',
+                    'praxis-reference-object-examples': '3727d2296eab0e818f253d644dddf58e71e64937',
+                }.get(name, '0317c09b9936ed1f3e87c37c3f70075ff79d0da7')
                 or rows[0]['source_path_or_key'] != 'catalog/examples/' + source
                 or rows[0]['preview_reference'] != 'catalog/examples/' + source.split('/')[0] + '/index.html'
                 or rows[0]['entry_type'] != 'example'

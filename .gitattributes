@@ -32,3 +32,6 @@ catalog/examples/shared-three-r182/** -text
 catalog/examples/carve-boolean-solid/** -text
 catalog/examples/wake-particle-trails/** -text
 catalog/examples/ascent-atmosphere/** -text
+catalog/examples/shared-object-kit/** -text
+catalog/examples/filament-procedural-lamp/** -text
+catalog/examples/trace-reference-object/** -text
