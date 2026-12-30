@@ -87,9 +87,9 @@ def assert_catalog_extension(test, root, commit):
         'examples/shared-motion/measure.mjs',
         'examples/shared-motion/spring.mjs',
         'examples/shared-motion/timeline.mjs',
-        'examples/tether-gesture-sheet/README.md',
-        'examples/tether-gesture-sheet/app.mjs',
-        'examples/tether-gesture-sheet/index.html',
+        'examples/hawser-gesture-sheet/README.md',
+        'examples/hawser-gesture-sheet/app.mjs',
+        'examples/hawser-gesture-sheet/index.html',
         'examples/relay-shared-continuity/README.md',
         'examples/relay-shared-continuity/app.mjs',
         'examples/relay-shared-continuity/index.html',
@@ -129,7 +129,7 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['inspected_source_blob'], '73715bdfe71c76126615e3894cdb92f8e9467a0d')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
     for name, blob, technologies in (
-        ('tether-gesture-sheet', '975c7f7181400a375ff8b9a92643d9debeca245d', ['html', 'css', 'javascript']),
+        ('hawser-gesture-sheet', '975c7f7181400a375ff8b9a92643d9debeca245d', ['html', 'css', 'javascript']),
         ('relay-shared-continuity', '818f0804ca2b50d152ed59d0b3fb2b0afbf58c27', ['html', 'css', 'javascript']),
         ('overture-timeline-scene', '9982748c2eaef4b5875ccc6bc972a5296021bf56', ['html', 'css', 'javascript', 'webgl2']),
         ('reversal-interruption-bench', '567a1cdbc2e213f61d4c91271aec56f75a7c202f', ['html', 'css', 'javascript']),
@@ -162,7 +162,7 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['inspected_source_blob'], '73715bdfe71c76126615e3894cdb92f8e9467a0d')
     test.assertEqual(item['role'], 'graphics_study')
     for name, blob, role in (
-        ('tether-gesture-sheet', '975c7f7181400a375ff8b9a92643d9debeca245d', 'interaction_study'),
+        ('hawser-gesture-sheet', '975c7f7181400a375ff8b9a92643d9debeca245d', 'interaction_study'),
         ('relay-shared-continuity', '818f0804ca2b50d152ed59d0b3fb2b0afbf58c27', 'interaction_study'),
         ('overture-timeline-scene', '9982748c2eaef4b5875ccc6bc972a5296021bf56', 'technique_study'),
         ('reversal-interruption-bench', '567a1cdbc2e213f61d4c91271aec56f75a7c202f', 'technique_study'),

@@ -458,16 +458,16 @@ def source_identity(files, commit, tree, version, state):
         rows = {row['catalog_id']: row for row in json.loads(files[motion_path])}
         expected_blobs = {**shared_r182, **{'catalog/examples/' + path: sha for path, sha in {
             'shared-motion/LICENSE-EMIL.txt': '57b46f1fd11dc62351ea548104a88aa3f659c11b',
-            'shared-motion/README.md': '9b959421324d543968751e9f6efd9679a5506718',
+            'shared-motion/README.md': '7444f59752fd5f470b4753c4b97f2922e797596e',
             'shared-motion/gesture.mjs': 'da2677168ae65ec25900b25b78dd5ced0e3a5e9f',
             'shared-motion/layout.mjs': 'c90dbddc19e40dca7c21a9c0958a9f44d38e9897',
             'shared-motion/loop.mjs': '5e34e6b9d72a361152fa057678601651b7465e67',
             'shared-motion/measure.mjs': '182089fa5bab07e2c2e6ee99f705a8481798a9a3',
             'shared-motion/spring.mjs': 'eb2719f617736dd1c7d8b627fd3136b164ee385b',
             'shared-motion/timeline.mjs': '2d62c663669824e86318da0c3db82c04b66a132d',
-            'tether-gesture-sheet/README.md': '3f0ff88063d6d27bae0189046762d99f38f8ac40',
-            'tether-gesture-sheet/app.mjs': '975c7f7181400a375ff8b9a92643d9debeca245d',
-            'tether-gesture-sheet/index.html': 'cd0370d91157a708b7d377d12abf89f1c0a40186',
+            'hawser-gesture-sheet/README.md': 'fdb4f5f9ff1de436855699117568a2bb2c554905',
+            'hawser-gesture-sheet/app.mjs': '975c7f7181400a375ff8b9a92643d9debeca245d',
+            'hawser-gesture-sheet/index.html': '0e50f276eb506324d76f3e01d06e25af6dc074e5',
             'relay-shared-continuity/README.md': '53da4ee18e3b09964666fe10b96ee0cc7f3c3811',
             'relay-shared-continuity/app.mjs': '818f0804ca2b50d152ed59d0b3fb2b0afbf58c27',
             'relay-shared-continuity/index.html': 'a5093dcba6c35cf5a5b8e86c84f0bf156e950508',
@@ -482,13 +482,13 @@ def source_identity(files, commit, tree, version, state):
             'reversal-interruption-bench/index.html': 'd554251f2a1a1edf1d9fa64025ef7034cf50707e',
         }.items()}}
         sources = {
-            'praxis:examples:tether-gesture-sheet': 'catalog/examples/tether-gesture-sheet/app.mjs',
+            'praxis:examples:hawser-gesture-sheet': 'catalog/examples/hawser-gesture-sheet/app.mjs',
             'praxis:examples:relay-shared-continuity': 'catalog/examples/relay-shared-continuity/app.mjs',
             'praxis:examples:overture-timeline-scene': 'catalog/examples/overture-timeline-scene/score.mjs',
             'praxis:examples:reversal-interruption-bench': 'catalog/examples/reversal-interruption-bench/app.mjs',
         }
         if (list(rows) != list(sources) or len(json.loads(files[motion_path])) != len(sources)
-                or any(row['source_repo'] != 'S-Pillow/praxis' or row['source_ref'] != 'f7c1f9c5b32dfe155ce5ada223b4636246d6bf07'
+                or any(row['source_repo'] != 'S-Pillow/praxis' or row['source_ref'] != 'c2358a7732e2554d18b2c5fcc965e3ec7d310091'
                        or row['source_path_or_key'] != sources[cid]
                        or row['preview_reference'] != sources[cid].rsplit('/', 1)[0] + '/index.html'
                        or row['entry_type'] != 'example' or row['redistribution_status'] != 'approved_for_bundle'

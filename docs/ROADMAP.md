@@ -217,4 +217,4 @@ ASCENT, a ground-to-space atmosphere with no data files; catalog 5,525. See [rec
 
 ## Motion and interaction samples added — 30 December 2026
 
-Phase 2, on its own branch. TETHER, RELAY, OVERTURE and REVERSAL, with shared motion code; catalog 5,529 on that branch. See [record](../research/v17-creative-toolbox/MOTION-INTERACTION.md). CT-04 is not closed until the parallel phase branches are combined and checked together.
+Phase 2, on its own branch. HAWSER, RELAY, OVERTURE and REVERSAL, with shared motion code; catalog 5,529 on that branch. See [record](../research/v17-creative-toolbox/MOTION-INTERACTION.md). CT-04 is not closed until the parallel phase branches are combined and checked together.

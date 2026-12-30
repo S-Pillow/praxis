@@ -831,11 +831,11 @@
       ],
       "observation": "ES modules using a bundled scattering library, GLSL ES 3.00 shaders, 3D float render targets and the Three.js r182 WebGLRenderer, which require WebGL2. An SVG diagram is the no-WebGL fallback, not an equivalent."
     },
-    "praxis:examples:tether-gesture-sheet": {
+    "praxis:examples:hawser-gesture-sheet": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "f7c1f9c5b32dfe155ce5ada223b4636246d6bf07",
-      "catalog_source_path": "catalog/examples/tether-gesture-sheet/app.mjs",
-      "inspected_source_path": "catalog/examples/tether-gesture-sheet/app.mjs",
+      "source_ref": "c2358a7732e2554d18b2c5fcc965e3ec7d310091",
+      "catalog_source_path": "catalog/examples/hawser-gesture-sheet/app.mjs",
+      "inspected_source_path": "catalog/examples/hawser-gesture-sheet/app.mjs",
       "inspected_source_blob": "975c7f7181400a375ff8b9a92643d9debeca245d",
       "technologies_present": [
         "html",
@@ -846,7 +846,7 @@
     },
     "praxis:examples:relay-shared-continuity": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "f7c1f9c5b32dfe155ce5ada223b4636246d6bf07",
+      "source_ref": "c2358a7732e2554d18b2c5fcc965e3ec7d310091",
       "catalog_source_path": "catalog/examples/relay-shared-continuity/app.mjs",
       "inspected_source_path": "catalog/examples/relay-shared-continuity/app.mjs",
       "inspected_source_blob": "818f0804ca2b50d152ed59d0b3fb2b0afbf58c27",
@@ -859,7 +859,7 @@
     },
     "praxis:examples:overture-timeline-scene": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "f7c1f9c5b32dfe155ce5ada223b4636246d6bf07",
+      "source_ref": "c2358a7732e2554d18b2c5fcc965e3ec7d310091",
       "catalog_source_path": "catalog/examples/overture-timeline-scene/score.mjs",
       "inspected_source_path": "catalog/examples/overture-timeline-scene/score.mjs",
       "inspected_source_blob": "9982748c2eaef4b5875ccc6bc972a5296021bf56",
@@ -873,7 +873,7 @@
     },
     "praxis:examples:reversal-interruption-bench": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "f7c1f9c5b32dfe155ce5ada223b4636246d6bf07",
+      "source_ref": "c2358a7732e2554d18b2c5fcc965e3ec7d310091",
       "catalog_source_path": "catalog/examples/reversal-interruption-bench/app.mjs",
       "inspected_source_path": "catalog/examples/reversal-interruption-bench/app.mjs",
       "inspected_source_blob": "567a1cdbc2e213f61d4c91271aec56f75a7c202f",
