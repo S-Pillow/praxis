@@ -123,6 +123,13 @@ test('DETENT: every sound is audible, unclipped, click-free and different', {ski
   const said = await page.evaluate(async () => { const {createSounds} = await import('./ui-sound.mjs'), k = createSounds({busiest: 2}), out = [await k.play('done'), await k.play('done')]; out.push(await k.play('refuse'), await k.play('press')); k.close(); out.push(await k.play('tick')); return out; });
   assert.deepEqual(said, [true, false, true, false, false], 'played, too soon, played, too many, closed');
 });
+test('DETENT: when audio wakes slowly, late touches are dropped and only the latest news plays', {skip}, async () => {
+  // Firefox was measured taking 0.5 to 2 s to wake its audio. This fakes that delay, so it is the same in every browser.
+  const {page} = await open('detent-interface-sounds', {init: () => { window.AudioContext = class extends AudioContext { #awake = false; get state() { return this.#awake ? super.state : 'suspended'; } async resume() { await super.resume(); await new Promise(r => setTimeout(r, 900)); this.#awake = true; } }; }});
+  await page.click('#go');
+  const said = await page.evaluate(async () => { const {createSounds} = await import('./ui-sound.mjs'), k = createSounds(), wait = () => new Promise(r => setTimeout(r, 60)), all = [k.play('on')]; await wait(); all.push(k.play('off')); await wait(); all.push(k.play('on')); await wait(); all.push(k.play('tick'), k.play('press')); const out = await Promise.all(all); out.push(await k.play('tick')); k.close(); return out; });
+  assert.deepEqual(said, [false, false, true, false, false, true], 'on, off and on again leaves the last; tick and press were late; awake again, a tick plays');
+});
 
 const press = page => page.evaluate(async () => (await import('./press.mjs')).inspect());
 // A one-second beeping WAV made in the test, so no recording is stored.

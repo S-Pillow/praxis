@@ -1,6 +1,6 @@
 // Interface sounds made on the spot with Web Audio: no files, no libraries, no page code.
-// Rules built in: silent until a person acts, one switch turns everything off, sounds that
-// would arrive late are dropped, repeats are thinned, and the audio hardware rests when idle.
+// Rules built in: silent until a person acts, one switch turns everything off, ticks and presses
+// that would arrive late are dropped, repeats are thinned, and the audio hardware rests when idle.
 
 // Each voice is a list of short parts. f: pitch in Hz, to: pitch it slides to, at: start in
 // seconds, d: length, g: loudness 0 to 1, noise: filtered noise around f instead of a tone.
@@ -30,6 +30,9 @@ export const VOICES = {
     refuse: [{f: 196, shape: 'square', d: .1, g: .2}, {f: 196, shape: 'square', at: .15, d: .16, g: .2}],
   },
 };
+// These answer a touch, so a late one is worse than none. The others carry news and may wait
+// for the audio to wake, which can take over a second in Firefox. In milliseconds.
+const patienceFor = name => name === 'tick' || name === 'press' ? 160 : 2500;
 export const lengthOf = parts => Math.max(...parts.map(p => (p.at || 0) + p.d));
 
 const noiseFor = new WeakMap();
@@ -66,9 +69,9 @@ export async function render(parts, {pitch = 1, sampleRate = 44100} = {}) {
 }
 
 export function createSounds({voice = 'wood', volume = .6, enabled = true, voices = VOICES, busiest = 10} = {}) {
-  let context = null, output = null, sleeper = 0, closed = false, ringing = 0; const last = {};
+  let context = null, output = null, sleeper = 0, closed = false, ringing = 0, news = 0; const last = {};
   const loudness = () => volume * volume;                       // squared, so the slider feels even
-  const rest = () => { clearTimeout(sleeper); sleeper = setTimeout(() => { if (!ringing) context?.suspend(); }, 3000); };
+  const rest = () => { clearTimeout(sleeper); sleeper = setTimeout(() => { if (!ringing) context?.suspend(); }, 10000); };
   function open() {
     const Context = globalThis.AudioContext || globalThis.webkitAudioContext; if (!Context) return false;
     context = new Context({latencyHint: 'interactive'}); output = context.createGain(); output.gain.value = loudness();
@@ -86,9 +89,12 @@ export function createSounds({voice = 'wood', volume = .6, enabled = true, voice
       try {
         if (!context && !open()) return false;
         if (context.state !== 'running') {
-          await Promise.race([context.resume(), new Promise(done => setTimeout(done, 400))]);
-          const patience = lengthOf(parts) > .3 ? 400 : 160;    // a late tick is worse than no tick
-          if (closed || !enabled || context.state !== 'running' || performance.now() - asked > patience) return false;
+          const patience = patienceFor(name), mine = patience > 160 ? ++news : 0;
+          await Promise.race([context.resume(), new Promise(done => setTimeout(done, patience))]);
+          if (closed) return false;
+          const late = performance.now() - asked > patience, replaced = mine && mine !== news; // only the latest news is still true
+          if (!enabled || !volume || context.state !== 'running' || late || replaced || ringing >= busiest) { rest(); return false; }
+          last[name] = performance.now();
         }
         ringing++; const sources = schedule(context, output, parts, context.currentTime + .002, pitch);
         const end = sources.reduce((a, b, i) => (parts[i].at || 0) + parts[i].d >= lengthOf(parts) ? b : a);

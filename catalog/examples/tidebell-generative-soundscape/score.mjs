@@ -94,7 +94,12 @@ export async function createRig(Tone, {seed = 7, mood = 'dawn', volume = .7, onN
       drones.forEach((d, i) => d.frequency.rampTo(m.drone[i], 2)); for (const {bell} of bells) bell.modulationIndex.rampTo(m.bells, 1);
     },
     // Which way the listener faces, in radians. 0 is straight ahead, right is positive.
-    face(yaw) { const l = Tone.getListener(); l.forwardX.rampTo(Math.sin(yaw), .05); l.forwardZ.rampTo(-Math.cos(yaw), .05); },
+    // Firefox cannot glide the listener while rendering to a file, so there the direction is set at once.
+    face(yaw) {
+      const x = Math.sin(yaw), z = -Math.cos(yaw), c = Tone.getContext();
+      if (c.isOffline) { const l = c.rawContext.listener; l.forwardX.value = x; l.forwardZ.value = z; return; }
+      const l = Tone.getListener(); l.forwardX.rampTo(x, .05); l.forwardZ.rampTo(z, .05);
+    },
     level: () => { const v = meter.getValue(); return Math.min(1, (Array.isArray(v) ? v[0] : v) * 9); },
     dispose() { if (disposed) return; disposed = true; transport.stop(); transport.cancel(); Tone.getDraw().cancel(); for (const n of made.reverse()) n.dispose(); },
   };

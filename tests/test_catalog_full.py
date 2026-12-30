@@ -121,10 +121,10 @@ class PopulatedCatalogTests(unittest.TestCase):
                 expected = 'dd4c0bf17a85800bcf23e7225ab306ecb8ecd733'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:examples:tidebell-generative-soundscape':
-                expected = 'dd4c0bf17a85800bcf23e7225ab306ecb8ecd733'
+                expected = '92e0c12384493dba82d100bf1c8db9d8a006add0'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in {'praxis:examples:detent-interface-sounds'}:
-                expected = '5a23f2542d9d5c79734578f7233ca01531d989c8'
+                expected = '92e0c12384493dba82d100bf1c8db9d8a006add0'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:examples:landscape-motion-optional':
                 expected = '4ac4f34286bcea7a6b1c83e0fc3966cd6582efdf'
