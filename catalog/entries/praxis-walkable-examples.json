@@ -1,0 +1,67 @@
+[
+  {
+    "catalog_id": "praxis:examples:atrium-walkable-gallery",
+    "entry_type": "example",
+    "original_name": "ATRIUM",
+    "normalized_name": "ATRIUM walkable gallery",
+    "description": "A small museum you can walk through in 3D, with steps, a ramp, doors, six artworks and eight visitors who find their own way and step around each other. Choose a work to be led to it, tap the floor, or walk with the keys, at eye level or from above. Closing a door reroutes everyone. One floor plan makes the picture, the solid walls and the walkable map. Reusable walk.mjs and gallery.mjs.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/6366ca6696ed86d61cbdfd06cf78525f13e8c122/catalog/examples/atrium-walkable-gallery/walk.mjs",
+    "source_path_or_key": "catalog/examples/atrium-walkable-gallery/walk.mjs",
+    "source_ref": "6366ca6696ed86d61cbdfd06cf78525f13e8c122",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; bundled Rapier under Apache-2.0 with MIT and Zlib parts, Recast navigation under MIT and Zlib, Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/6366ca6696ed86d61cbdfd06cf78525f13e8c122/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep LICENSE-RECAST.txt, LICENSE-RAPIER.txt and LICENSE-RUST-CRATES.txt in shared-rapier-0-21 and the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "Rapier 0.21.0, @dimforge/rapier3d-compat (catalog/examples/shared-rapier-0-21; Apache-2.0, with MIT, Zlib and Apache-2.0 Rust libraries compiled in)",
+      "recast-navigation-js 0.44.0 (MIT) with Recast and Detour (Zlib) and FastLZ (MIT)",
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/atrium-walkable-gallery/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-rapier-0-21 and shared-three-r182 folders",
+      "Closing a door rebuilds the whole walkable map, which suits one building, not a city",
+      "Visitors are simple figures without walking legs",
+      "Needs WebGL2 and WebAssembly; a drawing is shown without them. A strict content security policy must allow wasm-unsafe-eval",
+      "The physics engine is a 4.3 MB file",
+      "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "walkable environment",
+      "interactive museum",
+      "walk through a museum",
+      "virtual gallery",
+      "virtual exhibition",
+      "first person",
+      "character controller",
+      "navigation mesh",
+      "navmesh",
+      "pathfinding",
+      "obstacle avoidance",
+      "crowd simulation",
+      "people walking around",
+      "click to walk",
+      "guided tour",
+      "floor plan",
+      "explorable 3D space",
+      "collision walls and stairs",
+      "rerouting"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:heft-rigid-bodies",
+      "praxis:examples:tether-balanced-mobile",
+      "mengto:knowledge:3d:3d-virtual-tour"
+    ],
+    "review_notes": "Checked 2026-12-30. Without a browser: every work is reachable on foot including the terrace by steps and ramp, closing one door lengthens routes, closing both ends them, walls and doors hold, visitors keep apart. In Chromium with software rendering: guided walk, floor tap, keys, look around, both views, doors mid-walk, reduced motion, restart, lost context, missing WebGL or WebAssembly, phone layout.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

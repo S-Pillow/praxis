@@ -1,0 +1,67 @@
+[
+  {
+    "catalog_id": "praxis:examples:heft-rigid-bodies",
+    "entry_type": "example",
+    "original_name": "HEFT",
+    "normalized_name": "HEFT rigid body physics",
+    "description": "Real 3D physics: block letters and loose shapes in steel, wood, rubber and ice that fall, bounce, slide, pile up and settle on a tray that tips. Grab and throw with mouse or touch using a hand of limited strength, so heavy things feel heavy. Earth, Moon and zero gravity, tilt, kick and keyboard control. Reusable bodies.mjs, plus shared helpers for steady stepping, dragging and drawing only while something moves.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/6366ca6696ed86d61cbdfd06cf78525f13e8c122/catalog/examples/heft-rigid-bodies/bodies.mjs",
+    "source_path_or_key": "catalog/examples/heft-rigid-bodies/bodies.mjs",
+    "source_ref": "6366ca6696ed86d61cbdfd06cf78525f13e8c122",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; bundled Rapier under Apache-2.0 with MIT and Zlib parts, Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/6366ca6696ed86d61cbdfd06cf78525f13e8c122/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep LICENSE-RAPIER.txt and LICENSE-RUST-CRATES.txt in shared-rapier-0-21 and the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "Rapier 0.21.0, @dimforge/rapier3d-compat (catalog/examples/shared-rapier-0-21; Apache-2.0, with MIT, Zlib and Apache-2.0 Rust libraries compiled in)",
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/heft-rigid-bodies/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-rapier-0-21 and shared-three-r182 folders",
+      "Weights use real densities; grip and bounce are tuned by eye. Not an engineering tool",
+      "Needs WebGL2 and WebAssembly; a drawing is shown without them. A strict content security policy must allow wasm-unsafe-eval",
+      "The physics engine is a 4.3 MB file",
+      "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "rigid body physics",
+      "3D physics",
+      "physics engine",
+      "bounce and settle",
+      "objects fall and bounce",
+      "falling letters",
+      "physical typography",
+      "letters pile up",
+      "drag and throw objects",
+      "throw with the mouse",
+      "objects with weight",
+      "weight and mass",
+      "friction",
+      "restitution",
+      "gravity",
+      "zero gravity",
+      "impulse",
+      "collision",
+      "material physics",
+      "fixed timestep"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:tether-balanced-mobile",
+      "praxis:examples:atrium-walkable-gallery",
+      "mengto:knowledge:web-design:matterjs",
+      "praxis:examples:wake-particle-trails"
+    ],
+    "review_notes": "Checked 2026-12-30. By calculation: rebound height, the slope at which each material slides, lifting limits, same result at 30, 60 and 144 frames a second. In Chromium with software rendering: drag, keys, tilt, kick, gravity, rest without frames, pause, reduced motion, restart, lost context, missing WebGL or WebAssembly, phone layout.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]
