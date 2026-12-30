@@ -22,7 +22,7 @@ BASE_TREES = {
     'docs/PRD.md': '36e7805c78d800e11220002d4e40002f66996a3c',
 }
 BASE_SKILLS = {
-    'aipf-ui-ux': '6e24b033385a121b965dfac756ec3d526ce83991',
+    'aipf-ui-ux': 'baf814366c717b2ec6c01dc91080a661c0d2eb95',
     'architecture': '9438329597799f8262390727efe4b3ef07b7a88f',
     'devops-reliability': 'f59c2cbcf73fabb48b344ca76e10c3ab076e91e7',
     'praxis': 'e17e842bdfd618e29681604d269b24d6ee8ca1c2',
@@ -306,6 +306,9 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
     relations = {b'relations/technology-requirements.json', b'relations/practical-roles.json'}
+    # The search guide describes the current catalog. This is its reviewed v1.7 text.
+    test.assertEqual(new.pop(b'SEARCH.md'), old.pop(b'SEARCH.md').replace(
+        b'2204155379a4107639c70a876518bb5408ac3699', b'f3f392469e0bf1855f26775b6be97ff54e6bc5da'))
     test.assertEqual({k:v for k,v in new.items() if k in old and k not in relations},
                      {k:v for k,v in old.items() if k not in relations})
     kits = {
