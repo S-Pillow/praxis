@@ -35,3 +35,8 @@ catalog/examples/ascent-atmosphere/** -text
 catalog/examples/shared-drei-vanilla/** -text
 catalog/examples/doorway-portal/** -text
 catalog/examples/glasswork-refraction/** -text
+catalog/examples/shared-volume-pass/** -text
+catalog/examples/cumulus-volumetric-clouds/** -text
+catalog/examples/nave-light-shafts/** -text
+catalog/examples/meld-distance-sculpture/** -text
+catalog/examples/seachange-environment-transition/** -text

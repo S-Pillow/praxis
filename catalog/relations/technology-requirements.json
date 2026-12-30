@@ -858,6 +858,64 @@
         "webgl2"
       ],
       "observation": "ES modules, GLSL ES 3.00 shaders, half-float render targets and the Three.js r182 WebGLRenderer, which require WebGL2. An SVG diagram is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:cumulus-volumetric-clouds": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+      "catalog_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
+      "inspected_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
+      "inspected_source_blob": "93bb39445145e47213ed07b3a87f3a8aa912e6d2",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules raymarching a 3D noise texture in GLSL ES 3.00 with half-float render targets and the Three.js r182 WebGLRenderer, which require WebGL2. An SVG drawing is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:nave-light-shafts": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+      "catalog_source_path": "catalog/examples/nave-light-shafts/shafts.mjs",
+      "inspected_source_path": "catalog/examples/nave-light-shafts/shafts.mjs",
+      "inspected_source_blob": "7b2101fce61ecc8e5b8ce3a2daa2a43269a9bfc1",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "ES modules raymarching light depth and color textures in GLSL ES 3.00 with half-float render targets and the Three.js r182 WebGLRenderer, which require WebGL2. Glass and stone patterns are drawn with Canvas 2D. An SVG drawing is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:meld-distance-sculpture": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+      "catalog_source_path": "catalog/examples/meld-distance-sculpture/sculpt.mjs",
+      "inspected_source_path": "catalog/examples/meld-distance-sculpture/sculpt.mjs",
+      "inspected_source_blob": "ace8c7849f9a85277df87d6193ecc05e7a8f346d",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules raymarching a distance field in GLSL ES 3.00 and writing fragment depth with the Three.js r182 WebGLRenderer, which requires WebGL2. An SVG drawing is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:seachange-environment-transition": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+      "catalog_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
+      "inspected_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
+      "inspected_source_blob": "1f372716cf51e5b5793b8267bc226f7470058d64",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "ES modules extending built-in Three.js r182 materials with GLSL and drawing instanced meshes with the WebGLRenderer, which requires WebGL2. Ground patterns are drawn with Canvas 2D. An SVG drawing is the no-WebGL fallback, not an equivalent."
     }
   }
 }

@@ -519,6 +519,42 @@
       "inspected_source_blob": "f344d9a8dd5f5476f530b083bf9d7df5a30a07a8",
       "role": "graphics_study",
       "observed": "Focused glass and light study with a reusable module; not a complete website, product viewer or optical design tool."
+    },
+    "praxis:examples:cumulus-volumetric-clouds": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+      "catalog_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
+      "inspected_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
+      "inspected_source_blob": "93bb39445145e47213ed07b3a87f3a8aa912e6d2",
+      "role": "graphics_study",
+      "observed": "Focused cloud study with a reusable module; not a weather simulation, complete website or globe viewer."
+    },
+    "praxis:examples:nave-light-shafts": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+      "catalog_source_path": "catalog/examples/nave-light-shafts/shafts.mjs",
+      "inspected_source_path": "catalog/examples/nave-light-shafts/shafts.mjs",
+      "inspected_source_blob": "7b2101fce61ecc8e5b8ce3a2daa2a43269a9bfc1",
+      "role": "graphics_study",
+      "observed": "Focused interior light study with a reusable module; not a complete website, virtual tour or lighting design tool."
+    },
+    "praxis:examples:meld-distance-sculpture": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+      "catalog_source_path": "catalog/examples/meld-distance-sculpture/sculpt.mjs",
+      "inspected_source_path": "catalog/examples/meld-distance-sculpture/sculpt.mjs",
+      "inspected_source_blob": "ace8c7849f9a85277df87d6193ecc05e7a8f346d",
+      "role": "graphics_study",
+      "observed": "Focused sculpting study with a reusable module; not a modelling application, mesh exporter or complete website."
+    },
+    "praxis:examples:seachange-environment-transition": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+      "catalog_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
+      "inspected_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
+      "inspected_source_blob": "1f372716cf51e5b5793b8267bc226f7470058d64",
+      "role": "graphics_study",
+      "observed": "Focused environment-change study with a reusable module; not a complete website, game or scroll story."
     }
   }
 }

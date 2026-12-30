@@ -218,3 +218,8 @@ ASCENT, a ground-to-space atmosphere with no data files; catalog 5,525. See [rec
 ## Doorway and glass samples added — 30 December 2026
 
 DOORWAY, GLASSWORK and a one-command sample starter; catalog 5,527. See [record](../research/v17-creative-toolbox/DREI-DOORWAY-GLASSWORK.md). Next: not chosen yet. Emil motion is already being worked on separately, as the owner confirmed on 30 December 2026; do not start it again here.
+
+
+## Environment samples added — 30 December 2026
+
+CUMULUS (clouds), NAVE (light shafts), MELD (shapes that melt together) and SEACHANGE (one place becoming another); catalog 5,531 on this branch. See [record](../research/v17-creative-toolbox/ENVIRONMENTS.md).

@@ -112,3 +112,8 @@ Catalog 5,525. Rights, limits and findings: [record](../research/v17-creative-to
 ## Doorway and glass samples added
 
 Catalog 5,527. Rights, limits and findings: [record](../research/v17-creative-toolbox/DREI-DOORWAY-GLASSWORK.md). CT-03 is still in progress and v1.7 is not ready to release.
+
+
+## Environment samples added
+
+Catalog 5,531 on this branch. Rights, limits and findings: [record](../research/v17-creative-toolbox/ENVIRONMENTS.md). v1.7 is not ready to release.

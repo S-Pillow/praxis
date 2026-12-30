@@ -409,6 +409,15 @@ def source_identity(files, commit, tree, version, state):
         'praxis-planet-atmosphere-examples': '659eea1638920617e2837c367abf05cd7de5e1dd',
         'praxis-portal-examples': 'b6291a500fccdc7aee4774b10d3a78db5141b454',
         'praxis-glass-examples': 'b6291a500fccdc7aee4774b10d3a78db5141b454',
+        'praxis-volumetric-cloud-examples': 'a2e9800d09433bdf96f04059815be25b86b07a9b',
+        'praxis-light-shaft-examples': 'a2e9800d09433bdf96f04059815be25b86b07a9b',
+        'praxis-distance-field-examples': 'a2e9800d09433bdf96f04059815be25b86b07a9b',
+        'praxis-environment-transition-examples': 'a2e9800d09433bdf96f04059815be25b86b07a9b',
+    }
+    # Original volume drawing steps shared by CUMULUS and NAVE.
+    volume_pass = {
+        'shared-volume-pass/README.md': 'f0eac8c525e3467221d419624ed8c960f55c61d8',
+        'shared-volume-pass/volume.mjs': '3a661b57ee2cd74290687d215b78d12ddce676e2',
     }
     for name, catalog_id, source, blobs in (
         ('praxis-boolean-examples', 'praxis:examples:carve-boolean-solid', 'carve-boolean-solid/solid.mjs', {
@@ -458,6 +467,34 @@ def source_identity(files, commit, tree, version, state):
             'glasswork-refraction/glass.mjs': 'f344d9a8dd5f5476f530b083bf9d7df5a30a07a8',
             'glasswork-refraction/index.html': '0446f8f2bb9f26ddfae1be14b29e595238a470dd',
             'glasswork-refraction/scene.mjs': '36076790ff0087a72c471b4960b0f0baa123befa',
+        }),
+        ('praxis-volumetric-cloud-examples', 'praxis:examples:cumulus-volumetric-clouds', 'cumulus-volumetric-clouds/clouds.mjs', {
+            **volume_pass,
+            'cumulus-volumetric-clouds/README.md': '643fa32c1df56f2caf5ba983b58efa198511fafa',
+            'cumulus-volumetric-clouds/clouds.mjs': '93bb39445145e47213ed07b3a87f3a8aa912e6d2',
+            'cumulus-volumetric-clouds/index.html': 'e2c9acb37cbc35ac91df660cd55fa51b24d968d2',
+            'cumulus-volumetric-clouds/scene.mjs': 'b087876698642f0531f748529f6f7d5b627351e3',
+        }),
+        ('praxis-light-shaft-examples', 'praxis:examples:nave-light-shafts', 'nave-light-shafts/shafts.mjs', {
+            **volume_pass,
+            'nave-light-shafts/README.md': '8c1e547920e56c21ad812a8dcdebe8508d18b92b',
+            'nave-light-shafts/hall.mjs': 'd372342cb8489d10fd18a22c738f6b4539cbef28',
+            'nave-light-shafts/index.html': 'e5a6b9ad6d0a9293947042e75e76d09f94ce1ba1',
+            'nave-light-shafts/scene.mjs': '2c3ecaa432e9a78c0f048ab8bcf5e7a9ef6b5b58',
+            'nave-light-shafts/shafts.mjs': '7b2101fce61ecc8e5b8ce3a2daa2a43269a9bfc1',
+        }),
+        ('praxis-distance-field-examples', 'praxis:examples:meld-distance-sculpture', 'meld-distance-sculpture/sculpt.mjs', {
+            'meld-distance-sculpture/README.md': '1cf68cb146b2f7c2c9878f8b0c44fc5447a7e3dd',
+            'meld-distance-sculpture/index.html': '38ae5eea0e4b2532440395604bbb0ddd334fa270',
+            'meld-distance-sculpture/scene.mjs': '6c650f33e7a53c45e25efc1ca8b98de8fa7605b1',
+            'meld-distance-sculpture/sculpt.mjs': 'ace8c7849f9a85277df87d6193ecc05e7a8f346d',
+        }),
+        ('praxis-environment-transition-examples', 'praxis:examples:seachange-environment-transition', 'seachange-environment-transition/passage.mjs', {
+            'seachange-environment-transition/README.md': '1b3a0d5f9800b46ffbd5c8914fe7194436e3809e',
+            'seachange-environment-transition/index.html': '4d33ea60f9f21161f125ab4d1d79a67cd6e9ff97',
+            'seachange-environment-transition/passage.mjs': '1f372716cf51e5b5793b8267bc226f7470058d64',
+            'seachange-environment-transition/places.mjs': '9eeff9b500190df8e1e7dcbbc6333724f3eb7cc6',
+            'seachange-environment-transition/scene.mjs': 'de9a83af77b5a186a3a321ffffb29d7e8b2e4f3b',
         }),
     ):
         entry_path = 'catalog/entries/' + name + '.json'

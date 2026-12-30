@@ -84,6 +84,30 @@ def assert_catalog_extension(test, root, commit):
         'examples/glasswork-refraction/glass.mjs',
         'examples/glasswork-refraction/index.html',
         'examples/glasswork-refraction/scene.mjs',
+        'entries/praxis-volumetric-cloud-examples.json',
+        'entries/praxis-light-shaft-examples.json',
+        'entries/praxis-distance-field-examples.json',
+        'entries/praxis-environment-transition-examples.json',
+        'examples/shared-volume-pass/README.md',
+        'examples/shared-volume-pass/volume.mjs',
+        'examples/cumulus-volumetric-clouds/README.md',
+        'examples/cumulus-volumetric-clouds/clouds.mjs',
+        'examples/cumulus-volumetric-clouds/index.html',
+        'examples/cumulus-volumetric-clouds/scene.mjs',
+        'examples/nave-light-shafts/README.md',
+        'examples/nave-light-shafts/hall.mjs',
+        'examples/nave-light-shafts/index.html',
+        'examples/nave-light-shafts/scene.mjs',
+        'examples/nave-light-shafts/shafts.mjs',
+        'examples/meld-distance-sculpture/README.md',
+        'examples/meld-distance-sculpture/index.html',
+        'examples/meld-distance-sculpture/scene.mjs',
+        'examples/meld-distance-sculpture/sculpt.mjs',
+        'examples/seachange-environment-transition/README.md',
+        'examples/seachange-environment-transition/index.html',
+        'examples/seachange-environment-transition/passage.mjs',
+        'examples/seachange-environment-transition/places.mjs',
+        'examples/seachange-environment-transition/scene.mjs',
         'entries/praxis-planet-atmosphere-examples.json',
         'examples/ascent-atmosphere/LICENSE-BRUNETON.txt',
         'examples/ascent-atmosphere/LICENSE-TAKRAM.txt',
@@ -117,6 +141,18 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:landscape-motion-optional')
     test.assertEqual(item['inspected_source_blob'], '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl'])
+    item = after['records'].pop('praxis:examples:cumulus-volumetric-clouds')
+    test.assertEqual(item['inspected_source_blob'], '93bb39445145e47213ed07b3a87f3a8aa912e6d2')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:nave-light-shafts')
+    test.assertEqual(item['inspected_source_blob'], '7b2101fce61ecc8e5b8ce3a2daa2a43269a9bfc1')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
+    item = after['records'].pop('praxis:examples:meld-distance-sculpture')
+    test.assertEqual(item['inspected_source_blob'], 'ace8c7849f9a85277df87d6193ecc05e7a8f346d')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:seachange-environment-transition')
+    test.assertEqual(item['inspected_source_blob'], '1f372716cf51e5b5793b8267bc226f7470058d64')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
     item = after['records'].pop('praxis:examples:doorway-portal')
     test.assertEqual(item['inspected_source_blob'], '4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
@@ -146,6 +182,18 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:landscape-motion-optional')
     test.assertEqual(item['inspected_source_blob'], '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:cumulus-volumetric-clouds')
+    test.assertEqual(item['inspected_source_blob'], '93bb39445145e47213ed07b3a87f3a8aa912e6d2')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:nave-light-shafts')
+    test.assertEqual(item['inspected_source_blob'], '7b2101fce61ecc8e5b8ce3a2daa2a43269a9bfc1')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:meld-distance-sculpture')
+    test.assertEqual(item['inspected_source_blob'], 'ace8c7849f9a85277df87d6193ecc05e7a8f346d')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:seachange-environment-transition')
+    test.assertEqual(item['inspected_source_blob'], '1f372716cf51e5b5793b8267bc226f7470058d64')
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:doorway-portal')
     test.assertEqual(item['inspected_source_blob'], '4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63')

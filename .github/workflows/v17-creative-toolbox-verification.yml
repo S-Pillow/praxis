@@ -1,7 +1,7 @@
 name: Creative Toolbox development verification
 on:
   push:
-    branches: [dev/v17-creative-toolbox]
+    branches: [dev/v17-creative-toolbox, claude/project-thread-snvog8]
 permissions:
   contents: read
 jobs:
@@ -31,6 +31,10 @@ jobs:
           if-no-files-found: error
   browser:
     # Software rendering in Chromium: proves the samples run and respond, not GPU speed.
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [browser, environments-browser]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -52,11 +56,11 @@ jobs:
           PLAYWRIGHT_DIR: ${{ runner.temp }}/browser
           PRAXIS_REQUIRE_BROWSER: '1'
           PRAXIS_SHOTS: ${{ runner.temp }}/shots
-        run: node --test tests/creative-toolbox/browser.test.mjs
+        run: node --test tests/creative-toolbox/${{ matrix.suite }}.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ct-browser-${{ github.sha }}
+          name: ct-browser-${{ matrix.suite }}-${{ github.sha }}
           path: ${{ runner.temp }}/shots
           if-no-files-found: warn
   regression:
@@ -90,7 +94,11 @@ jobs:
           node --check catalog/examples/ascent-atmosphere/scene.mjs
           node --check catalog/examples/doorway-portal/scene.mjs
           node --check catalog/examples/glasswork-refraction/scene.mjs
-          node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs tests/creative-toolbox/ascent.test.mjs tests/creative-toolbox/glass-and-doorway.test.mjs
+          node --check catalog/examples/cumulus-volumetric-clouds/scene.mjs
+          node --check catalog/examples/nave-light-shafts/scene.mjs
+          node --check catalog/examples/meld-distance-sculpture/scene.mjs
+          node --check catalog/examples/seachange-environment-transition/scene.mjs
+          node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs tests/creative-toolbox/ascent.test.mjs tests/creative-toolbox/glass-and-doorway.test.mjs tests/creative-toolbox/environments.test.mjs
       - name: Python regressions
         run: python -m unittest discover -s tests -v
       - name: Cursor regression
