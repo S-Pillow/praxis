@@ -11,6 +11,6 @@ Browser review of source commit 24f28f21 found two faults, fixed in 4ac4f342 bef
 - With the landscape focused, Ctrl plus, Alt left and similar shortcuts were taken as camera keys, which blocked page zoom and Back.
 - On a 390-pixel phone, Grass and Grid sat off-screen with no sign that the bar scrolled. The bar now wraps.
 
-Seen working in Chromium with software rendering: no frames requested while still; keyboard, drag, wheel and every button; wind play and pause; live reduced-motion change; hidden tab; lost context; no-WebGL message; phone layout. GitHub CI for this integration had not run when this was written.
+Seen working in Chromium with software rendering: no frames requested while still; keyboard, drag, wheel and every button; wind play and pause; live reduced-motion change; hidden tab; lost context; no-WebGL message; phone layout. All four GitHub jobs passed on the first attempt at 6009eeee (run 52696039917).
 
 Not tested: real graphics cards and speed, Firefox, Safari, physical phones, screen readers, text contrast over the scene. Each drawn frame is still about 1.5 million triangles.

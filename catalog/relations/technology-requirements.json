@@ -816,6 +816,20 @@
         "webgl"
       ],
       "observation": "HTML, inline CSS and JS, procedural CanvasTexture drawing and Three.js r149 WebGLRenderer; same local library as the original. No WebGL version exclusivity claimed."
+    },
+    "praxis:examples:ascent-atmosphere": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "659eea1638920617e2837c367abf05cd7de5e1dd",
+      "catalog_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
+      "inspected_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
+      "inspected_source_blob": "73715bdfe71c76126615e3894cdb92f8e9467a0d",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules using a bundled scattering library, GLSL ES 3.00 shaders, 3D float render targets and the Three.js r182 WebGLRenderer, which require WebGL2. An SVG diagram is the no-WebGL fallback, not an equivalent."
     }
   }
 }

@@ -87,7 +87,8 @@ jobs:
           node --check catalog/examples/mengto-underwater/host.mjs
           node --check catalog/examples/carve-boolean-solid/scene.mjs
           node --check catalog/examples/wake-particle-trails/scene.mjs
-          node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs
+          node --check catalog/examples/ascent-atmosphere/scene.mjs
+          node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs tests/creative-toolbox/ascent.test.mjs
       - name: Python regressions
         run: python -m unittest discover -s tests -v
       - name: Cursor regression

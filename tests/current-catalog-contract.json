@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_catalog_tree": "0078d3edfe7d7a36011a46a98bc6a210816cd75b",
   "baseline_records": 5518,
-  "current_records": 5524,
+  "current_records": 5525,
   "datasets": {
     "mengto-landscape-examples.json": 1,
     "praxis-cutaway-examples.json": 1,
@@ -53,15 +53,17 @@
     "mengto-underwater-examples.json": 1,
     "praxis-boolean-examples.json": 1,
     "praxis-particle-trail-examples.json": 1,
-    "praxis-landscape-adaptation-examples.json": 1
+    "praxis-landscape-adaptation-examples.json": 1,
+    "praxis-planet-atmosphere-examples.json": 1
   },
   "approved_bundle_ids": [
     "mengto:examples:threejs-landscape",
     "mengto:examples:underwater-lighting",
     "praxis:examples:carve-boolean-solid",
     "praxis:examples:wake-particle-trails",
-    "praxis:examples:landscape-motion-optional"
+    "praxis:examples:landscape-motion-optional",
+    "praxis:examples:ascent-atmosphere"
   ],
-  "technology_records": 59,
-  "practical_role_records": 53
+  "technology_records": 60,
+  "practical_role_records": 54
 }

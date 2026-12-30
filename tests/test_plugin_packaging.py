@@ -68,6 +68,16 @@ def assert_catalog_extension(test, root, commit):
         'examples/wake-particle-trails/scene.mjs',
         'entries/praxis-landscape-adaptation-examples.json',
         'examples/mengto-landscape/accessible.html',
+        'entries/praxis-planet-atmosphere-examples.json',
+        'examples/ascent-atmosphere/LICENSE-BRUNETON.txt',
+        'examples/ascent-atmosphere/LICENSE-TAKRAM.txt',
+        'examples/ascent-atmosphere/LICENSE-TINY-INVARIANT.txt',
+        'examples/ascent-atmosphere/README.md',
+        'examples/ascent-atmosphere/atmosphere.mjs',
+        'examples/ascent-atmosphere/index.html',
+        'examples/ascent-atmosphere/lib/bruneton-atmosphere.module.js',
+        'examples/ascent-atmosphere/lib/build.mjs',
+        'examples/ascent-atmosphere/scene.mjs',
     )}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
@@ -91,6 +101,9 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:landscape-motion-optional')
     test.assertEqual(item['inspected_source_blob'], '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl'])
+    item = after['records'].pop('praxis:examples:ascent-atmosphere')
+    test.assertEqual(item['inspected_source_blob'], '73715bdfe71c76126615e3894cdb92f8e9467a0d')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d','webgl2'])
@@ -111,6 +124,9 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:landscape-motion-optional')
     test.assertEqual(item['inspected_source_blob'], '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:ascent-atmosphere')
+    test.assertEqual(item['inspected_source_blob'], '73715bdfe71c76126615e3894cdb92f8e9467a0d')
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')

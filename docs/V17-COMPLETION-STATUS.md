@@ -102,3 +102,8 @@ All four jobs passed at 82a9155 (run 52664920161), five software-rendered browse
 ## Landscape adaptation integrated
 
 Catalog 5,524. Details and limits: [record](../research/v17-creative-toolbox/LANDSCAPE-ADAPTATION.md). CT-03 is still in progress and v1.7 is not ready to release.
+
+
+## Atmosphere sample added
+
+Catalog 5,525. Rights, limits and findings: [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). CT-03 is still in progress and v1.7 is not ready to release.

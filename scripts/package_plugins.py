@@ -402,7 +402,7 @@ def source_identity(files, commit, tree, version, state):
         'catalog/examples/shared-three-r182/three.module.min.js': '261543eb54d196334b22c22e446734d253e9eb86',
         'catalog/examples/shared-three-r182/three.core.min.js': 'db045ec27f549562a59fa5b4697ad9f04f04f782',
         'catalog/examples/shared-three-r182/LICENSE-THREE.txt': 'cf781430404b0ae0ba7d8dea3457a3515dd7c9b9',
-        'catalog/examples/shared-three-r182/README.md': 'e6ee0c99f33f2059f16f2d440ce9152f44da916b',
+        'catalog/examples/shared-three-r182/README.md': 'a098ec77a6955bb2cc8dd45a02e9086106795ef2',
     }
     for name, catalog_id, source, blobs in (
         ('praxis-boolean-examples', 'praxis:examples:carve-boolean-solid', 'carve-boolean-solid/solid.mjs', {
@@ -425,6 +425,17 @@ def source_identity(files, commit, tree, version, state):
             'wake-particle-trails/lib/three.quarks.module.js': '8c1927ee8e05909d194a7d56ddf89a2c8cb3f822',
             'wake-particle-trails/scene.mjs': 'd8ebddb72863944d23855b82b8d9f12a3c100461',
         }),
+        ('praxis-planet-atmosphere-examples', 'praxis:examples:ascent-atmosphere', 'ascent-atmosphere/atmosphere.mjs', {
+            'ascent-atmosphere/LICENSE-BRUNETON.txt': 'ceac418bdb6742cf12d102c070863a3964ec37f5',
+            'ascent-atmosphere/LICENSE-TAKRAM.txt': '90e987ab9a4a06db5891d74f048c41e946d8d7c8',
+            'ascent-atmosphere/LICENSE-TINY-INVARIANT.txt': 'f3dcb580722abf344fe352e2ac43c5c7ac0a37cf',
+            'ascent-atmosphere/README.md': 'cbca2b6ff954916bc422cad08c70eda57878d732',
+            'ascent-atmosphere/atmosphere.mjs': '73715bdfe71c76126615e3894cdb92f8e9467a0d',
+            'ascent-atmosphere/index.html': 'a2a5d7308db396697447aad2fa32139704f6c583',
+            'ascent-atmosphere/lib/bruneton-atmosphere.module.js': '70ab45ccaf6724190e37f3b740704f9d422f4915',
+            'ascent-atmosphere/lib/build.mjs': '5d2e51894082244f45495930c695cd6f87932a1c',
+            'ascent-atmosphere/scene.mjs': 'd28c0d5e21c30795019e026ec38857a7e52cbf38',
+        }),
     ):
         entry_path = 'catalog/entries/' + name + '.json'
         if entry_path not in files:
@@ -433,7 +444,7 @@ def source_identity(files, commit, tree, version, state):
         expected_blobs = {**shared_r182, **{'catalog/examples/' + path: sha for path, sha in blobs.items()}}
         if (len(rows) != 1 or rows[0]['catalog_id'] != catalog_id
                 or rows[0]['source_repo'] != 'S-Pillow/praxis'
-                or rows[0]['source_ref'] != '0317c09b9936ed1f3e87c37c3f70075ff79d0da7'
+                or rows[0]['source_ref'] != ('659eea1638920617e2837c367abf05cd7de5e1dd' if name == 'praxis-planet-atmosphere-examples' else '0317c09b9936ed1f3e87c37c3f70075ff79d0da7')
                 or rows[0]['source_path_or_key'] != 'catalog/examples/' + source
                 or rows[0]['preview_reference'] != 'catalog/examples/' + source.split('/')[0] + '/index.html'
                 or rows[0]['entry_type'] != 'example'

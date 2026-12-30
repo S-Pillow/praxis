@@ -492,6 +492,15 @@
       "inspected_source_blob": "8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc",
       "role": "graphics_study",
       "observed": "Self-contained landscape with opt-in motion, on-demand drawing and keyboard control; not a complete website and not an accessibility certification."
+    },
+    "praxis:examples:ascent-atmosphere": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "659eea1638920617e2837c367abf05cd7de5e1dd",
+      "catalog_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
+      "inspected_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
+      "inspected_source_blob": "73715bdfe71c76126615e3894cdb92f8e9467a0d",
+      "role": "graphics_study",
+      "observed": "Focused atmosphere and planet study with a reusable module; not a complete website, globe viewer or scientific tool."
     }
   }
 }

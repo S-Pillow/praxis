@@ -208,3 +208,8 @@ All four jobs passed at 82a9155 (run 52664920161), five software-rendered browse
 ## Landscape adaptation integrated — 30 December 2026
 
 The motion-optional landscape is registered, packaged and browser-checked beside the untouched original; catalog 5,524. See [record](../research/v17-creative-toolbox/LANDSCAPE-ADAPTATION.md). Next: atmospheric rendering, Drei Vanilla, Emil motion.
+
+
+## Atmosphere sample added — 30 December 2026
+
+ASCENT, a ground-to-space atmosphere with no data files; catalog 5,525. See [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). Next: Drei Vanilla, Emil motion.
