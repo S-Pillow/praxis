@@ -13,3 +13,7 @@ The typography focus now searches examples, unless the request picks a font. Bef
 ## Working samples beside an ordinary build lookup
 
 An ordinary build lookup now adds a separate `runnable_samples` list. The references and their order are unchanged. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 08adfc4a68e86ff40275f08610b5656c046d0c10d0374d8ec64bfa641d92406e.
+
+## Directions, palettes and fonts chosen by subject
+
+An ordinary build lookup now chooses its direction, palette and font by the subject of the request. All frozen historical results stayed the same, including scores. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 be94ffac92698894a4f1206144eaa15c05e0cd54839092c2e1f462a11a68b641.

@@ -115,7 +115,7 @@ class PopulatedCatalogTests(unittest.TestCase):
                 expected = '5a2a3620bfa6805f19f2dd19e7479ff1a6c11a6c' if x["catalog_id"] == 'praxis:examples:atrium-walkable-gallery' else '6366ca6696ed86d61cbdfd06cf78525f13e8c122'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in {'praxis:examples:hawser-gesture-sheet', 'praxis:examples:relay-shared-continuity', 'praxis:examples:overture-timeline-scene', 'praxis:examples:reversal-interruption-bench'}:
-                expected = '3a9cd863e37245d971ca10322b5f0ca46bcbaea5'
+                expected = '958aa963d29678a4c5cb5fa5478c695e3a067195'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:examples:ascent-atmosphere':
                 expected = '659eea1638920617e2837c367abf05cd7de5e1dd'

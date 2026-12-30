@@ -50,3 +50,13 @@ A real build test on 2026-12-30 asked for an immersive planetarium website. The 
 An ordinary build lookup now also returns `runnable_samples`: at most two bundled samples or templates, each with its file to open and the request words it matched. A sample needs at least two matching words. The list sits beside `references`, so it never replaces or reorders them. It is left out when nothing matches, when an existing identity must be kept, and in audit, critique and focused lookups.
 
 Matching is by words, so a long request can still name a weak sample. The matched words are there so that the agent can judge that.
+
+## Directions, palettes and fonts chosen by subject
+
+The planetarium test also got a palette for remote work and an Android font, because "work" and "you" matched. Other ordinary requests had the same two faults: everyday words counted as topics, and the catalog's own names were missed ("dentist" did not reach Dental Practice, "law firm" did not reach Legal Services).
+
+`SUBJECT_WORDS` in `scripts/recommend_design.py` now maps ordinary subjects to the words the catalog uses. A record filed under the request's subject comes first. Otherwise the earlier winner stays, unless only an everyday word chose it. A slot stays empty when nothing fits.
+
+Checked on 2026-12-30 with 32 requests used while writing the rule, 28 more seen before the vocabulary was finished, and 24 written after the rule was fixed. The planetarium now gets the space direction Rim, the Space Tech palette and a technical font. Among the last 24, no pick became less fitting, and most changes removed a construction direction or a directory palette that had matched the word "site".
+
+Known limits: subjects outside the list still depend on shared words. A furniture maker still gets a meme maker palette, and a page with a quote form gets the form builder palette. Add a subject to the list for such cases, never a rule for one request.

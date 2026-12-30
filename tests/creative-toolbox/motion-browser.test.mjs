@@ -148,10 +148,12 @@ test('OVERTURE: stills with reduced motion, a plan without WebGL', {skip}, async
 test('measure: pairs each picture with its own frame, however uneven the frames', {skip}, async () => {
   const {page} = await open('reversal-interruption-bench');
   const off = await page.evaluate(async () => {
-    const [{record}, {animate}] = await Promise.all([import('../shared-motion/measure.mjs'), import('../shared-motion/loop.mjs')]); let value = 0, begin, frames = 0;
+    const [{record}, {animate}] = await Promise.all([import('../shared-motion/measure.mjs'), import('../shared-motion/loop.mjs')]); let value = 0, frames = 0;
     const seen = record(() => value, {quiet: 100}); await new Promise(r => setTimeout(r, 60)); // the recorder is there first
-    animate(now => { begin ??= now; value = (now - begin) / 2; const busy = performance.now() + (frames++ % 3 ? 0 : 40); while (performance.now() < busy); return frames < 30; });
-    const moving = (await seen.done).samples.filter((s, i, all) => i && s.value > all[i - 1].value), gap = s => s.value - s.t / 2; return moving.map(s => Math.abs(gap(s) - gap(moving[0])));
+    const wait = ms => { const end = performance.now() + ms; while (performance.now() < end); }, start = performance.now();
+    animate(now => { value = Math.max(0, now - start) / 2; wait(frames++ % 3 ? 0 : 40); return frames < 30; }); wait(35); // and the first frame comes late
+    const {samples} = await seen.done, end = samples.findIndex(s => s.value === samples.at(-1).value), gap = samples[end].value - samples[end].t / 2;
+    return samples.slice(0, end).map(s => Math.abs(s.value - Math.max(0, s.t / 2 + gap)));
   });
   assert.ok(off.length > 15); assert.ok(Math.max(...off) < .5, 'worst mismatch ' + Math.max(...off));
 });
@@ -159,7 +161,7 @@ test('REVERSAL: finds the known fault in each way of building it', {skip}, async
   const {page, faults} = await open('reversal-interruption-bench'), seen = {};
   // A busy machine can miss the frames that matter; the bench then declines to judge, so ask that one again.
   for (let i = 0; i < 10; i++) { await page.evaluate(() => bench.run([0, 120])); for (const [kind, verdict] of await page.evaluate(() => bench.lanes.map(l => [l.kind, l.verdict]))) if (!seen[kind] || /No verdict/.test(seen[kind])) seen[kind] = verdict; if (!Object.values(seen).some(v => /No verdict/.test(v))) break; }
-  await shot(page, 'reversal'); assert.match(seen.keyframes, /Jumped/); assert.match(seen.locked, /Ignored a click/); assert.match(seen.transition, /^No jump/); assert.match(seen.spring, /^No jump/); assert.deepEqual(faults, []);
+  await shot(page, 'reversal'); assert.match(seen.keyframes, /Jumped/); assert.match(seen.locked, /Ignored a click/); assert.match(seen.transition, /^No jump/); assert.match(seen.spring, /^No jump/, await page.evaluate(() => JSON.stringify(bench.lanes.find(l => l.kind === 'spring').take))); assert.deepEqual(faults, []);
 });
 test('all four on a phone and with reduced motion', {skip}, async () => {
   for (const name of ['hawser-gesture-sheet', 'relay-shared-continuity', 'overture-timeline-scene', 'reversal-interruption-bench']) { const {page, faults} = await open(name, phone); assert.ok(await noOverflow(page), name); await shot(page, name + '-phone'); assert.deepEqual(faults, []); await page.context().close(); }
