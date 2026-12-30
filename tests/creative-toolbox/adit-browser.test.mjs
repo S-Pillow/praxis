@@ -57,7 +57,7 @@ const changed = (a, b) => judge.evaluate(async ([a, b]) => {
 test('ADIT: each section shows its own place, the gauge agrees, and drawing stops', {skip}, async () => {
   const {page, faults} = await open(); await page.waitForSelector('.live'); let last = null;
   for (const [id, depth, link] of [['top', '0', 'The hill'], ['seam', '12', 'The seam'], ['hall', '33', 'The hall'], ['lake', '52', 'The lake']]) {
-    await go(page, id); await rest(page); assert.equal(await page.textContent('#depth'), depth); assert.equal(await page.textContent('#gauge [aria-current]'), link);
+    await go(page, id); await page.waitForFunction(d => document.getElementById('depth').textContent === d, depth); await rest(page); assert.equal(await page.textContent('#gauge [aria-current]'), link);
     const now = await shot(page, 'adit-' + id); if (last) assert.ok(await changed(last, now) > .3, id + ' looks different from the stop before'); last = now;
   }
   await page.evaluate(() => document.getElementById('visit').scrollIntoView()); await rest(page); const n = await page.evaluate(() => frames_);
@@ -65,7 +65,7 @@ test('ADIT: each section shows its own place, the gauge agrees, and drawing stop
   assert.equal(await page.locator('#gauge').evaluate(e => getComputedStyle(e).visibility), 'hidden'); await shot(page, 'adit-visit'); assert.deepEqual(faults, []);
 });
 test('ADIT: the pointer looks around, links move, and the keyboard reaches everything', {skip}, async () => {
-  const {page, faults} = await open(); await page.waitForSelector('.live'); await go(page, 'hall'); await rest(page); const a = await shot(page);
+  const {page, faults} = await open(); await page.waitForSelector('.live'); await go(page, 'hall'); await page.waitForFunction(() => document.getElementById('depth').textContent === '33'); await rest(page); const a = await shot(page);
   await page.mouse.move(20, 20); await rest(page); assert.ok(await changed(a, await shot(page)) > .02, 'the view turns a little');
   await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => document.activeElement.className), 'skip'); await page.keyboard.press('Enter'); await page.waitForTimeout(200);
   assert.ok(await page.evaluate(() => Math.abs(document.getElementById('visit').getBoundingClientRect().top) < 5), 'the skip link goes to times and prices');
@@ -73,7 +73,7 @@ test('ADIT: the pointer looks around, links move, and the keyboard reaches every
 });
 test('ADIT: reduced motion changes place without traveling', {skip}, async () => {
   const {page, faults} = await open({reducedMotion: 'reduce'}); await page.waitForSelector('.live'); await rest(page); const n = await page.evaluate(() => frames_);
-  await go(page, 'hall'); await rest(page); assert.ok(await page.evaluate(() => frames_) - n <= 3, 'one picture, not a journey'); await page.mouse.move(20, 20); const m = await page.evaluate(() => frames_); await page.waitForTimeout(300); assert.equal(await page.evaluate(() => frames_), m); assert.deepEqual(faults, []);
+  await go(page, 'hall'); await page.waitForFunction(() => document.getElementById('depth').textContent === '33'); await rest(page); assert.ok(await page.evaluate(() => frames_) - n <= 3, 'one picture, not a journey'); await page.mouse.move(20, 20); const m = await page.evaluate(() => frames_); await page.waitForTimeout(300); assert.equal(await page.evaluate(() => frames_), m); assert.deepEqual(faults, []);
 });
 test('ADIT: teardown and restart, lost graphics, no WebGL, no script, and a phone', {skip}, async () => {
   const {page, faults} = await open(); await page.waitForSelector('.live'); await rest(page);

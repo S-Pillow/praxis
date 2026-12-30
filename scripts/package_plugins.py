@@ -382,7 +382,7 @@ def source_identity(files, commit, tree, version, state):
             'catalog/examples/mengto-underwater/LICENSE-MENGTO.txt': 'b3a5f823a69b4b010f92930ac09e8a776daf65c6',
             'catalog/examples/mengto-underwater/README.md': '06b141e037a782e6b2ac4e013a41966768778f72',
             'catalog/examples/mengto-underwater/host.mjs': '6ced991b31d984806af39d680f5832573e508438',
-            'catalog/examples/mengto-underwater/index.html': 'f546b5b02eba7c09384f3c7d5e3cc3f805fd5587',
+            'catalog/examples/mengto-underwater/index.html': '2dbcfdd774500b812e0e280bbf96bbe675c79730',
             'catalog/examples/mengto-landscape/assets/three.min.js': '4494cf4e8d37049896b6051da6edfe44a83355af',
             'catalog/examples/mengto-landscape/LICENSE-THREE.txt': 'd07e209686512b9ac93d7df5481a4a6f622093e7',
         }
