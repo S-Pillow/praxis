@@ -1,0 +1,3 @@
+# Landscape adaptation
+
+Separate adaptation of the exact MengTo MIT original `index.html`, pinned 3cc93458c4949c39a04e938ea7892a1d6d3d40bf, blob 0596646ee26bf7bba7393023f1bd748d732c3023. Original and Three.js r149 dependency are unmodified. Preserve LICENSE-MENGTO.txt and LICENSE-THREE.txt. New accessible.html retains original procedural terrain, 150,000 blades, lighting themes and camera; adds opt-in wind, on-demand still rendering, keyboard orbit/zoom, reduced-motion response, visibility suspension, context-loss message and focus indicators. Serve over HTTP. Browser qualification pending; not a WCAG certification.
