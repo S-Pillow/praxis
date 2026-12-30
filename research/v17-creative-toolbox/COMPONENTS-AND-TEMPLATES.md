@@ -47,9 +47,10 @@ Safari, Firefox, real phones, screen readers and printed paper. The booking form
 
 ## ADIT, the immersive 3D website
 
-Sample source commit 93445ebf7a91b551a1906c1dd0cda0c8ad889519. One place, a slate mine, is traveled by scrolling. Original code and geometry using the bundled Three.js r182 and shared open typefaces.
+First sample source commit 93445ebf7a91b551a1906c1dd0cda0c8ad889519. One place, a slate mine, is traveled by scrolling. Original code and geometry using the bundled Three.js r182 and shared open typefaces.
 
 - Each page section owns one camera stop. A scene module can be swapped without touching the page.
 - Found while testing: the first camera path cut through the hill and the rock, so stops can now name points to pass through, and a check proves the camera stays inside the shaft. The 3D view also kept drawing behind the visitor information.
-- Every shaded surface is built from numbers. The lake is a mirrored copy of the cave under dark glass, so it costs one extra copy and cannot ripple.
-- Not established: speed on real phones and graphics cards, Safari and screen readers. Steven has not reviewed the look.
+- Steven asked on 2026-12-30 for the same graphics overhaul ATRIUM got. Sample source commit d30d214ed29668d95f1394cf04fba5b88fa6234a is that version: lamp and sky light traced through the shaft once at the start, split slate with wet, rust and moss, a clear lit lake and a hall floor with real reflections, and new grass, mountains, tower, stair, piano, boat and audience. Everything is still built from numbers.
+- The bake takes about a second in Node here and the floor and lake are each drawn a second time for their reflection. A device that falls behind gets fewer pixels while moving.
+- Not established: speed on real phones and graphics cards, Safari and screen readers. Steven has not reviewed the new look.

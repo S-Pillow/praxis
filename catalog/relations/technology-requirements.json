@@ -1247,7 +1247,7 @@
     },
     "praxis:templates:adit-descent": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "93445ebf7a91b551a1906c1dd0cda0c8ad889519",
+      "source_ref": "d30d214ed29668d95f1394cf04fba5b88fa6234a",
       "catalog_source_path": "catalog/examples/template-adit-descent/index.html",
       "inspected_source_path": "catalog/examples/template-adit-descent/index.html",
       "inspected_source_blob": "2db565d557eb8fff27522c96ab485e172732af11",
