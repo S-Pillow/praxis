@@ -45,8 +45,13 @@ async function open({init, ...options} = {}) {
   await page.goto(`${origin}/catalog/examples/template-adit-descent/index.html`); if (options.javaScriptEnabled !== false) await page.addStyleTag({content: 'html { scroll-behavior: auto !important }'});
   return {page, faults};
 }
-const rest = page => page.waitForFunction(async () => { const wait = ms => new Promise(r => setTimeout(r, ms)); if (waiting_) return false; const n = frames_; await wait(400); return !waiting_ && n === frames_; }, null, {polling: 200});
-const go = (page, id) => page.evaluate(id => document.getElementById(id).scrollIntoView({block: 'center'}), id);
+// Waits inside the page: waitForFunction takes an async check's unfinished promise for a yes, and so waits for nothing.
+const rest = page => page.evaluate(async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms)), end = performance.now() + 60000;
+  for (let n = -1; waiting_ || n !== frames_; await wait(400)) { if (performance.now() > end) throw new Error('still drawing after a minute'); n = waiting_ ? -1 : frames_; }
+});
+// Ends once the page has heard about the scroll. A busy browser tells it late, and until then nothing is waiting to be drawn.
+const go = (page, id) => page.evaluate(async id => { const y = scrollY, heard = new Promise(done => addEventListener('scroll', done, {once: true})); document.getElementById(id).scrollIntoView({block: 'center'}); if (scrollY !== y) await heard; }, id);
 // A software-rendered browser sometimes stalls while taking a picture. One more try; what the picture must show stays the same.
 const shot = async (page, name) => { const png = await page.screenshot({timeout: 30000}).catch(() => page.screenshot({timeout: 60000})); if (process.env.PRAXIS_SHOTS) { fs.mkdirSync(process.env.PRAXIS_SHOTS, {recursive: true}); fs.writeFileSync(path.join(process.env.PRAXIS_SHOTS, name + '.png'), png); } return png.toString('base64'); };
 // How much of the picture differs between two views, leaving out the words on the left and the gauge.
