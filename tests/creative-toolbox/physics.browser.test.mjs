@@ -110,6 +110,14 @@ test('TETHER: weigh, rebalance, cut, push and drag', {skip}, async () => {
 
 test('ATRIUM: be led, tap, walk by key, look round and close doors', {skip}, async () => {
   const t = await open('atrium-walkable-gallery'), {page} = t; await t.seconds(1); assert.ok(await t.colors() > 25, 'a real picture'); await t.shot('atrium');
+  // The bounced light: even under an open white sky, dark under a lid, tinted beside a red wall.
+  const lit = await page.evaluate(async () => {
+    const T = await import('three'), {bakeRoom} = await import('./light.mjs'), sun = {toward: new T.Vector3(0, 1, .01), color: [0, 0, 0]}, size = {min: [-1, 0, -1], max: [1, 2, 1]}, big = {x: 0, z: 0, w: 60, d: 60};
+    const read = boxes => { const r = bakeRoom({boxes, sun, sky: () => [1, 1, 1], size, bounce: [1, 1, 1]}), {data, width: w, height: h} = r.uniforms.roomLight.value.image, ny = h / 6, at = f => [0, 1, 2].map(c => T.DataUtils.fromHalfFloat(data[(Math.floor(w / 2) + w * (Math.floor(ny / 2) + f * ny + h * 2)) * 4 + c])); r.dispose(); return [0, 1, 2, 3, 4, 5].map(at); };
+    return {open: read([]), lid: read([{...big, from: 3, to: 4, albedo: [0, 0, 0]}]), red: read([{x: 2, z: 0, w: 1, d: 60, from: -30, to: 30, albedo: [.8, .05, .05]}])};
+  });
+  for (const side of lit.open) for (const v of side) assert.ok(Math.abs(v - Math.PI) < .12, 'open sky: ' + v);
+  assert.ok(lit.lid[2][0] < .5 && lit.lid[3][0] > 3, 'a lid shades what faces up only'); assert.ok(lit.red[0][0] > lit.red[0][1] * 3 && Math.abs(lit.red[1][0] - lit.red[1][1]) < .3, 'a red wall tints what faces it');
   const arrive = async (limit = 40) => { for (let i = 0; i < limit; i++) { await t.seconds(1); if (!(await t.peek()).walking) return; } assert.fail('never arrived'); };
   const go = name => page.click(`#works button:text-is("${name}")`);
   await go('Almost a door'); assert.match(await t.status(), /Walking to/); await t.step(1); assert.ok((await t.peek()).trail > 5, 'route shown'); await arrive(); await t.seconds(2); let now = await t.peek(); assert.ok(Math.abs(now.you.y - .6) < .05, 'up on the terrace'); assert.equal(await page.textContent('#title'), 'Almost a door'); await t.shot('atrium-arrived');
