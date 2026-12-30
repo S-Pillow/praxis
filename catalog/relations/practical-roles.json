@@ -495,7 +495,7 @@
     },
     "praxis:examples:ascent-atmosphere": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+      "source_ref": "bd7ee032822dddbdb698d834096e0d7896869eba",
       "catalog_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
       "inspected_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
       "inspected_source_blob": "73715bdfe71c76126615e3894cdb92f8e9467a0d",

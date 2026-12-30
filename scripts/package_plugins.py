@@ -412,7 +412,7 @@ def source_identity(files, commit, tree, version, state):
         'praxis-light-shaft-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
         'praxis-distance-field-examples': 'ec63faa366748165f50cc5856e2db386fda73d6d',
         'praxis-environment-transition-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
-        'praxis-planet-atmosphere-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
+        'praxis-planet-atmosphere-examples': 'bd7ee032822dddbdb698d834096e0d7896869eba',
         'praxis-portal-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
         'praxis-glass-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
         'praxis-procedural-object-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',

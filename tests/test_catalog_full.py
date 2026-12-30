@@ -117,8 +117,10 @@ class PopulatedCatalogTests(unittest.TestCase):
             if x["catalog_id"] == 'praxis:examples:landscape-motion-optional':
                 expected = '4ac4f34286bcea7a6b1c83e0fc3966cd6582efdf'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
-            if x["catalog_id"] in {'praxis:examples:ascent-atmosphere', 'praxis:examples:carve-boolean-solid', 'praxis:examples:cumulus-volumetric-clouds', 'praxis:examples:doorway-portal', 'praxis:examples:filament-procedural-lamp', 'praxis:examples:glasswork-refraction', 'praxis:examples:nave-light-shafts', 'praxis:examples:seachange-environment-transition', 'praxis:examples:wake-particle-trails'}:
+            if x["catalog_id"] in {'praxis:examples:carve-boolean-solid', 'praxis:examples:cumulus-volumetric-clouds', 'praxis:examples:doorway-portal', 'praxis:examples:filament-procedural-lamp', 'praxis:examples:glasswork-refraction', 'praxis:examples:nave-light-shafts', 'praxis:examples:seachange-environment-transition', 'praxis:examples:wake-particle-trails'}:
                 expected = 'e11f14a639a3613e5cbe752002e1e56b679ec8c4'
+            if x["catalog_id"] == 'praxis:examples:ascent-atmosphere':
+                expected = 'bd7ee032822dddbdb698d834096e0d7896869eba'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in {'praxis:examples:tare-model-weight', 'praxis:examples:trace-reference-object', 'praxis:examples:meld-distance-sculpture'}:
                 expected = 'ec63faa366748165f50cc5856e2db386fda73d6d'
