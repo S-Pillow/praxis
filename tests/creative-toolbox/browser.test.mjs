@@ -264,3 +264,87 @@ test('ASCENT: sky colors follow the physics from ground to space, and every cont
   // Default quality, on a phone-sized screen.
   const small = await open(sample, {init: FRAME_BY_FRAME, ...phone, deviceScaleFactor: 1}); await settled(small.page); await step(small.page, 2); assert.ok(await noOverflow(small.page)); await shot(small.page, 'body', 'ascent-phone'); assert.deepEqual(small.faults, []); await small.close();
 });
+
+// Shared by the two samples below: each control must ask for a frame, change the picture, then rest.
+const watcher = page => {
+  const waiting = () => page.evaluate(() => window.framesWaiting()), state = {last: null};
+  const answers = async (name, act, least = .02) => { await act(); assert.ok(await waiting() > 0, name + ' asks for a frame'); await step(page, 2); assert.equal(await waiting(), 0, name + ' then rests'); const now = await shot(page, '#view'); assert.ok(await changed(state.last, now) > least, name); state.last = now; };
+  const begin = async name => { await step(page, 2); assert.equal(await waiting(), 0, 'no frames while still'); return state.last = await shot(page, '#view', name); };
+  const slide = (id, v) => answers(id + ' ' + v, () => page.locator('#' + id).fill(String(v)));
+  const choose = v => answers(v, () => page.locator(`input[value=${v}]`).check({force: true}));
+  return {waiting, answers, begin, slide, choose, state};
+};
+const teardown = async (page, w, faults) => {
+  const fresh = [];
+  for (let i = 0; i < 2; i++) {
+    await page.evaluate(async () => { const m = await import('./scene.mjs'); m.unmount(); m.unmount(); }); assert.ok(await page.locator('#still').isVisible()); assert.ok(await page.evaluate(() => document.getElementById('controls').disabled));
+    await page.evaluate(async () => { (await import('./scene.mjs')).mount(); }); await step(page, 2); fresh.push(await shot(page, '#view'));
+  }
+  assert.ok(await changed(...fresh) < .001, 'every fresh start looks the same');
+  assert.equal(await page.evaluate(() => { const e = new KeyboardEvent('keydown', {key: 'ArrowLeft', altKey: true, bubbles: true, cancelable: true}); document.getElementById('view').dispatchEvent(e); return e.defaultPrevented; }), false, 'browser shortcuts still work');
+  assert.deepEqual(faults, []);
+  await page.evaluate(() => document.getElementById('view').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()); await page.waitForTimeout(300);
+  assert.match(await page.textContent('#status'), /context was lost/); assert.ok(await page.evaluate(() => document.getElementById('controls').disabled));
+};
+const edges = async (sample, name) => {
+  const none = await open(sample, {init: NO_WEBGL}); assert.ok(await none.page.locator('#still').isVisible()); assert.match(await none.page.textContent('#status'), /diagram is shown/); await none.close();
+  const small = await open(sample, {init: FRAME_BY_FRAME, ...phone, deviceScaleFactor: 1}); await step(small.page, 2); assert.ok(await noOverflow(small.page)); await shot(small.page, 'body', name); assert.deepEqual(small.faults, []); await small.close();
+};
+
+test('DOORWAY: another world shows only through the door, and you can walk through and look back', {skip}, async () => {
+  const sample = 'doorway-portal/index.html', {page, faults, close} = await open(sample, {init: FRAME_BY_FRAME, viewport: {width: 640, height: 520}});
+  const w = watcher(page), first = await w.begin('doorway'), where = () => page.textContent('#whereOut');
+  // Changing the world beyond must not touch anything outside the doorway.
+  const beyond = await judge.evaluate(async ([a, b]) => {
+    const read = async s => { const i = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), c = new OffscreenCanvas(i.width, i.height), g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height); };
+    const [p, q] = [await read(a), await read(b)]; let inside = 0, outside = 0;
+    for (let y = 0; y < p.height; y++) for (let x = 0; x < p.width; x++) { const i = (y * p.width + x) * 4, d = Math.abs(p.data[i] - q.data[i]) + Math.abs(p.data[i + 1] - q.data[i + 1]) + Math.abs(p.data[i + 2] - q.data[i + 2]); if (d > 24) Math.abs(x / p.width - .5) < .16 ? inside++ : outside++; }
+    return {inside, outside};
+  }, [first, (await w.choose('desert'), w.state.last)]);
+  assert.ok(beyond.inside > 2000 && beyond.outside === 0, JSON.stringify(beyond));
+  await w.choose('night'); await w.slide('soft', 80); await w.slide('soft', 0); await w.choose('meadow');
+  await w.slide('walk', 300); assert.equal(await where(), 'in the snow');
+  // Crossing: the picture just before the door and just after it must nearly match.
+  await page.locator('#walk').fill('493'); await step(page, 2); const before = await shot(page, '#view'); await page.locator('#walk').fill('500'); await step(page, 2); const inside = await shot(page, '#view'); await page.locator('#walk').fill('507'); await step(page, 2); w.state.last = await shot(page, '#view', 'doorway-meadow');
+  assert.ok(await changed(before, inside) < .25 && await changed(inside, w.state.last) < .25, 'no jump at the door'); assert.equal(await where(), 'in the meadow');
+  await w.slide('walk', 640); await w.answers('turn', () => page.click('#turn')); await shot(page, '#view', 'doorway-looking-back');
+  await page.focus('#view'); for (const key of ['ArrowLeft', 'ArrowUp']) await w.answers(key, () => page.keyboard.press(key), .01);
+  await w.answers('drag', async () => { await page.mouse.move(300, 200); await page.mouse.down(); await page.mouse.move(380, 190, {steps: 4}); await page.mouse.up(); });
+  // The walk: opt-in, pausable, stopped by reduced motion, ends by itself.
+  await page.locator('#walk').fill('0'); await step(page, 2); await page.click('#motion'); await step(page, 6); assert.equal(await w.waiting(), 1); assert.notEqual(await page.inputValue('#walk'), '0');
+  await page.click('#motion'); await step(page, 2); const held = await page.inputValue('#walk'); await step(page, 3); assert.equal(await page.inputValue('#walk'), held); assert.equal(await w.waiting(), 0, 'paused');
+  await page.click('#motion'); await step(page, 2); await page.emulateMedia({reducedMotion: 'reduce'}); await page.waitForFunction(() => document.getElementById('motion').textContent !== 'Pause', null, {timeout: 15000, polling: 100}); await step(page, 2); assert.equal(await w.waiting(), 0, 'reduced motion stops the walk');
+  await page.locator('#walk').fill('985'); await step(page, 1); await page.click('#motion'); await step(page, 8); assert.equal(await page.inputValue('#walk'), '1000'); assert.equal(await w.waiting(), 0, 'stops at the end');
+  await teardown(page, w, faults); await close(); await edges(sample, 'doorway-phone');
+});
+test('GLASSWORK: light is moved, not invented, and every control works', {skip}, async () => {
+  const sample = 'glasswork-refraction/index.html', {page, faults, close} = await open(sample, {init: FRAME_BY_FRAME, viewport: {width: 900, height: 560}});
+  const w = watcher(page), first = await w.begin('glasswork');
+  // Measure the light that lands on the table, in units where 1 is unblocked light over 1 square unit.
+  const light = await page.evaluate(async () => {
+    const T = await import('three'), {createGlass} = await import('./glass.mjs'), renderer = new T.WebGLRenderer(), key = new T.DirectionalLight(); key.position.set(2, 5, -2);
+    const glass = createGlass(renderer, {light: key}), out = {};
+    for (const [name, bend, rainbow, color] of [['air', 1, 0, '#fff'], ['glass', 1.5, 0, '#fff'], ['rainbow', 1.5, 1, '#fff'], ['amber', 1.5, 0, '#e08a1e']]) {
+      glass.set({bend, rainbow, color}); glass.update();
+      const size = 1024, raw = new Uint16Array(size * size * 4); renderer.readRenderTargetPixels(glass.pool, 0, 0, size, size, raw);
+      const total = [0, 0, 0]; let peak = 0, bright = 0; for (let i = 0; i < raw.length; i += 4) { for (let c = 0; c < 3; c++) total[c] += T.DataUtils.fromHalfFloat(raw[i + c]); const v = T.DataUtils.fromHalfFloat(raw[i + 1]); peak = Math.max(peak, v); bright += v > 1.05; }
+      out[name] = {total: total.map(t => t * 81 / (size * size)), peak, bright};
+    }
+    glass.dispose(); glass.dispose(); renderer.dispose(); return out;
+  });
+  const expected = Math.PI * .92; // a ball of radius 1 stops a disc of area pi; .92 gets through
+  assert.ok(Math.abs(light.air.total[1] / expected - 1) < .03, `straight through: ${light.air.total[1]} vs ${expected}`);
+  assert.ok(light.air.bright < 10 && light.glass.bright > 500, `only bending gathers light: ${light.air.bright}, ${light.glass.bright}`);
+  assert.ok(light.glass.total[1] < expected * 1.02 && light.glass.total[1] > expected * .7, `bending adds no light: ${light.glass.total[1]}`);
+  assert.ok(light.glass.peak > 8, `a glass ball focuses: ${light.glass.peak}`);
+  for (const t of light.rainbow.total) assert.ok(t > expected * .7 && t < expected * 1.02, `each color is kept: ${light.rainbow.total}`);
+  assert.ok(light.amber.total[0] > light.amber.total[2] * 2, 'amber glass passes red and holds back blue');
+  for (const form of ['gem', 'bottle']) { await w.choose(form); await shot(page, '#view', 'glasswork-' + form); }
+  for (const color of ['amber', 'sea', 'clear']) await w.choose(color);
+  await w.choose('sphere'); // a ball shows color splitting over the largest area
+  for (const [id, v] of [['rainbow', 100], ['bend', 210], ['frost', 80], ['frost', 0], ['sun', -120]]) await w.slide(id, v);
+  await w.answers('reset', () => page.click('#reset')); assert.ok(await changed(first, w.state.last) < .001, 'reset');
+  await page.focus('#view'); for (const key of ['ArrowLeft', 'ArrowUp']) await w.answers(key, () => page.keyboard.press(key));
+  await w.answers('drag', async () => { await page.mouse.move(300, 200); await page.mouse.down(); await page.mouse.move(380, 190, {steps: 4}); await page.mouse.up(); });
+  await teardown(page, w, faults); await close(); await edges(sample, 'glasswork-phone');
+});
