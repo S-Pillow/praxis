@@ -1121,7 +1121,7 @@
     },
     "praxis:examples:atrium-walkable-gallery": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "6366ca6696ed86d61cbdfd06cf78525f13e8c122",
+      "source_ref": "5a2a3620bfa6805f19f2dd19e7479ff1a6c11a6c",
       "catalog_source_path": "catalog/examples/atrium-walkable-gallery/walk.mjs",
       "inspected_source_path": "catalog/examples/atrium-walkable-gallery/walk.mjs",
       "inspected_source_blob": "5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2",
