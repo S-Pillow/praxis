@@ -103,6 +103,7 @@ function start() {
   on(canvas, 'pointerdown', e => canvas.setPointerCapture(e.pointerId));
   on(canvas, 'pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) turn(e.movementX * .008, e.movementY * .006); });
   on(canvas, 'keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; // preserve browser shortcuts
     const step = {ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1]}[e.key];
     if (step) { e.preventDefault(); turn(...step); }
   });

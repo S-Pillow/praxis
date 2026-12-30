@@ -62,6 +62,7 @@ function start() {
     $('controls').disabled = !ready;
     // Let the message paint before the graphics card gets busy.
     await new Promise(done => setTimeout(done, 50));
+    if (disposed || lost) return;
     try {
       if (!await planet.prepare(air(), bounces)) return;
       if (disposed || lost) return;

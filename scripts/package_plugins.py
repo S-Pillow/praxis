@@ -399,7 +399,7 @@ def source_identity(files, commit, tree, version, state):
         expected_count += 1
     # Original Praxis samples that bundle pinned MIT libraries. Every shipped file is identified.
     shared_r182 = {
-        'catalog/examples/start.py': 'cb9a04893b40786bc0f9be319660ec6e4015dc15',
+        'catalog/examples/start.py': 'fcbb82b655d2bad00a6bfa4844eb488ca94f32da',
         'catalog/examples/shared-three-r182/three.module.min.js': '261543eb54d196334b22c22e446734d253e9eb86',
         'catalog/examples/shared-three-r182/three.core.min.js': 'db045ec27f549562a59fa5b4697ad9f04f04f782',
         'catalog/examples/shared-three-r182/LICENSE-THREE.txt': 'cf781430404b0ae0ba7d8dea3457a3515dd7c9b9',
@@ -419,7 +419,7 @@ def source_identity(files, commit, tree, version, state):
             'carve-boolean-solid/index.html': 'db20fb5137b8c000ea994900dad25cb5d10dad10',
             'carve-boolean-solid/lib/three-bvh-csg.module.js': 'f3a1d2a2b142374fc959a576e8d7674b46ea1db6',
             'carve-boolean-solid/lib/three-mesh-bvh.module.js': '3476fbcdbc8de0d5e20822f01f5ae68de711a921',
-            'carve-boolean-solid/scene.mjs': '287b439c0424cd07619897df655f9d5abcb38dfa',
+            'carve-boolean-solid/scene.mjs': '6c22228b964e7e994bbf1667d9f2193736d70d03',
             'carve-boolean-solid/solid.mjs': '63265a5ba7a450d79d7d0b9a542554c2618e0050',
         }),
         ('praxis-particle-trail-examples', 'praxis:examples:wake-particle-trails', 'wake-particle-trails/effects.mjs', {
@@ -429,7 +429,7 @@ def source_identity(files, commit, tree, version, state):
             'wake-particle-trails/index.html': 'ad59dd758564c87c056f13c98020255b3e9bbb73',
             'wake-particle-trails/lib/quarks.core.module.js': '31e3598eed6a217920cfc29c419b43ddfbae0b3f',
             'wake-particle-trails/lib/three.quarks.module.js': '8c1927ee8e05909d194a7d56ddf89a2c8cb3f822',
-            'wake-particle-trails/scene.mjs': 'd8ebddb72863944d23855b82b8d9f12a3c100461',
+            'wake-particle-trails/scene.mjs': 'abd9903f77c1670f6b6c80696fada162ea65372f',
         }),
         ('praxis-planet-atmosphere-examples', 'praxis:examples:ascent-atmosphere', 'ascent-atmosphere/atmosphere.mjs', {
             'ascent-atmosphere/LICENSE-BRUNETON.txt': 'ceac418bdb6742cf12d102c070863a3964ec37f5',
@@ -440,7 +440,7 @@ def source_identity(files, commit, tree, version, state):
             'ascent-atmosphere/index.html': 'a2a5d7308db396697447aad2fa32139704f6c583',
             'ascent-atmosphere/lib/bruneton-atmosphere.module.js': '70ab45ccaf6724190e37f3b740704f9d422f4915',
             'ascent-atmosphere/lib/build.mjs': '5d2e51894082244f45495930c695cd6f87932a1c',
-            'ascent-atmosphere/scene.mjs': 'd28c0d5e21c30795019e026ec38857a7e52cbf38',
+            'ascent-atmosphere/scene.mjs': 'cd2736607bde4d52dc34ecc29057c8066f09e9c9',
         }),
         ('praxis-portal-examples', 'praxis:examples:doorway-portal', 'doorway-portal/doorway.mjs', {
             'doorway-portal/README.md': '5951fecd1eb09a5e3f15dc66536abeb639c5a880',

@@ -89,6 +89,7 @@ function start() {
     if (ray.ray.intersectPlane(plane, goal)) { limit(); drift(false); settle(.35); }
   });
   on(canvas, 'keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; // preserve browser shortcuts
     const d = {ArrowLeft: [-.55, 0], ArrowRight: [.55, 0], ArrowUp: [0, .35], ArrowDown: [0, -.35]}[e.key];
     if (!d) return;
     e.preventDefault(); drift(false); goal.x += d[0]; goal.y += d[1]; limit(); settle(.35);
