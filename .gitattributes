@@ -41,3 +41,9 @@ catalog/examples/trace-reference-object/** -text
 catalog/examples/tidebell-generative-soundscape/** -text
 catalog/examples/detent-interface-sounds/** -text
 catalog/examples/pressing-audio-print/** -text
+catalog/examples/shared-type/** -text
+catalog/examples/cadence-text-motion/** -text
+catalog/examples/elastic-variable-type/** -text
+catalog/examples/folio-editorial/** -text
+catalog/examples/monolith-lettering/** -text
+catalog/examples/slipstream-text-flow/** -text

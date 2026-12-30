@@ -564,6 +564,51 @@
       "inspected_source_blob": "1181588e034d8eee0cc56f5a007324a4d5f8db57",
       "role": "graphics_study",
       "observed": "Focused audio analysis and drawing study with working file and microphone input; not a music player, editor or beat tracker."
+    },
+    "praxis:examples:cadence-text-motion": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "catalog_source_path": "catalog/examples/cadence-text-motion/cadence.mjs",
+      "inspected_source_path": "catalog/examples/cadence-text-motion/cadence.mjs",
+      "inspected_source_blob": "7fc1d30bb4ea808b08f205bccbc624772a2d0af8",
+      "role": "technique_study",
+      "observed": "Reusable text motion module with a demonstration page; not a complete website."
+    },
+    "praxis:examples:elastic-variable-type": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "catalog_source_path": "catalog/examples/elastic-variable-type/elastic.mjs",
+      "inspected_source_path": "catalog/examples/elastic-variable-type/elastic.mjs",
+      "inspected_source_blob": "8e5a93d5d04fc16bbdcc3e3b9a578789387d28db",
+      "role": "interaction_study",
+      "observed": "Variable font module with a poster, input and menu demonstration; not a complete website."
+    },
+    "praxis:examples:slipstream-text-flow": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "catalog_source_path": "catalog/examples/slipstream-text-flow/flow.mjs",
+      "inspected_source_path": "catalog/examples/slipstream-text-flow/flow.mjs",
+      "inspected_source_blob": "500b696f573f2c51ab2889b8d9f52c9b070fe140",
+      "role": "interaction_study",
+      "observed": "Working text layout around one movable shape, with a short original article; not a page builder."
+    },
+    "praxis:examples:monolith-lettering": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "catalog_source_path": "catalog/examples/monolith-lettering/lettering.mjs",
+      "inspected_source_path": "catalog/examples/monolith-lettering/lettering.mjs",
+      "inspected_source_blob": "a01804f4e578649c07bb9a568cb4ffc6804ab973",
+      "role": "graphics_study",
+      "observed": "Focused 3D lettering scene with a reusable module; not a complete website or title sequence editor."
+    },
+    "praxis:examples:folio-editorial": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "catalog_source_path": "catalog/examples/folio-editorial/index.html",
+      "inspected_source_path": "catalog/examples/folio-editorial/index.html",
+      "inspected_source_blob": "a2602b3a3abd59af4ccf02fcb416d00e99557525",
+      "role": "page_layout",
+      "observed": "One complete static article page; no navigation, listing or site structure."
     }
   }
 }

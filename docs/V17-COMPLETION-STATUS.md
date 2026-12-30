@@ -122,3 +122,8 @@ Catalog 5,529 once combined with the doorway and glass samples. Sources, limits 
 ## Audio samples added
 
 Catalog 5,532 combined. Rights, limits and findings: [record](../research/v17-creative-toolbox/AUDIO-REACTIVE.md). Sound has been measured but not listened to. v1.7 is not ready to release.
+
+
+## Typography samples added
+
+Five records, catalog 5,537 combined. Rights, limits and the typography lookup gap: [record](../research/v17-creative-toolbox/TYPOGRAPHY-SAMPLES.md). Owner review pending; v1.7 is not ready to release.

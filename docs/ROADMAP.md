@@ -228,3 +228,8 @@ FILAMENT (an object built from numbers) and TRACE (one picture to an editable ob
 ## Audio samples added — 30 December 2026
 
 TIDEBELL (generated music and landscape), DETENT (interface sounds) and PRESSING (reacts to a song or microphone), catalog 5,532 combined. See [record](../research/v17-creative-toolbox/AUDIO-REACTIVE.md).
+
+
+## Typography and text animation samples — 30 December 2026
+
+Phase 3: CADENCE, ELASTIC, SLIPSTREAM, MONOLITH and FOLIO; catalog 5,537 combined. See [record](../research/v17-creative-toolbox/TYPOGRAPHY-SAMPLES.md).

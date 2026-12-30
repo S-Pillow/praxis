@@ -1,0 +1,354 @@
+{
+ "baseline_commit": "173b5e93f6a8c43fc9b0e12c540cc49dfa694d0b",
+ "limit": 5,
+ "note": "Queries were written after the samples and before their keywords. Typography queries are also run with --form example, because the typography focus alone never returns examples. Diagnostic only; no ranking change.",
+ "probes": [
+  {
+   "id": "TYP01",
+   "query": "headline letters rise one after another from behind a line",
+   "decision": "motion",
+   "before": [
+    "uupm:motion:7",
+    "praxis:examples:text-scramble",
+    "open-design:examples:huashu-takram-soft-tech",
+    "open-design:examples:velar-luxury-real-estate",
+    "praxis:examples:aurora-kinetic-typography"
+   ],
+   "after": [
+    "praxis:examples:cadence-text-motion",
+    "praxis:examples:monolith-lettering",
+    "uupm:motion:7",
+    "praxis:examples:elastic-variable-type",
+    "praxis:examples:text-scramble"
+   ]
+  },
+  {
+   "id": "TYP02",
+   "query": "words light up as I scroll through a paragraph",
+   "decision": "motion",
+   "before": [
+    "praxis:examples:text-scramble",
+    "mengto:knowledge:web-design:masked-reveal",
+    "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+    "mengto:knowledge:3d:3d-underwater-god-rays",
+    "praxis:examples:noctiluca-observatory"
+   ],
+   "after": [
+    "praxis:examples:cadence-text-motion",
+    "praxis:examples:text-scramble",
+    "mengto:knowledge:web-design:masked-reveal",
+    "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+    "mengto:knowledge:3d:3d-underwater-god-rays"
+   ]
+  },
+  {
+   "id": "TYP03",
+   "query": "swap one word in a headline without the rest jumping",
+   "decision": "motion",
+   "before": [
+    "mengto:knowledge:web-design:staggered-word-reveal",
+    "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+    "open-design:templates:magazine-poster",
+    "uupm:ui-reasoning:124",
+    "uupm:products:124"
+   ],
+   "after": [
+    "praxis:examples:cadence-text-motion",
+    "mengto:knowledge:web-design:staggered-word-reveal",
+    "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+    "open-design:templates:magazine-poster"
+   ]
+  },
+  {
+   "id": "TYP04",
+   "query": "numbers roll like an odometer when the value changes",
+   "decision": "motion",
+   "before": [
+    "uupm:ux-guidelines:115",
+    "open-design:skills:sora",
+    "open-design:templates:dcf-valuation",
+    "uupm:ux-guidelines:86",
+    "open-design:skills:postmortem"
+   ],
+   "after": [
+    "uupm:ux-guidelines:115",
+    "praxis:examples:cadence-text-motion",
+    "open-design:skills:sora",
+    "open-design:templates:dcf-valuation",
+    "uupm:ux-guidelines:86"
+   ]
+  },
+  {
+   "id": "TYP05",
+   "query": "text travels along a curved path",
+   "decision": "typography",
+   "before": [
+    "uupm:products:156",
+    "uupm:ux-guidelines:38",
+    "uupm:ux-guidelines:113",
+    "uupm:ux-guidelines:112",
+    "open-design:skills:vfx-text-cursor"
+   ],
+   "after": [
+    "uupm:products:156",
+    "uupm:ux-guidelines:38",
+    "uupm:ux-guidelines:113",
+    "uupm:ux-guidelines:112",
+    "open-design:skills:vfx-text-cursor"
+   ],
+   "before_form_example": [],
+   "after_form_example": [
+    "praxis:examples:cadence-text-motion"
+   ]
+  },
+  {
+   "id": "TYP06",
+   "query": "make a headline always fill the full width of the page",
+   "decision": "typography",
+   "before": [
+    "uupm:ux-guidelines:21",
+    "open-design:skills:full-page-screenshot",
+    "open-design:skills:output-skill",
+    "mengto:knowledge:codex:stitched-full-page-capture",
+    "open-design:skills:minimax-pdf"
+   ],
+   "after": [
+    "uupm:ux-guidelines:21",
+    "open-design:skills:full-page-screenshot",
+    "open-design:skills:output-skill",
+    "mengto:knowledge:codex:stitched-full-page-capture",
+    "open-design:skills:minimax-pdf"
+   ],
+   "before_form_example": [
+    "praxis:examples:aurora-kinetic-typography",
+    "open-design:examples:magazine-poster"
+   ],
+   "after_form_example": [
+    "praxis:examples:elastic-variable-type"
+   ]
+  },
+  {
+   "id": "TYP07",
+   "query": "letters get fatter near the mouse",
+   "decision": "typography",
+   "before": [
+    "mengto:knowledge:web-design:add-mouse-driven-orbit",
+    "uupm:products:124",
+    "uupm:ux-guidelines:78",
+    "mengto:knowledge:web-design:add-shader-cursor-trail"
+   ],
+   "after": [
+    "mengto:knowledge:web-design:add-mouse-driven-orbit",
+    "uupm:products:124",
+    "uupm:ux-guidelines:78",
+    "mengto:knowledge:web-design:add-shader-cursor-trail"
+   ],
+   "before_form_example": [],
+   "after_form_example": [
+    "praxis:examples:elastic-variable-type"
+   ]
+  },
+  {
+   "id": "TYP08",
+   "query": "menu item goes bold on hover without shifting the others",
+   "decision": "typography",
+   "before": [
+    "uupm:typography:33",
+    "uupm:ux-guidelines:29",
+    "uupm:ux-guidelines:11",
+    "mengto:knowledge:web-design:reveal-hover-effect",
+    "mengto:knowledge:web-design:solar-duotone-bold"
+   ],
+   "after": [
+    "uupm:typography:33",
+    "uupm:ux-guidelines:29",
+    "uupm:ux-guidelines:11",
+    "mengto:knowledge:web-design:reveal-hover-effect",
+    "mengto:knowledge:web-design:solar-duotone-bold"
+   ],
+   "before_form_example": [],
+   "after_form_example": [
+    "praxis:examples:elastic-variable-type"
+   ]
+  },
+  {
+   "id": "TYP09",
+   "query": "article text wraps around an irregular shape that the reader can drag",
+   "decision": "typography",
+   "before": [
+    "uupm:ux-guidelines:42",
+    "open-design:skills:article-sketchnote-editorial",
+    "open-design:skills:article-magazine",
+    "uupm:products:167",
+    "uupm:products:180"
+   ],
+   "after": [
+    "uupm:ux-guidelines:42",
+    "open-design:skills:article-sketchnote-editorial",
+    "open-design:skills:article-magazine",
+    "uupm:products:167",
+    "uupm:products:180"
+   ],
+   "before_form_example": [],
+   "after_form_example": [
+    "praxis:examples:slipstream-text-flow"
+   ]
+  },
+  {
+   "id": "TYP10",
+   "query": "enormous solid letters standing on sand with long shadows",
+   "decision": "graphics",
+   "before": [
+    "mengto:knowledge:web-design:beautiful-shadows",
+    "praxis:examples:carve-boolean-solid",
+    "open-design:templates:html-ppt-zhangzara-long-table",
+    "praxis:examples:section-geometric-cutaway",
+    "praxis:examples:text-scramble"
+   ],
+   "after": [
+    "praxis:examples:monolith-lettering"
+   ]
+  },
+  {
+   "id": "TYP11",
+   "query": "3D extruded text the visitor can type themselves",
+   "decision": "graphics",
+   "before": [
+    "open-design:examples:3d-object-logo",
+    "open-design:examples:motion-frames",
+    "open-design:skills:3d-object",
+    "open-design:examples:vfx-text-cursor",
+    "open-design:skills:vfx-text-cursor"
+   ],
+   "after": [
+    "praxis:examples:monolith-lettering",
+    "praxis:examples:elastic-variable-type",
+    "open-design:examples:3d-object-logo"
+   ]
+  },
+  {
+   "id": "TYP12",
+   "query": "quiet readable long article with drop cap and side notes",
+   "decision": "typography",
+   "before": [
+    "open-design:skills:article-magazine",
+    "uupm:typography:14",
+    "uupm:ux-guidelines:111"
+   ],
+   "after": [
+    "open-design:skills:article-magazine",
+    "uupm:typography:14",
+    "uupm:ux-guidelines:111"
+   ],
+   "before_form_example": [
+    "open-design:examples:article-magazine",
+    "open-design:examples:blog-post"
+   ],
+   "after_form_example": [
+    "praxis:examples:folio-editorial"
+   ]
+  },
+  {
+   "id": "TYP13",
+   "query": "good line length and vertical rhythm for a blog post, no JavaScript",
+   "decision": "typography",
+   "before": [
+    "uupm:ux-guidelines:73",
+    "uupm:products:67",
+    "uupm:ui-reasoning:67"
+   ],
+   "after": [
+    "uupm:ux-guidelines:73",
+    "uupm:products:67",
+    "uupm:ui-reasoning:67"
+   ],
+   "before_form_example": [
+    "open-design:examples:blog-post"
+   ],
+   "after_form_example": [
+    "open-design:examples:blog-post"
+   ]
+  },
+  {
+   "id": "TYP14",
+   "query": "text reveal that reverses halfway without jumping",
+   "decision": "motion",
+   "before": [
+    "uupm:motion:9",
+    "open-design:examples:webgl-pixel-reveal-gallery",
+    "mengto:knowledge:web-design:staggered-word-reveal",
+    "mengto:knowledge:web-design:masked-reveal",
+    "mengto:knowledge:web-design:scroll-scrubbed-word-reveal"
+   ],
+   "after": [
+    "uupm:motion:9",
+    "open-design:examples:webgl-pixel-reveal-gallery",
+    "mengto:knowledge:web-design:staggered-word-reveal",
+    "praxis:examples:cadence-text-motion",
+    "mengto:knowledge:web-design:masked-reveal"
+   ]
+  },
+  {
+   "id": "TYP15",
+   "query": "print stylesheet for an essay with footnotes in the margin",
+   "decision": "typography",
+   "before": [
+    "uupm:typography:35",
+    "open-design:skills:article-magazine",
+    "open-design:skills:card-set",
+    "open-design:skills:resume-modern",
+    "mengto:knowledge:web-design:book-serif-index"
+   ],
+   "after": [
+    "uupm:typography:35",
+    "open-design:skills:article-magazine",
+    "open-design:skills:card-set",
+    "open-design:skills:resume-modern",
+    "mengto:knowledge:web-design:book-serif-index"
+   ],
+   "before_form_example": [],
+   "after_form_example": [
+    "praxis:examples:folio-editorial"
+   ]
+  },
+  {
+   "id": "TYPC1",
+   "query": "fix a SQL deadlock in the orders table",
+   "decision": null,
+   "before": [],
+   "after": []
+  },
+  {
+   "id": "TYPC2",
+   "query": "restrained admin dashboard with dense data tables",
+   "decision": "composition",
+   "before": [
+    "uupm:products:24",
+    "uupm:ui-reasoning:6",
+    "uupm:ui-reasoning:7",
+    "open-design:examples:dashboard",
+    "open-design:examples:flowai-live-dashboard-template"
+   ],
+   "after": [
+    "uupm:products:24",
+    "uupm:ui-reasoning:6",
+    "uupm:ui-reasoning:7",
+    "open-design:examples:dashboard",
+    "open-design:examples:flowai-live-dashboard-template"
+   ]
+  },
+  {
+   "id": "TYPC3",
+   "query": "choose a font pairing for a law firm",
+   "decision": "typography",
+   "before": [
+    "uupm:products:40"
+   ],
+   "after": [
+    "uupm:products:40"
+   ],
+   "before_form_example": [],
+   "after_form_example": []
+  }
+ ]
+}

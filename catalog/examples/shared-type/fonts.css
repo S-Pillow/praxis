@@ -1,0 +1,5 @@
+/* Three open typefaces, latin subset, loaded from this folder. See README.md for sources and licenses. */
+@font-face{font-family:Anybody;src:url(anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Literata;src:url(literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Literata;src:url(literata-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}

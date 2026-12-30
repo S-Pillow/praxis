@@ -94,6 +94,9 @@ class PopulatedCatalogTests(unittest.TestCase):
             if x["catalog_id"] in ('praxis:examples:filament-procedural-lamp', 'praxis:examples:trace-reference-object'):
                 expected = '3727d2296eab0e818f253d644dddf58e71e64937'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
+            if x["catalog_id"] in {'praxis:examples:cadence-text-motion', 'praxis:examples:elastic-variable-type', 'praxis:examples:slipstream-text-flow', 'praxis:examples:monolith-lettering', 'praxis:examples:folio-editorial'}:
+                expected = '859af8bcbf4f8da95917872176f10d7f0ef894d0'
+                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:examples:ascent-atmosphere':
                 expected = '659eea1638920617e2837c367abf05cd7de5e1dd'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")

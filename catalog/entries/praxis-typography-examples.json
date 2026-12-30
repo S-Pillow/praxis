@@ -1,0 +1,300 @@
+[
+  {
+    "catalog_id": "praxis:examples:cadence-text-motion",
+    "entry_type": "example",
+    "original_name": "CADENCE",
+    "normalized_name": "CADENCE text motion kit",
+    "description": "Headline text that arrives letter by letter, word by word or line by line: rising from behind a mask, coming into focus, folding up, spreading or typing. Every entrance can be paused, scrubbed and reversed midway. Also a paragraph whose words take on color as it is scrolled, one word replacing another while the line closes up, rolling figures and a sentence moving along a curve. Reusable cadence.mjs needs no framework.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/859af8bcbf4f8da95917872176f10d7f0ef894d0/catalog/examples/cadence-text-motion/cadence.mjs",
+    "source_path_or_key": "catalog/examples/cadence-text-motion/cadence.mjs",
+    "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; bundled number-flow and esm-env under MIT; bundled fonts under OFL-1.1",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/859af8bcbf4f8da95917872176f10d7f0ef894d0/LICENSE",
+    "asset_license_status": "clear",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep LICENSE-NUMBER-FLOW.txt and LICENSE-ESM-ENV.txt with the rolling figures, and the font licenses in shared-type with the fonts.",
+    "upstream_dependencies": [
+      "number-flow 0.6.2 (MIT)",
+      "esm-env 1.2.2 (MIT)",
+      "Fraunces 6.0.2 from Fontsource (catalog/examples/shared-type; OFL-1.1)",
+      "Anybody 6.0.1 from Fontsource (catalog/examples/shared-type; OFL-1.1)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/cadence-text-motion/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-type folder",
+      "Animated elements must hold plain text only; nested markup is refused",
+      "Splitting by letter turns off kerning and ligatures until the text is restored",
+      "Checked only in Chromium with software rendering; no Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "text reveal animation",
+      "split text",
+      "staggered letters",
+      "letter by letter",
+      "word by word",
+      "line by line reveal",
+      "masked headline reveal",
+      "rising letters",
+      "blur text reveal",
+      "typewriter effect",
+      "reversible text animation",
+      "scrub text animation",
+      "scroll highlighted paragraph",
+      "words light up on scroll",
+      "word swap",
+      "rotating headline word",
+      "rolling numbers",
+      "odometer digits",
+      "animated number counter",
+      "text on a curved path",
+      "kinetic typography"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:text-scramble",
+      "praxis:examples:masked-glyph",
+      "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+      "mengto:knowledge:web-design:staggered-word-reveal"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium: five effects by letter, word and line at start, middle and end; pause, reverse midway, live reduced-motion change; line regrouping on resize; Arabic, emoji and Japanese splitting; scroll reading both ways; rapid word swaps; figure announced as one value; unmount restores plain text; phone width.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  },
+  {
+    "catalog_id": "praxis:examples:elastic-variable-type",
+    "entry_type": "example",
+    "original_name": "ELASTIC",
+    "normalized_name": "ELASTIC variable font width and weight",
+    "description": "Headline lines that always fill their container exactly, using a variable font's width and weight. Letters near the pointer swell while the rest of the line gives up the same amount of width. Includes a type-your-own full-width line and a menu that turns bold on hover without moving its neighbors. Reusable elastic.mjs, no dependencies.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/859af8bcbf4f8da95917872176f10d7f0ef894d0/catalog/examples/elastic-variable-type/elastic.mjs",
+    "source_path_or_key": "catalog/examples/elastic-variable-type/elastic.mjs",
+    "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; bundled font under OFL-1.1",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/859af8bcbf4f8da95917872176f10d7f0ef894d0/LICENSE",
+    "asset_license_status": "clear",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the Anybody license in shared-type with the font.",
+    "upstream_dependencies": [
+      "Anybody 6.0.1 from Fontsource (catalog/examples/shared-type; OFL-1.1)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/elastic-variable-type/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-type folder",
+      "Needs a variable font with width and weight axes",
+      "One line of plain text per element; not for body text",
+      "Checked only in Chromium with software rendering; no Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "variable font animation",
+      "fit text to width",
+      "full width headline",
+      "text fills container",
+      "justified display type",
+      "letters react to cursor",
+      "letters swell near the mouse",
+      "interactive font weight",
+      "width axis",
+      "weight axis",
+      "elastic lettering",
+      "kinetic typography",
+      "bold on hover without layout shift",
+      "menu without shifting",
+      "typographic poster"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:aurora-kinetic-typography",
+      "praxis:examples:cadence-text-motion"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium: summed letter widths stayed within 3 px of the container at rest, while moving, settled, by slider and after resize; menu positions held within 1 px; reduced motion does not follow a passing pointer; unmount restores plain text; phone width.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  },
+  {
+    "catalog_id": "praxis:examples:slipstream-text-flow",
+    "entry_type": "example",
+    "original_name": "SLIPSTREAM",
+    "normalized_name": "SLIPSTREAM text flow around a movable shape",
+    "description": "Article columns whose lines part around a large ampersand, letter or disc and are set again as the shape is dragged. Text follows the real outline and can run on both sides or one. Reusable flow.mjs turns anything drawn on a canvas into an obstacle and lays out live text without asking the browser to measure it.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/859af8bcbf4f8da95917872176f10d7f0ef894d0/catalog/examples/slipstream-text-flow/flow.mjs",
+    "source_path_or_key": "catalog/examples/slipstream-text-flow/flow.mjs",
+    "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; bundled Pretext under MIT with Chromium, WebKit, ICU and Unicode notices; bundled fonts under OFL-1.1",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/859af8bcbf4f8da95917872176f10d7f0ef894d0/LICENSE",
+    "asset_license_status": "clear",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the whole LICENSE-PRETEXT.txt file and the font licenses in shared-type.",
+    "upstream_dependencies": [
+      "@chenglou/pretext 1.0.0 (MIT, further notices in its license file)",
+      "Literata 6.0.2 from Fontsource (catalog/examples/shared-type; OFL-1.1)",
+      "Fraunces 6.0.2 from Fontsource (catalog/examples/shared-type; OFL-1.1)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/slipstream-text-flow/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-type folder",
+      "Paragraphs are treated as plain text; links and inline styling are lost in the visible copy",
+      "Text on both sides of a shape reads more slowly; use for display rather than long reading",
+      "Checked only in Chromium with software rendering; no Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "text wrap around shape",
+      "text flows around object",
+      "wrap text around irregular shape",
+      "text on both sides of an image",
+      "dynamic text layout",
+      "draggable shape in text",
+      "editorial layout",
+      "magazine columns",
+      "multi-column article",
+      "runaround",
+      "shape outside alternative",
+      "canvas text measurement",
+      "justified text",
+      "large ampersand"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:folio-editorial",
+      "mengto:knowledge:web-design:editorial-portfolio-chapters"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium: at 16 or more positions, shapes and settings, no painted line overlapped shape pixels, no line passed its column and every word stayed in order; pointer, keyboard, opt-in drift, live reduced motion, one-column resize, unmount and remount, no-JavaScript paragraphs, phone width.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  },
+  {
+    "catalog_id": "praxis:examples:monolith-lettering",
+    "entry_type": "example",
+    "original_name": "MONOLITH",
+    "normalized_name": "MONOLITH standing 3D letters with long shadows",
+    "description": "Any short phrase as huge solid three-dimensional letters standing on rippled sand. Letters rise from the ground one after another and turn back midway; sun height and direction move long cast shadows; the camera walks around and steps back. Reusable lettering.mjs adds extruded text to an existing Three.js scene, with separate face and side materials, plus a converter for other openly licensed fonts.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/859af8bcbf4f8da95917872176f10d7f0ef894d0/catalog/examples/monolith-lettering/lettering.mjs",
+    "source_path_or_key": "catalog/examples/monolith-lettering/lettering.mjs",
+    "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; bundled Three.js FontLoader under MIT; bundled font outlines under OFL-1.1",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/859af8bcbf4f8da95917872176f10d7f0ef894d0/LICENSE",
+    "asset_license_status": "clear",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep LICENSE-THREE.txt in shared-three-r182 and LICENSE-ANYBODY.txt in shared-type.",
+    "upstream_dependencies": [
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)",
+      "Anybody 6.0.1 outlines, width 118 and weight 900 (OFL-1.1)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/monolith-lettering/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-three-r182 and shared-type folders",
+      "Needs WebGL2; a flat heading is shown without it",
+      "Plain Latin letters, figures and punctuation on one line, no kerning",
+      "Checked only in Chromium with software rendering; no Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "3D text",
+      "extruded text",
+      "three-dimensional lettering",
+      "monumental type",
+      "standing letters",
+      "letters rise from the ground",
+      "long shadows",
+      "low sun",
+      "cast shadows",
+      "desert title scene",
+      "custom 3D word",
+      "text geometry",
+      "font to 3D outline",
+      "title sequence",
+      "camera pull back"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:carve-boolean-solid",
+      "praxis:examples:ascent-atmosphere",
+      "mengto:examples:threejs-landscape"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering: typed text, counters open in B, D, O, A and 8, sun, direction, distance, keyboard, sink and rise, repeatable midway positions, missing-letter message, still when idle, unmount and remount, lost context, no-WebGL heading and phone width. Speed on a real graphics card is unknown.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  },
+  {
+    "catalog_id": "praxis:examples:folio-editorial",
+    "entry_type": "example",
+    "original_name": "FOLIO",
+    "normalized_name": "FOLIO restrained editorial article",
+    "description": "A quiet long-form article page without JavaScript: comfortable line length, one line grid for text, notes and table, optical sizes, three-line initial, side notes that move into the text on phones, hanging quotation mark, balanced headings, old-style and tabular figures, and a print style. Opens straight from disk.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/859af8bcbf4f8da95917872176f10d7f0ef894d0/catalog/examples/folio-editorial/index.html",
+    "source_path_or_key": "catalog/examples/folio-editorial/index.html",
+    "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code and text; bundled font under OFL-1.1",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/859af8bcbf4f8da95917872176f10d7f0ef894d0/LICENSE",
+    "asset_license_status": "clear",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the Literata license in shared-type with the font.",
+    "upstream_dependencies": [
+      "Literata 6.0.2 from Fontsource (catalog/examples/shared-type; OFL-1.1)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/folio-editorial/index.html",
+    "compatibility_restrictions": [
+      "Keep the sibling shared-type folder or change the font",
+      "Drop cap, pretty wrapping and hanging punctuation vary by browser; fallbacks are plain",
+      "Checked only in Chromium with software rendering; no Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "editorial typography",
+      "long-form article",
+      "readable article",
+      "blog post layout",
+      "line length",
+      "measure",
+      "vertical rhythm",
+      "baseline grid",
+      "drop cap",
+      "side notes",
+      "margin notes",
+      "footnotes",
+      "pull quote",
+      "hanging punctuation",
+      "old-style figures",
+      "tabular figures",
+      "optical size",
+      "print stylesheet",
+      "no JavaScript",
+      "restrained design"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:slipstream-text-flow",
+      "open-design:examples:article-magazine"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium: no scripts, main paragraphs on the 28 px grid at desktop width, notes beside the text on desktop and below it on a phone, grid toggle, bundled font loaded. Printed output not inspected.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

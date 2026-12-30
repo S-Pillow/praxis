@@ -929,6 +929,73 @@
         "canvas2d"
       ],
       "observation": "ES modules, Canvas 2D drawing and a Web Audio analyser. No WebGL."
+    },
+    "praxis:examples:cadence-text-motion": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "catalog_source_path": "catalog/examples/cadence-text-motion/cadence.mjs",
+      "inspected_source_path": "catalog/examples/cadence-text-motion/cadence.mjs",
+      "inspected_source_blob": "7fc1d30bb4ea808b08f205bccbc624772a2d0af8",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "ES modules using the Web Animations API, SVG textPath and a bundled custom element for rolling figures. No canvas."
+    },
+    "praxis:examples:elastic-variable-type": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "catalog_source_path": "catalog/examples/elastic-variable-type/elastic.mjs",
+      "inspected_source_path": "catalog/examples/elastic-variable-type/elastic.mjs",
+      "inspected_source_blob": "8e5a93d5d04fc16bbdcc3e3b9a578789387d28db",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "ES module setting font-stretch and font-weight on a variable font. No canvas."
+    },
+    "praxis:examples:slipstream-text-flow": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "catalog_source_path": "catalog/examples/slipstream-text-flow/flow.mjs",
+      "inspected_source_path": "catalog/examples/slipstream-text-flow/flow.mjs",
+      "inspected_source_blob": "500b696f573f2c51ab2889b8d9f52c9b070fe140",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d"
+      ],
+      "observation": "ES modules; Canvas 2D measures text and reads the shape outline, and the lines are HTML elements."
+    },
+    "praxis:examples:monolith-lettering": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "catalog_source_path": "catalog/examples/monolith-lettering/lettering.mjs",
+      "inspected_source_path": "catalog/examples/monolith-lettering/lettering.mjs",
+      "inspected_source_blob": "a01804f4e578649c07bb9a568cb4ffc6804ab973",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "ES modules with the Three.js r182 WebGLRenderer, which requires WebGL2; ground ripples drawn with Canvas 2D. A flat heading is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:folio-editorial": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "859af8bcbf4f8da95917872176f10d7f0ef894d0",
+      "catalog_source_path": "catalog/examples/folio-editorial/index.html",
+      "inspected_source_path": "catalog/examples/folio-editorial/index.html",
+      "inspected_source_blob": "a2602b3a3abd59af4ccf02fcb416d00e99557525",
+      "technologies_present": [
+        "html",
+        "css"
+      ],
+      "observation": "One HTML file with inline CSS and a linked font stylesheet. No scripts."
     }
   }
 }
