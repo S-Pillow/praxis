@@ -235,6 +235,30 @@ def assert_catalog_extension(test, root, commit):
         'examples/atrium-walkable-gallery/lib/recast-wasm.mjs',
         'examples/atrium-walkable-gallery/scene.mjs',
         'examples/atrium-walkable-gallery/walk.mjs',
+        'entries/praxis-motion-examples.json',
+        'examples/shared-motion/LICENSE-EMIL.txt',
+        'examples/shared-motion/README.md',
+        'examples/shared-motion/gesture.mjs',
+        'examples/shared-motion/layout.mjs',
+        'examples/shared-motion/loop.mjs',
+        'examples/shared-motion/measure.mjs',
+        'examples/shared-motion/spring.mjs',
+        'examples/shared-motion/timeline.mjs',
+        'examples/hawser-gesture-sheet/README.md',
+        'examples/hawser-gesture-sheet/app.mjs',
+        'examples/hawser-gesture-sheet/index.html',
+        'examples/relay-shared-continuity/README.md',
+        'examples/relay-shared-continuity/app.mjs',
+        'examples/relay-shared-continuity/index.html',
+        'examples/relay-shared-continuity/moths.mjs',
+        'examples/overture-timeline-scene/README.md',
+        'examples/overture-timeline-scene/app.mjs',
+        'examples/overture-timeline-scene/index.html',
+        'examples/overture-timeline-scene/pavilion.mjs',
+        'examples/overture-timeline-scene/score.mjs',
+        'examples/reversal-interruption-bench/README.md',
+        'examples/reversal-interruption-bench/app.mjs',
+        'examples/reversal-interruption-bench/index.html',
     )}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
@@ -284,6 +308,15 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:tare-model-weight')
     test.assertEqual(item['inspected_source_blob'], '57507b50b0ee7aa9991c1ed319b63e10c4a42fe7')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
+    for name, blob, technologies in (
+        ('hawser-gesture-sheet', '975c7f7181400a375ff8b9a92643d9debeca245d', ['html', 'css', 'javascript']),
+        ('relay-shared-continuity', '818f0804ca2b50d152ed59d0b3fb2b0afbf58c27', ['html', 'css', 'javascript']),
+        ('overture-timeline-scene', '9982748c2eaef4b5875ccc6bc972a5296021bf56', ['html', 'css', 'javascript', 'webgl2']),
+        ('reversal-interruption-bench', '567a1cdbc2e213f61d4c91271aec56f75a7c202f', ['html', 'css', 'javascript']),
+    ):
+        item = after['records'].pop('praxis:examples:' + name)
+        test.assertEqual(item['inspected_source_blob'], blob)
+        test.assertEqual(item['technologies_present'], technologies)
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d','webgl2'])
@@ -355,6 +388,15 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:tare-model-weight')
     test.assertEqual(item['inspected_source_blob'], '57507b50b0ee7aa9991c1ed319b63e10c4a42fe7')
     test.assertEqual(item['role'], 'technique_study')
+    for name, blob, role in (
+        ('hawser-gesture-sheet', '975c7f7181400a375ff8b9a92643d9debeca245d', 'interaction_study'),
+        ('relay-shared-continuity', '818f0804ca2b50d152ed59d0b3fb2b0afbf58c27', 'interaction_study'),
+        ('overture-timeline-scene', '9982748c2eaef4b5875ccc6bc972a5296021bf56', 'technique_study'),
+        ('reversal-interruption-bench', '567a1cdbc2e213f61d4c91271aec56f75a7c202f', 'technique_study'),
+    ):
+        item = after['records'].pop('praxis:examples:' + name)
+        test.assertEqual(item['inspected_source_blob'], blob)
+        test.assertEqual(item['role'], role)
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['role'], 'graphics_study')

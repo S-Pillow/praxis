@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RELAY / Nine moths, one drawer</title>
+<style>
+:root{color-scheme:light;--ink:#23211f;--soft:#5b5650;--felt:#d9d5c7;--paper:#f3f1e8;--line:#a9a393;--mark:#1f5a55;background:var(--felt);color:var(--ink);font:17px/1.5 Optima,Candara,"Noto Sans",source-sans-pro,sans-serif}
+*{box-sizing:border-box}body{margin:0;overflow-y:scroll}
+#page{max-width:1180px;margin:auto;padding:clamp(20px,4vw,52px) clamp(16px,4vw,48px) 80px}
+header{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}h1{font-size:clamp(34px,5vw,64px);line-height:1;font-weight:500;margin:0;letter-spacing:-.02em}header p{margin:8px 0 0;color:var(--soft);max-width:44ch}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;margin:30px 0 22px;align-items:center}
+.tabs{position:relative;border:1px solid var(--ink);border-radius:8px;overflow:hidden}.tabs>div{display:flex}.tabs button,.tabs .on span{min-height:44px;padding:9px clamp(11px,2vw,20px);border:0;background:none;display:grid;place-items:center}
+.tabs .on{position:absolute;inset:0;background:var(--ink);color:var(--paper);pointer-events:none}
+.sort{display:flex;gap:4px;align-items:center;color:var(--soft)}.sort button{border:0;background:none;min-height:44px;padding:8px 10px;color:var(--soft)}.sort button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+#drawer{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,44vw),1fr));gap:clamp(12px,2vw,22px)}
+#drawer li{position:relative;background:var(--paper);border-radius:4px;padding:8px;transition:opacity .2s ease-out,scale .2s ease-out;box-shadow:0 1px 0 var(--line)}#drawer li.out{opacity:0;scale:.95;pointer-events:none}#drawer li[hidden]{display:none}#drawer li.held{z-index:5;box-shadow:0 14px 28px #23211f55}
+.open{display:block;width:100%;padding:0;border:0;background:none;text-align:left}.art{display:block;aspect-ratio:1;border-radius:2px;overflow:hidden}.art svg{display:block;width:100%;height:100%}
+.label{display:block;padding:10px 40px 4px 4px;line-height:1.25}.label small{display:block;font-size:15px;color:var(--soft)}
+.grip{position:absolute;right:4px;bottom:6px;width:44px;height:44px;border:0;background:none;cursor:grab;touch-action:none;color:var(--soft)}.grip:active{cursor:grabbing}.grip svg{pointer-events:none}
+.view{position:fixed;inset:0;z-index:10;pointer-events:none;display:grid;place-items:center;padding:20px;overflow:auto}.view.live{pointer-events:auto}.view:focus{outline:none}.back{position:fixed;inset:0;background:var(--felt);opacity:0}
+.case{position:relative;display:grid;grid-template-columns:auto minmax(260px,380px);gap:clamp(24px,4vw,64px);align-items:center}
+.big{position:relative;z-index:1;width:min(52vw,74vh,600px);aspect-ratio:1;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform,clip-path}.big div{position:absolute;inset:0;overflow:hidden}.big svg{width:100%;height:100%;display:block}
+.words{position:relative}.entries{position:relative}.entry{position:absolute;inset:0 0 auto}.entry h2{font-size:clamp(30px,3.6vw,48px);line-height:1.05;font-weight:500;margin:0 0 6px;letter-spacing:-.015em}.entry p{margin:0 0 12px}.entry .fact{color:var(--soft)}
+.go{display:flex;gap:8px;margin-top:10px}.go button{min-height:44px;min-width:44px;padding:8px 16px;border:1px solid var(--ink);border-radius:8px;background:var(--paper)}.go button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}.tabs button:focus-visible{outline-offset:-5px;position:relative;z-index:2;outline-color:#58b3a9}
+.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:760px){.view{place-items:start center;padding:12px 16px}.case{grid-template-columns:1fr;gap:18px;width:100%}.big{width:min(100%,54vh);margin:auto}}
+</style></head><body>
+<div id="page"><header><div><h1>Drawer nine</h1><p>Open a moth, change your mind half way, sort the drawer while it is still moving. Nothing here makes you wait.</p></div></header>
+<div class="bar"><div class="tabs"><div role="group" aria-label="Family" id="tabs"></div><div class="on" aria-hidden="true" id="tabsOn"></div></div>
+<div class="sort" role="group" aria-label="Order"><button type="button" data-sort="own" aria-pressed="true">My order</button><button type="button" data-sort="name" aria-pressed="false">Name</button><button type="button" data-sort="span" aria-pressed="false">Wingspan</button></div></div>
+<ul id="drawer"></ul></div><p id="say" class="quiet" role="status"></p>
+<noscript><p>This study needs JavaScript.</p></noscript><script type="module" src="./app.mjs"></script></body></html>

@@ -248,3 +248,8 @@ TARE makes 3D files lighter for the size they are shown at, as a page, a module 
 ## Physics and interactive environments added — 30 December 2026
 
 HEFT, TETHER and ATRIUM; catalog 5,547 combined. See [record](../research/v17-creative-toolbox/PHYSICS-AND-ENVIRONMENTS.md).
+
+
+## Motion and interaction samples added — 30 December 2026
+
+HAWSER, RELAY, OVERTURE and REVERSAL, with shared motion code; catalog 5,551 combined. See [record](../research/v17-creative-toolbox/MOTION-INTERACTION.md). CT-04 is not closed until the parallel phase branches are combined and checked together.

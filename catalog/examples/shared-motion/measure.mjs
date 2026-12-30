@@ -1,0 +1,45 @@
+// Watch what an element really does on screen, frame by frame, and say what went wrong.
+// The idea of interrupting part way and comparing the next frame with its neighbours is adapted
+// from Emil Kowalski's `improve-animations` skill (INTERRUPT), MIT. See LICENSE-EMIL.txt.
+
+/** Sample `read()` every frame until it has been still for `quiet` ms or `limit` ms have passed. */
+export function record(read, {quiet = 250, limit = 5000} = {}) {
+  // Frame timestamps, not the clock: a frame that starts late still shows the picture meant for its timestamp.
+  const samples = [], marks = []; let begin, stillSince;
+  const done = new Promise(resolve => {
+    const look = now => {
+      begin ??= stillSince = now;
+      const value = read(), last = samples.at(-1);
+      if (!last || Math.abs(value - last.value) > .05) stillSince = now;
+      samples.push({t: now - begin, value});
+      if (now - stillSince > quiet && samples.length > 3 || now - begin > limit) resolve({samples, marks});
+      else requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+  });
+  return {done, mark: name => { const now = performance.now(); marks.push({t: begin === undefined ? 0 : now - begin, name}); stillSince = now; }};
+}
+
+/**
+ * samples: [{t, value}] in milliseconds and any unit. marks: [{t}] when the person acted.
+ * jumps         frames that moved in a way no continuous path could: outside the range between the
+ *               speed just before and the speed just after, by more than `least` units
+ * abruptness    0 to 1: how much of the turn at the first mark happened in a single frame. Null without a turn
+ * overshoot, settled and longestFrame speak for themselves
+ */
+export function analyse({samples, marks = []}, {least = 4} = {}) {
+  const steps = samples.slice(1).map((s, i) => { const dt = Math.max(1, s.t - samples[i].t), by = s.value - samples[i].value; return {t: s.t, dt, by, speed: by / dt}; });
+  const jumps = steps.filter((s, i) => {
+    const before = steps[i - 1]?.speed ?? 0, after = steps[i + 1]?.speed ?? 0, low = Math.min(before, after), high = Math.max(before, after);
+    const outside = Math.max(s.speed - high, low - s.speed, 0);
+    return outside * s.dt > least && outside > Math.max(Math.abs(before), Math.abs(after)) * .5;
+  }).map(s => ({t: s.t, by: s.by}));
+  const end = samples.at(-1).value, start = samples[0].value, values = samples.map(s => s.value), span = Math.max(...values) - Math.min(...values);
+  const lastMoving = samples.findLastIndex(s => Math.abs(s.value - end) > Math.max(.5, span * .005));
+  let abruptness = null; const at = marks.length ? steps.findIndex(s => s.t > marks[0].t) : -1;
+  if (at > 0) {
+    const from = steps[at - 1].speed, near = steps.slice(at - 1, at + 12), to = near.reduce((far, s) => Math.abs(s.speed - from) > Math.abs(far - from) ? s.speed : far, from);
+    if (from * to < 0) abruptness = Math.min(1, Math.max(...near.slice(1).map((s, i) => Math.abs(s.speed - near[i].speed))) / Math.abs(to - from));
+  }
+  return {jumps, abruptness, settled: samples[Math.min(samples.length - 1, lastMoving + 1)].t, overshoot: Math.max(0, ...values.map(v => end >= start ? v - end : end - v)), longestFrame: Math.max(0, ...steps.map(s => s.dt)), end};
+}

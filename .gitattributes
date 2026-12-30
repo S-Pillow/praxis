@@ -58,3 +58,8 @@ catalog/examples/shared-rapier-0-21/** -text
 catalog/examples/heft-rigid-bodies/** -text
 catalog/examples/tether-balanced-mobile/** -text
 catalog/examples/atrium-walkable-gallery/** -text
+catalog/examples/shared-motion/** -text
+catalog/examples/hawser-gesture-sheet/** -text
+catalog/examples/relay-shared-continuity/** -text
+catalog/examples/overture-timeline-scene/** -text
+catalog/examples/reversal-interruption-bench/** -text

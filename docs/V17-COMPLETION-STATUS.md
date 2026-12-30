@@ -142,3 +142,8 @@ Catalog 5,544 combined. Sources, measurements and limits: [record](../research/v
 ## Physics and interactive environments added
 
 Catalog 5,547 combined. Sources, checks and limits: [record](../research/v17-creative-toolbox/PHYSICS-AND-ENVIRONMENTS.md). v1.7 is not ready to release.
+
+
+## Motion and interaction samples added — 30 December 2026
+
+HAWSER, RELAY, OVERTURE and REVERSAL, with shared motion code; catalog 5,551 combined. See [record](../research/v17-creative-toolbox/MOTION-INTERACTION.md). CT-04 is not closed until the parallel phase branches are combined and checked together.
