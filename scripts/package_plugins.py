@@ -771,7 +771,7 @@ def source_identity(files, commit, tree, version, state):
             'shared-motion/gesture.mjs': 'da2677168ae65ec25900b25b78dd5ced0e3a5e9f',
             'shared-motion/layout.mjs': 'c90dbddc19e40dca7c21a9c0958a9f44d38e9897',
             'shared-motion/loop.mjs': '50eec93deaf75a6a5c6303ac671c5c560b35558a',
-            'shared-motion/measure.mjs': 'c797520614ab9546aebfa2127ac6720ce6ee87eb',
+            'shared-motion/measure.mjs': '03bc1ba0409c3a5cb677ff51e350c4f8e1d9f4fd',
             'shared-motion/spring.mjs': 'eb2719f617736dd1c7d8b627fd3136b164ee385b',
             'shared-motion/timeline.mjs': '2d62c663669824e86318da0c3db82c04b66a132d',
             'hawser-gesture-sheet/README.md': 'fdb4f5f9ff1de436855699117568a2bb2c554905',
@@ -797,7 +797,7 @@ def source_identity(files, commit, tree, version, state):
             'praxis:examples:reversal-interruption-bench': 'catalog/examples/reversal-interruption-bench/app.mjs',
         }
         if (list(rows) != list(sources) or len(json.loads(files[motion_path])) != len(sources)
-                or any(row['source_repo'] != 'S-Pillow/praxis' or row['source_ref'] != '3a9cd863e37245d971ca10322b5f0ca46bcbaea5'
+                or any(row['source_repo'] != 'S-Pillow/praxis' or row['source_ref'] != '958aa963d29678a4c5cb5fa5478c695e3a067195'
                        or row['source_path_or_key'] != sources[cid]
                        or row['preview_reference'] != sources[cid].rsplit('/', 1)[0] + '/index.html'
                        or row['entry_type'] != 'example' or row['redistribution_status'] != 'approved_for_bundle'
