@@ -53,11 +53,11 @@ jobs:
           npm init -y > /dev/null
           npm install --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps ${{ matrix.engine }}
-      - name: Give Firefox a silent sound card
-        # Without any output device Firefox's audio clock never starts, which no visitor's computer does.
+      - name: Give Firefox a display, a software graphics driver and a silent sound card
+        # Without them Firefox has no WebGL and its audio clock never starts, unlike on a visitor's computer.
         if: matrix.engine == 'firefox'
         run: |
-          sudo apt-get install -y -qq pulseaudio
+          sudo apt-get install -y -qq pulseaudio xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libgl1
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink
       - name: Run the samples in a real browser
@@ -66,7 +66,7 @@ jobs:
           PRAXIS_REQUIRE_BROWSER: '1'
           PRAXIS_SHOTS: ${{ runner.temp }}/shots
           NODE_OPTIONS: ${{ matrix.engine == 'firefox' && format('--require {0}/tests/creative-toolbox/firefox.cjs', github.workspace) || '' }}
-        run: node --test tests/creative-toolbox/${{ matrix.suite }}.test.mjs
+        run: ${{ matrix.engine == 'firefox' && 'xvfb-run -a -s "-screen 0 1600x1200x24"' || '' }} node --test tests/creative-toolbox/${{ matrix.suite }}.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -109,6 +109,7 @@ jobs:
           node --check catalog/examples/trace-reference-object/scene.mjs
           node --check catalog/examples/detent-interface-sounds/timer.mjs
           node --check catalog/examples/detent-interface-sounds/ui-sound.mjs
+          node --check catalog/examples/pressing-audio-print/deck.mjs
           node --check catalog/examples/pressing-audio-print/listen.mjs
           node --check catalog/examples/pressing-audio-print/press.mjs
           node --check catalog/examples/pressing-audio-print/print.mjs

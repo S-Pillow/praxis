@@ -146,6 +146,7 @@ def assert_catalog_extension(test, root, commit):
         'examples/detent-interface-sounds/ui-sound.mjs',
         'entries/praxis-audio-reactive-examples.json',
         'examples/pressing-audio-print/README.md',
+        'examples/pressing-audio-print/deck.mjs',
         'examples/pressing-audio-print/index.html',
         'examples/pressing-audio-print/listen.mjs',
         'examples/pressing-audio-print/press.mjs',
@@ -363,7 +364,7 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['inspected_source_blob'], '78bd09df1bfcc1b51b41d7e7beb2fe342b90db2c')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d'])
     item = after['records'].pop('praxis:examples:pressing-audio-print')
-    test.assertEqual(item['inspected_source_blob'], '1181588e034d8eee0cc56f5a007324a4d5f8db57')
+    test.assertEqual(item['inspected_source_blob'], 'f754247cd6a3cecea021f3eca89495c6d60275e0')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d'])
     for cid, blob, expected in (
         ('praxis:examples:cadence-text-motion', '7fc1d30bb4ea808b08f205bccbc624772a2d0af8', ['html', 'css', 'javascript']),
@@ -455,7 +456,7 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['inspected_source_blob'], '78bd09df1bfcc1b51b41d7e7beb2fe342b90db2c')
     test.assertEqual(item['role'], 'interaction_study')
     item = after['records'].pop('praxis:examples:pressing-audio-print')
-    test.assertEqual(item['inspected_source_blob'], '1181588e034d8eee0cc56f5a007324a4d5f8db57')
+    test.assertEqual(item['inspected_source_blob'], 'f754247cd6a3cecea021f3eca89495c6d60275e0')
     test.assertEqual(item['role'], 'graphics_study')
     for cid, blob, expected in (
         ('praxis:examples:cadence-text-motion', '7fc1d30bb4ea808b08f205bccbc624772a2d0af8', 'technique_study'),

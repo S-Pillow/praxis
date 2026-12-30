@@ -6,6 +6,7 @@ import {createShore} from './shore.mjs';
 
 const $ = id => document.getElementById(id), canvas = $('view'), TURN = 1.75, FRONT = -.2; // opens facing slightly left, clear of the title
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const FLAT = 'This browser could not start WebGL2, so the shore is not drawn. The music and the stones below still work.';
 let active = null;
 export function unmount() { active?.dispose(); active = null; }
 export function mount() { unmount(); active = start(); return unmount; }
@@ -56,7 +57,7 @@ function start() {
     wanted = yes; $('play').textContent = yes ? 'Pause' : 'Play';
     if (!yes) { if (playing) { playing = false; rig.pause(); rest(.5); } return; }
     if (!rig) say('Starting the instrument.');
-    try { const r = rig || await instrument(); await rouse(); if (!wanted || disposed || playing) return; playing = true; r.play(); say(reduced.matches ? 'Your system asks for reduced motion, so the water stays still and stones light up instead.' : muted ? 'Playing with the sound off.' : ''); wake(); }
+    try { const r = rig || await instrument(); await rouse(); if (!wanted || disposed || playing) return; playing = true; r.play(); say(!shore ? FLAT : reduced.matches ? 'Your system asks for reduced motion, so the water stays still and stones light up instead.' : muted ? 'Playing with the sound off.' : ''); wake(); }
     catch { if (!disposed) { wanted = false; $('play').textContent = 'Play'; } }
   }
   on($('play'), 'click', () => play(!wanted));
@@ -97,7 +98,7 @@ function start() {
   const observer = new ResizeObserver(resize); observer.observe(canvas.parentElement); shore?.turn(yaw); resize();
   canvas.parentElement.classList.remove('turned'); document.body.className = mood(); label(); $('controls').disabled = false;
   $('play').textContent = 'Play'; $('sound').textContent = 'Sound is on'; $('sound').setAttribute('aria-pressed', 'true');
-  say(shore ? '' : 'This browser could not start WebGL2, so the shore is not drawn. The music and the stones below still work.');
+  say(shore ? '' : FLAT);
   on(window, 'pagehide', e => { if (!e.persisted) unmount(); });
 
   return {
