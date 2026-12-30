@@ -1,0 +1,240 @@
+[
+  {
+    "catalog_id": "praxis:examples:tether-gesture-sheet",
+    "entry_type": "example",
+    "original_name": "TETHER",
+    "normalized_name": "TETHER gesture sheet, swipe and throw",
+    "description": "A harbour page with a bottom sheet that rests at three heights, a strip you can throw, rows you swipe away with undo, and a button you hold to confirm. Everything follows the pointer exactly while it is down and keeps its momentum when released, and a moving sheet can be caught. Every gesture has a keyboard path. Reusable spring and gesture modules without dependencies.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/f7c1f9c5b32dfe155ce5ada223b4636246d6bf07/catalog/examples/tether-gesture-sheet/app.mjs",
+    "source_path_or_key": "catalog/examples/tether-gesture-sheet/app.mjs",
+    "source_ref": "f7c1f9c5b32dfe155ce5ada223b4636246d6bf07",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; parts of shared-motion adapted from emilkowalski/skills under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/f7c1f9c5b32dfe155ce5ada223b4636246d6bf07/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep shared-motion/LICENSE-EMIL.txt.",
+    "upstream_dependencies": [
+      "emilkowalski/skills at 3ee2f065beba5b627beba0217d79d17b9c2a8423, adapted release, removal and interruption patterns (MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/tether-gesture-sheet/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-motion folder",
+      "Checked only in Chromium with emulated phone size; no real phone, Safari, Firefox, screen reader or frame-rate claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "bottom sheet",
+      "draggable sheet",
+      "snap points",
+      "drag to resize a panel",
+      "grab it while it is still moving",
+      "interruptible gesture",
+      "spring release",
+      "velocity handoff",
+      "momentum when released",
+      "throw and settle",
+      "flick",
+      "swipe to dismiss",
+      "swipe a card away",
+      "undo a swipe",
+      "rubber banding",
+      "hold to confirm",
+      "press and hold a button",
+      "long press to delete",
+      "linked backdrop",
+      "keyboard alternative to dragging"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:relay-shared-continuity",
+      "praxis:examples:magnetic-control",
+      "uupm:ux-guidelines:103"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium: exact pointer following, slow release returning, flick settling on the next height, sheet caught in motion, swipe, flick, undo during exit, focus after removal, early and sliding-off hold cancelled, full hold, two-step assistive click, thrown strip stopping on the hour, keyboard, reduced motion and phone layout.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  },
+  {
+    "catalog_id": "praxis:examples:relay-shared-continuity",
+    "entry_type": "example",
+    "original_name": "RELAY",
+    "normalized_name": "RELAY reversible gallery",
+    "description": "A gallery where the thumbnail itself grows into the full picture and shrinks back, and can turn round half way without a jump. Filter, sort and drag to rearrange while tiles are still moving; previous and next slide in the direction of travel. The page responds again as soon as something is closed. Reusable layout module without dependencies.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/f7c1f9c5b32dfe155ce5ada223b4636246d6bf07/catalog/examples/relay-shared-continuity/app.mjs",
+    "source_path_or_key": "catalog/examples/relay-shared-continuity/app.mjs",
+    "source_ref": "f7c1f9c5b32dfe155ce5ada223b4636246d6bf07",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; parts of shared-motion adapted from emilkowalski/skills under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/f7c1f9c5b32dfe155ce5ada223b4636246d6bf07/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep shared-motion/LICENSE-EMIL.txt.",
+    "upstream_dependencies": [
+      "emilkowalski/skills at 3ee2f065beba5b627beba0217d79d17b9c2a8423, adapted release, removal and interruption patterns (MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/relay-shared-continuity/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-motion folder",
+      "Checked only in Chromium with emulated phone size; no real phone, Safari, Firefox, screen reader or frame-rate claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "continuity transition",
+      "magic move",
+      "thumbnail grows into full picture",
+      "expand and shrink back",
+      "reverse a transition midway",
+      "interruptible transition",
+      "switching rapidly",
+      "no jumping",
+      "layout animation",
+      "FLIP animation",
+      "drag to reorder",
+      "rearrange tiles",
+      "sortable grid",
+      "filter animation",
+      "direction-aware transition",
+      "sliding tab indicator",
+      "clip-path tabs",
+      "object continuity",
+      "detail view",
+      "keyboard reordering",
+      "focus return"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:expanding-gallery",
+      "praxis:examples:tether-gesture-sheet",
+      "praxis:examples:reversal-interruption-bench",
+      "uupm:motion:12"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium: opening reversed after 130 ms with no jump by frame measurement, page usable immediately on close, several quick opens leaving one view, fast paging, swipe paging, return to the last item, quick filter changes, pointer and keyboard reordering with focus kept, reduced motion and phone layout. Order is not saved.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  },
+  {
+    "catalog_id": "praxis:examples:overture-timeline-scene",
+    "entry_type": "example",
+    "original_name": "OVERTURE",
+    "normalized_name": "OVERTURE scroll-driven timeline scene",
+    "description": "One day in a small building in five chapters: plan, walls, roof, light and dusk. Camera movement, lens, sunlight, sky, moving parts and text follow one timeline, so scrolling, slider, chapter buttons, play and rewind always agree and going back retraces the same sequence. The whole choreography is one readable score file.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/f7c1f9c5b32dfe155ce5ada223b4636246d6bf07/catalog/examples/overture-timeline-scene/score.mjs",
+    "source_path_or_key": "catalog/examples/overture-timeline-scene/score.mjs",
+    "source_ref": "f7c1f9c5b32dfe155ce5ada223b4636246d6bf07",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; parts of shared-motion adapted from emilkowalski/skills under MIT; Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/f7c1f9c5b32dfe155ce5ada223b4636246d6bf07/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep shared-motion/LICENSE-EMIL.txt and the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "emilkowalski/skills at 3ee2f065beba5b627beba0217d79d17b9c2a8423, adapted release, removal and interruption patterns (MIT)",
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/overture-timeline-scene/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-motion and shared-three-r182 folders",
+      "Needs WebGL2; a floor plan is shown without it",
+      "Checked only in Chromium with emulated phone size; no real phone, Safari, Firefox, screen reader or frame-rate claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "timeline",
+      "choreography",
+      "coordinate camera, lighting and text",
+      "one sequence",
+      "scroll-driven animation",
+      "plays backwards when scrolling up",
+      "reversible scroll",
+      "scrub",
+      "scrollytelling",
+      "camera path",
+      "plan to perspective",
+      "day to dusk lighting",
+      "moving sun shadows",
+      "staggered wave",
+      "chapters",
+      "play, pause and rewind",
+      "assembling building",
+      "architectural walkthrough",
+      "reduced motion stills",
+      "keyframes"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:ascent-atmosphere",
+      "mengto:knowledge:web-design:build-threejs-scroll-worlds",
+      "uupm:motion:6"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering: identical picture at the same time from either direction, scroll position and controls in agreement, playback handing over to the wheel, stills with reduced motion, floor plan without WebGL and phone layout. Speed on a real graphics card not measured.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  },
+  {
+    "catalog_id": "praxis:examples:reversal-interruption-bench",
+    "entry_type": "example",
+    "original_name": "REVERSAL",
+    "normalized_name": "REVERSAL motion interruption bench",
+    "description": "Four panels built as a keyframe animation, a locked transition, a plain transition and a spring are closed while still opening. The bench records every frame and draws why one jumps, one ignores the click, one turns abruptly and one carries its speed. The measuring module works on any page.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/f7c1f9c5b32dfe155ce5ada223b4636246d6bf07/catalog/examples/reversal-interruption-bench/app.mjs",
+    "source_path_or_key": "catalog/examples/reversal-interruption-bench/app.mjs",
+    "source_ref": "f7c1f9c5b32dfe155ce5ada223b4636246d6bf07",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; parts of shared-motion adapted from emilkowalski/skills under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/f7c1f9c5b32dfe155ce5ada223b4636246d6bf07/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep shared-motion/LICENSE-EMIL.txt.",
+    "upstream_dependencies": [
+      "emilkowalski/skills at 3ee2f065beba5b627beba0217d79d17b9c2a8423, adapted release, removal and interruption patterns (MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/reversal-interruption-bench/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-motion folder",
+      "Checked only in Chromium with emulated phone size; no real phone, Safari, Firefox, screen reader or frame-rate claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "interruption test",
+      "menu jumps when closed while opening",
+      "animation restarts",
+      "click ignored during animation",
+      "rapid toggle",
+      "reverse midway",
+      "keyframes versus transition",
+      "spring versus easing",
+      "motion measurement",
+      "frame by frame recording",
+      "detect a jump",
+      "position over time chart",
+      "animation debugging",
+      "settling time",
+      "overshoot"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:relay-shared-continuity",
+      "praxis:examples:tether-gesture-sheet"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium: keyframe jump, ignored click, continuous transition and continuous spring told apart at several interruption points and with five quick clicks. Measures position only; does not judge taste.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]
