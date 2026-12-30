@@ -6,7 +6,7 @@ import {register} from 'node:module';
 const base = new URL('../../catalog/examples/', import.meta.url), home = new URL('template-adit-descent/', base), three = new URL('shared-three-r182/three.module.min.js', base).href;
 register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s,c,n){return s==='three'?{url:${JSON.stringify(three)},format:'module',shortCircuit:true}:n(s,c)}
 export async function load(u,c,n){return u.includes('/catalog/examples/')?n(u,{...c,format:'module'}):n(u,c)}`));
-const T = await import(three), {place, linger, createJourney} = await import(new URL('journey.mjs', home)), {buildMine, stops, width} = await import(new URL('mine.mjs', home));
+const T = await import(three), {place, linger, createJourney} = await import(new URL('journey.mjs', home)), {buildMine, stops, width} = await import(new URL('mine.mjs', home)), {bakeShaft} = await import(new URL('light.mjs', home));
 const html = fs.readFileSync(new URL('index.html', home), 'utf8');
 
 test('nothing is downloaded, and every section has a stop', () => {
@@ -32,5 +32,16 @@ test('below ground the camera stays inside the rock the whole way', () => {
 test('the place is the same every time, finite, and lets everything go', () => {
   const a = buildMine(), b = buildMine(), read = m => { const out = []; m.scene.traverse(o => { if (o.isInstancedMesh) out.push(o.count, o.instanceMatrix.array.reduce((p, c) => p + c, 0)); }); return out; };
   assert.deepEqual(read(a), read(b)); assert.ok(read(a).every(Number.isFinite));
+  a.scene.traverse(o => { if (o.geometry) assert.ok(o.geometry.attributes.position.array.every(Number.isFinite), o.geometry.type); });
   const all = new Set(), gone = new Set(); a.scene.traverse(o => { for (const t of [o.geometry, o.material]) if (t) { all.add(t); t.addEventListener('dispose', () => gone.add(t)); } }); a.dispose(); assert.equal(gone.size, all.size);
+});
+test('the baked light comes from the lamps and the sky, passes on from the rock, and stops at the floor', () => {
+  const dark = {radius: () => 4, top: 0, bottom: -20, reach: 4.5, cell: 1, rays: 48, floor: {y: -10, hole: 1, color: [.3, .3, .3]}, color: () => [.3, .3, .3], sun: {toward: new T.Vector3(0, 1, 0), color: [0, 0, 0]}, sky: () => [0, 0, 0], lamps: []};
+  const at = (baked, y, side) => { const {x: nx, y: ny, z: nz} = baked.grid, i = Math.round((nx - 1) / 2), j = Math.round((y + 20) / 20 * (ny - 1)), k = Math.round((nz - 1) / 2); return T.DataUtils.fromHalfFloat(baked.map.image.data[(i + 2 + nx * (j + side * ny + ny * 6 * k)) * 4]); }; // two cells from the middle; side 2 faces up, 3 faces down
+  assert.equal(at(bakeShaft(dark), -5, 2), 0);
+  const lamp = bakeShaft({...dark, lamps: [{at: [0, -5, 0], color: [20, 20, 20]}]}); assert.ok(at(lamp, -7, 2) > .1, 'the rock passes light on'); assert.ok(at(lamp, -16, 2) < at(lamp, -7, 2) / 4, 'the floor keeps most of it out');
+  const sky = bakeShaft({...dark, sky: () => [1, 1, 1]}); assert.ok(at(sky, -2, 2) > at(sky, -8, 2)); assert.ok(at(sky, -2, 2) > at(sky, -2, 3)); for (const v of lamp.map.image.data) assert.ok(Number.isFinite(T.DataUtils.fromHalfFloat(v)));
+});
+test('there are as many seats as the page says', () => {
+  const mine = buildMine(), counts = []; mine.scene.traverse(o => { if (o.isInstancedMesh) counts.push(o.count); }); assert.match(html, /thirty-three seats/); assert.ok(counts.includes(33), counts.join()); mine.dispose();
 });

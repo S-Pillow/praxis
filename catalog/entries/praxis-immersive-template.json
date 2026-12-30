@@ -4,14 +4,14 @@
     "entry_type": "template",
     "original_name": "ADIT",
     "normalized_name": "ADIT immersive 3D scroll website",
-    "description": "Complete immersive 3D website: scrolling moves the camera down through one continuous place, from a hill into a mine, a concert hall and an underground lake, while ordinary text sections, a depth gauge and a plain visitor information page stay readable and linkable. Each section owns one camera stop, and the scene module can be replaced with any Three.js scene. Adaptable to a museum, venue, building, trail, product or guided story.",
+    "description": "Complete immersive 3D website: scrolling moves the camera down through one continuous place, from a hill into a mine, a concert hall and an underground lake, while ordinary text sections, a depth gauge and a plain visitor information page stay readable and linkable. Each section owns one camera stop, and the scene module can be replaced with any Three.js scene. Reusable light.mjs lights a round interior with bounced lamp and sky light, and looks.mjs draws slate, turf, timber, steel, water and seated people in code. Adaptable to a museum, venue, building, trail, product or guided story.",
     "source_repo": "S-Pillow/praxis",
-    "source_url": "https://github.com/S-Pillow/praxis/blob/93445ebf7a91b551a1906c1dd0cda0c8ad889519/catalog/examples/template-adit-descent/index.html",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/d30d214ed29668d95f1394cf04fba5b88fa6234a/catalog/examples/template-adit-descent/index.html",
     "source_path_or_key": "catalog/examples/template-adit-descent/index.html",
-    "source_ref": "93445ebf7a91b551a1906c1dd0cda0c8ad889519",
+    "source_ref": "d30d214ed29668d95f1394cf04fba5b88fa6234a",
     "verified_at": "2026-12-30",
     "source_license": "Apache-2.0 original Praxis code; Three.js r182 under MIT; Anybody and Literata fonts under SIL OFL 1.1",
-    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/93445ebf7a91b551a1906c1dd0cda0c8ad889519/LICENSE",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/d30d214ed29668d95f1394cf04fba5b88fa6234a/LICENSE",
     "asset_license_status": "clear",
     "redistribution_status": "approved_for_bundle",
     "attribution_requirements": "Keep the sibling shared-three-r182 folder with LICENSE-THREE.txt, and shared-type with its OFL license files.",
@@ -24,7 +24,7 @@
     "compatibility_restrictions": [
       "Needs a local or real web server; opened as a file it shows a drawn background",
       "WebGL2 for the 3D view; without it, or without JavaScript, the full text stays readable over a drawing",
-      "Checked with software rendering in desktop Chromium, including a phone-sized window; no physical phone, graphics card, Safari or screen reader claim",
+      "Checked with software rendering in desktop Chromium and Firefox, including a phone-sized window; no physical phone, graphics card, Safari or screen reader claim",
       "Booking is an email link to an example address"
     ],
     "platforms": [

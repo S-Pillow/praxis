@@ -1,7 +1,7 @@
 name: Creative Toolbox development verification
 on:
   push:
-    branches: [dev/v17-creative-toolbox, claude/project-thread-ccfl8x]
+    branches: [dev/v17-creative-toolbox, claude/project-thread-ccfl8x, claude/project-thread-l449ol]
 permissions:
   contents: read
 # A newer push replaces the run of an older one on the same branch.
@@ -129,6 +129,8 @@ jobs:
           node --check catalog/examples/components-working-parts/parts.js
           node --check catalog/examples/cumulus-volumetric-clouds/scene.mjs
           node --check catalog/examples/template-adit-descent/page.mjs
+          node --check catalog/examples/template-adit-descent/light.mjs
+          node --check catalog/examples/template-adit-descent/looks.mjs
           node --check catalog/examples/outbound-star-flight/scene.mjs
           node --check catalog/examples/nave-light-shafts/scene.mjs
           node --check catalog/examples/meld-distance-sculpture/scene.mjs

@@ -17,7 +17,7 @@ function start(renderer) {
   const lifetime = new AbortController(), on = (target, type, handler, more) => target.addEventListener(type, handler, {signal: lifetime.signal, ...more});
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const camera = new T.PerspectiveCamera(50, 1, .08, 400), mine = buildMine(), journey = createJourney(mine.stops), sway = {x: 0, y: 0, tx: 0, ty: 0};
-  let marks = [], end = 0, frame = 0, last = 0, lost = false, disposed = false, shown = -1;
+  let marks = [], end = 0, frame = 0, last = 0, lost = false, disposed = false, shown = -1, sharp = 1.75, slow = 0;
 
   const hidden = () => document.hidden || lost || disposed || scrollY >= end - 1; // the visitor information covers the view completely
   const redraw = () => { if (!hidden()) frame ||= requestAnimationFrame(draw); };
@@ -30,7 +30,9 @@ function start(renderer) {
       journey.aim(linger(place(scrollY, marks))); moving = journey.tick(dt);
       for (const k of ['x', 'y']) { sway[k] += (sway['t' + k] - sway[k]) * (1 - Math.exp(-dt * 4)); if (Math.abs(sway['t' + k] - sway[k]) < .0004) sway[k] = sway['t' + k]; else moving = true; }
     }
-    journey.pose(camera, sway); mine.light(camera.position.y); renderer.render(mine.scene, camera);
+    journey.pose(camera, sway); mine.light(camera.position.y); if (mine.draw) mine.draw(renderer, camera); else renderer.render(mine.scene, camera);
+    // A graphics card that cannot keep up gets fewer pixels, never fewer than one for each CSS pixel.
+    slow = moving && dt > .03 ? slow + 1 : 0; if (slow > 12 && sharp > 1 && devicePixelRatio > 1) { slow = 0; sharp = Math.max(1, Math.min(sharp, devicePixelRatio) * .8); measure(); }
     if (moving) redraw(); else last = 0;
   }
   // The gauge follows the page itself, not the camera, so it is right even when nothing is drawn.
@@ -42,7 +44,7 @@ function start(renderer) {
   }
   const measure = () => {
     const h = innerHeight, tops = chapters.map(c => { const b = c.getBoundingClientRect(); return b.top + scrollY + b.height / 2 - h / 2; }); marks = tops.map(t => Math.max(0, t)); end = $('visit').getBoundingClientRect().top + scrollY;
-    const w = root.clientWidth; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); renderer.setSize(w, canvas.clientHeight || h, false); const ch = canvas.clientHeight || h; camera.aspect = w / ch; camera.fov = camera.aspect < 1 ? 66 : 50;
+    const w = root.clientWidth; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, sharp)); renderer.setSize(w, canvas.clientHeight || h, false); const ch = canvas.clientHeight || h; camera.aspect = w / ch; camera.fov = camera.aspect < 1 ? 66 : 50;
     // Wide screens: the words sit on the left, so the middle of the view moves right. Tall ones: up.
     if (camera.aspect > 1.1) camera.setViewOffset(w, ch, -w * .17, 0, w, ch); else camera.setViewOffset(w, ch, 0, ch * .16, w, ch);
     camera.updateProjectionMatrix(); gauge(); redraw();
