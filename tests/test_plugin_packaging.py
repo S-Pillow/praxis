@@ -1,4 +1,5 @@
 """Package qualification: real Git snapshots and extracted helper execution."""
+from tests.current_catalog_contract import CURRENT_RECORDS
 import hashlib
 import io
 import json
@@ -41,6 +42,7 @@ def assert_catalog_extension(test, root, commit):
     new = inventory(commit + ':catalog')
     additions = {b'entries/praxis-cutaway-examples.json', b'examples/section-geometric-cutaway.html'}
     additions |= {b'entries/mengto-landscape-examples.json', b'examples/mengto-landscape/index.html', b'examples/mengto-landscape/assets/three.min.js', b'examples/mengto-landscape/LICENSE-MENGTO.txt', b'examples/mengto-landscape/LICENSE-THREE.txt', b'examples/mengto-landscape/README.md'}
+    additions |= {b'entries/mengto-underwater-examples.json', b'examples/mengto-underwater/underwater-light.mjs', b'examples/mengto-underwater/LICENSE-MENGTO.txt', b'examples/mengto-underwater/README.md', b'examples/mengto-underwater/host.mjs', b'examples/mengto-underwater/index.html'}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
     relations = {b'relations/technology-requirements.json', b'relations/practical-roles.json'}
@@ -54,6 +56,9 @@ def assert_catalog_extension(test, root, commit):
     landscape = after['records'].pop('mengto:examples:threejs-landscape')
     test.assertEqual(landscape['inspected_source_blob'], '0596646ee26bf7bba7393023f1bd748d732c3023')
     test.assertEqual(landscape['technologies_present'], ['html','css','javascript','canvas2d','webgl'])
+    underwater = after['records'].pop('mengto:examples:underwater-lighting')
+    test.assertEqual(underwater['inspected_source_blob'], '21296c0b26daa8a277db01ca80eceb874114e0a5')
+    test.assertEqual(underwater['technologies_present'], ['html','css','javascript','webgl2'])
     test.assertEqual(after, before)
     before = json.loads(p.git(root, 'show', baseline + ':relations/practical-roles.json'))
     after = json.loads(p.git(root, 'show', commit + ':catalog/relations/practical-roles.json'))
@@ -63,6 +68,9 @@ def assert_catalog_extension(test, root, commit):
     landscape = after['records'].pop('mengto:examples:threejs-landscape')
     test.assertEqual(landscape['inspected_source_blob'], '0596646ee26bf7bba7393023f1bd748d732c3023')
     test.assertEqual(landscape['role'], 'graphics_study')
+    underwater = after['records'].pop('mengto:examples:underwater-lighting')
+    test.assertEqual(underwater['inspected_source_blob'], '21296c0b26daa8a277db01ca80eceb874114e0a5')
+    test.assertEqual(underwater['role'], 'graphics_study')
     test.assertEqual(after, before)
 
 
@@ -188,7 +196,7 @@ class CommittedPackageQualification(unittest.TestCase):
         for row in meta['source_files']:
             data = self.source[row['path']]
             self.assertEqual((row['bytes'], row['git_blob_sha1'], row['sha256']), (len(data), p.blob_sha(data), p.digest(data)))
-        self.assertEqual(meta['catalog_unique_records'], 5520)
+        self.assertEqual(meta['catalog_unique_records'], CURRENT_RECORDS)
         self.assertEqual(meta['illustrative_starter_records'], 9)
         self.assertEqual(meta['framework_version'], '8.12')
         self.assertEqual(len(meta['specialists']), 5)

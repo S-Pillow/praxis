@@ -1,4 +1,5 @@
 """Exact ID navigation reaches the whole existing inventory, without promoting evidence."""
+from tests.current_catalog_contract import CURRENT_RECORDS
 import json
 import subprocess
 import sys
@@ -13,7 +14,7 @@ class ExactCatalogIdTests(unittest.TestCase):
         cls.rows = load_catalog()
 
     def test_all_production_records_resolve_to_exact_original(self):
-        self.assertEqual(len(self.rows), 5520)
+        self.assertEqual(len(self.rows), CURRENT_RECORDS)
         for row in self.rows:
             self.assertIs(lookup_id(row['catalog_id'], self.rows), row, row['catalog_id'])
 

@@ -3,6 +3,7 @@
 These assertions do not simulate an agent, prove semantic equivalence, or score
 natural-language task completion. The matched fresh-agent gate remains separate.
 """
+from tests.current_catalog_contract import CURRENT_RECORDS
 import json
 import os
 from pathlib import Path
@@ -128,7 +129,7 @@ class InstructionEffectiveness(unittest.TestCase):
                 if key == 'task':
                     self.assertEqual(payload['mode'], 'build')
                     self.assertEqual(payload['platform'], 'web')
-                    self.assertEqual(payload['catalog_records_searched'], 5520)
+                    self.assertEqual(payload['catalog_records_searched'], CURRENT_RECORDS)
                     self.assertLessEqual(len(payload['references']), 3)
                 else:
                     self.assertLessEqual(len(payload['results']), 1)

@@ -358,6 +358,29 @@ def source_identity(files, commit, tree, version, state):
                 or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
             raise ValueError('MengTo landscape inventory, source or license identity mismatch')
         expected_count += 1
+    underwater_path = 'catalog/entries/mengto-underwater-examples.json'
+    if underwater_path in files:
+        rows = json.loads(files[underwater_path])
+        expected_blobs = {
+            'catalog/examples/mengto-underwater/underwater-light.mjs': '21296c0b26daa8a277db01ca80eceb874114e0a5',
+            'catalog/examples/mengto-underwater/LICENSE-MENGTO.txt': 'b3a5f823a69b4b010f92930ac09e8a776daf65c6',
+            'catalog/examples/mengto-underwater/README.md': '08562411aef5a5db4357ddb399a75ed2acdc7c3a',
+            'catalog/examples/mengto-underwater/host.mjs': '6ced991b31d984806af39d680f5832573e508438',
+            'catalog/examples/mengto-underwater/index.html': 'f546b5b02eba7c09384f3c7d5e3cc3f805fd5587',
+            'catalog/examples/mengto-landscape/assets/three.min.js': '4494cf4e8d37049896b6051da6edfe44a83355af',
+            'catalog/examples/mengto-landscape/LICENSE-THREE.txt': 'd07e209686512b9ac93d7df5481a4a6f622093e7',
+        }
+        if (landscape_path not in files or len(rows) != 1
+                or rows[0]['catalog_id'] != 'mengto:examples:underwater-lighting'
+                or rows[0]['source_repo'] != 'MengTo/Skills'
+                or rows[0]['source_ref'] != '3cc93458c4949c39a04e938ea7892a1d6d3d40bf'
+                or rows[0]['source_path_or_key'] != 'agent-skills/3d/3d-underwater-god-rays/assets/underwater-light.mjs'
+                or rows[0]['preview_reference'] != 'catalog/examples/mengto-underwater/index.html'
+                or rows[0]['entry_type'] != 'example'
+                or rows[0]['redistribution_status'] != 'approved_for_bundle'
+                or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
+            raise ValueError('Underwater resource, dependency or license identity mismatch')
+        expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.12', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

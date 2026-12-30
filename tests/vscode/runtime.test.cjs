@@ -5,16 +5,17 @@ const fs=require('node:fs/promises');
 const os=require('node:os');
 const path=require('node:path');
 const Module=require('node:module');
+const {current_records: CURRENT_RECORDS}=require('../current-catalog-contract.json');
 const ROOT=path.resolve(process.env.PRAXIS_TEST_STAGE || (()=>{throw new Error('PRAXIS_TEST_STAGE required')})());
 const anchor=require(path.join(ROOT,'native/snapshot-anchor.json'));
 const runtime=require(path.join(ROOT,'native/runtime.cjs'));
 const manifest=require(path.join(ROOT,'package.json'));
 let snapshot;
 test.before(async()=>{snapshot=await runtime.loadVerified(ROOT)});
-test('exact prior source identity, framework, 5 specialists and 5520 unique catalog records',()=>{
+test('exact prior source identity, framework, 5 specialists and expected unique catalog records',()=>{
   const r=runtime.report(snapshot);
   assert.equal(r.sourceCommit,anchor.sourceCommit);
-  assert.equal(r.verifiedFiles,anchor.sourceFileCount);assert.equal(r.framework,'8.12');assert.equal(r.specialists.length,5);assert.equal(r.catalogRecords,5520);
+  assert.equal(r.verifiedFiles,anchor.sourceFileCount);assert.equal(r.framework,'8.12');assert.equal(r.specialists.length,5);assert.equal(r.catalogRecords,CURRENT_RECORDS);
   assert.match(r.canonicalDocx,/not independently hashed/);
 });
 test('manual query returns real records including provenance and restrictions',()=>{
@@ -64,7 +65,7 @@ test('command registration and handlers via mocked VS Code surface; cancellation
   assert.deepEqual([...registered.keys()].sort(),manifest.contributes.commands.map(x=>x.command).sort());
   assert.equal(subscriptions.length,5);
   assert.equal((await registered.get('praxis.doctor')()).verifiedFiles,anchor.sourceFileCount);assert.match(lines.join('\n'),/installation verification/);
-  assert.equal((await registered.get('praxis.verifyInstallation')()).catalogRecords,5520);
+  assert.equal((await registered.get('praxis.verifyInstallation')()).catalogRecords,CURRENT_RECORDS);
   const browse=await registered.get('praxis.browseSpecialists')('aipf-architecture');assert.equal(browse.specialist.id,'aipf-architecture');assert.ok(browse.guide.includes('Architecture'));assert.ok(lines.join('\n').includes(browse.guide));
   const search=await registered.get('praxis.searchDesignCatalog')();
   assert.deepEqual(search,runtime.search(snapshot,input));

@@ -1,4 +1,5 @@
 """V17-07: reviewed roles describe a reference; they never select one."""
+from tests.current_catalog_contract import CONTRACT
 import copy
 import hashlib
 import json
@@ -18,7 +19,7 @@ class PracticalRoleTests(unittest.TestCase):
 
     def test_records_are_bound_to_the_catalog_source(self):
         self.assertEqual(rd.load_practical_roles(), self.records)
-        self.assertEqual(len(self.records), 49)
+        self.assertEqual(len(self.records), CONTRACT['practical_role_records'])
         for cid, item in self.records.items():
             row = lookup_id(cid, self.rows)
             self.assertIn(item['role'], self.data['roles'])

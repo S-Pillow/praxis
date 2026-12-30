@@ -758,6 +758,20 @@
         "webgl"
       ],
       "observation": "Pinned HTML, inline CSS and JS, procedural CanvasTexture drawing and Three.js r149 WebGLRenderer; local exact library dependency. No WebGL version exclusivity claimed."
+    },
+    "mengto:examples:underwater-lighting": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/3d/3d-underwater-god-rays/assets/underwater-light.mjs",
+      "inspected_source_path": "agent-skills/3d/3d-underwater-god-rays/assets/underwater-light.mjs",
+      "inspected_source_blob": "21296c0b26daa8a277db01ca80eceb874114e0a5",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Local host explicitly requires WebGL2 and EXT_color_buffer_float, uses HTML, CSS, JavaScript and the pinned Three.js r149 library. Shader compilation and actual rendering pending."
     }
   }
 }

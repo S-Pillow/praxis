@@ -26,3 +26,5 @@ catalog/examples/section-geometric-cutaway.html text eol=lf
 
 # Preserve exact acquired upstream bytes, including original newline conventions.
 catalog/examples/mengto-landscape/** -text
+
+catalog/examples/mengto-underwater/** -text

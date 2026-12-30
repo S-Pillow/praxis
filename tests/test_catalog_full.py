@@ -20,54 +20,7 @@ PINNED = {
     "pbakaus/impeccable": "d41d9860b0094dcb68030657da63461212835aaa",
     "MengTo/Skills": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
 }
-EXPECTED_DATASET_COUNTS = {
-    "mengto-landscape-examples.json": 1,
-    "praxis-cutaway-examples.json": 1,
-    "praxis-cinematic-examples.json": 1,
-    "praxis-particle-examples.json": 1,
-    "praxis-spatial-examples.json": 1,
-    "praxis-kinetic-type-examples.json": 1,
-    "praxis-material-examples.json": 1,
-    "praxis-atmosphere-examples.json": 1,
-    "praxis-optical-examples.json": 1,
-    "praxis-current-field-examples.json": 1,
-    "praxis-immersive-examples.json": 1,
-    "praxis-portfolio-examples.json": 1,
-    "praxis-showcase-examples.json": 1,
-    "praxis-art-direction.json": 1,
-    "praxis-expressive-examples.json": 3,
-    "praxis-interaction-examples.json": 3,
-    "hallmark-themes.json": 50,
-    "uupm-styles.json": 89,
-    "uupm-colors.json": 192,
-    "uupm-typography.json": 74,
-    "uupm-landing.json": 34,
-    "uupm-products.json": 192,
-    "uupm-ux-guidelines.json": 120,
-    "uupm-motion.json": 17,
-    "uupm-charts.json": 25,
-    "uupm-ui-reasoning.json": 192,
-    "uupm-icons.json": 105,
-    "uupm-app-interface.json": 32,
-    "uupm-react-performance.json": 44,
-    "open-design-design-systems.json": 198,
-    "open-design-templates.json": 114,
-    "open-design-examples.json": 193,
-    "open-design-skills.json": 197,
-    "mengto-illustration.json": 14,
-    "impeccable-knowledge.json": 45,
-    "mengto-design-knowledge.json": 123,
-    "hallmark-design-knowledge.json": 4,
-    "uupm-font-families-01.json": 400,
-    "uupm-font-families-02.json": 400,
-    "uupm-font-families-03.json": 400,
-    "uupm-font-families-04.json": 400,
-    "uupm-font-families-05.json": 334,
-    "uupm-phosphor-icons-01.json": 400,
-    "uupm-phosphor-icons-02.json": 400,
-    "uupm-phosphor-icons-03.json": 400,
-    "uupm-phosphor-icons-04.json": 312,
-}
+from tests.current_catalog_contract import CURRENT_RECORDS, DATASET_COUNTS as EXPECTED_DATASET_COUNTS, APPROVED_BUNDLE_IDS
 # starter.json deliberately excluded: illustrative, non-production examples
 def load():
     data = []
@@ -87,7 +40,8 @@ class PopulatedCatalogTests(unittest.TestCase):
 
     def test_source_inventory_count(self):
         self.assertEqual(len(self.entries), sum(EXPECTED_DATASET_COUNTS.values()))
-        self.assertEqual(len(self.entries), 5520)
+        self.assertEqual(len(self.entries), CURRENT_RECORDS)
+        self.assertEqual({p.name for p in CATALOG.glob('*.json')} - {'starter.json'}, set(EXPECTED_DATASET_COUNTS))
 
     def test_unique_ids_and_pinned_sources(self):
         self.assertEqual(len(self.by_id), len(self.entries))
@@ -153,7 +107,7 @@ class PopulatedCatalogTests(unittest.TestCase):
 
     def test_no_unreviewed_redistribution(self):
         self.assertEqual({x["catalog_id"] for x in self.entries if x["redistribution_status"] == "approved_for_bundle"},
-                         {'mengto:examples:threejs-landscape'})
+                         APPROVED_BUNDLE_IDS)
         row = self.by_id['mengto:examples:threejs-landscape']
         self.assertEqual(row['preview_reference'], 'catalog/examples/mengto-landscape/index.html')
         self.assertEqual(row['source_ref'], '3cc93458c4949c39a04e938ea7892a1d6d3d40bf')

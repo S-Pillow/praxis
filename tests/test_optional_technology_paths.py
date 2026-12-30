@@ -1,4 +1,5 @@
 """Evidence-bound alternative implementation paths, not technology approval."""
+from tests.current_catalog_contract import CURRENT_RECORDS
 import copy
 import hashlib
 import json
@@ -37,7 +38,7 @@ class OptionalTechnologyTests(unittest.TestCase):
             self.assertNotIn(forbidden, text)
         for expected in ("background-clip:text", "@keyframes flow", "prefers-reduced-motion", "forced-colors", "type=\"checkbox\""):
             self.assertIn(expected, text)
-        self.assertEqual(len(self.rows), 5520)
+        self.assertEqual(len(self.rows), CURRENT_RECORDS)
 
     def test_constrained_retrieval_uses_only_pinned_derivative(self):
         for decision in ("motion", "implementation"):

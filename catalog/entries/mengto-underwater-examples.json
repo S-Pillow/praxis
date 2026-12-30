@@ -1,0 +1,58 @@
+[
+  {
+    "catalog_id": "mengto:examples:underwater-lighting",
+    "entry_type": "example",
+    "original_name": "MengTo underwater lighting",
+    "normalized_name": "Underwater light shafts and caustics",
+    "description": "Original MengTo reusable volumetric underwater lighting shader module with a Praxis host demonstration. Shared procedural swell field, 26-sample raymarch, stable spatial jitter, directional scattering approximation, surface ripples and caustics, half-float reduced-resolution render target and four-tap upsampling. Adjustable sun angle, view elevation, intensity and render scale; opt-in motion.",
+    "source_repo": "MengTo/Skills",
+    "source_url": "https://github.com/MengTo/Skills/blob/3cc93458c4949c39a04e938ea7892a1d6d3d40bf/agent-skills/3d/3d-underwater-god-rays/assets/underwater-light.mjs",
+    "source_path_or_key": "agent-skills/3d/3d-underwater-god-rays/assets/underwater-light.mjs",
+    "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+    "verified_at": "2026-12-29",
+    "source_license": "MIT upstream module and shared Three.js r149 dependency; original Praxis host under repository Apache-2.0",
+    "license_evidence_url": "https://github.com/MengTo/Skills/blob/3cc93458c4949c39a04e938ea7892a1d6d3d40bf/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Preserve MIT notice alongside module and shared Three.js notice; retain Praxis host attribution. Clearance limited to exact files.",
+    "upstream_dependencies": [
+      "Three.js r149 (catalog/examples/mengto-landscape/assets/three.min.js; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/mengto-underwater/index.html",
+    "compatibility_restrictions": [
+      "Serve repository root over HTTP; keep sibling landscape dependency and notices intact",
+      "Host requires WebGL2 and EXT_color_buffer_float; actual GPU compatibility and shader compilation pending",
+      "Artistic scattering approximation; no original fish models or textures"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "underwater god rays",
+      "volumetric light shafts",
+      "sunlight through water",
+      "moving caustics",
+      "procedural swell field",
+      "raymarching",
+      "forward scattering",
+      "surface ripples",
+      "half float render target",
+      "stable spatial jitter",
+      "reduced resolution volumetric rendering",
+      "four tap upsampling",
+      "underwater atmospheric lighting",
+      "submerged product showcase",
+      "light rays moving beneath the surface"
+    ],
+    "related_entry_ids": [
+      "mengto:knowledge:3d:3d-underwater-god-rays",
+      "mengto:examples:threejs-landscape",
+      "open-design:examples:webgl-caustic-pool"
+    ],
+    "review_notes": "Exact acquired module blob and MIT notice, original host commit aeb5a720. No upstream demo assets. Browser behavior pending; do not infer full physical accuracy or compatibility.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

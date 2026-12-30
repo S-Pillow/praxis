@@ -1,3 +1,4 @@
+from tests.current_catalog_contract import CURRENT_RECORDS
 import unittest
 
 from scripts.search_catalog import load_catalog, rank_entries, reference
@@ -8,7 +9,7 @@ class SearchCatalogTests(unittest.TestCase):
         cls.rows = load_catalog()
 
     def test_all_populated_entries_available(self):
-        self.assertEqual(len(self.rows), 5520)
+        self.assertEqual(len(self.rows), CURRENT_RECORDS)
 
     def test_financial_dashboard_palette(self):
         matches = rank_entries("financial dashboard", self.rows, limit=8, entry_type="palette")

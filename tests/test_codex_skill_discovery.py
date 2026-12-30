@@ -1,4 +1,5 @@
 """Check project-scoped Codex skill discovery without asserting a real agent activation."""
+from tests.current_catalog_contract import CURRENT_RECORDS
 import json
 from pathlib import Path
 import re
@@ -43,7 +44,7 @@ class CodexDiscoveryTests(unittest.TestCase):
             cwd=ROOT, capture_output=True, text=True, check=True, timeout=45,
         )
         payload = json.loads(process.stdout)
-        self.assertEqual(payload["catalog_records_searched"], 5520)
+        self.assertEqual(payload["catalog_records_searched"], CURRENT_RECORDS)
         self.assertTrue(payload["references"])
         self.assertLessEqual(len(payload["references"]), 3)
         self.assertTrue(all(item["source_ref"] in item["source_url"]

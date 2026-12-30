@@ -456,6 +456,15 @@
       "inspected_source_blob": "0596646ee26bf7bba7393023f1bd748d732c3023",
       "role": "graphics_study",
       "observed": "Original self-contained landscape renderer with procedural terrain, instanced grass and time-of-day controls; not a complete website or verified GPU/accessibility qualification."
+    },
+    "mengto:examples:underwater-lighting": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "catalog_source_path": "agent-skills/3d/3d-underwater-god-rays/assets/underwater-light.mjs",
+      "inspected_source_path": "agent-skills/3d/3d-underwater-god-rays/assets/underwater-light.mjs",
+      "inspected_source_blob": "21296c0b26daa8a277db01ca80eceb874114e0a5",
+      "role": "graphics_study",
+      "observed": "Reusable upstream lighting module with a focused original host; no full underwater scene assets or independent browser qualification."
     }
   }
 }

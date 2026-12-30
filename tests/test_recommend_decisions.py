@@ -1,4 +1,5 @@
 """V17-07 decision-focused retrieval: one lookup, existing catalog and boundaries."""
+from tests.current_catalog_contract import CURRENT_RECORDS
 import json
 import subprocess
 import sys
@@ -42,7 +43,7 @@ class DecisionFocusTests(unittest.TestCase):
                 result = recommend(task, self.rows, decision=decision, platform='web')
                 self.assertEqual(result['selection_scope'], 'decision_focused')
                 self.assertEqual(result['decision'], decision)
-                self.assertEqual(result['catalog_records_searched'], 5520)
+                self.assertEqual(result['catalog_records_searched'], CURRENT_RECORDS)
                 self.assertLessEqual(len(result['references']), 3)
                 ids = [row['catalog_id'] for row in result['references']]
                 self.assertIn(cid, ids)
