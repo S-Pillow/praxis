@@ -504,7 +504,7 @@
     },
     "praxis:examples:tidebell-generative-soundscape": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "5675645271c2dcbb223b378b549fd1c6f0c1d1d4",
+      "source_ref": "dd4c0bf17a85800bcf23e7225ab306ecb8ecd733",
       "catalog_source_path": "catalog/examples/tidebell-generative-soundscape/score.mjs",
       "inspected_source_path": "catalog/examples/tidebell-generative-soundscape/score.mjs",
       "inspected_source_blob": "a1084ce4c5e28ca75b05e20c1c2f5fd244b17ae6",
@@ -522,7 +522,7 @@
     },
     "praxis:examples:pressing-audio-print": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "01490a98c5466b71e4cc462ff93af9193da1dac1",
+      "source_ref": "dd4c0bf17a85800bcf23e7225ab306ecb8ecd733",
       "catalog_source_path": "catalog/examples/pressing-audio-print/listen.mjs",
       "inspected_source_path": "catalog/examples/pressing-audio-print/listen.mjs",
       "inspected_source_blob": "f754247cd6a3cecea021f3eca89495c6d60275e0",

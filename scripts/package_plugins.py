@@ -406,9 +406,9 @@ def source_identity(files, commit, tree, version, state):
     }
     source_refs = {
         'praxis-planet-atmosphere-examples': '659eea1638920617e2837c367abf05cd7de5e1dd',
-        'praxis-soundscape-examples': '5675645271c2dcbb223b378b549fd1c6f0c1d1d4',
+        'praxis-soundscape-examples': 'dd4c0bf17a85800bcf23e7225ab306ecb8ecd733',
         'praxis-interface-sound-examples': '5a23f2542d9d5c79734578f7233ca01531d989c8',
-        'praxis-audio-reactive-examples': '01490a98c5466b71e4cc462ff93af9193da1dac1',
+        'praxis-audio-reactive-examples': 'dd4c0bf17a85800bcf23e7225ab306ecb8ecd733',
     }
     for name, catalog_id, source, blobs in (
         ('praxis-boolean-examples', 'praxis:examples:carve-boolean-solid', 'carve-boolean-solid/solid.mjs', {
@@ -447,7 +447,7 @@ def source_identity(files, commit, tree, version, state):
             'tidebell-generative-soundscape/README.md': '156d0e2ab58f994d2b9c8fad2d096b10685b563f',
             'tidebell-generative-soundscape/index.html': '79a9998264b5320232393fc5cfcd7b4b6b2518d6',
             'tidebell-generative-soundscape/lib/Tone.js': 'd7b9e2075a4117d290b95f95c530eec5429eaa27',
-            'tidebell-generative-soundscape/scene.mjs': '10bc8cf0409d3c317ac058f6171b0f2eec3c9e17',
+            'tidebell-generative-soundscape/scene.mjs': 'adc7724280ccc39c6b2c23024caaa59ea5ed58ee',
             'tidebell-generative-soundscape/score.mjs': 'a1084ce4c5e28ca75b05e20c1c2f5fd244b17ae6',
             'tidebell-generative-soundscape/shore.mjs': 'ce21a62f6a6e2bd8537fc6de2c8299047d0ff346',
         }),
@@ -462,7 +462,7 @@ def source_identity(files, commit, tree, version, state):
             'pressing-audio-print/deck.mjs': '126c35b5689ab59b89f9f50426f08dcc95dfcfb5',
             'pressing-audio-print/index.html': '1fe8059c7c118dec042659c01acb8dfa57209365',
             'pressing-audio-print/listen.mjs': 'f754247cd6a3cecea021f3eca89495c6d60275e0',
-            'pressing-audio-print/press.mjs': '32d2789d1f43f56bc292107fa5934bcb9d5dd7a7',
+            'pressing-audio-print/press.mjs': '15e19017b871cb291d9bac07b36d128e486aabd9',
             'pressing-audio-print/print.mjs': 'd981a8c4a59c71c4e4067335f2bb4bb17c2896d0',
         }),
     ):
