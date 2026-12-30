@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FILAMENT / A lamp made of numbers</title>
+<style>
+:root{color-scheme:dark;--ink:#eef0ea;--soft:#b4bfbf;--rule:#4b5a5e;--mark:#ffc15a;--panel:#1d292d;background:#2b3b40;color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 372px}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pinch-zoom}canvas:active{cursor:grabbing}
+.still{position:absolute;inset:0;width:100%;height:100%}
+.name{position:absolute;left:28px;bottom:24px;margin:0;pointer-events:none;font-size:18px;min-height:1.5em;text-shadow:0 1px 6px #1b272b}
+#status:not(:empty){position:absolute;left:24px;top:24px;max-width:44ch;margin:0;padding:16px 20px;background:var(--panel)}
+aside{background:var(--panel);padding:30px 28px 34px;display:flex;flex-direction:column;gap:22px}
+h1{font-size:44px;font-weight:600;line-height:1;letter-spacing:-.035em;margin:0}h2{font-size:17px;font-weight:600;margin:0 0 8px}p{margin:0;color:var(--soft)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:22px;min-width:0}.group{display:grid;gap:6px}
+.slide{display:grid;grid-template-columns:1fr auto;column-gap:12px}.slide output{font-variant-numeric:tabular-nums;color:var(--soft)}.slide input{grid-column:1/-1;width:100%;height:26px;margin:0;accent-color:var(--mark)}
+.row{display:flex;flex-wrap:wrap;gap:8px}.swatch{position:relative;width:42px;height:42px}.swatch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.swatch span{display:block;width:100%;height:100%;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--rule)}.swatch input:checked+span{box-shadow:0 0 0 3px var(--ink)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--soft);border-radius:4px;padding:10px 15px;cursor:pointer}button.main{background:var(--mark);border-color:var(--mark);color:#1d1705}
+.swatch input:focus-visible+span,button:focus-visible,input[type=range]:focus-visible,canvas:focus-visible{outline:3px solid var(--mark);outline-offset:3px}canvas:focus-visible{outline-offset:-4px}
+.stand{border-top:1px solid var(--rule);padding-top:18px}.stand b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}.stand.tips b{color:#ff9d7e}
+@media(max-width:860px){body{grid-template-columns:minmax(0,1fr)}.stage{height:52vh;z-index:1}aside{padding:24px 20px}.name{left:18px;bottom:14px}}
+</style>
+<script type="importmap">{"imports":{"three":"../shared-three-r182/three.module.min.js"}}</script>
+</head><body>
+<main class="stage">
+<svg id="still" class="still" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a jointed desk lamp"><path fill="#2b3b40" d="M0 0h400v400H0z"/><path fill="#212e32" d="M0 306h400v94H0z"/><path fill="#ffc15a" opacity=".22" d="M242 178l66-24 52 170H206z"/><g fill="none" stroke="#b9bfc4" stroke-width="6" stroke-linecap="round"><path d="M150 296l-30-108 128-46"/></g><path fill="#11181a" d="M104 300q46-16 92 0v8h-92z"/><path fill="#d99a1c" d="M238 132l22-8 50 30-70 26z"/><g fill="#c79a4b"><circle cx="120" cy="188" r="8"/><circle cx="248" cy="140" r="8"/></g></svg>
+<canvas id="view" tabindex="0" hidden role="img" aria-label="A jointed desk lamp on a table. Drag or use arrow keys to look around it."></canvas>
+<p id="name" class="name"></p>
+<p id="status" role="status">Loading. This study needs WebGL2 and must be opened through a local web server.</p>
+</main>
+<aside><header><h1>Filament</h1></header><p>Every part of this lamp is worked out from the numbers below. Change one and the rest still fits.</p>
+<fieldset id="controls" disabled>
+<div class="row"><button id="another" class="main" type="button">Another lamp</button><button id="reset" type="button">Start over</button></div>
+<div class="group" id="shape"><h2>Shape</h2></div>
+<div class="group"><h2 id="colorLabel">Shade color</h2><div id="colors" class="row" role="radiogroup" aria-labelledby="colorLabel"></div></div>
+<div class="group" id="joints"><h2>Joints</h2></div>
+<div class="group"><h2>Look</h2>
+<label class="slide"><span>Take apart</span><output id="apartOut"></output><input id="apart" type="range" min="0" max="100" value="0"></label>
+<label class="slide"><span>Daylight</span><output id="dayOut"></output><input id="day" type="range" min="0" max="100" value="38"></label></div>
+<div class="row"><button id="save" type="button">Save as 3D file (.glb)</button></div></fieldset>
+<div id="stand" class="stand"><b id="verdict">&ndash;</b><p id="why"></p></div>
+</aside><script type="module" src="./scene.mjs"></script></body></html>

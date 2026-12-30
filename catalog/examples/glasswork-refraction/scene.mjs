@@ -60,8 +60,10 @@ function start() {
   for (const input of document.querySelectorAll('.pick input')) on(input, 'change', () => redraw(true));
   on($('reset'), 'click', () => { for (const [id, value] of Object.entries(DEFAULTS)) $(id).value = value; for (const id of ['sphere', 'clear']) document.querySelector(`input[value=${id}]`).checked = true; Object.assign(view, {yaw: .1, pitch: .42}); redraw(true); });
   const turn = (x, y) => { view.yaw += x; view.pitch = T.MathUtils.clamp(view.pitch + y, .04, 1.4); redraw(); };
-  on(canvas, 'pointerdown', e => canvas.setPointerCapture(e.pointerId));
-  on(canvas, 'pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) turn(e.movementX * -.007, e.movementY * .005); });
+  // Firefox reports no movementX for a finger, so the distance comes from the position. A second finger is left to pinch-zoom.
+  let grip = null;
+  on(canvas, 'pointerdown', e => { if (!e.isPrimary) return; canvas.setPointerCapture(e.pointerId); grip = [e.clientX, e.clientY]; });
+  on(canvas, 'pointermove', e => { if (e.isPrimary && canvas.hasPointerCapture(e.pointerId)) { const dx = e.clientX - grip[0], dy = e.clientY - grip[1]; grip = [e.clientX, e.clientY]; turn(dx * -.007, dy * .005); } });
   on(canvas, 'keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return; // leave browser shortcuts alone
     const step = {ArrowLeft: [-.1, 0], ArrowRight: [.1, 0], ArrowUp: [0, .08], ArrowDown: [0, -.08]}[e.key];

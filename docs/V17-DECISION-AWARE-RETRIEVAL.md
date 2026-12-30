@@ -13,7 +13,7 @@ Introduce an optional agent-selected `--decision` on the existing recommender an
 | interaction | example, motion preset, design knowledge, guideline, anti-pattern |
 | motion | motion preset, example, template, design knowledge, guideline |
 | graphics | example, template, illustration style, design knowledge |
-| typography | font pairing, font family, design knowledge, guideline |
+| typography | font pairing, font family, example, design knowledge, guideline. Examples are left out when the request picks a font |
 | data-visualization | chart type, example, template, design knowledge, guideline |
 | implementation | example, design knowledge, guideline, anti-pattern |
 | verification | guideline, anti-pattern, design knowledge |
@@ -42,3 +42,25 @@ Verify exact commit CI and reconcile any actual regression. Continue the 224 mis
 Run [51788150849](https://github.com/S-Pillow/praxis/actions/runs/51788150849), exact commit 71b2648a0602fb04a5e93b85cc41865f4ca0b9c6, ran 328 Python tests on each of Linux and Windows: five subtest failures in `test_legacy_lookup_outcomes`, no other failures or errors. All eight new decision-aware methods passed, including actual Caustic Pool, shader and editorial retrieval, and the frozen replay tests passed. The legacy mock expected task before options, whereas the new literal-safe argv uses options then `--` then task. Correct the exact argv assertion; retain all completed/empty/unavailable outcomes, and strengthen with single invocation and no shell assertions. No runtime or catalog change in this correction. Later CI steps were skipped; follow-up exact-head CI required. Retain original failed run.
 
 The exact corrective commit `407db8201359564d8be22e980b795c077ba7d7f3` passed [CI 51793564659](https://github.com/S-Pillow/praxis/actions/runs/51793564659). Decision-aware retrieval is mechanically verified, including legacy outcome and literal-safe invocation checks. No practical agent adoption or visual-quality claim.
+
+## Working samples in an ordinary build lookup
+
+A real build test on 2026-12-30 asked for an immersive planetarium website. The ordinary lookup, with no `--decision`, returned a style, a palette and fonts, and no working sample. The agent found the ADIT template only by listing the examples folder.
+
+An ordinary build lookup now also returns `runnable_samples`: at most two bundled samples or templates, each with its file to open and the request words it matched. A sample needs at least two matching words. The list sits beside `references`, so it never replaces or reorders them. It is left out when nothing matches, when an existing identity must be kept, and in audit, critique and focused lookups.
+
+Matching is by words, so a long request can still name a weak sample. The matched words are there so that the agent can judge that.
+
+## Directions, palettes and fonts chosen by subject
+
+The planetarium test also got a palette for remote work and an Android font, because "work" and "you" matched. Other ordinary requests had the same two faults: everyday words counted as topics, and the catalog's own names were missed ("dentist" did not reach Dental Practice, "law firm" did not reach Legal Services).
+
+`SUBJECT_WORDS` in `scripts/recommend_design.py` now maps ordinary subjects to the words the catalog uses. A record filed under the request's subject comes first. Otherwise the earlier winner stays, unless only an everyday word chose it. A slot stays empty when nothing fits.
+
+Checked on 2026-12-30 with 32 requests used while writing the rule, 28 more seen before the vocabulary was finished, and 24 written after the rule was fixed. The planetarium now gets the space direction Rim, the Space Tech palette and a technical font. Among the last 24, no pick became less fitting, and most changes removed a construction direction or a directory palette that had matched the word "site".
+
+Known limits: subjects outside the list still depend on shared words. A furniture maker still gets a meme maker palette, and a page with a quote form gets the form builder palette. Add a subject to the list for such cases, never a rule for one request.
+
+Words with several everyday meanings, such as "space", "star" and "galaxy", name a subject only inside a phrase (`SUBJECT_PHRASES`): "outer space" is astronomy, while a coworking space, a star rating and a Galaxy phone are not. The first version got these wrong; the star flight thread found it.
+
+`runnable_samples` now keeps its second place for a complete template when one matches, so a single effect does not hide a whole page that fits. Everyday words no longer count towards the two matching words.

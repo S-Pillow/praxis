@@ -7,7 +7,8 @@ import unittest
 from unittest.mock import patch
 
 from scripts.praxis_context import ROOT, resolve, retrieve
-from scripts.recommend_design import DECISION_TYPES, recommend
+from scripts.recommend_design import (DECISION_TYPES, INCIDENTAL_WORDS, SUBJECT_WORDS, identity_evidence,
+                                      named_subject, recommend)
 from scripts.search_catalog import load_catalog
 
 
@@ -51,6 +52,115 @@ class DecisionFocusTests(unittest.TestCase):
                 self.assertEqual(row['evidence_status'], 'source_inspected')
                 self.assertEqual(row['redistribution_status'], 'reference_only')
                 self.assertIn(row['source_ref'], row['source_url'])
+
+    def test_unfocused_build_names_working_samples_beside_its_shortlist(self):
+        task = ('Build a website for a planetarium: a memorable 3D opening, a journey '
+                'through the night sky as you scroll, show times and prices')
+        result = recommend(task, self.rows, platform='web')
+        samples = result['runnable_samples']
+        self.assertEqual(samples[0]['catalog_id'], 'praxis:examples:outbound-star-flight')
+        # A complete website template stays beside the single effect.
+        self.assertEqual([s['catalog_id'] for s in samples[1:]], ['praxis:templates:adit-descent'])
+        for sample in samples:
+            self.assertTrue((ROOT / sample['open']).is_file(), sample['open'])
+            self.assertGreaterEqual(len(sample['matched_terms']), 2)
+        # The shortlist itself keeps its three places and never holds a sample.
+        self.assertLessEqual(len(result['references']), 3)
+        self.assertFalse({r['entry_type'] for r in result['references']} & {'example', 'template'})
+        context = retrieve(resolve('ui-build', [14]), task, 'web')
+        lookup = next(s['lookup'] for s in context['specialists'] if s.get('lookup'))
+        self.assertEqual(lookup['runnable_samples'], samples)
+
+    def test_plain_words_for_space_find_the_star_flight(self):
+        def ids(task):
+            return [s['catalog_id'] for s in recommend(task, self.rows, platform='web').get('runnable_samples', [])]
+        for task in ('Build a website with a star field background', 'Build a page that takes people on a space journey',
+                     'Build a site where you fly through the stars to the galaxy as you scroll',
+                     'Add a night sky with constellations to the landing page',
+                     'Make an outer space hero for an astronomy club website'):
+            with self.subTest(task=task):
+                self.assertEqual(ids(task)[:1], ['praxis:examples:outbound-star-flight'])
+        for task in ('Build a five star hotel website', 'Build a review widget with star ratings',
+                     'Build a landing page for a coworking space', 'Build a website for a Samsung Galaxy repair shop'):
+            with self.subTest(task=task):
+                self.assertNotIn('praxis:examples:outbound-star-flight', ids(task))
+
+    def picks(self, task):
+        return {r['role']: r['original_name'] for r in recommend(task, self.rows, platform='web')['references']}
+
+    def test_subject_words_exist_in_the_catalog(self):
+        kinds = ('theme', 'style', 'palette', 'font_pairing')
+        known = {word for row in self.rows if row['entry_type'] in kinds for word in identity_evidence(row)}
+        self.assertEqual({word for filed in SUBJECT_WORDS.values() for word in filed} - known, set())
+        self.assertFalse(INCIDENTAL_WORDS & set(SUBJECT_WORDS))
+
+    def test_subject_of_a_request_chooses_its_look(self):
+        for task, palette, font in (
+                ('Build a website for a planetarium. It must work on a phone, and you scroll through the night sky',
+                 'Space Tech / Aerospace', 'Tech/HUD Mono'),
+                ('Build a website for a law firm that needs to look trustworthy', 'Legal Services', 'Legal Professional'),
+                ('Create a restaurant website with a menu and booking form', 'Restaurant/Food Service', 'Restaurant Menu'),
+                ('Create a gym website with class times and membership prices', 'Fitness/Gym App', 'Sports/Fitness'),
+                ('Create a website for a local football club', 'Sports Team/Club', 'Sports/Fitness')):
+            with self.subTest(task=task):
+                picks = self.picks(task)
+                self.assertEqual((picks.get('palette'), picks.get('typography')), (palette, font))
+
+    def test_everyday_words_choose_nothing(self):
+        # "site" is not a building site, "you" is not Material You, and "open" is not a museum.
+        self.assertEqual(self.picks('Build a site for people that shows how you work together'), {})
+        self.assertNotIn('Formwork', self.picks('Create a site for a tennis coach').values())
+
+    def test_words_with_several_meanings_need_their_phrase(self):
+        for task in ('Landing page for a coworking space', 'Create a site for a parking space company',
+                     'Build a review widget with star ratings', 'Build a website for a Samsung Galaxy repair shop',
+                     'Create documentation for a component library', 'Build a drag and drop form builder',
+                     'Make a website for a German software company', 'Build a product tour for new users'):
+            with self.subTest(task=task):
+                self.assertIsNone(named_subject(task, task.lower().split()))
+                self.assertFalse({'Rim', 'Space Tech / Aerospace', 'Construction/Architecture',
+                                  'Language Learning App', 'Travel/Tourism Agency'} & set(self.picks(task).values()))
+        for task, palette in (('Make an outer space hero for a club website', 'Space Tech / Aerospace'),
+                              ('A page where you fly through the stars to the galaxy', 'Space Tech / Aerospace'),
+                              ('Create an app to learn Spanish words', 'Language Learning App')):
+            with self.subTest(task=task):
+                self.assertEqual(self.picks(task).get('palette'), palette)
+
+    def test_main_subject_is_the_first_one_named(self):
+        for task, subject in (("a children's hospital charity with games", 'charity'),
+                              ('a site for a band with tour dates', 'band'),
+                              ('a museum, then a cafe', 'museum'), ('a settings page', None)):
+            with self.subTest(task=task):
+                self.assertEqual(named_subject(task, task.replace("'s", '').replace(',', '').split()), subject)
+
+    def test_working_samples_stay_out_where_they_do_not_belong(self):
+        for task, options in (
+                ('Create a settings page for a CRM', {}),
+                ('Build a login form', {}),
+                ('Rename the CSV export column header in the backend serializer.', {}),
+                ('Audit the 3D scroll journey for keyboard access', {'mode': 'audit'}),
+                ('Build an immersive 3D scroll journey', {'decision': 'graphics'})):
+            with self.subTest(task=task):
+                self.assertNotIn('runnable_samples', recommend(task, self.rows, **options))
+
+    def test_typography_returns_samples_but_font_choices_stay_fonts(self):
+        def ids(task):
+            return [row['catalog_id'] for row in recommend(task, self.rows, decision='typography')['references']]
+        for task, cid in (
+            ('text travels along a curved path', 'praxis:examples:cadence-text-motion'),
+            ('make a headline always fill the full width of the page', 'praxis:examples:elastic-variable-type'),
+            ('variable font weight follows the mouse', 'praxis:examples:elastic-variable-type'),
+            ('keep my fonts but animate the headline word by word', 'praxis:examples:cadence-text-motion'),
+        ):
+            with self.subTest(task=task):
+                self.assertEqual(ids(task)[0], cid)
+        kinds = {row['catalog_id']: row['entry_type'] for row in self.rows}
+        for task in ('headline font for a music festival poster', 'retro display typeface',
+                     'elegant serif and sans font pairing for a wedding site'):
+            with self.subTest(task=task):
+                found = [kinds[cid] for cid in ids(task)]
+                self.assertIn('font_pairing', found)
+                self.assertNotIn('example', found)
 
     def test_focused_motion_retains_prohibitions_and_rights(self):
         rows = [

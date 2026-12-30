@@ -775,7 +775,7 @@
     },
     "praxis:examples:carve-boolean-solid": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "0317c09b9936ed1f3e87c37c3f70075ff79d0da7",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/carve-boolean-solid/solid.mjs",
       "inspected_source_path": "catalog/examples/carve-boolean-solid/solid.mjs",
       "inspected_source_blob": "63265a5ba7a450d79d7d0b9a542554c2618e0050",
@@ -789,7 +789,7 @@
     },
     "praxis:examples:wake-particle-trails": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "0317c09b9936ed1f3e87c37c3f70075ff79d0da7",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/wake-particle-trails/effects.mjs",
       "inspected_source_path": "catalog/examples/wake-particle-trails/effects.mjs",
       "inspected_source_blob": "c1376ce5ce60188169f8beabc830a07124c5ec82",
@@ -819,7 +819,7 @@
     },
     "praxis:examples:ascent-atmosphere": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "659eea1638920617e2837c367abf05cd7de5e1dd",
+      "source_ref": "bd7ee032822dddbdb698d834096e0d7896869eba",
       "catalog_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
       "inspected_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
       "inspected_source_blob": "73715bdfe71c76126615e3894cdb92f8e9467a0d",
@@ -833,7 +833,7 @@
     },
     "praxis:examples:doorway-portal": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "b6291a500fccdc7aee4774b10d3a78db5141b454",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/doorway-portal/doorway.mjs",
       "inspected_source_path": "catalog/examples/doorway-portal/doorway.mjs",
       "inspected_source_blob": "4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63",
@@ -847,7 +847,7 @@
     },
     "praxis:examples:glasswork-refraction": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "b6291a500fccdc7aee4774b10d3a78db5141b454",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/glasswork-refraction/glass.mjs",
       "inspected_source_path": "catalog/examples/glasswork-refraction/glass.mjs",
       "inspected_source_blob": "f344d9a8dd5f5476f530b083bf9d7df5a30a07a8",
@@ -858,6 +858,420 @@
         "webgl2"
       ],
       "observation": "ES modules, GLSL ES 3.00 shaders, half-float render targets and the Three.js r182 WebGLRenderer, which require WebGL2. An SVG diagram is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:filament-procedural-lamp": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+      "catalog_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
+      "inspected_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
+      "inspected_source_blob": "54d8edbec9396b370f80527052479c5e1313f72b",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules building all geometry in code with the Three.js r182 WebGLRenderer, which requires WebGL2. An SVG drawing is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:trace-reference-object": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ec63faa366748165f50cc5856e2db386fda73d6d",
+      "catalog_source_path": "catalog/examples/trace-reference-object/trace.mjs",
+      "inspected_source_path": "catalog/examples/trace-reference-object/trace.mjs",
+      "inspected_source_blob": "edb7ee2e9fc7db6ca990764d3e4d289974f0241b",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "ES modules; reference pictures are drawn and read with Canvas 2D, the outline editor is SVG, and the object is drawn by the Three.js r182 WebGLRenderer, which requires WebGL2. Tracing and saving work without WebGL."
+    },
+    "praxis:examples:tidebell-generative-soundscape": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "92e0c12384493dba82d100bf1c8db9d8a006add0",
+      "catalog_source_path": "catalog/examples/tidebell-generative-soundscape/score.mjs",
+      "inspected_source_path": "catalog/examples/tidebell-generative-soundscape/score.mjs",
+      "inspected_source_blob": "ededdbf82862d1b480d8353b57f309733c87e4e5",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules, GLSL shaders on the Three.js r182 WebGLRenderer (WebGL2) and Web Audio through a bundled Tone.js build loaded on first request. Without WebGL2 the music and buttons remain, not an equivalent picture."
+    },
+    "praxis:examples:detent-interface-sounds": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "92e0c12384493dba82d100bf1c8db9d8a006add0",
+      "catalog_source_path": "catalog/examples/detent-interface-sounds/ui-sound.mjs",
+      "inspected_source_path": "catalog/examples/detent-interface-sounds/ui-sound.mjs",
+      "inspected_source_blob": "8390c7817f15d7585cc50aa09c254ffc36d2ba22",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d"
+      ],
+      "observation": "ES modules, SVG dial, Web Audio synthesis and Canvas 2D waveform drawings. The timer works without Web Audio."
+    },
+    "praxis:examples:pressing-audio-print": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "dd4c0bf17a85800bcf23e7225ab306ecb8ecd733",
+      "catalog_source_path": "catalog/examples/pressing-audio-print/listen.mjs",
+      "inspected_source_path": "catalog/examples/pressing-audio-print/listen.mjs",
+      "inspected_source_blob": "f754247cd6a3cecea021f3eca89495c6d60275e0",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d"
+      ],
+      "observation": "ES modules, Canvas 2D drawing and a Web Audio analyser. No WebGL."
+    },
+    "praxis:examples:cadence-text-motion": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a324679a9c8871642e2bfd3c307833d697539d52",
+      "catalog_source_path": "catalog/examples/cadence-text-motion/cadence.mjs",
+      "inspected_source_path": "catalog/examples/cadence-text-motion/cadence.mjs",
+      "inspected_source_blob": "7fc1d30bb4ea808b08f205bccbc624772a2d0af8",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "ES modules using the Web Animations API, SVG textPath and a bundled custom element for rolling figures. No canvas."
+    },
+    "praxis:examples:elastic-variable-type": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a324679a9c8871642e2bfd3c307833d697539d52",
+      "catalog_source_path": "catalog/examples/elastic-variable-type/elastic.mjs",
+      "inspected_source_path": "catalog/examples/elastic-variable-type/elastic.mjs",
+      "inspected_source_blob": "e948c224eada69d9eb63decd296e447842ade6b8",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "ES module setting font-stretch and font-weight on a variable font. No canvas."
+    },
+    "praxis:examples:slipstream-text-flow": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a324679a9c8871642e2bfd3c307833d697539d52",
+      "catalog_source_path": "catalog/examples/slipstream-text-flow/flow.mjs",
+      "inspected_source_path": "catalog/examples/slipstream-text-flow/flow.mjs",
+      "inspected_source_blob": "500b696f573f2c51ab2889b8d9f52c9b070fe140",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d"
+      ],
+      "observation": "ES modules; Canvas 2D measures text and reads the shape outline, and the lines are HTML elements."
+    },
+    "praxis:examples:monolith-lettering": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a324679a9c8871642e2bfd3c307833d697539d52",
+      "catalog_source_path": "catalog/examples/monolith-lettering/lettering.mjs",
+      "inspected_source_path": "catalog/examples/monolith-lettering/lettering.mjs",
+      "inspected_source_blob": "a01804f4e578649c07bb9a568cb4ffc6804ab973",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "ES modules with the Three.js r182 WebGLRenderer, which requires WebGL2; ground ripples drawn with Canvas 2D. A flat heading is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:folio-editorial": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a324679a9c8871642e2bfd3c307833d697539d52",
+      "catalog_source_path": "catalog/examples/folio-editorial/index.html",
+      "inspected_source_path": "catalog/examples/folio-editorial/index.html",
+      "inspected_source_blob": "79b5e097cbc4b0117a66998b5a6fd9abf996f776",
+      "technologies_present": [
+        "html",
+        "css"
+      ],
+      "observation": "One HTML file with inline CSS and a linked font stylesheet. No scripts."
+    },
+    "praxis:templates:quay-operations": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+      "catalog_source_path": "catalog/examples/template-quay-operations/index.html",
+      "inspected_source_path": "catalog/examples/template-quay-operations/index.html",
+      "inspected_source_blob": "5fa60eeae6ee7dfaca5f29d8c851bb097e6f36f6",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Plain HTML, CSS and one script; the tables stay readable without JavaScript."
+    },
+    "praxis:templates:tidehouse-restaurant": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+      "catalog_source_path": "catalog/examples/template-tidehouse-restaurant/index.html",
+      "inspected_source_path": "catalog/examples/template-tidehouse-restaurant/index.html",
+      "inspected_source_blob": "cc57aea4e652c5bcbaa4d9d7ffdce9df4a50fe4a",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Plain HTML, CSS and one script with a local font; the menu stays readable without JavaScript."
+    },
+    "praxis:templates:loudfield-festival": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+      "catalog_source_path": "catalog/examples/template-loudfield-festival/index.html",
+      "inspected_source_path": "catalog/examples/template-loudfield-festival/index.html",
+      "inspected_source_blob": "f67f08d46f81f086f24ef43030acc2e90f19b7cb",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Plain HTML, CSS and one script with a local font; every day stays readable without JavaScript."
+    },
+    "praxis:templates:margin-longread": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+      "catalog_source_path": "catalog/examples/template-margin-longread/index.html",
+      "inspected_source_path": "catalog/examples/template-margin-longread/index.html",
+      "inspected_source_blob": "5bb51aff184c2a6b92ab56dd040f083e9b95c4c6",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Plain HTML, CSS and one script with local fonts, inline SVG figure; the article and its table stay readable without JavaScript."
+    },
+    "praxis:examples:tactile-controls": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+      "catalog_source_path": "catalog/examples/components-tactile-controls/index.html",
+      "inspected_source_path": "catalog/examples/components-tactile-controls/index.html",
+      "inspected_source_blob": "26c3afada506ffc091af53480050841230175bd6",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Native form controls styled with CSS, inline SVG and a small script."
+    },
+    "praxis:examples:working-parts": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+      "catalog_source_path": "catalog/examples/components-working-parts/index.html",
+      "inspected_source_path": "catalog/examples/components-working-parts/index.html",
+      "inspected_source_blob": "ac92968c8cb9e3a2bfc07d2da0ed76b3a8c739d0",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Plain JavaScript behaviours over native HTML controls; no framework."
+    },
+    "praxis:examples:tare-model-weight": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ec63faa366748165f50cc5856e2db386fda73d6d",
+      "catalog_source_path": "catalog/examples/tare-model-weight/tare.mjs",
+      "inspected_source_path": "catalog/examples/tare-model-weight/tare.mjs",
+      "inspected_source_blob": "57507b50b0ee7aa9991c1ed319b63e10c4a42fe7",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "ES modules with bundled WebAssembly mesh code. The module and command line need no page, canvas or WebGL. The page uses a module worker, resizes pictures with Canvas 2D and compares both versions with the Three.js r182 WebGLRenderer, which requires WebGL2."
+    },
+    "praxis:examples:heft-rigid-bodies": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "6366ca6696ed86d61cbdfd06cf78525f13e8c122",
+      "catalog_source_path": "catalog/examples/heft-rigid-bodies/bodies.mjs",
+      "inspected_source_path": "catalog/examples/heft-rigid-bodies/bodies.mjs",
+      "inspected_source_blob": "a45ea5048fab2c7309b8f5fdea2d742f7d3ca3a3",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "Rapier rigid bodies in WebAssembly drawn by the Three.js r182 WebGLRenderer; the wood texture is a 2D canvas. An SVG drawing is the fallback, not an equivalent."
+    },
+    "praxis:examples:tether-balanced-mobile": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "6366ca6696ed86d61cbdfd06cf78525f13e8c122",
+      "catalog_source_path": "catalog/examples/tether-balanced-mobile/mobile.mjs",
+      "inspected_source_path": "catalog/examples/tether-balanced-mobile/mobile.mjs",
+      "inspected_source_blob": "0188122fa46f3a63d83e6fb1501cb84c4fc263f7",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Rapier bodies and rope joints in WebAssembly drawn by the Three.js r182 WebGLRenderer. An SVG drawing is the fallback, not an equivalent."
+    },
+    "praxis:examples:atrium-walkable-gallery": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "5a2a3620bfa6805f19f2dd19e7479ff1a6c11a6c",
+      "catalog_source_path": "catalog/examples/atrium-walkable-gallery/walk.mjs",
+      "inspected_source_path": "catalog/examples/atrium-walkable-gallery/walk.mjs",
+      "inspected_source_blob": "5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "Rapier character controller and Recast navigation in WebAssembly drawn by the Three.js r182 WebGLRenderer; paintings are 2D canvases. An SVG floor plan is the fallback, not an equivalent."
+    },
+    "praxis:examples:hawser-gesture-sheet": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "958aa963d29678a4c5cb5fa5478c695e3a067195",
+      "catalog_source_path": "catalog/examples/hawser-gesture-sheet/app.mjs",
+      "inspected_source_path": "catalog/examples/hawser-gesture-sheet/app.mjs",
+      "inspected_source_blob": "975c7f7181400a375ff8b9a92643d9debeca245d",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "ES modules, CSS and inline SVG. Pointer Events and native keyboard events; no renderer or library."
+    },
+    "praxis:examples:relay-shared-continuity": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "958aa963d29678a4c5cb5fa5478c695e3a067195",
+      "catalog_source_path": "catalog/examples/relay-shared-continuity/app.mjs",
+      "inspected_source_path": "catalog/examples/relay-shared-continuity/app.mjs",
+      "inspected_source_blob": "e12338067e67c576de9c0c3a61867b5e34e618c6",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "ES modules, CSS clip-path and generated inline SVG; no renderer or library."
+    },
+    "praxis:examples:overture-timeline-scene": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "958aa963d29678a4c5cb5fa5478c695e3a067195",
+      "catalog_source_path": "catalog/examples/overture-timeline-scene/score.mjs",
+      "inspected_source_path": "catalog/examples/overture-timeline-scene/score.mjs",
+      "inspected_source_blob": "9982748c2eaef4b5875ccc6bc972a5296021bf56",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "score.mjs is renderer-free timeline data; the page renders it with the Three.js r182 WebGLRenderer, which requires WebGL2. An SVG floor plan is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:reversal-interruption-bench": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "958aa963d29678a4c5cb5fa5478c695e3a067195",
+      "catalog_source_path": "catalog/examples/reversal-interruption-bench/app.mjs",
+      "inspected_source_path": "catalog/examples/reversal-interruption-bench/app.mjs",
+      "inspected_source_blob": "d9ead5fc38b947590a521b50a4f8f52eb436b4b0",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "ES modules, CSS animations and transitions and inline SVG charts; no renderer or library."
+    },
+    "praxis:examples:cumulus-volumetric-clouds": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+      "catalog_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
+      "inspected_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
+      "inspected_source_blob": "93bb39445145e47213ed07b3a87f3a8aa912e6d2",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules raymarching a 3D noise texture in GLSL ES 3.00 with half-float render targets and the Three.js r182 WebGLRenderer, which require WebGL2. An SVG drawing is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:nave-light-shafts": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+      "catalog_source_path": "catalog/examples/nave-light-shafts/shafts.mjs",
+      "inspected_source_path": "catalog/examples/nave-light-shafts/shafts.mjs",
+      "inspected_source_blob": "7b2101fce61ecc8e5b8ce3a2daa2a43269a9bfc1",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "ES modules raymarching light depth and color textures in GLSL ES 3.00 with half-float render targets and the Three.js r182 WebGLRenderer, which require WebGL2. Glass and stone patterns are drawn with Canvas 2D. An SVG drawing is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:meld-distance-sculpture": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ec63faa366748165f50cc5856e2db386fda73d6d",
+      "catalog_source_path": "catalog/examples/meld-distance-sculpture/sculpt.mjs",
+      "inspected_source_path": "catalog/examples/meld-distance-sculpture/sculpt.mjs",
+      "inspected_source_blob": "ace8c7849f9a85277df87d6193ecc05e7a8f346d",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules raymarching a distance field in GLSL ES 3.00 and writing fragment depth with the Three.js r182 WebGLRenderer, which requires WebGL2. An SVG drawing is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:seachange-environment-transition": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+      "catalog_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
+      "inspected_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
+      "inspected_source_blob": "1f372716cf51e5b5793b8267bc226f7470058d64",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "ES modules extending built-in Three.js r182 materials with GLSL and drawing instanced meshes with the WebGLRenderer, which requires WebGL2. Ground patterns are drawn with Canvas 2D. An SVG drawing is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:templates:adit-descent": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "93445ebf7a91b551a1906c1dd0cda0c8ad889519",
+      "catalog_source_path": "catalog/examples/template-adit-descent/index.html",
+      "inspected_source_path": "catalog/examples/template-adit-descent/index.html",
+      "inspected_source_blob": "2db565d557eb8fff27522c96ab485e172732af11",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules using the Three.js r182 WebGLRenderer, which requires WebGL2. The complete text stays readable without WebGL2 or JavaScript."
+    },
+    "praxis:examples:outbound-star-flight": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "41bf22e638917e96590b37109bd252f624380046",
+      "catalog_source_path": "catalog/examples/outbound-star-flight/index.html",
+      "inspected_source_path": "catalog/examples/outbound-star-flight/index.html",
+      "inspected_source_blob": "29114f10ab44cf4d00ee8231531a7089b734b2b1",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules using the Three.js r182 WebGLRenderer, which requires WebGL2, with GLSL points and lines. The text stays readable without WebGL2 or JavaScript."
     }
   }
 }

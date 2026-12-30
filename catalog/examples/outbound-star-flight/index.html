@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OUTBOUND: from the night sky to the whole galaxy</title>
+<meta name="description" content="Scroll from the night sky, out through its real stars, to the whole galaxy and home again.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared-type/fonts.css">
+<script type="importmap">{"imports": {"three": "../shared-three-r182/three.module.min.js"}}</script>
+<script type="module" src="scene.mjs"></script>
+<style>
+:root{--night:#05070f;--text:#f1ecdf;--gold:#e9c98f;--head:Anybody,"Arial Black",sans-serif;--edge:clamp(20px,5vw,76px)}
+*{box-sizing:border-box}
+html{background:var(--night);color:var(--text);font:400 clamp(1.06rem,1rem + .28vw,1.25rem)/1.5 Literata,Georgia,serif}
+body{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#stage{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;background:radial-gradient(1.5px 1.5px at 62% 24%,#fff,#0000),radial-gradient(2px 2px at 74% 41%,#ffd9b0,#0000),radial-gradient(1.5px 1.5px at 83% 66%,#cfe0ff,#0000),radial-gradient(2px 2px at 57% 72%,#fff,#0000),radial-gradient(1.5px 1.5px at 91% 18%,#fff,#0000),radial-gradient(60% 24% at 60% 40%,#1b2440,#0000)}
+#view{display:block;width:100%;height:100%;visibility:hidden}
+.live #view{visibility:visible}.live #stage{background:var(--night)}
+#stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05070fe0,#05070fb8 34%,#05070f00 54%)}
+#names{position:absolute;inset:0;z-index:1;font:560 1rem/1.1 var(--head)}
+#names span{position:absolute;left:0;top:0;white-space:nowrap;text-shadow:0 0 6px var(--night),0 0 2px var(--night);opacity:0}
+#names i{display:block;font-style:normal;font-weight:400;color:var(--gold)}#names [hidden]{display:none}
+#names .up,#names .down{padding-left:9px}#names .end{padding:0 9px 0 0;text-align:right}
+#names .up::before,#names .down::before{content:"";position:absolute;left:0;top:0;width:1px;height:calc(100% + var(--stem) - 7px);background:var(--gold)}
+#names .down::before{top:calc(7px - var(--stem))}#names .end::before{left:auto;right:0}
+#names .home{padding-left:26px}#names .home::before{content:"";position:absolute;left:0;top:50%;width:18px;height:18px;margin-top:-9px;border:2px solid var(--gold);border-radius:50%}
+#names .home.under{padding:0 0 0 18px;color:#0000;text-shadow:none}#names .home.under::after{content:"Home";position:absolute;left:9px;top:calc(100% + 14px);transform:translateX(-50%);padding:3px 7px;background:#05070fd9;color:var(--text)}
+section{min-height:100svh;margin-bottom:95svh;padding:72px var(--edge) 110px;max-width:calc(var(--edge) + 33rem);display:flex;flex-direction:column;justify-content:center}
+section:last-of-type{margin-bottom:0}
+h1,h2{font-family:var(--head);font-weight:780;font-stretch:125%;font-size:clamp(2.4rem,5.4vw,4.9rem);line-height:.96;margin:0 0 .42em;text-wrap:balance}
+#galaxy h2{max-width:4.4em}
+p{margin:0;max-width:27rem;text-wrap:pretty}p+p{margin-top:.8em}
+@media (min-width:761px) and (min-aspect-ratio:11/10){#side p{max-width:min(27rem,26vw)}}
+#bar{position:fixed;z-index:2;inset:auto 0 0;padding:34px var(--edge) 20px;display:none;justify-content:space-between;align-items:center;gap:20px;background:linear-gradient(#05070f00,#05070fe6 55%);pointer-events:none}
+.live #bar{display:flex}
+#bar button{pointer-events:auto;min-height:48px;padding:0 1.3em;white-space:nowrap;border:0;background:var(--gold);color:#1b1408;font:700 1rem/1 var(--head);cursor:pointer}#bar button:hover{background:#ffe2ad}
+#dial{margin:0;text-align:right;font:500 1rem/1.2 var(--head)}#dial b{display:block;font-weight:780;font-size:clamp(1.4rem,3vw,2.6rem);line-height:1;font-variant-numeric:tabular-nums}
+@media (max-aspect-ratio:11/10),(max-width:760px){section{max-width:none;justify-content:flex-end}#galaxy h2{max-width:none}#stage::after{background:linear-gradient(#05070f00 44%,#05070fb0 66%,#05070fe0)}}
+@media (max-width:360px),(max-height:700px) and (max-aspect-ratio:11/10){html{font-size:1rem}section{padding-bottom:96px}h1,h2{font-size:1.85rem}#names{font-size:.8rem}}
+@media (max-height:560px) and (min-width:600px){html{font-size:15px}section{padding:20px var(--edge) 64px}h1,h2{font-size:12vh}#names{font-size:.9rem}#bar{padding-bottom:8px}}
+@media (prefers-reduced-motion:reduce){#fly{visibility:hidden}}
+@media (forced-colors:active){#stage{display:none}#bar{background:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><canvas id="view"></canvas><div id="names"></div></div>
+<main>
+  <section id="sky"><h1>Every star you can see</h1><p>These are the five thousand or so stars bright enough to see without a telescope, each in its real place. Scroll, and you will leave home and fly out through them.</p></section>
+  <section id="pattern"><h2>Find Orion</h2><p>Three stars in a row make the belt, with two shoulders above and two feet below. From here they look like one flat picture.</p></section>
+  <section id="side"><h2>There is no Orion</h2><p>From the side the picture comes apart. The belt stars really are neighbors, some 1,200 light-years out. Bellatrix, his shoulder, is only about 250 light-years from home.</p></section>
+  <section id="galaxy"><h2>You are here</h2><p>From this far out, nearly every star in that sky fits beside one small dot. Nobody has taken this picture: it is a drawing, worked out from the inside.</p></section>
+  <section id="home"><h2>Home again</h2><p>The same stars, back where they always seem to be. You know better now.</p></section>
+</main>
+<div id="bar"><button id="fly" type="button">Fly for me</button><p id="dial" aria-hidden="true"><b></b><span></span></p></div>
+</body>
+</html>

@@ -29,6 +29,20 @@ class SampleStarterTests(unittest.TestCase):
             self.assertEqual(starter.main([" "]), 1)
             launch.assert_not_called()
 
+    def test_every_full_name_and_documented_short_name_opens_one_sample(self):
+        choices = starter.pages()
+        for name in choices:
+            self.assertEqual(starter.matches(choices, name.upper()), [name])
+        for text in ("ascent", "carve", "wake", "underwater", "doorway", "glasswork", "nave", "cumulus",
+                     "seachange", "meld", "tare", "adit", "outbound", "accessible"):
+            self.assertEqual(len(starter.matches(choices, text)), 1, text)
+
+    def test_every_file_a_sample_loads_is_served(self):
+        # A new file type must be added to the launcher, or that sample breaks only there.
+        unserved = {path.suffix for path in starter.HERE.rglob("*") if path.is_file() and path.parent != starter.HERE
+                    and "__pycache__" not in path.parts} - starter.Handler.public_suffixes
+        self.assertLessEqual(unserved, {".md", ".sh", ".py"})
+
     def test_server_rejects_directory_listing_private_files_and_external_symlink(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "samples"

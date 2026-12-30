@@ -1,0 +1,66 @@
+[
+  {
+    "catalog_id": "praxis:examples:filament-procedural-lamp",
+    "entry_type": "example",
+    "original_name": "FILAMENT",
+    "normalized_name": "FILAMENT procedural jointed lamp",
+    "description": "A desk lamp with 28 named parts built entirely from eight dimensions and a color. Change a number and the parts are worked out again so they still meet. Real joint pivots, stretching springs, repeatable variations, an exploded view, a rough will-it-stand check and saving as a 3D file. Reusable lamp.mjs and shared object kit have no page code.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/e11f14a639a3613e5cbe752002e1e56b679ec8c4/catalog/examples/filament-procedural-lamp/lamp.mjs",
+    "source_path_or_key": "catalog/examples/filament-procedural-lamp/lamp.mjs",
+    "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/e11f14a639a3613e5cbe752002e1e56b679ec8c4/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)",
+      "Praxis shared object kit (catalog/examples/shared-object-kit; Apache-2.0)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/filament-procedural-lamp/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-three-r182 and shared-object-kit folders",
+      "Needs WebGL2; a still drawing is shown without it",
+      "Balance check is a rough visual guide, not engineering or safety advice; output is not certified for fabrication",
+      "Geometry has no texture coordinates; saved files leave out lights and clear coat",
+      "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "procedural object",
+      "procedural 3D model",
+      "parametric model",
+      "parametric product",
+      "build an object from code",
+      "3D object from code",
+      "object factory",
+      "named part hierarchy",
+      "joint pivots",
+      "articulated object",
+      "exploded view",
+      "take apart a product",
+      "product configurator",
+      "seeded variation",
+      "lathe geometry",
+      "sweep geometry",
+      "beveled extrusion",
+      "coil spring",
+      "desk lamp",
+      "GLB export",
+      "save 3D model"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:trace-reference-object",
+      "praxis:examples:carve-boolean-solid"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering: every control, seeded variation, part names under the pointer, exploded view, balance result, keyboard, drag, reset, repeated unmount and mount, lost context, no-WebGL drawing and phone layout. All parts closed at the smallest, largest and four seeded settings. Saved files had no errors or warnings in Khronos glTF Validator 2.0.0-dev.3.10.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

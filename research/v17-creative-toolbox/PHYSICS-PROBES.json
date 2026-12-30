@@ -1,0 +1,23 @@
+{
+  "note": "Written before the physics entries were added. Everyday and technical wording, plus requests that must not surface physics.",
+  "wanted": [
+    {"query": "objects bounce and settle", "id": "praxis:examples:heft-rigid-bodies"},
+    {"query": "throw things around with the mouse and they have weight", "id": "praxis:examples:heft-rigid-bodies"},
+    {"query": "3D letters that fall and pile up", "id": "praxis:examples:heft-rigid-bodies"},
+    {"query": "rigid body physics with friction and restitution", "id": "praxis:examples:heft-rigid-bodies"},
+    {"query": "hanging mobile that sways in a breeze", "id": "praxis:examples:tether-balanced-mobile"},
+    {"query": "rope joints and swinging objects", "id": "praxis:examples:tether-balanced-mobile"},
+    {"query": "cut the string and it falls", "id": "praxis:examples:tether-balanced-mobile"},
+    {"query": "walk through an interactive museum", "id": "praxis:examples:atrium-walkable-gallery"},
+    {"query": "crowd of people finding their way around obstacles", "id": "praxis:examples:atrium-walkable-gallery"},
+    {"query": "navmesh pathfinding and character controller", "id": "praxis:examples:atrium-walkable-gallery"},
+    {"query": "first person virtual gallery tour", "id": "praxis:examples:atrium-walkable-gallery"}
+  ],
+  "unwanted": [
+    "restrained analytics dashboard for a bank",
+    "prevent duplicate payment requests in the backend",
+    "card hover with a subtle spring",
+    "accessible data table with sorting",
+    "product gallery for an online shop"
+  ]
+}

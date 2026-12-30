@@ -1,0 +1,73 @@
+[
+  {
+    "catalog_id": "praxis:examples:atrium-walkable-gallery",
+    "entry_type": "example",
+    "original_name": "ATRIUM",
+    "normalized_name": "ATRIUM walkable gallery",
+    "description": "A small museum you can walk through in 3D, with steps, a ramp, doors, six artworks and eight visitors who find their own way and step around each other. Choose a work to be led to it, tap the floor, or walk with the keys, at eye level or from above. Closing a door reroutes everyone. One floor plan makes the picture, the solid walls, the walkable map and the light: sun through skylights, color bounced from wall to wall and a soft floor reflection. Reusable walk.mjs, gallery.mjs, light.mjs and looks.mjs.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/5a2a3620bfa6805f19f2dd19e7479ff1a6c11a6c/catalog/examples/atrium-walkable-gallery/walk.mjs",
+    "source_path_or_key": "catalog/examples/atrium-walkable-gallery/walk.mjs",
+    "source_ref": "5a2a3620bfa6805f19f2dd19e7479ff1a6c11a6c",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; bundled Rapier under Apache-2.0 with MIT and Zlib parts, Recast navigation under MIT and Zlib, Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/5a2a3620bfa6805f19f2dd19e7479ff1a6c11a6c/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep LICENSE-RECAST.txt, LICENSE-RAPIER.txt and LICENSE-RUST-CRATES.txt in shared-rapier-0-21 and the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "Rapier 0.21.0, @dimforge/rapier3d-compat (catalog/examples/shared-rapier-0-21; Apache-2.0, with MIT, Zlib and Apache-2.0 Rust libraries compiled in)",
+      "recast-navigation-js 0.44.0 (MIT) with Recast and Detour (Zlib) and FastLZ (MIT)",
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/atrium-walkable-gallery/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-rapier-0-21 and shared-three-r182 folders",
+      "Closing a door rebuilds the whole walkable map, which suits one building, not a city",
+      "Visitors are stylized figures without faces",
+      "Bounced light is worked out once at start and assumes a plan of upright boxes",
+      "Needs WebGL2 and WebAssembly; a drawing is shown without them. A strict content security policy must allow wasm-unsafe-eval",
+      "The physics engine is a 4.3 MB file",
+      "Checked in Chromium and desktop Firefox with software rendering, where it draws far slower than a plain scene; no real GPU, Safari, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "walkable environment",
+      "interactive museum",
+      "walk through a museum",
+      "virtual gallery",
+      "virtual exhibition",
+      "first person",
+      "character controller",
+      "navigation mesh",
+      "navmesh",
+      "pathfinding",
+      "obstacle avoidance",
+      "crowd simulation",
+      "people walking around",
+      "click to walk",
+      "guided tour",
+      "floor plan",
+      "explorable 3D space",
+      "collision walls and stairs",
+      "rerouting",
+      "global illumination",
+      "bounced light",
+      "skylight",
+      "floor reflection",
+      "procedural materials"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:heft-rigid-bodies",
+      "praxis:examples:tether-balanced-mobile",
+      "mengto:knowledge:3d:3d-virtual-tour"
+    ],
+    "review_notes": "Checked 2026-12-30. Without a browser: every work is reachable on foot including the terrace by steps and ramp, closing one door lengthens routes, closing both ends them, walls and doors hold, visitors keep apart. In Chromium with software rendering: guided walk, floor tap, keys, look around, both views, doors mid-walk, reduced motion, restart, lost context, missing WebGL or WebAssembly, phone layout, traced light against known answers. In Firefox 162: guided walk, a closed door and both views.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

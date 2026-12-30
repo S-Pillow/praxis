@@ -1,0 +1,17 @@
+{
+  "npm": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@recast-navigation/core": "0.44.0",
+    "@recast-navigation/generators": "0.44.0",
+    "@recast-navigation/wasm": "0.44.0"
+  },
+  "blobs": {
+    "shared-rapier-0-21/rapier.mjs": "d5f311bcc987cd451b6e8ced77532a2fb0166ef7",
+    "shared-rapier-0-21/LICENSE-RAPIER.txt": "e579674df63f86fde1903c3295a7125d15d83826",
+    "shared-rapier-0-21/LICENSE-RUST-CRATES.txt": "dbd8220ef56b4048faa410204feacfd638067d22",
+    "atrium-walkable-gallery/lib/recast-core.mjs": "61ddb4c17d5c32cb30721c95e40d113a76bb6a70",
+    "atrium-walkable-gallery/lib/recast-generators.mjs": "a002e08c445e28bd71cf3fbad603688891aa076e",
+    "atrium-walkable-gallery/lib/recast-wasm.mjs": "178a17c9474066742e944399c8695053310e71e0",
+    "atrium-walkable-gallery/LICENSE-RECAST.txt": "1e4493a19e906c7866f689379a4a0827c800aee4"
+  }
+}

@@ -77,12 +77,15 @@ DECISION_TYPES = {
     'interaction': ('example', 'motion_preset', 'design_knowledge', 'guideline', 'anti_pattern'),
     'motion': ('motion_preset', 'example', 'template', 'design_knowledge', 'guideline'),
     'graphics': ('example', 'template', 'illustration_style', 'design_knowledge'),
-    'typography': ('font_pairing', 'font_family', 'design_knowledge', 'guideline'),
+    'typography': ('font_pairing', 'font_family', 'example', 'design_knowledge', 'guideline'),
     'data-visualization': ('chart_type', 'example', 'template', 'design_knowledge', 'guideline'),
     'implementation': ('example', 'design_knowledge', 'guideline', 'anti_pattern'),
     'verification': ('guideline', 'anti_pattern', 'design_knowledge'),
     'icons': ('design_knowledge',),
 }
+# A request to pick a font is answered by fonts, not by a sample that sets type.
+# A variable font is a technique, so it does not count as picking one.
+FONT_CHOICE = re.compile(r'(?<!variable )(?<!variable-)\b(?:fonts?|typefaces?|font[- ]?pairings?)\b', re.I)
 # These two imported inventories contain individual icon references, not design
 # techniques. Keep them accessible for icon decisions and direct search.
 ICON_PREFIXES = ('uupm:icons:', 'uupm:phosphor-icon:')
@@ -681,6 +684,137 @@ def rank_word_forms(query, entries, limit, fields):
     return ranked[:max(0, limit)]
 
 
+# Ordinary subjects a request may name, and the words this catalog files them under.
+# Used only to choose a direction, palette and typeface in an ordinary build lookup.
+# Every word on the right must be a name or keyword of a direction, palette or font
+# record; tests check that. Add a subject here, never a rule for one request.
+SUBJECT_WORDS = {subject: tuple(filed.split()) for subjects, filed in (
+    ('accountant accounting accountancy bookkeeper tax', 'accounting banking financial'),
+    ('architect architecture', 'architecture architect'),
+    ('artist exhibition painter sculptor', 'gallery exhibition artistic'),
+    ('astronomy astronomer astronaut constellation cosmos observatory planet planetarium rocket spacecraft spaceship stargazing telescope', 'space aerospace orbit sci'),
+    ('bakery baker cake pastry', 'bakery cafe culinary artisan'),
+    ('colleague coworker', 'collaboration workflow'),
+    ('band concert gig musician', 'music gigs entertainment'),
+    ('banking loan mortgage', 'banking financial'),
+    ('brewery beer pub winery wine vineyard', 'brewery winery wine craft'),
+    ('budget spending expense', 'finance financial'),
+    ('construction roofer', 'construction contractor'),
+    ('charity donation fundraising nonprofit', 'charity'),
+    ('child children kid toddler', 'kids playful childcare'),
+    ('church mosque synagogue temple parish', 'church religious'),
+    ('cinema film movie', 'cinema film cinematic'),
+    ('clinic doctor hospital', 'medical clinic patients'),
+    ('coffee cafe barista roaster roastery', 'coffee roastery cafe culinary'),
+    ('course lesson tutor tuition', 'course learning education'),
+    ('dentist dental orthodontist', 'dental clinic medical'),
+    ('dog cat pet puppy', 'pet'),
+    ('electrician plumber plumbing handyman', 'plumber contractor'),
+    ('farm farmer crop livestock', 'farm agriculture'),
+    ('fitness gym workout', 'gym fitness'),
+    ('florist flower bouquet', 'florist botanical organic'),
+    ('football rugby cricket basketball hockey league', 'sports team club'),
+    ('game gaming leaderboard', 'game gaming arcade'),
+    ('garage mechanic car vehicle', 'automotive car'),
+    ('hair hairdresser salon barber beauty', 'beauty spa wellness'),
+    ('hotel hostel guesthouse', 'hotel hospitality'),
+    ('jewelry jewellery jeweller boutique', 'luxury fashion'),
+    ('law lawyer legal solicitor attorney', 'legal authority'),
+    ('museum heritage', 'museum gallery'),
+    ('news newspaper journalist journalism', 'news journalism'),
+    ('notebook', 'notes writing'),
+    ('nursery childminder daycare preschool kindergarten', 'childcare daycare kids'),
+    ('photographer photography', 'photography photographer portfolio'),
+    ('realtor estate landlord', 'estate property'),
+    ('recipe cooking cook chef', 'recipe cooking culinary food'),
+    ('restaurant bistro diner', 'restaurant culinary food'),
+    ('school teacher pupil classroom', 'school educational education'),
+    ('solar renewable', 'sustainable climate'),
+    ('vocabulary', 'language learning'),
+    ('therapist therapy counselling counselor', 'mental calm wellness'),
+    ('travel tourism', 'travel tourism'),
+    ('vet veterinary veterinarian', 'veterinary clinic'),
+    ('wedding bride groom', 'wedding romance'),
+    ('yoga pilates', 'yoga wellness'),
+    ('zoo wildlife safari aquarium', 'nature organic'),
+) for subject in subjects.split()}
+# Words with several everyday meanings name a subject only inside a phrase: "outer space"
+# is astronomy, while a coworking space, a star rating and a Galaxy phone are not.
+SUBJECT_PHRASES = tuple((re.compile(pattern), subject) for pattern, subject in (
+    (r'\b(?:night sky|outer space|solar system|milky way|(?:the|distant|spiral) (?:stars|galaxy|galaxies|universe)|star ?(?:flight|field|map|chart)s?'
+     r'|space (?:travel|flight|exploration|journey|mission|station|museum|agency|telescope)s?)\b', 'astronomy'),
+    (r'\b(?:learn(?:ing)?|teach(?:es|ing)?|practi[cs](?:e|ing)) (?:english|spanish|french|german|italian|japanese|chinese|a language|languages)\b', 'vocabulary'),
+    (r'\bnote[- ]taking\b', 'notebook'),
+    (r'\bteam (?:plan|work|project)s?\b', 'coworker'),
+))
+# Verbs, pronouns and page parts that happen to occur in record names. They say
+# what a page does, not what it is about, so they do not choose its look.
+INCIDENTAL_WORDS = frozenset('''you your yours people person someone anyone everyone site sites work works
+working get gets getting let lets able open opens opening through together ask asks give gives take takes
+taking put one two few big small large long short easy fast about times time hours price prices pay
+progress system plan button buttons call online download show shows know enough line big'''.split())
+VERB_OR_THING = re.compile(r"\b(?:to|can|could|and|they|you|we)\s+(book|read|form|watch|note|map)\b")
+
+
+def named_subject(task, words):
+    """Return the main subject a request names, or None.
+
+    That is the first one named, and the last word of a run: the subject of
+    "a children's hospital charity with games" is the charity.
+    """
+    text = re.sub(r"['\u2019]s\b", '', str(task).lower())
+    named = {subject for pattern, subject in SUBJECT_PHRASES
+             for match in pattern.finditer(text) if set(terms(match.group())) & set(words)}
+    for pattern, subject in SUBJECT_PHRASES:
+        text = pattern.sub(f' {subject} ' if subject in named else r'\g<0>', text)
+    subject = None
+    for token in re.findall(r"[a-z0-9]+|[^\sa-z0-9]", text):
+        key = next((k for k in (token, word_form(token)) if k in SUBJECT_WORDS), None)
+        if key and (token in words or key in words or key in named):
+            subject = key
+        elif subject:
+            break
+    return subject
+
+
+def identity_evidence(entry):
+    """What a direction, palette or font record says it is for: name and keywords, not prose."""
+    name = entry['original_name']
+    if entry.get('entry_type') == 'font_pairing':
+        name = re.sub(r'\([^)]*\)', ' ', name)  # typeface names, as in "Space Grotesk"
+    return set(terms(name)) | {t for k in entry.get('keywords', []) for t in terms(k)}
+
+
+def rank_identity(task, words, pool, fields, named):
+    """Choose a look by the subject of the request, then by its features.
+
+    A record filed under the subject comes first. Otherwise the ordinary winner
+    stays, unless only a stray word chose it. A font also needs its evidence in
+    its name or keywords, or on a subject (named=True), because font descriptions praise features
+    of any page. No reference is better than one chosen by a stray word.
+    """
+    ordinary = rank_entries(' '.join(words), pool, limit=1, fields=fields)
+    verbs = set(VERB_OR_THING.findall(str(task).lower()))
+    topical = [w for w in words if w not in INCIDENTAL_WORDS and w not in verbs]
+    subject = named_subject(task, topical)
+    if subject:
+        filed = SUBJECT_WORDS[subject]
+        wanted = {subject, *filed}
+        query = ' '.join(dict.fromkeys([*topical, *filed]))
+        for score, entry in rank_entries(query, pool, limit=len(pool), fields=fields):
+            if wanted & identity_evidence(entry):
+                same = ordinary and ordinary[0][1]['catalog_id'] == entry['catalog_id']
+                return ordinary if same else [(score, entry)]
+
+    def supported(entry):
+        found = set(topical) & set(fields(entry))
+        return bool(found & (identity_evidence(entry) | set(SUBJECT_WORDS)) if named else found)
+
+    if not ordinary or supported(ordinary[0][1]):
+        return ordinary
+    return rank_entries(' '.join(topical), [e for e in pool if supported(e)], limit=1, fields=fields)
+
+
 COMPLEMENTARY_DECISIONS = frozenset({"composition", "graphics", "motion", "interaction"})
 
 
@@ -862,13 +996,16 @@ def resource_form(entry):
     if kind == 'template':
         if path.endswith('.md'):
             return 'template', 'written template recipe; no standalone implementation verified'
+        if path.endswith('.html'):
+            return 'template', 'HTML source at the pinned source path'
         return 'template', 'structural pattern row; no implementation'
     if kind in ART_DIRECTION_TYPES:
         return 'art-direction', 'declared visual direction type'
     return None
 
 
-def decision_references(decision, entries, mode, platform, signals, words, limit, task=None, form=None):
+def decision_references(decision, entries, mode, platform, signals, words, limit, task=None, form=None,
+                        advisory_links=None):
     """Rank within one agent-selected decision and/or resource form using existing BM25.
 
     An explicit form replaces the decision's type scope: it states what kind of
@@ -886,6 +1023,8 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
                             'keywords': [k for k in entry.get('keywords', [])
                                          if str(k).casefold() not in DECISION_GENERIC]})
 
+    choosing_font = (decision == 'typography' and 'typography' not in signals['preserved']
+                     and bool(FONT_CHOICE.search(task or '')))
     pool = []
     paths = load_implementation_paths() if signals.get('prohibited') else {}
     requirements = load_technology_requirements() if technology_exclusions(signals) else {}
@@ -896,6 +1035,8 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
             if (resource_form(e) or (None,))[0] != form:
                 continue
         elif kind not in DECISION_TYPES[decision] or icon != (decision == 'icons'):
+            continue
+        elif choosing_font and kind == 'example':
             continue
         if e.get('evidence_status') != 'source_inspected':
             continue
@@ -933,7 +1074,7 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
                if score >= FILL_MIN_SHARE * ranked[0][0]]
     matches = complementary_matches(ranked, primary, clauses, pool, fields, words, limit)
     selected = []
-    advisory_links = load_advisory_links()
+    advisory_links = load_advisory_links() if advisory_links is None else advisory_links
     roles = load_practical_roles()
     for score, entry in matches:
         item = reference((decision or 'requested') + '_reference', entry, score)
@@ -961,6 +1102,35 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
             item['advisory_context'] = advisory
         selected.append(item)
     return selected
+
+
+def runnable_samples(task, entries, mode, platform, signals, words, limit=2):
+    """Name bundled working samples beside an unfocused build shortlist.
+
+    An unfocused lookup spends its references on direction, palette and type.
+    Without this list the agent would not learn that a sample exists. Samples
+    stay separate, so they never displace or reorder a reference.
+    """
+    def matching(kinds):
+        pool = [e for e in entries
+                if e.get('entry_type') in kinds
+                and e.get('redistribution_status') == 'approved_for_bundle'
+                and str(e.get('preview_reference') or '').startswith('catalog/examples/')
+                and str(e.get('preview_reference')).endswith('.html')]
+        # Advisory links belong to focused lookups, so an ordinary lookup does not read them.
+        found = decision_references('graphics', pool, mode, platform, signals, words, 5, task=task, advisory_links={})
+        # One shared word is usually incidental, as in "event" for a festival page and an event log.
+        return [item for item in found
+                if len({word_form(w) for w in item['matched_terms'] if w not in INCIDENTAL_WORDS}) >= 2]
+
+    found = matching(('template', 'example'))[:limit]
+    if limit > 1 and not any(item['entry_type'] == 'template' for item in found):
+        # A complete page beside a single effect says more than a second effect.
+        found = found[:limit - 1] + matching(('template',))[:1]
+    return [{**{key: item[key] for key in ('catalog_id', 'entry_type', 'original_name', 'description')},
+             'open': item['preview_reference'], 'matched_terms': item['matched_terms'],
+             **({'practical_role': item['practical_role']} if 'practical_role' in item else {})}
+            for item in found]
 
 
 def preservation_only_style_mentions(task, signals):
@@ -1082,7 +1252,10 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
                     and compatible(e, platform, signals['priority'], signals['frameworks'])
                     and not needs_unknown_framework(e, signals['frameworks'])
                     and not conflicts_with_task(e, signals, technology_requirements=requirements)]
-            ranked = rank_entries(' '.join(words), pool, limit=limit if fill else 1, fields=fields)
+            if mode == 'build' and role in IDENTITY_GROUPS:
+                ranked = rank_identity(task, words, pool, fields, named=role == 'typography')
+            else:
+                ranked = rank_entries(' '.join(words), pool, limit=limit if fill else 1, fields=fields)
             if role == 'design_reference':
                 # A visual reference needs more than one incidental word in common with the task.
                 ranked = [(s, e) for s, e in ranked if len(set(words) & set(fields(e))) >= 2]
@@ -1093,6 +1266,8 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
                         selected.append(reference(role, entry, score))
             if len(selected) >= limit:
                 break
+    samples = (runnable_samples(task, entries, mode, platform, signals, words)
+               if mode == 'build' and scope == 'normal' and words and not preserved else [])
     return {
         **({'decision': decision} if decision is not None else {}),
         # "applied" is false when a nonvisual task or focused repair takes precedence.
@@ -1113,6 +1288,7 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
             'not_sole_reliance': [' '.join(item) for item in signals['reliance']],
         },
         'references': selected,
+        **({'runnable_samples': samples} if samples else {}),
         'selection_method': 'heuristic text matching; not design or legal approval',
         'use_boundary': (
             'Suggestions are optional and unapproved. Existing project identity, '

@@ -468,7 +468,7 @@
     },
     "praxis:examples:carve-boolean-solid": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "0317c09b9936ed1f3e87c37c3f70075ff79d0da7",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/carve-boolean-solid/solid.mjs",
       "inspected_source_path": "catalog/examples/carve-boolean-solid/solid.mjs",
       "inspected_source_blob": "63265a5ba7a450d79d7d0b9a542554c2618e0050",
@@ -477,7 +477,7 @@
     },
     "praxis:examples:wake-particle-trails": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "0317c09b9936ed1f3e87c37c3f70075ff79d0da7",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/wake-particle-trails/effects.mjs",
       "inspected_source_path": "catalog/examples/wake-particle-trails/effects.mjs",
       "inspected_source_blob": "c1376ce5ce60188169f8beabc830a07124c5ec82",
@@ -495,7 +495,7 @@
     },
     "praxis:examples:ascent-atmosphere": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "659eea1638920617e2837c367abf05cd7de5e1dd",
+      "source_ref": "bd7ee032822dddbdb698d834096e0d7896869eba",
       "catalog_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
       "inspected_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
       "inspected_source_blob": "73715bdfe71c76126615e3894cdb92f8e9467a0d",
@@ -504,7 +504,7 @@
     },
     "praxis:examples:doorway-portal": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "b6291a500fccdc7aee4774b10d3a78db5141b454",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/doorway-portal/doorway.mjs",
       "inspected_source_path": "catalog/examples/doorway-portal/doorway.mjs",
       "inspected_source_blob": "4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63",
@@ -513,12 +513,282 @@
     },
     "praxis:examples:glasswork-refraction": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "b6291a500fccdc7aee4774b10d3a78db5141b454",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/glasswork-refraction/glass.mjs",
       "inspected_source_path": "catalog/examples/glasswork-refraction/glass.mjs",
       "inspected_source_blob": "f344d9a8dd5f5476f530b083bf9d7df5a30a07a8",
       "role": "graphics_study",
       "observed": "Focused glass and light study with a reusable module; not a complete website, product viewer or optical design tool."
+    },
+    "praxis:examples:filament-procedural-lamp": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+      "catalog_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
+      "inspected_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
+      "inspected_source_blob": "54d8edbec9396b370f80527052479c5e1313f72b",
+      "role": "graphics_study",
+      "observed": "Focused parametric object study with a reusable lamp module and shared geometry kit; not a complete product page, configurator or CAD tool."
+    },
+    "praxis:examples:trace-reference-object": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ec63faa366748165f50cc5856e2db386fda73d6d",
+      "catalog_source_path": "catalog/examples/trace-reference-object/trace.mjs",
+      "inspected_source_path": "catalog/examples/trace-reference-object/trace.mjs",
+      "inspected_source_blob": "edb7ee2e9fc7db6ca990764d3e4d289974f0241b",
+      "role": "graphics_study",
+      "observed": "Focused picture-to-object study limited to spun and flat shapes; not photogrammetry, a machine-learning reconstruction or a complete website."
+    },
+    "praxis:examples:tidebell-generative-soundscape": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "92e0c12384493dba82d100bf1c8db9d8a006add0",
+      "catalog_source_path": "catalog/examples/tidebell-generative-soundscape/score.mjs",
+      "inspected_source_path": "catalog/examples/tidebell-generative-soundscape/score.mjs",
+      "inspected_source_blob": "ededdbf82862d1b480d8353b57f309733c87e4e5",
+      "role": "graphics_study",
+      "observed": "Focused study joining a Tone.js instrument to a Three.js scene; not a complete website, music tool or game."
+    },
+    "praxis:examples:detent-interface-sounds": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "92e0c12384493dba82d100bf1c8db9d8a006add0",
+      "catalog_source_path": "catalog/examples/detent-interface-sounds/ui-sound.mjs",
+      "inspected_source_path": "catalog/examples/detent-interface-sounds/ui-sound.mjs",
+      "inspected_source_blob": "8390c7817f15d7585cc50aa09c254ffc36d2ba22",
+      "role": "interaction_study",
+      "observed": "Working timer that demonstrates a reusable interface sound module; not a complete app and not an accessibility certification."
+    },
+    "praxis:examples:pressing-audio-print": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "dd4c0bf17a85800bcf23e7225ab306ecb8ecd733",
+      "catalog_source_path": "catalog/examples/pressing-audio-print/listen.mjs",
+      "inspected_source_path": "catalog/examples/pressing-audio-print/listen.mjs",
+      "inspected_source_blob": "f754247cd6a3cecea021f3eca89495c6d60275e0",
+      "role": "graphics_study",
+      "observed": "Focused audio analysis and drawing study with working file and microphone input; not a music player, editor or beat tracker."
+    },
+    "praxis:examples:cadence-text-motion": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a324679a9c8871642e2bfd3c307833d697539d52",
+      "catalog_source_path": "catalog/examples/cadence-text-motion/cadence.mjs",
+      "inspected_source_path": "catalog/examples/cadence-text-motion/cadence.mjs",
+      "inspected_source_blob": "7fc1d30bb4ea808b08f205bccbc624772a2d0af8",
+      "role": "technique_study",
+      "observed": "Reusable text motion module with a demonstration page; not a complete website."
+    },
+    "praxis:examples:elastic-variable-type": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a324679a9c8871642e2bfd3c307833d697539d52",
+      "catalog_source_path": "catalog/examples/elastic-variable-type/elastic.mjs",
+      "inspected_source_path": "catalog/examples/elastic-variable-type/elastic.mjs",
+      "inspected_source_blob": "e948c224eada69d9eb63decd296e447842ade6b8",
+      "role": "interaction_study",
+      "observed": "Variable font module with a poster, input and menu demonstration; not a complete website."
+    },
+    "praxis:examples:slipstream-text-flow": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a324679a9c8871642e2bfd3c307833d697539d52",
+      "catalog_source_path": "catalog/examples/slipstream-text-flow/flow.mjs",
+      "inspected_source_path": "catalog/examples/slipstream-text-flow/flow.mjs",
+      "inspected_source_blob": "500b696f573f2c51ab2889b8d9f52c9b070fe140",
+      "role": "interaction_study",
+      "observed": "Working text layout around one movable shape, with a short original article; not a page builder."
+    },
+    "praxis:examples:monolith-lettering": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a324679a9c8871642e2bfd3c307833d697539d52",
+      "catalog_source_path": "catalog/examples/monolith-lettering/lettering.mjs",
+      "inspected_source_path": "catalog/examples/monolith-lettering/lettering.mjs",
+      "inspected_source_blob": "a01804f4e578649c07bb9a568cb4ffc6804ab973",
+      "role": "graphics_study",
+      "observed": "Focused 3D lettering scene with a reusable module; not a complete website or title sequence editor."
+    },
+    "praxis:examples:folio-editorial": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "a324679a9c8871642e2bfd3c307833d697539d52",
+      "catalog_source_path": "catalog/examples/folio-editorial/index.html",
+      "inspected_source_path": "catalog/examples/folio-editorial/index.html",
+      "inspected_source_blob": "79b5e097cbc4b0117a66998b5a6fd9abf996f776",
+      "role": "page_layout",
+      "observed": "One complete static article page; no navigation, listing or site structure."
+    },
+    "praxis:templates:quay-operations": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+      "catalog_source_path": "catalog/examples/template-quay-operations/index.html",
+      "inspected_source_path": "catalog/examples/template-quay-operations/index.html",
+      "inspected_source_blob": "5fa60eeae6ee7dfaca5f29d8c851bb097e6f36f6",
+      "role": "complete_composition",
+      "observed": "Complete operations dashboard page with working filters, sorting, detail panel and themes; sample data only, no server."
+    },
+    "praxis:templates:tidehouse-restaurant": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+      "catalog_source_path": "catalog/examples/template-tidehouse-restaurant/index.html",
+      "inspected_source_path": "catalog/examples/template-tidehouse-restaurant/index.html",
+      "inspected_source_blob": "cc57aea4e652c5bcbaa4d9d7ffdce9df4a50fe4a",
+      "role": "complete_composition",
+      "observed": "Complete restaurant page with menu, hours and booking form; the form is not connected to a booking service."
+    },
+    "praxis:templates:loudfield-festival": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+      "catalog_source_path": "catalog/examples/template-loudfield-festival/index.html",
+      "inspected_source_path": "catalog/examples/template-loudfield-festival/index.html",
+      "inspected_source_blob": "f67f08d46f81f086f24ef43030acc2e90f19b7cb",
+      "role": "complete_composition",
+      "observed": "Complete festival page with line-up, timetable and personal plan; ticket sales are not connected."
+    },
+    "praxis:templates:margin-longread": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+      "catalog_source_path": "catalog/examples/template-margin-longread/index.html",
+      "inspected_source_path": "catalog/examples/template-margin-longread/index.html",
+      "inspected_source_blob": "5bb51aff184c2a6b92ab56dd040f083e9b95c4c6",
+      "role": "complete_composition",
+      "observed": "Complete long article page with margin notes and one interactive figure; the story is invented."
+    },
+    "praxis:examples:tactile-controls": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+      "catalog_source_path": "catalog/examples/components-tactile-controls/index.html",
+      "inspected_source_path": "catalog/examples/components-tactile-controls/index.html",
+      "inspected_source_blob": "26c3afada506ffc091af53480050841230175bd6",
+      "role": "interaction_study",
+      "observed": "Eight separate reusable controls on a demonstration page; not a complete website."
+    },
+    "praxis:examples:working-parts": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+      "catalog_source_path": "catalog/examples/components-working-parts/index.html",
+      "inspected_source_path": "catalog/examples/components-working-parts/index.html",
+      "inspected_source_blob": "ac92968c8cb9e3a2bfc07d2da0ed76b3a8c739d0",
+      "role": "interaction_study",
+      "observed": "Six separate reusable behaviours on a demonstration page; not a complete website."
+    },
+    "praxis:examples:tare-model-weight": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ec63faa366748165f50cc5856e2db386fda73d6d",
+      "catalog_source_path": "catalog/examples/tare-model-weight/tare.mjs",
+      "inspected_source_path": "catalog/examples/tare-model-weight/tare.mjs",
+      "inspected_source_blob": "57507b50b0ee7aa9991c1ed319b63e10c4a42fe7",
+      "role": "technique_study",
+      "observed": "Reusable 3D file lightening module with a comparison page and command line; not a modeling program, asset pipeline service or complete website."
+    },
+    "praxis:examples:heft-rigid-bodies": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "6366ca6696ed86d61cbdfd06cf78525f13e8c122",
+      "catalog_source_path": "catalog/examples/heft-rigid-bodies/bodies.mjs",
+      "inspected_source_path": "catalog/examples/heft-rigid-bodies/bodies.mjs",
+      "inspected_source_blob": "a45ea5048fab2c7309b8f5fdea2d742f7d3ca3a3",
+      "role": "interaction_study",
+      "observed": "Working physics toy with a reusable module; not a complete website or an engineering tool."
+    },
+    "praxis:examples:tether-balanced-mobile": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "6366ca6696ed86d61cbdfd06cf78525f13e8c122",
+      "catalog_source_path": "catalog/examples/tether-balanced-mobile/mobile.mjs",
+      "inspected_source_path": "catalog/examples/tether-balanced-mobile/mobile.mjs",
+      "inspected_source_blob": "0188122fa46f3a63d83e6fb1501cb84c4fc263f7",
+      "role": "interaction_study",
+      "observed": "Working balance and cord study with a reusable builder; not a complete website."
+    },
+    "praxis:examples:atrium-walkable-gallery": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "5a2a3620bfa6805f19f2dd19e7479ff1a6c11a6c",
+      "catalog_source_path": "catalog/examples/atrium-walkable-gallery/walk.mjs",
+      "inspected_source_path": "catalog/examples/atrium-walkable-gallery/walk.mjs",
+      "inspected_source_blob": "5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2",
+      "role": "complete_composition",
+      "observed": "Walkable gallery with working navigation, captions, visitors and doors; invented artworks, not a museum website."
+    },
+    "praxis:examples:hawser-gesture-sheet": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "958aa963d29678a4c5cb5fa5478c695e3a067195",
+      "catalog_source_path": "catalog/examples/hawser-gesture-sheet/app.mjs",
+      "inspected_source_path": "catalog/examples/hawser-gesture-sheet/app.mjs",
+      "inspected_source_blob": "975c7f7181400a375ff8b9a92643d9debeca245d",
+      "role": "interaction_study",
+      "observed": "Working sheet, throw, swipe and hold interactions on an invented page with a reusable module; not a component library or a navigation tool."
+    },
+    "praxis:examples:relay-shared-continuity": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "958aa963d29678a4c5cb5fa5478c695e3a067195",
+      "catalog_source_path": "catalog/examples/relay-shared-continuity/app.mjs",
+      "inspected_source_path": "catalog/examples/relay-shared-continuity/app.mjs",
+      "inspected_source_blob": "e12338067e67c576de9c0c3a61867b5e34e618c6",
+      "role": "interaction_study",
+      "observed": "Working gallery with shared element, filter, sort and rearranging; not a complete website and the order is not saved."
+    },
+    "praxis:examples:overture-timeline-scene": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "958aa963d29678a4c5cb5fa5478c695e3a067195",
+      "catalog_source_path": "catalog/examples/overture-timeline-scene/score.mjs",
+      "inspected_source_path": "catalog/examples/overture-timeline-scene/score.mjs",
+      "inspected_source_blob": "9982748c2eaef4b5875ccc6bc972a5296021bf56",
+      "role": "technique_study",
+      "observed": "One scroll-driven scene with a reusable timeline; not a complete website or an architectural document."
+    },
+    "praxis:examples:reversal-interruption-bench": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "958aa963d29678a4c5cb5fa5478c695e3a067195",
+      "catalog_source_path": "catalog/examples/reversal-interruption-bench/app.mjs",
+      "inspected_source_path": "catalog/examples/reversal-interruption-bench/app.mjs",
+      "inspected_source_blob": "d9ead5fc38b947590a521b50a4f8f52eb436b4b0",
+      "role": "technique_study",
+      "observed": "Measurement bench for interrupted motion; not a performance benchmark or a taste judgment."
+    },
+    "praxis:examples:cumulus-volumetric-clouds": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+      "catalog_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
+      "inspected_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
+      "inspected_source_blob": "93bb39445145e47213ed07b3a87f3a8aa912e6d2",
+      "role": "graphics_study",
+      "observed": "Focused cloud study with a reusable module; not a weather simulation, complete website or globe viewer."
+    },
+    "praxis:examples:nave-light-shafts": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+      "catalog_source_path": "catalog/examples/nave-light-shafts/shafts.mjs",
+      "inspected_source_path": "catalog/examples/nave-light-shafts/shafts.mjs",
+      "inspected_source_blob": "7b2101fce61ecc8e5b8ce3a2daa2a43269a9bfc1",
+      "role": "graphics_study",
+      "observed": "Focused interior light study with a reusable module; not a complete website, virtual tour or lighting design tool."
+    },
+    "praxis:examples:meld-distance-sculpture": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ec63faa366748165f50cc5856e2db386fda73d6d",
+      "catalog_source_path": "catalog/examples/meld-distance-sculpture/sculpt.mjs",
+      "inspected_source_path": "catalog/examples/meld-distance-sculpture/sculpt.mjs",
+      "inspected_source_blob": "ace8c7849f9a85277df87d6193ecc05e7a8f346d",
+      "role": "graphics_study",
+      "observed": "Focused sculpting study with a reusable module; not a modelling application, mesh exporter or complete website."
+    },
+    "praxis:examples:seachange-environment-transition": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+      "catalog_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
+      "inspected_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
+      "inspected_source_blob": "1f372716cf51e5b5793b8267bc226f7470058d64",
+      "role": "graphics_study",
+      "observed": "Focused environment-change study with a reusable module; not a complete website, game or scroll story."
+    },
+    "praxis:templates:adit-descent": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "93445ebf7a91b551a1906c1dd0cda0c8ad889519",
+      "catalog_source_path": "catalog/examples/template-adit-descent/index.html",
+      "inspected_source_path": "catalog/examples/template-adit-descent/index.html",
+      "inspected_source_blob": "2db565d557eb8fff27522c96ab485e172732af11",
+      "role": "complete_composition",
+      "observed": "Complete scroll-driven 3D visitor website with four camera stops and visitor information; booking is only an example email link."
+    },
+    "praxis:examples:outbound-star-flight": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "41bf22e638917e96590b37109bd252f624380046",
+      "catalog_source_path": "catalog/examples/outbound-star-flight/index.html",
+      "inspected_source_path": "catalog/examples/outbound-star-flight/index.html",
+      "inspected_source_blob": "29114f10ab44cf4d00ee8231531a7089b734b2b1",
+      "role": "graphics_study",
+      "observed": "Focused scroll-driven star flight with a reusable module and short text; not a complete website."
     }
   }
 }

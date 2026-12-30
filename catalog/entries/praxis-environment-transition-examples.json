@@ -1,0 +1,62 @@
+[
+  {
+    "catalog_id": "praxis:examples:seachange-environment-transition",
+    "entry_type": "example",
+    "original_name": "SEACHANGE",
+    "normalized_name": "SEACHANGE transition that turns one 3D environment into another",
+    "description": "A meadow with standing stones becomes a sea bed, then a lava field. The change travels through the place: spreading from a tap, rising, sweeping or breaking out in patches, so one stone can be half old and half new. It can stop, reverse or be redirected midway. Reusable passage.mjs joins any two Three.js scenes that share coordinates.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/e11f14a639a3613e5cbe752002e1e56b679ec8c4/catalog/examples/seachange-environment-transition/passage.mjs",
+    "source_path_or_key": "catalog/examples/seachange-environment-transition/passage.mjs",
+    "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/e11f14a639a3613e5cbe752002e1e56b679ec8c4/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/seachange-environment-transition/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-three-r182 folder",
+      "Needs WebGL2; a still drawing is shown without it",
+      "Works with built-in Three.js materials; custom shaders need the edits by hand and see-through materials are not checked",
+      "Shadows of an object that has already changed can remain on old ground until the boundary passes",
+      "Draws both places while the change is under way",
+      "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "environment transition",
+      "scene transition",
+      "transition between two 3D scenes",
+      "change the whole scene",
+      "one place becomes another",
+      "world transformation",
+      "transform the landscape",
+      "meadow to underwater",
+      "dissolve between scenes",
+      "reveal another world",
+      "spreading wave transition",
+      "rising water transition",
+      "reversible transition",
+      "interruptible transition",
+      "scrub a transition",
+      "sea bed",
+      "lava field",
+      "standing stones"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:doorway-portal"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering: each way starts and ends pixel-identical to a single place, midway more than 88 percent of pixels match one place or the other exactly, reversal returns to the starting picture, a third choice waits its turn, reduced motion changes at once, every control, keyboard, drag, tap, repeated unmount and mount, lost context, no-WebGL drawing and phone layout.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

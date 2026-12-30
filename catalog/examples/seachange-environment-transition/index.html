@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SEACHANGE / One place becomes another</title>
+<style>
+:root{color-scheme:dark;--ink:#f6f3ea;--deep:#10262b;--mark:#7fe0cf;background:var(--deep);color:var(--ink);font:16px/1.4 Avenir,"Avenir Next",Montserrat,Corbel,"URW Gothic",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.stage{position:relative;min-height:60vh;overflow:hidden}canvas,.still{position:absolute;inset:0;width:100%;height:100%;display:block}canvas{cursor:grab;touch-action:pinch-zoom}canvas:active{cursor:grabbing}
+#status:not(:empty){position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:min(42ch,calc(100% - 32px));padding:18px 22px;background:var(--deep);margin:0}
+fieldset{border:0;margin:0;padding:16px clamp(16px,3vw,40px) 20px;display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center}
+.pick{display:flex;gap:4px}.pick label{position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:block;padding:9px 13px;border-radius:99px}.pick.place span{font-size:21px;padding:8px 18px}.pick input:checked+span{background:var(--ink);color:var(--deep)}
+.slide{display:flex;gap:14px;align-items:center;flex:1 1 220px}input[type=range]{flex:1;min-width:0;height:30px;margin:0;accent-color:var(--mark)}
+.pick input:focus-visible+span,input[type=range]:focus-visible,canvas:focus-visible{outline:3px solid var(--mark);outline-offset:2px}canvas:focus-visible{outline-offset:-4px}
+@media(max-width:480px){.pick.place span{font-size:18px;padding:8px 13px}.pick span{padding:9px 11px}}
+</style>
+<script type="importmap">{"imports":{"three":"../shared-three-r182/three.module.min.js"}}</script>
+</head><body>
+<main class="stage">
+<svg id="still" class="still" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of standing stones where a green meadow is turning into a sea bed"><path fill="#a9d3ee" d="M0 0h800v480H0z"/><path fill="#137a92" d="M430 0q-60 120 10 230t-20 250h380V0z"/><path fill="#6f9a3a" d="M0 330q220-50 450-20l-30 170H0z"/><path fill="#b9ad86" d="M448 310q180-10 352 30v140H420z"/><g fill="#7f8680"><path d="m170 380 10-150 56-8 14 160zM330 400l6-180 60 4 10 178zM500 398l14-170 54 6 6 166zM640 380l8-140 50 2 8 140z"/></g><path fill="none" stroke="#fff3c0" stroke-width="6" d="M430 0q-60 120 10 230t-20 250"/></svg>
+<canvas id="view" tabindex="0" hidden role="img" aria-label="A ring of standing stones among hills. Drag or use arrow keys to look around. Use the place buttons to change the surroundings."></canvas>
+<p id="status" role="status">Loading. This study needs WebGL2 and must be opened through a local web server.</p>
+</main>
+<fieldset id="controls" disabled>
+<div class="pick place" role="radiogroup" aria-label="Place"><label><input type="radio" name="place" value="meadow" checked><span>Meadow</span></label><label><input type="radio" name="place" value="sea"><span>Sea bed</span></label><label><input type="radio" name="place" value="ember"><span>Lava field</span></label></div>
+<label class="slide"><span>Change</span><input id="change" type="range" min="0" max="100" step=".1" value="0"></label>
+<div class="pick" role="radiogroup" aria-label="How it changes"><label><input type="radio" name="way" value="spread" checked><span>Spread</span></label><label><input type="radio" name="way" value="rise"><span>Rise</span></label><label><input type="radio" name="way" value="sweep"><span>Sweep</span></label><label><input type="radio" name="way" value="scatter"><span>Scatter</span></label></div>
+</fieldset>
+<script type="module" src="./scene.mjs"></script></body></html>

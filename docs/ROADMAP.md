@@ -218,3 +218,50 @@ ASCENT, a ground-to-space atmosphere with no data files; catalog 5,525. See [rec
 ## Doorway and glass samples added — 30 December 2026
 
 DOORWAY, GLASSWORK and a one-command sample starter; catalog 5,527. See [record](../research/v17-creative-toolbox/DREI-DOORWAY-GLASSWORK.md). Next: not chosen yet. Emil motion is already being worked on separately, as the owner confirmed on 30 December 2026; do not start it again here.
+
+
+## 3D object samples added — 30 December 2026
+
+FILAMENT (an object built from numbers) and TRACE (one picture to an editable object); catalog 5,529 once combined with the doorway and glass samples. See [record](../research/v17-creative-toolbox/PROCEDURAL-AND-REFERENCE-OBJECTS.md).
+
+
+## Audio samples added — 30 December 2026
+
+TIDEBELL (generated music and landscape), DETENT (interface sounds) and PRESSING (reacts to a song or microphone), catalog 5,532 combined. See [record](../research/v17-creative-toolbox/AUDIO-REACTIVE.md).
+
+
+## Typography and text animation samples — 30 December 2026
+
+Phase 3: CADENCE, ELASTIC, SLIPSTREAM, MONOLITH and FOLIO; catalog 5,537 combined. See [record](../research/v17-creative-toolbox/TYPOGRAPHY-SAMPLES.md).
+
+
+## Components and complete templates added — 30 December 2026
+
+Four runnable templates (QUAY, TIDEHOUSE, LOUDFIELD, MARGIN) and two component kits (TACTILE, WORKING PARTS); catalog 5,543 combined. See [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md).
+
+
+## Asset optimization sample added — 30 December 2026
+
+TARE makes 3D files lighter for the size they are shown at, as a page, a module and a command line; catalog 5,544 combined. TRELLIS.2 and UniRig are written records only. See [record](../research/v17-creative-toolbox/ASSET-OPTIMIZATION.md).
+
+
+## Physics and interactive environments added — 30 December 2026
+
+HEFT, TETHER and ATRIUM; catalog 5,547 combined. See [record](../research/v17-creative-toolbox/PHYSICS-AND-ENVIRONMENTS.md).
+
+
+## Motion and interaction samples added — 30 December 2026
+
+HAWSER, RELAY, OVERTURE and REVERSAL, with shared motion code; catalog 5,551 combined. See [record](../research/v17-creative-toolbox/MOTION-INTERACTION.md). CT-04 is not closed until the parallel phase branches are combined and checked together.
+
+## Environment samples added — 30 December 2026
+
+CUMULUS (clouds), NAVE (light shafts), MELD (shapes that melt together) and SEACHANGE (one place becoming another); catalog 5,555 combined. See [record](../research/v17-creative-toolbox/ENVIRONMENTS.md).
+
+## Immersive website template added — 30 December 2026
+
+ADIT, a complete website that scrolls down through one 3D place; catalog 5,556 combined. See [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md).
+
+## Star flight sample added — 30 December 2026
+
+OUTBOUND, a scroll-driven flight from the night sky through 5,080 real stars to the galaxy; catalog 5,557 combined. See [record](../research/v17-creative-toolbox/OUTBOUND.md).

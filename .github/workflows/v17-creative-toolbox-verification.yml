@@ -1,9 +1,13 @@
 name: Creative Toolbox development verification
 on:
   push:
-    branches: [dev/v17-creative-toolbox]
+    branches: [dev/v17-creative-toolbox, claude/project-thread-ccfl8x]
 permissions:
   contents: read
+# A newer push replaces the run of an older one on the same branch.
+concurrency:
+  group: creative-toolbox-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   retrieval:
     runs-on: ubuntu-latest
@@ -30,7 +34,13 @@ jobs:
           path: ct-retrieval.json
           if-no-files-found: error
   browser:
-    # Software rendering in Chromium: proves the samples run and respond, not GPU speed.
+    # Software rendering in Chromium and Firefox: proves the samples run and respond, not GPU speed.
+    # One machine per suite: they compete for the processor when they share one.
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox]
+        suite: [browser, objects-browser, audio-browser, typography, components, tare-browser, physics.browser, motion-browser, environments-browser, adit-browser, outbound-browser, every-sample]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -46,17 +56,26 @@ jobs:
           mkdir -p "$RUNNER_TEMP/browser" && cd "$RUNNER_TEMP/browser"
           npm init -y > /dev/null
           npm install --no-audit --no-fund playwright@1.63.0
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Give Firefox a display, a software graphics driver and a silent sound card
+        # Without them Firefox has no WebGL and its audio clock never starts, unlike on a visitor's computer.
+        if: matrix.engine == 'firefox'
+        run: |
+          sudo apt-get install -y -qq pulseaudio xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libgl1
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink
+      # The time limit names a test that hangs. Without it the job is only cancelled, with no result.
       - name: Run the samples in a real browser
         env:
           PLAYWRIGHT_DIR: ${{ runner.temp }}/browser
           PRAXIS_REQUIRE_BROWSER: '1'
           PRAXIS_SHOTS: ${{ runner.temp }}/shots
-        run: node --test tests/creative-toolbox/browser.test.mjs
+          NODE_OPTIONS: ${{ matrix.engine == 'firefox' && format('--require {0}/tests/creative-toolbox/firefox.cjs', github.workspace) || '' }}
+        run: ${{ matrix.engine == 'firefox' && 'xvfb-run -a -s "-screen 0 1600x1200x24"' || '' }} node --test --test-timeout=900000 tests/creative-toolbox/${{ matrix.suite }}.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ct-browser-${{ github.sha }}
+          name: ct-browser-${{ matrix.engine }}-${{ matrix.suite }}-${{ github.sha }}
           path: ${{ runner.temp }}/shots
           if-no-files-found: warn
   regression:
@@ -89,8 +108,32 @@ jobs:
           node --check catalog/examples/wake-particle-trails/scene.mjs
           node --check catalog/examples/ascent-atmosphere/scene.mjs
           node --check catalog/examples/doorway-portal/scene.mjs
+          node --check catalog/examples/tare-model-weight/scene.mjs
           node --check catalog/examples/glasswork-refraction/scene.mjs
-          node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs tests/creative-toolbox/ascent.test.mjs tests/creative-toolbox/glass-and-doorway.test.mjs
+          node --check catalog/examples/filament-procedural-lamp/scene.mjs
+          node --check catalog/examples/trace-reference-object/scene.mjs
+          node --check catalog/examples/detent-interface-sounds/timer.mjs
+          node --check catalog/examples/detent-interface-sounds/ui-sound.mjs
+          node --check catalog/examples/pressing-audio-print/deck.mjs
+          node --check catalog/examples/pressing-audio-print/listen.mjs
+          node --check catalog/examples/pressing-audio-print/press.mjs
+          node --check catalog/examples/pressing-audio-print/print.mjs
+          node --check catalog/examples/tidebell-generative-soundscape/scene.mjs
+          node --check catalog/examples/tidebell-generative-soundscape/score.mjs
+          node --check catalog/examples/tidebell-generative-soundscape/shore.mjs
+          node --check catalog/examples/template-quay-operations/app.js
+          node --check catalog/examples/template-tidehouse-restaurant/app.js
+          node --check catalog/examples/template-loudfield-festival/app.js
+          node --check catalog/examples/template-margin-longread/app.js
+          node --check catalog/examples/components-tactile-controls/controls.js
+          node --check catalog/examples/components-working-parts/parts.js
+          node --check catalog/examples/cumulus-volumetric-clouds/scene.mjs
+          node --check catalog/examples/template-adit-descent/page.mjs
+          node --check catalog/examples/outbound-star-flight/scene.mjs
+          node --check catalog/examples/nave-light-shafts/scene.mjs
+          node --check catalog/examples/meld-distance-sculpture/scene.mjs
+          node --check catalog/examples/seachange-environment-transition/scene.mjs
+          node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs tests/creative-toolbox/ascent.test.mjs tests/creative-toolbox/glass-and-doorway.test.mjs tests/creative-toolbox/objects.test.mjs tests/creative-toolbox/audio.test.mjs tests/creative-toolbox/tare.test.mjs tests/creative-toolbox/physics.test.mjs tests/creative-toolbox/motion.test.mjs tests/creative-toolbox/environments.test.mjs tests/creative-toolbox/adit.test.mjs tests/creative-toolbox/outbound.test.mjs
       - name: Python regressions
         run: python -m unittest discover -s tests -v
       - name: Cursor regression

@@ -112,3 +112,50 @@ Catalog 5,525. Rights, limits and findings: [record](../research/v17-creative-to
 ## Doorway and glass samples added
 
 Catalog 5,527. Rights, limits and findings: [record](../research/v17-creative-toolbox/DREI-DOORWAY-GLASSWORK.md). CT-03 is still in progress and v1.7 is not ready to release.
+
+
+## 3D object samples added
+
+Catalog 5,529 once combined with the doorway and glass samples. Sources, limits and findings: [record](../research/v17-creative-toolbox/PROCEDURAL-AND-REFERENCE-OBJECTS.md). v1.7 is not ready to release.
+
+
+## Audio samples added
+
+Catalog 5,532 combined. Rights, limits and findings: [record](../research/v17-creative-toolbox/AUDIO-REACTIVE.md). Sound has been measured but not listened to. v1.7 is not ready to release.
+
+
+## Typography samples added
+
+Five records, catalog 5,537 combined. Rights, limits and the typography lookup gap: [record](../research/v17-creative-toolbox/TYPOGRAPHY-SAMPLES.md). Owner review pending; v1.7 is not ready to release.
+
+
+## Components and complete templates added
+
+Catalog 5,543 combined. Sources, findings and limits: [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md). v1.7 is not ready to release.
+
+
+## Asset optimization sample added
+
+Catalog 5,544 combined. Sources, measurements and limits: [record](../research/v17-creative-toolbox/ASSET-OPTIMIZATION.md). v1.7 is not ready to release.
+
+
+## Physics and interactive environments added
+
+Catalog 5,547 combined. Sources, checks and limits: [record](../research/v17-creative-toolbox/PHYSICS-AND-ENVIRONMENTS.md). v1.7 is not ready to release.
+
+
+## Motion and interaction samples added — 30 December 2026
+
+HAWSER, RELAY, OVERTURE and REVERSAL, with shared motion code; catalog 5,551 combined. See [record](../research/v17-creative-toolbox/MOTION-INTERACTION.md). CT-04 is not closed until the parallel phase branches are combined and checked together.
+
+## Environment samples added
+
+Catalog 5,555 combined. Rights, limits and findings: [record](../research/v17-creative-toolbox/ENVIRONMENTS.md). v1.7 is not ready to release.
+
+## Immersive website template added
+
+Catalog 5,556 combined. Limits: [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md). Owner review pending; v1.7 is not ready to release.
+
+## Star flight sample added
+
+Catalog 5,557 combined. Star data terms and limits: [record](../research/v17-creative-toolbox/OUTBOUND.md). Owner review pending; v1.7 is not ready to release.

@@ -382,7 +382,7 @@ def source_identity(files, commit, tree, version, state):
             'catalog/examples/mengto-underwater/LICENSE-MENGTO.txt': 'b3a5f823a69b4b010f92930ac09e8a776daf65c6',
             'catalog/examples/mengto-underwater/README.md': '06b141e037a782e6b2ac4e013a41966768778f72',
             'catalog/examples/mengto-underwater/host.mjs': '6ced991b31d984806af39d680f5832573e508438',
-            'catalog/examples/mengto-underwater/index.html': 'f546b5b02eba7c09384f3c7d5e3cc3f805fd5587',
+            'catalog/examples/mengto-underwater/index.html': '9cdbd7db979293924fbb69f925780a37969c3631',
             'catalog/examples/mengto-landscape/assets/three.min.js': '4494cf4e8d37049896b6051da6edfe44a83355af',
             'catalog/examples/mengto-landscape/LICENSE-THREE.txt': 'd07e209686512b9ac93d7df5481a4a6f622093e7',
         }
@@ -397,7 +397,7 @@ def source_identity(files, commit, tree, version, state):
                 or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
             raise ValueError('Underwater resource, dependency or license identity mismatch')
         expected_count += 1
-    # Original Praxis samples that bundle pinned MIT libraries. Every shipped file is identified.
+    # Original Praxis samples that bundle pinned, permissively licensed libraries. Every shipped file is identified.
     shared_r182 = {
         'catalog/examples/start.py': 'fcbb82b655d2bad00a6bfa4844eb488ca94f32da',
         'catalog/examples/shared-three-r182/three.module.min.js': '261543eb54d196334b22c22e446734d253e9eb86',
@@ -406,9 +406,42 @@ def source_identity(files, commit, tree, version, state):
         'catalog/examples/shared-three-r182/README.md': '0976b9994d5d2b0bdf3338bd62e92b348c66aea0',
     }
     source_refs = {
-        'praxis-planet-atmosphere-examples': '659eea1638920617e2837c367abf05cd7de5e1dd',
-        'praxis-portal-examples': 'b6291a500fccdc7aee4774b10d3a78db5141b454',
-        'praxis-glass-examples': 'b6291a500fccdc7aee4774b10d3a78db5141b454',
+        'praxis-particle-trail-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
+        'praxis-boolean-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
+        'praxis-volumetric-cloud-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
+        'praxis-light-shaft-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
+        'praxis-distance-field-examples': 'ec63faa366748165f50cc5856e2db386fda73d6d',
+        'praxis-environment-transition-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
+        'praxis-planet-atmosphere-examples': 'bd7ee032822dddbdb698d834096e0d7896869eba',
+        'praxis-portal-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
+        'praxis-glass-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
+        'praxis-procedural-object-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
+        'praxis-reference-object-examples': 'ec63faa366748165f50cc5856e2db386fda73d6d',
+        'praxis-soundscape-examples': '92e0c12384493dba82d100bf1c8db9d8a006add0',
+        'praxis-interface-sound-examples': '92e0c12384493dba82d100bf1c8db9d8a006add0',
+        'praxis-audio-reactive-examples': 'dd4c0bf17a85800bcf23e7225ab306ecb8ecd733',
+        'praxis-asset-optimization-examples': 'ec63faa366748165f50cc5856e2db386fda73d6d',
+        'praxis-rigid-body-examples': '6366ca6696ed86d61cbdfd06cf78525f13e8c122',
+        'praxis-constraint-examples': '6366ca6696ed86d61cbdfd06cf78525f13e8c122',
+        'praxis-walkable-examples': '5a2a3620bfa6805f19f2dd19e7479ff1a6c11a6c',
+    }
+    # Original geometry helpers shared by the two object samples.
+    object_kit = {
+        'shared-object-kit/README.md': 'a211b4efea19678a6cefff9748e14e726fa41878',
+        'shared-object-kit/glb.mjs': '6c7517ba4a3f19a3247e8722422f69c4758f675c',
+        'shared-object-kit/shapes.mjs': '7d79e465621b5d4ae0dc9add4c77ca9e5e0e8e93',
+    }
+    shared_rapier = {
+        'shared-rapier-0-21/LICENSE-RAPIER.txt': 'e579674df63f86fde1903c3295a7125d15d83826',
+        'shared-rapier-0-21/LICENSE-RUST-CRATES.txt': 'dbd8220ef56b4048faa410204feacfd638067d22',
+        'shared-rapier-0-21/README.md': 'd26014d250c7d8ad2057099e7262e4901101c14d',
+        'shared-rapier-0-21/rapier.mjs': 'd5f311bcc987cd451b6e8ced77532a2fb0166ef7',
+        'shared-rapier-0-21/stage.mjs': '74a915d0abcf54e7c75154c0ed9cb5a1144bc659',
+    }
+    # Original volume drawing steps shared by CUMULUS and NAVE.
+    volume_pass = {
+        'shared-volume-pass/README.md': 'f0eac8c525e3467221d419624ed8c960f55c61d8',
+        'shared-volume-pass/volume.mjs': '3a661b57ee2cd74290687d215b78d12ddce676e2',
     }
     for name, catalog_id, source, blobs in (
         ('praxis-boolean-examples', 'praxis:examples:carve-boolean-solid', 'carve-boolean-solid/solid.mjs', {
@@ -416,20 +449,20 @@ def source_identity(files, commit, tree, version, state):
             'carve-boolean-solid/LICENSE-CDT2D-FAMILY.txt': 'f9820d7a853cd21aca95b31fbb5fbac3eef25e9c',
             'carve-boolean-solid/LICENSE-MESH-BVH.txt': '1ef1648d29324453fcd04a27bb8c6e385f6807c8',
             'carve-boolean-solid/README.md': 'bb7a54dacd7b18f248537914d70458c6b07c4b49',
-            'carve-boolean-solid/index.html': 'db20fb5137b8c000ea994900dad25cb5d10dad10',
+            'carve-boolean-solid/index.html': 'd1d2e5229ad7788ff8e41f8532ae71f5364f1fd8',
             'carve-boolean-solid/lib/three-bvh-csg.module.js': 'f3a1d2a2b142374fc959a576e8d7674b46ea1db6',
             'carve-boolean-solid/lib/three-mesh-bvh.module.js': '3476fbcdbc8de0d5e20822f01f5ae68de711a921',
-            'carve-boolean-solid/scene.mjs': '6c22228b964e7e994bbf1667d9f2193736d70d03',
+            'carve-boolean-solid/scene.mjs': '31463a8442e314ee51f951eefb95d7906f530fd6',
             'carve-boolean-solid/solid.mjs': '63265a5ba7a450d79d7d0b9a542554c2618e0050',
         }),
         ('praxis-particle-trail-examples', 'praxis:examples:wake-particle-trails', 'wake-particle-trails/effects.mjs', {
             'wake-particle-trails/LICENSE-QUARKS.txt': '890b3cad25fc3b6aeeb50c7a1c5d2a21646744f5',
             'wake-particle-trails/README.md': 'eff66dc2af8da9475349df8870335f5cb894d4c8',
             'wake-particle-trails/effects.mjs': 'c1376ce5ce60188169f8beabc830a07124c5ec82',
-            'wake-particle-trails/index.html': 'ad59dd758564c87c056f13c98020255b3e9bbb73',
+            'wake-particle-trails/index.html': '06e3f586e56fe3993b7270f137bc5e4670b4f580',
             'wake-particle-trails/lib/quarks.core.module.js': '31e3598eed6a217920cfc29c419b43ddfbae0b3f',
             'wake-particle-trails/lib/three.quarks.module.js': '8c1927ee8e05909d194a7d56ddf89a2c8cb3f822',
-            'wake-particle-trails/scene.mjs': 'abd9903f77c1670f6b6c80696fada162ea65372f',
+            'wake-particle-trails/scene.mjs': '27bda0520ce8f714fd4438836499fd8ba8b79462',
         }),
         ('praxis-planet-atmosphere-examples', 'praxis:examples:ascent-atmosphere', 'ascent-atmosphere/atmosphere.mjs', {
             'ascent-atmosphere/LICENSE-BRUNETON.txt': 'ceac418bdb6742cf12d102c070863a3964ec37f5',
@@ -437,16 +470,16 @@ def source_identity(files, commit, tree, version, state):
             'ascent-atmosphere/LICENSE-TINY-INVARIANT.txt': 'f3dcb580722abf344fe352e2ac43c5c7ac0a37cf',
             'ascent-atmosphere/README.md': '45336f17c55a8e9f0dfa43957a0bedce4ed604cf',
             'ascent-atmosphere/atmosphere.mjs': '73715bdfe71c76126615e3894cdb92f8e9467a0d',
-            'ascent-atmosphere/index.html': 'a2a5d7308db396697447aad2fa32139704f6c583',
+            'ascent-atmosphere/index.html': '9d7740da38937c7f2f6a60904f1376b57d53d88e',
             'ascent-atmosphere/lib/bruneton-atmosphere.module.js': '70ab45ccaf6724190e37f3b740704f9d422f4915',
             'ascent-atmosphere/lib/build.mjs': '5d2e51894082244f45495930c695cd6f87932a1c',
-            'ascent-atmosphere/scene.mjs': 'cd2736607bde4d52dc34ecc29057c8066f09e9c9',
+            'ascent-atmosphere/scene.mjs': 'e6c61bc6303a8c39c6e6ae4354ec6f1faf7bcf41',
         }),
         ('praxis-portal-examples', 'praxis:examples:doorway-portal', 'doorway-portal/doorway.mjs', {
             'doorway-portal/README.md': '5951fecd1eb09a5e3f15dc66536abeb639c5a880',
             'doorway-portal/doorway.mjs': '4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63',
-            'doorway-portal/index.html': 'e1891678243521b327b8c0965ddd458b296ba687',
-            'doorway-portal/scene.mjs': '4cca3f41e1b1c949f62b3e8d6c2165d82c670c78',
+            'doorway-portal/index.html': '1ec70561546bdf559d17945c3ba8fc3e58ebf9f2',
+            'doorway-portal/scene.mjs': 'bb2e170839f057ee16e5448884966b0c9f1e20d2',
             'doorway-portal/worlds.mjs': 'd22664ec832c8548c6ef9b505036e0b037e6553e',
             'shared-drei-vanilla/LICENSE-DREI-VANILLA.txt': 'bfcf643396d66ac2e4ab93781eb6b8ad44463340',
             'shared-drei-vanilla/README.md': '13dcb9bb916325dd31c2678a41d8f08a07bd23eb',
@@ -456,8 +489,116 @@ def source_identity(files, commit, tree, version, state):
         ('praxis-glass-examples', 'praxis:examples:glasswork-refraction', 'glasswork-refraction/glass.mjs', {
             'glasswork-refraction/README.md': '448aca8975de829f9fb66bc08df46dd2f42ed72d',
             'glasswork-refraction/glass.mjs': 'f344d9a8dd5f5476f530b083bf9d7df5a30a07a8',
-            'glasswork-refraction/index.html': '0446f8f2bb9f26ddfae1be14b29e595238a470dd',
-            'glasswork-refraction/scene.mjs': '36076790ff0087a72c471b4960b0f0baa123befa',
+            'glasswork-refraction/index.html': '6a7e0e938bf54da27ecc10d1260f2a5d2b759186',
+            'glasswork-refraction/scene.mjs': 'c2b0e6a344fd4ffdf96e87b8954d6d1a8c520831',
+        }),
+        ('praxis-procedural-object-examples', 'praxis:examples:filament-procedural-lamp', 'filament-procedural-lamp/lamp.mjs', {
+            **object_kit,
+            'filament-procedural-lamp/README.md': 'c127838669d572d7c365e58d6491179023d0f821',
+            'filament-procedural-lamp/index.html': 'e127dbbc280073d90d44ee930a6fc15f2e5eeaaa',
+            'filament-procedural-lamp/lamp.mjs': '54d8edbec9396b370f80527052479c5e1313f72b',
+            'filament-procedural-lamp/scene.mjs': '0414ff4c3f539a015115a3b5586b1bdd4aa7b167',
+        }),
+        ('praxis-reference-object-examples', 'praxis:examples:trace-reference-object', 'trace-reference-object/trace.mjs', {
+            **object_kit,
+            'trace-reference-object/README.md': '5ce3f4dd38bf815df90b3752facbc9a8e27ec903',
+            'trace-reference-object/index.html': '1590bb9d894c7fca9ef3f84d4441eeeea6a1e1a2',
+            'trace-reference-object/scene.mjs': '152d0d3fabbdaabf7824545e9d744cda9563b9f7',
+            'trace-reference-object/trace.mjs': 'edb7ee2e9fc7db6ca990764d3e4d289974f0241b',
+        }),
+        ('praxis-soundscape-examples', 'praxis:examples:tidebell-generative-soundscape', 'tidebell-generative-soundscape/score.mjs', {
+            'tidebell-generative-soundscape/LICENSE-TONE.txt': 'fda325ba33e6b003f45f1482ea8d416735a52d68',
+            'tidebell-generative-soundscape/README.md': '156d0e2ab58f994d2b9c8fad2d096b10685b563f',
+            'tidebell-generative-soundscape/index.html': '79a9998264b5320232393fc5cfcd7b4b6b2518d6',
+            'tidebell-generative-soundscape/lib/Tone.js': 'd7b9e2075a4117d290b95f95c530eec5429eaa27',
+            'tidebell-generative-soundscape/scene.mjs': 'adc7724280ccc39c6b2c23024caaa59ea5ed58ee',
+            'tidebell-generative-soundscape/score.mjs': 'ededdbf82862d1b480d8353b57f309733c87e4e5',
+            'tidebell-generative-soundscape/shore.mjs': 'ce21a62f6a6e2bd8537fc6de2c8299047d0ff346',
+        }),
+        ('praxis-interface-sound-examples', 'praxis:examples:detent-interface-sounds', 'detent-interface-sounds/ui-sound.mjs', {
+            'detent-interface-sounds/README.md': '224c6c88310730c33177fc735dca8238ed9d83f3',
+            'detent-interface-sounds/index.html': '6d59b99e1de69cecf6fb2373362efbe47fccd3bc',
+            'detent-interface-sounds/timer.mjs': '8caf921056983c56b5a965e96398d02228cc5e0d',
+            'detent-interface-sounds/ui-sound.mjs': '8390c7817f15d7585cc50aa09c254ffc36d2ba22',
+        }),
+        ('praxis-audio-reactive-examples', 'praxis:examples:pressing-audio-print', 'pressing-audio-print/listen.mjs', {
+            'pressing-audio-print/README.md': '0dbe9340f275b589c95706f832829458e75a728b',
+            'pressing-audio-print/deck.mjs': '126c35b5689ab59b89f9f50426f08dcc95dfcfb5',
+            'pressing-audio-print/index.html': '1fe8059c7c118dec042659c01acb8dfa57209365',
+            'pressing-audio-print/listen.mjs': 'f754247cd6a3cecea021f3eca89495c6d60275e0',
+            'pressing-audio-print/press.mjs': '15e19017b871cb291d9bac07b36d128e486aabd9',
+            'pressing-audio-print/print.mjs': 'd981a8c4a59c71c4e4067335f2bb4bb17c2896d0',
+        }),
+        ('praxis-asset-optimization-examples', 'praxis:examples:tare-model-weight', 'tare-model-weight/tare.mjs', {
+            **object_kit,
+            'filament-procedural-lamp/lamp.mjs': '54d8edbec9396b370f80527052479c5e1313f72b',
+            'tare-model-weight/LICENSES.txt': '4a603b9e8de9a9129e942311956dd457cf41fd4d',
+            'tare-model-weight/README.md': '18a2c8c2e52be2747f3ff96ff4dbb7a1630b621a',
+            'tare-model-weight/index.html': 'df3ee373066448401f41cd7027d7846520faec27',
+            'tare-model-weight/jar.mjs': '80b312a8fd7195fcbdb25edd03dda196699d16b7',
+            'tare-model-weight/lib/build.mjs': '061fb1619d9eae636d031fcb4ee112623b8aa0b3',
+            'tare-model-weight/lib/gltf-loader.module.js': '1730d8cd06be99a7b6069fa248583d5c0fca4b61',
+            'tare-model-weight/lib/model-tools.module.js': 'a313846878cacc7ded0ac104a742e5ee5b419d38',
+            'tare-model-weight/scene.mjs': '3b5715dfd73eab4d638d7599a3c1a5b23464cf82',
+            'tare-model-weight/tare-cli.mjs': 'e467cf28ee64551212e5a96761d00699c4b67cf8',
+            'tare-model-weight/tare.mjs': '57507b50b0ee7aa9991c1ed319b63e10c4a42fe7',
+            'tare-model-weight/worker.mjs': '383e2827c2f987bf0f7c06c551759ea502f72181',
+        }),
+        ('praxis-rigid-body-examples', 'praxis:examples:heft-rigid-bodies', 'heft-rigid-bodies/bodies.mjs', {
+            **shared_rapier,
+            'heft-rigid-bodies/README.md': 'c2d6f528632332393d9ba6dd6e6c1c9cc79504af',
+            'heft-rigid-bodies/bodies.mjs': 'a45ea5048fab2c7309b8f5fdea2d742f7d3ca3a3',
+            'heft-rigid-bodies/index.html': 'c1e3551733ad1244faefe6b36935ecf1ab2133f7',
+            'heft-rigid-bodies/scene.mjs': 'b2e84d36f0ff0303c16880cb822329007643d629',
+        }),
+        ('praxis-constraint-examples', 'praxis:examples:tether-balanced-mobile', 'tether-balanced-mobile/mobile.mjs', {
+            **shared_rapier,
+            'tether-balanced-mobile/README.md': '48032e39a1adc062dac067faded8e2e25cd55b4c',
+            'tether-balanced-mobile/index.html': 'ae245f53776c653c6972cbb96c082fade768323d',
+            'tether-balanced-mobile/mobile.mjs': '0188122fa46f3a63d83e6fb1501cb84c4fc263f7',
+            'tether-balanced-mobile/scene.mjs': 'd4ae5aa406ac4b635b5fd158b43c0d1c8e296340',
+        }),
+        ('praxis-walkable-examples', 'praxis:examples:atrium-walkable-gallery', 'atrium-walkable-gallery/walk.mjs', {
+            **shared_rapier,
+            'atrium-walkable-gallery/LICENSE-RECAST.txt': '1e4493a19e906c7866f689379a4a0827c800aee4',
+            'atrium-walkable-gallery/README.md': 'b73b4955eefe31ca13e75c9d4f46bfb3523aab8d',
+            'atrium-walkable-gallery/gallery.mjs': '3c104f1359ce3e0e9c9e817d291be2e622bcf41c',
+            'atrium-walkable-gallery/index.html': '9b1bab2d6ea841b5e5443f92ad460c206e0b3833',
+            'atrium-walkable-gallery/lib/recast-core.mjs': '61ddb4c17d5c32cb30721c95e40d113a76bb6a70',
+            'atrium-walkable-gallery/lib/recast-generators.mjs': 'a002e08c445e28bd71cf3fbad603688891aa076e',
+            'atrium-walkable-gallery/lib/recast-wasm.mjs': '178a17c9474066742e944399c8695053310e71e0',
+            'atrium-walkable-gallery/light.mjs': '5f56794ef0b2eb57a3cc026d199b82cd1abb8632',
+            'atrium-walkable-gallery/looks.mjs': '3798085a023955f5049b22e66c6257add7be3a42',
+            'atrium-walkable-gallery/scene.mjs': 'da3ae49cb7ead1237a9001c204186bd891144400',
+            'atrium-walkable-gallery/walk.mjs': '5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2',
+        }),
+        ('praxis-volumetric-cloud-examples', 'praxis:examples:cumulus-volumetric-clouds', 'cumulus-volumetric-clouds/clouds.mjs', {
+            **volume_pass,
+            'cumulus-volumetric-clouds/README.md': '643fa32c1df56f2caf5ba983b58efa198511fafa',
+            'cumulus-volumetric-clouds/clouds.mjs': '93bb39445145e47213ed07b3a87f3a8aa912e6d2',
+            'cumulus-volumetric-clouds/index.html': '2b0095063a0711e382bc7a3c3e238805aec17261',
+            'cumulus-volumetric-clouds/scene.mjs': 'b21833dba2169f7d4efc6f26bc72a7496c5da9cf',
+        }),
+        ('praxis-light-shaft-examples', 'praxis:examples:nave-light-shafts', 'nave-light-shafts/shafts.mjs', {
+            **volume_pass,
+            'nave-light-shafts/README.md': '8c1e547920e56c21ad812a8dcdebe8508d18b92b',
+            'nave-light-shafts/hall.mjs': 'd372342cb8489d10fd18a22c738f6b4539cbef28',
+            'nave-light-shafts/index.html': '3fbe60610f50b846596e5c1daded202b79563e54',
+            'nave-light-shafts/scene.mjs': '06ab112371b1d17b4fb0d95efe805bf4e0863210',
+            'nave-light-shafts/shafts.mjs': '7b2101fce61ecc8e5b8ce3a2daa2a43269a9bfc1',
+        }),
+        ('praxis-distance-field-examples', 'praxis:examples:meld-distance-sculpture', 'meld-distance-sculpture/sculpt.mjs', {
+            'meld-distance-sculpture/README.md': '1cf68cb146b2f7c2c9878f8b0c44fc5447a7e3dd',
+            'meld-distance-sculpture/index.html': 'f41cb18e9896bb0b9cc5f1434741127d84984a68',
+            'meld-distance-sculpture/scene.mjs': 'd620db6b90b72e9968008f6e94c02d67301648da',
+            'meld-distance-sculpture/sculpt.mjs': 'ace8c7849f9a85277df87d6193ecc05e7a8f346d',
+        }),
+        ('praxis-environment-transition-examples', 'praxis:examples:seachange-environment-transition', 'seachange-environment-transition/passage.mjs', {
+            'seachange-environment-transition/README.md': '1b3a0d5f9800b46ffbd5c8914fe7194436e3809e',
+            'seachange-environment-transition/index.html': '015a29be6a90445f9c8dca8bf0df7af893edf848',
+            'seachange-environment-transition/passage.mjs': '1f372716cf51e5b5793b8267bc226f7470058d64',
+            'seachange-environment-transition/places.mjs': '9eeff9b500190df8e1e7dcbbc6333724f3eb7cc6',
+            'seachange-environment-transition/scene.mjs': 'b7aba222c2379045a7343704e7567d58403ff6b3',
         }),
     ):
         entry_path = 'catalog/entries/' + name + '.json'
@@ -475,6 +616,223 @@ def source_identity(files, commit, tree, version, state):
                 or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
             raise ValueError(catalog_id + ' inventory, source, library or license identity mismatch')
         expected_count += 1
+    typography_path = 'catalog/entries/praxis-typography-examples.json'
+    if typography_path in files:
+        rows = json.loads(files[typography_path])
+        sources = {
+            'praxis:examples:cadence-text-motion': 'cadence-text-motion/cadence.mjs',
+            'praxis:examples:elastic-variable-type': 'elastic-variable-type/elastic.mjs',
+            'praxis:examples:slipstream-text-flow': 'slipstream-text-flow/flow.mjs',
+            'praxis:examples:monolith-lettering': 'monolith-lettering/lettering.mjs',
+            'praxis:examples:folio-editorial': 'folio-editorial/index.html',
+        }
+        expected_blobs = {**shared_r182, **{'catalog/examples/' + path: sha for path, sha in {
+            'shared-type/LICENSE-ANYBODY.txt': '56c7c2c5efd308df1b18e246728688fd5732aa01',
+            'shared-type/LICENSE-FRAUNCES.txt': '22fa7ce5733434d0c634f6e55116f410858e938c',
+            'shared-type/LICENSE-LITERATA.txt': '9d3b4e3b1e9068fbda799f57833ff831d05cc271',
+            'shared-type/README.md': '35c1d40e2c5799882586b67098dd5330a5fd9867',
+            'shared-type/anybody.woff2': 'f6eacc4d3c64fe6f151abfd01bd1373111718e75',
+            'shared-type/fonts.css': 'f7670fe1b6fcd8e87747633158c7a842605d4eea',
+            'shared-type/fraunces.woff2': '5c63a25fbc4733f557c6ae1f5991bbc3ec654701',
+            'shared-type/literata-italic.woff2': '39910c23bc7e1ee3ff8cc7ce43301a5e1e79aff3',
+            'shared-type/literata.woff2': '65eba03090be711297f4ebc4c2abec714ec40dd2',
+            'cadence-text-motion/LICENSE-ESM-ENV.txt': '124fd2cab2eedaefcf6b32fabc9346f036953128',
+            'cadence-text-motion/LICENSE-NUMBER-FLOW.txt': '36fb6d8571ba3d6bff597ca5657eb0027c1041cf',
+            'cadence-text-motion/README.md': 'ba38039425cfa6e2d911dbbc0f8586b55c2bc24d',
+            'cadence-text-motion/cadence.mjs': '7fc1d30bb4ea808b08f205bccbc624772a2d0af8',
+            'cadence-text-motion/index.html': 'c1d1e3f2d55d1f3b3e515fd327a83bcd56bdd490',
+            'cadence-text-motion/lib/build.sh': '8bdac0b4a7ac67df1fb07af14371434f9b43f66e',
+            'cadence-text-motion/lib/number-flow.module.js': '9ddb5aa348e32a0b0caa7cef1c6a39a95f66f80f',
+            'cadence-text-motion/page.mjs': '4d7211cded9783e9e318b7b928f65c192379f79a',
+            'elastic-variable-type/README.md': 'e80d1fb94708cea6c7cf972cee9afa08f5da8fd8',
+            'elastic-variable-type/elastic.mjs': 'e948c224eada69d9eb63decd296e447842ade6b8',
+            'elastic-variable-type/index.html': 'b5da1f7cbeed82c2b57014ccbf5ca7017f4e9f04',
+            'elastic-variable-type/page.mjs': '3a0b1b478e86c3ba97eeca9eddb2807ecdbada8c',
+            'folio-editorial/README.md': '6f94f1b08b3c41bcf2107d2ca805dee0c7cb0895',
+            'folio-editorial/index.html': '79b5e097cbc4b0117a66998b5a6fd9abf996f776',
+            'monolith-lettering/README.md': '9151ccc7bceccba2d44314e65ebc1bacfd41bd3c',
+            'monolith-lettering/index.html': 'dcd2e56fb13e58bf84bdc987ff57e5cbfced00a9',
+            'monolith-lettering/lettering.mjs': 'a01804f4e578649c07bb9a568cb4ffc6804ab973',
+            'monolith-lettering/lib/FontLoader.js': 'a47d0b7545587a78263fc36f4140c59b0aed5c50',
+            'monolith-lettering/lib/anybody-black.typeface.json': '094274fea7102be58605d84ed2d9040cde55cea4',
+            'monolith-lettering/lib/convert.py': 'a139bc492bae004644167b40929ccb4f0f7db2bd',
+            'monolith-lettering/scene.mjs': '8458633135905774374932f1b4099dc81fa9635b',
+            'slipstream-text-flow/LICENSE-PRETEXT.txt': '7b2c0883ac2e14cde4297d0033fab296b6cfece5',
+            'slipstream-text-flow/README.md': '79d719b3db86a6983a73049dd45998e725c7743e',
+            'slipstream-text-flow/flow.mjs': '500b696f573f2c51ab2889b8d9f52c9b070fe140',
+            'slipstream-text-flow/index.html': 'eccc8a1d389fe1630f5adea64b66fcb4ab4af87d',
+            'slipstream-text-flow/lib/build.sh': 'dff011e6cfc9f179301d5281f763277c4a25ad31',
+            'slipstream-text-flow/lib/pretext.module.js': '3db733ef81ef0295bd6b6084a269b77b6a153ed7',
+            'slipstream-text-flow/page.mjs': 'abdc3cabbc6c335c50f564a3503e0e1d0397c2f5',
+        }.items()}}
+        if (len(rows) != len(sources) or {row['catalog_id'] for row in rows} != set(sources)
+                or any(row['source_repo'] != 'S-Pillow/praxis'
+                       or row['source_ref'] != 'a324679a9c8871642e2bfd3c307833d697539d52'
+                       or row['source_path_or_key'] != 'catalog/examples/' + sources[row['catalog_id']]
+                       or row['preview_reference'] != 'catalog/examples/' + sources[row['catalog_id']].split('/')[0] + '/index.html'
+                       or row['entry_type'] != 'example'
+                       or row['redistribution_status'] != 'approved_for_bundle' for row in rows)
+                or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
+            raise ValueError('Typography samples inventory, source, font or license identity mismatch')
+        expected_count += len(rows)
+    # Complete templates and component kits. Every shipped file is identified.
+    for name, kind, folders, blobs in (
+        ('praxis-complete-templates', 'template', {
+            'praxis:templates:quay-operations': 'template-quay-operations',
+            'praxis:templates:tidehouse-restaurant': 'template-tidehouse-restaurant',
+            'praxis:templates:loudfield-festival': 'template-loudfield-festival',
+            'praxis:templates:margin-longread': 'template-margin-longread',
+        }, {
+            'template-quay-operations/README.md': 'fc3a19a2ffc48793997ec171dddc68f0c444ea64',
+            'template-quay-operations/app.js': '4d855141df374bc9c32f247f2f7e77e0fef21646',
+            'template-quay-operations/index.html': '5fa60eeae6ee7dfaca5f29d8c851bb097e6f36f6',
+            'template-quay-operations/styles.css': '33fb10b3f11454dc10008b86e6a9711591d66379',
+            'template-tidehouse-restaurant/README.md': 'fa5f5ba14329baeaa59b00239ac63bbdf1e3a85d',
+            'template-tidehouse-restaurant/app.js': 'e7dbf2d2776b704c37001422676a47fd14926071',
+            'template-tidehouse-restaurant/fonts/LICENSE-YOUNG-SERIF.txt': 'b2a30e42dcbdcb4c70cd83e7dd70e472fef04b7a',
+            'template-tidehouse-restaurant/fonts/young-serif-latin-400-normal.woff2': 'b0b5b2a2f30926a822383ae0050d3897d6fec07a',
+            'template-tidehouse-restaurant/index.html': 'cc57aea4e652c5bcbaa4d9d7ffdce9df4a50fe4a',
+            'template-tidehouse-restaurant/styles.css': '92d4195ceecb507f1cbbbb5e8fcdac9c8f7eb221',
+            'template-loudfield-festival/README.md': 'fc7f56ca3f99fa0ca12a036d46a5e4f89eaedba4',
+            'template-loudfield-festival/app.js': '5861d7de861123382e5ba7e8e0a6867adc2e0b89',
+            'template-loudfield-festival/fonts/LICENSE-BIG-SHOULDERS.txt': 'b5a4e0dff07361d6a5da5d7bb403796d3e08a8be',
+            'template-loudfield-festival/fonts/big-shoulders-display-latin-wght-normal.woff2': 'eb851a53be61576a270672538035977183d36802',
+            'template-loudfield-festival/index.html': 'f67f08d46f81f086f24ef43030acc2e90f19b7cb',
+            'template-loudfield-festival/styles.css': 'dcc5e5eadc60d8acfb62fde4f3ebce422b5187fb',
+            'template-margin-longread/README.md': '98375bf087d2c7270367ae525907323f7e98683d',
+            'template-margin-longread/app.js': 'a676acb0d0e9903008f9cd7897b4786c04bb1eed',
+            'template-margin-longread/fonts/LICENSE-LITERATA.txt': '9d3b4e3b1e9068fbda799f57833ff831d05cc271',
+            'template-margin-longread/fonts/literata-latin-wght-italic.woff2': '25dac6410c91c656a1268252b381c40bd845cdf2',
+            'template-margin-longread/fonts/literata-latin-wght-normal.woff2': '3ef7fe2cf5f06980cb2f4efdf539b5a6c6fd1ca3',
+            'template-margin-longread/index.html': '5bb51aff184c2a6b92ab56dd040f083e9b95c4c6',
+            'template-margin-longread/styles.css': 'aacb6b00c33a5d8f35a767337b447fb02ea5fdaf',
+        }),
+        ('praxis-component-kit-examples', 'example', {
+            'praxis:examples:tactile-controls': 'components-tactile-controls',
+            'praxis:examples:working-parts': 'components-working-parts',
+        }, {
+            'components-tactile-controls/LICENSE-UIVERSE.txt': 'f6c794ca60b0f6f02588f6ed8138972f2215b35a',
+            'components-tactile-controls/README.md': 'a5182f28e2081157d7732d0503276d75039761fd',
+            'components-tactile-controls/controls.css': '62f943b6db76295ec26e306fb95275bd46a2a0b6',
+            'components-tactile-controls/controls.js': '440bc7893411cd3164fc8a067d82bebdd5981c00',
+            'components-tactile-controls/index.html': '26c3afada506ffc091af53480050841230175bd6',
+            'components-working-parts/README.md': 'd13221470283b00f6d3e29cb839ed43d647efbf9',
+            'components-working-parts/index.html': 'ac92968c8cb9e3a2bfc07d2da0ed76b3a8c739d0',
+            'components-working-parts/parts.css': '102640ac8bb7176685e9507e4fbd77e35e8a56b2',
+            'components-working-parts/parts.js': '896aadaaaa40a836da0e8f1e37a40a969e57467a',
+        }),
+    ):
+        entry_path = 'catalog/entries/' + name + '.json'
+        if entry_path not in files:
+            continue
+        rows = json.loads(files[entry_path])
+        shipped = {path for path in files if path.startswith(tuple('catalog/examples/' + folder + '/' for folder in folders.values()))}
+        if (len(rows) != len(folders) or {row['catalog_id'] for row in rows} != set(folders)
+                or any(row['source_repo'] != 'S-Pillow/praxis'
+                       or row['source_ref'] != 'f40d331dccf97ce0e0259bfb4be0d5781960cf31'
+                       or row['source_path_or_key'] != 'catalog/examples/' + folders[row['catalog_id']] + '/index.html'
+                       or row['preview_reference'] != row['source_path_or_key']
+                       or row['entry_type'] != kind
+                       or row['redistribution_status'] != 'approved_for_bundle' for row in rows)
+                or shipped != {'catalog/examples/' + path for path in blobs}
+                or any(blob_sha(files['catalog/examples/' + path]) != sha for path, sha in blobs.items())):
+            raise ValueError(name + ' inventory, source, font or license identity mismatch')
+        expected_count += len(rows)
+    immersive_template_path = 'catalog/entries/praxis-immersive-template.json'
+    if immersive_template_path in files:
+        # ADIT needs the shared Three.js build and shared typefaces beside it.
+        rows = json.loads(files[immersive_template_path])
+        folder = 'catalog/examples/template-adit-descent/'
+        expected_blobs = {**shared_r182, **{'catalog/examples/' + path: sha for path, sha in {
+            'template-adit-descent/README.md': 'dd4299b94b9a15558cf807ad74f2f140f07c7228',
+            'template-adit-descent/index.html': '2db565d557eb8fff27522c96ab485e172732af11',
+            'template-adit-descent/journey.mjs': 'f1c34c06e3e0add54c6dcec9f0f510457ff448b5',
+            'template-adit-descent/mine.mjs': '4efb4c32b372e9b6dfa715cf01a20f84c664649c',
+            'template-adit-descent/page.mjs': '56524bd33f7a2ffe987efa5fa9240a4bb1845969',
+            'template-adit-descent/styles.css': '19bb41a17a3a245f4121d265af47ba31e9ba236e',
+        }.items()}}
+        shared_type = ('fonts.css', 'anybody.woff2', 'literata.woff2', 'LICENSE-ANYBODY.txt', 'LICENSE-LITERATA.txt')
+        if (len(rows) != 1 or rows[0]['catalog_id'] != 'praxis:templates:adit-descent'
+                or rows[0]['source_repo'] != 'S-Pillow/praxis'
+                or rows[0]['source_ref'] != '93445ebf7a91b551a1906c1dd0cda0c8ad889519'
+                or rows[0]['source_path_or_key'] != folder + 'index.html'
+                or rows[0]['preview_reference'] != folder + 'index.html'
+                or rows[0]['entry_type'] != 'template'
+                or rows[0]['redistribution_status'] != 'approved_for_bundle'
+                or any('catalog/examples/shared-type/' + name not in files for name in shared_type)
+                or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
+            raise ValueError('ADIT inventory, source, library, font or license identity mismatch')
+        expected_count += 1
+    star_flight_path = 'catalog/entries/praxis-star-flight-examples.json'
+    if star_flight_path in files:
+        # OUTBOUND needs the shared Three.js build, timeline and typefaces beside it.
+        rows = json.loads(files[star_flight_path])
+        folder = 'catalog/examples/outbound-star-flight/'
+        expected_blobs = {**shared_r182, **{'catalog/examples/' + path: sha for path, sha in {
+            'outbound-star-flight/LICENSE-HOSHI-STARS.txt': '4e437e376251f43361be6c158c905bcfb6990feb',
+            'outbound-star-flight/README.md': '7c42673a378a3dfbfe12db5857ab2770a82387f6',
+            'outbound-star-flight/flight.mjs': '2f54c6e8f57227b5c65c14c50306a6d401d02269',
+            'outbound-star-flight/index.html': '29114f10ab44cf4d00ee8231531a7089b734b2b1',
+            'outbound-star-flight/scene.mjs': '52cb58dc5e068f099abf53c9ad93d5cd4fba2ea2',
+            'outbound-star-flight/stars.mjs': '742809d35d4381b3f5db358403eb7c4f942d2ec3',
+            'shared-motion/timeline.mjs': '2d62c663669824e86318da0c3db82c04b66a132d',
+        }.items()}}
+        shared_type = ('fonts.css', 'anybody.woff2', 'literata.woff2', 'LICENSE-ANYBODY.txt', 'LICENSE-LITERATA.txt')
+        if (len(rows) != 1 or rows[0]['catalog_id'] != 'praxis:examples:outbound-star-flight'
+                or rows[0]['source_repo'] != 'S-Pillow/praxis'
+                or rows[0]['source_ref'] != '41bf22e638917e96590b37109bd252f624380046'
+                or rows[0]['source_path_or_key'] != folder + 'index.html'
+                or rows[0]['preview_reference'] != folder + 'index.html'
+                or rows[0]['entry_type'] != 'example'
+                or rows[0]['redistribution_status'] != 'approved_for_bundle'
+                or any('catalog/examples/shared-type/' + name not in files for name in shared_type)
+                or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
+            raise ValueError('OUTBOUND inventory, source, star data, library, font or license identity mismatch')
+        expected_count += 1
+    motion_path = 'catalog/entries/praxis-motion-examples.json'
+    if motion_path in files:
+        # Four samples and the modules they share are one unit: all present, or none.
+        rows = {row['catalog_id']: row for row in json.loads(files[motion_path])}
+        expected_blobs = {**shared_r182, **{'catalog/examples/' + path: sha for path, sha in {
+            'shared-motion/LICENSE-EMIL.txt': '57b46f1fd11dc62351ea548104a88aa3f659c11b',
+            'shared-motion/README.md': '7444f59752fd5f470b4753c4b97f2922e797596e',
+            'shared-motion/gesture.mjs': 'da2677168ae65ec25900b25b78dd5ced0e3a5e9f',
+            'shared-motion/layout.mjs': 'c90dbddc19e40dca7c21a9c0958a9f44d38e9897',
+            'shared-motion/loop.mjs': '50eec93deaf75a6a5c6303ac671c5c560b35558a',
+            'shared-motion/measure.mjs': '03bc1ba0409c3a5cb677ff51e350c4f8e1d9f4fd',
+            'shared-motion/spring.mjs': 'eb2719f617736dd1c7d8b627fd3136b164ee385b',
+            'shared-motion/timeline.mjs': '2d62c663669824e86318da0c3db82c04b66a132d',
+            'hawser-gesture-sheet/README.md': 'fdb4f5f9ff1de436855699117568a2bb2c554905',
+            'hawser-gesture-sheet/app.mjs': '975c7f7181400a375ff8b9a92643d9debeca245d',
+            'hawser-gesture-sheet/index.html': '0e50f276eb506324d76f3e01d06e25af6dc074e5',
+            'relay-shared-continuity/README.md': '53da4ee18e3b09964666fe10b96ee0cc7f3c3811',
+            'relay-shared-continuity/app.mjs': 'e12338067e67c576de9c0c3a61867b5e34e618c6',
+            'relay-shared-continuity/index.html': 'a5093dcba6c35cf5a5b8e86c84f0bf156e950508',
+            'relay-shared-continuity/moths.mjs': '08971c08722a30456ef76a3fd1d53ed0a747090b',
+            'overture-timeline-scene/README.md': '354aac421c64b361c1592843f35039980b05422b',
+            'overture-timeline-scene/app.mjs': '8911ecb331ac2bc0fbb82db49c91dc7e604ef170',
+            'overture-timeline-scene/index.html': 'f860edde66b1c9d7092cd415e2d9e6e10f6a1d48',
+            'overture-timeline-scene/pavilion.mjs': '8b483f6135305bc5d7a49109ec487dd75e7da74c',
+            'overture-timeline-scene/score.mjs': '9982748c2eaef4b5875ccc6bc972a5296021bf56',
+            'reversal-interruption-bench/README.md': 'f5c14e8be39f08b9e65a6a7820defebb6f504390',
+            'reversal-interruption-bench/app.mjs': 'd9ead5fc38b947590a521b50a4f8f52eb436b4b0',
+            'reversal-interruption-bench/index.html': 'd554251f2a1a1edf1d9fa64025ef7034cf50707e',
+        }.items()}}
+        sources = {
+            'praxis:examples:hawser-gesture-sheet': 'catalog/examples/hawser-gesture-sheet/app.mjs',
+            'praxis:examples:relay-shared-continuity': 'catalog/examples/relay-shared-continuity/app.mjs',
+            'praxis:examples:overture-timeline-scene': 'catalog/examples/overture-timeline-scene/score.mjs',
+            'praxis:examples:reversal-interruption-bench': 'catalog/examples/reversal-interruption-bench/app.mjs',
+        }
+        if (list(rows) != list(sources) or len(json.loads(files[motion_path])) != len(sources)
+                or any(row['source_repo'] != 'S-Pillow/praxis' or row['source_ref'] != '958aa963d29678a4c5cb5fa5478c695e3a067195'
+                       or row['source_path_or_key'] != sources[cid]
+                       or row['preview_reference'] != sources[cid].rsplit('/', 1)[0] + '/index.html'
+                       or row['entry_type'] != 'example' or row['redistribution_status'] != 'approved_for_bundle'
+                       for cid, row in rows.items())
+                or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
+            raise ValueError('Motion samples inventory, source, library or license identity mismatch')
+        expected_count += len(sources)
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.12', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

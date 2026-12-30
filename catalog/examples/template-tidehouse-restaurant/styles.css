@@ -1,0 +1,39 @@
+@font-face{font-family:"Young Serif";src:url(fonts/young-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+/* TIDEHOUSE: five colours and two type families carry the whole page. */
+:root{--sea:#c5dfe8;--red:#cf2e17;--ink:#16293a;--butter:#fbe7a6;--paper:#f6fafb;--display:"Young Serif",Georgia,serif;--text:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;--pad:clamp(18px,5vw,76px)}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--sea);color:var(--ink);font:18px/1.55 var(--text)}
+a{color:inherit;text-underline-offset:.2em}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--paper);padding:8px 14px}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1;margin:0;color:var(--red)}h2{font-size:clamp(40px,6vw,80px);letter-spacing:-.02em;text-wrap:balance}
+.top{padding:14px var(--pad)}.top nav{display:flex;align-items:center;gap:6px 22px;justify-content:flex-end}.top a{text-decoration:none;padding:10px 4px}.top a:hover{text-decoration:underline}
+.top .book{background:var(--red);color:#fff;padding:10px 20px;border-radius:99px}.top .book:hover{background:var(--ink);text-decoration:none}
+.hero{padding:0 var(--pad);position:relative;overflow:hidden}
+h1{font-size:clamp(68px,18.6vw,340px);letter-spacing:-.045em;line-height:.86;margin-left:-.04em}
+.fish{display:block;width:min(100%,1240px);margin:-4.5vw 0 0 auto;position:relative}
+.fish .fins{fill:var(--ink)}.belly{fill:var(--paper)}.back{fill:#4d8fa8}.bars path{fill:none;stroke:var(--ink);stroke-width:13;stroke-linecap:round}.gill,.mouth{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}.eye{fill:var(--butter);stroke:var(--ink);stroke-width:5}.pupil{fill:var(--ink)}
+.line{font:400 clamp(24px,3vw,42px)/1.2 var(--display);max-width:21em;margin:0 0 clamp(32px,5vw,72px);text-wrap:balance}
+.today{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 40px;background:var(--ink);color:#fff;padding:18px var(--pad)}.today p{margin:0}.today [data-open=true]{color:var(--butter);font-weight:600}
+#menu{background:var(--paper);padding:clamp(56px,8vw,120px) var(--pad)}
+.menu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;margin-bottom:8px;font-weight:600}
+#diet label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:20px;cursor:pointer}#diet input{width:22px;height:22px;accent-color:var(--red);margin:0}
+#menu-count{min-height:1.6em;margin:14px 0 24px}
+.courses{columns:2;column-gap:clamp(36px,7vw,110px)}.courses section{break-inside:avoid;padding-bottom:44px}.courses h3{font-size:32px;padding-bottom:12px;border-bottom:3px solid var(--red)}
+.courses ul{list-style:none;padding:0;margin:0}.courses li{display:grid;grid-template-columns:1fr auto;gap:0 20px;padding:14px 0;border-bottom:1px solid #b9cdd6;transition:opacity .2s}.courses b{font-size:20px;font-weight:600}.price{font-size:20px;font-variant-numeric:tabular-nums}.courses p{margin:0;color:#41566a;grid-column:1/-1}
+.courses li.no{opacity:.62;text-decoration:line-through;text-decoration-thickness:1px}.allergy{margin:0;padding:18px 22px;background:var(--sea);break-inside:avoid}
+#book{display:grid;grid-template-columns:1fr 1.15fr;gap:40px clamp(36px,7vw,110px);background:var(--red);color:#fff;padding:clamp(56px,8vw,120px) var(--pad)}#book h2{color:var(--butter)}#book :focus-visible{outline-color:var(--butter)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px}.wide{grid-column:1/-1}form>label{display:grid;gap:6px;align-content:start;font-weight:600}small{font-size:15px;font-weight:400}
+form input:not([type=radio]),select{font:inherit;font-weight:400;width:100%;min-height:52px;padding:0 14px;border:2px solid transparent;border-radius:4px;background:#fff;color:var(--ink)}[aria-invalid=true]{border-color:var(--ink)!important;box-shadow:0 0 0 3px var(--butter)}
+.times{display:flex;flex-wrap:wrap;gap:8px}.times legend{float:left;width:100%}.times label{position:relative}.times input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.times span{display:grid;place-items:center;min-width:76px;min-height:48px;border:2px solid #fff;border-radius:4px;font-weight:600}.times input:hover+span{background:#ffffff26}.times input:checked+span{background:var(--butter);border-color:var(--butter);color:var(--ink)}.times input:focus-visible+span{outline:3px solid var(--butter);outline-offset:3px}
+#book button{font:600 19px var(--text);min-height:56px;padding:0 26px;border:0;border-radius:4px;background:var(--ink);color:#fff;cursor:pointer}#book button:hover{background:#000}
+.problems{grid-column:1/-1;margin:0;padding:14px 18px;background:var(--butter);color:var(--ink);font-weight:600;border-radius:4px;white-space:pre-line}
+.big{font:400 clamp(28px,3.6vw,52px)/1.12 var(--display);margin:0 0 20px;text-wrap:balance}
+#visit{display:grid;grid-template-columns:1fr 1.15fr;gap:20px clamp(36px,7vw,110px);padding:clamp(56px,8vw,120px) var(--pad)}#visit h2{grid-column:1/-1}
+table{border-collapse:collapse;width:100%}#visit th,#visit td{padding:11px 10px;text-align:left;font-weight:400;border-bottom:1px solid #7fa7b6}#visit td{text-align:right;font-variant-numeric:tabular-nums}#visit tr.now{background:var(--butter)}#visit tr.now>*{font-weight:650}
+footer{padding:22px var(--pad);background:var(--ink);color:#fff;font-size:15px}footer p{margin:0}
+@media(max-width:760px){.courses{columns:1}#book,#visit{grid-template-columns:1fr}.top nav{gap:4px 14px}.fish{width:128%;margin:0 -28% 0 0}.line{margin-top:10px}#diet label{display:flex}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(forced-colors:active){.times input:checked+span{outline:4px solid Highlight}}
+@media print{.top,#book,#diet{display:none!important}body{background:#fff}}

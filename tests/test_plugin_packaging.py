@@ -84,6 +84,30 @@ def assert_catalog_extension(test, root, commit):
         'examples/glasswork-refraction/glass.mjs',
         'examples/glasswork-refraction/index.html',
         'examples/glasswork-refraction/scene.mjs',
+        'entries/praxis-volumetric-cloud-examples.json',
+        'entries/praxis-light-shaft-examples.json',
+        'entries/praxis-distance-field-examples.json',
+        'entries/praxis-environment-transition-examples.json',
+        'examples/shared-volume-pass/README.md',
+        'examples/shared-volume-pass/volume.mjs',
+        'examples/cumulus-volumetric-clouds/README.md',
+        'examples/cumulus-volumetric-clouds/clouds.mjs',
+        'examples/cumulus-volumetric-clouds/index.html',
+        'examples/cumulus-volumetric-clouds/scene.mjs',
+        'examples/nave-light-shafts/README.md',
+        'examples/nave-light-shafts/hall.mjs',
+        'examples/nave-light-shafts/index.html',
+        'examples/nave-light-shafts/scene.mjs',
+        'examples/nave-light-shafts/shafts.mjs',
+        'examples/meld-distance-sculpture/README.md',
+        'examples/meld-distance-sculpture/index.html',
+        'examples/meld-distance-sculpture/scene.mjs',
+        'examples/meld-distance-sculpture/sculpt.mjs',
+        'examples/seachange-environment-transition/README.md',
+        'examples/seachange-environment-transition/index.html',
+        'examples/seachange-environment-transition/passage.mjs',
+        'examples/seachange-environment-transition/places.mjs',
+        'examples/seachange-environment-transition/scene.mjs',
         'entries/praxis-planet-atmosphere-examples.json',
         'examples/ascent-atmosphere/LICENSE-BRUNETON.txt',
         'examples/ascent-atmosphere/LICENSE-TAKRAM.txt',
@@ -94,12 +118,202 @@ def assert_catalog_extension(test, root, commit):
         'examples/ascent-atmosphere/lib/bruneton-atmosphere.module.js',
         'examples/ascent-atmosphere/lib/build.mjs',
         'examples/ascent-atmosphere/scene.mjs',
+        'entries/praxis-procedural-object-examples.json',
+        'entries/praxis-reference-object-examples.json',
+        'examples/shared-object-kit/README.md',
+        'examples/shared-object-kit/glb.mjs',
+        'examples/shared-object-kit/shapes.mjs',
+        'examples/filament-procedural-lamp/README.md',
+        'examples/filament-procedural-lamp/index.html',
+        'examples/filament-procedural-lamp/lamp.mjs',
+        'examples/filament-procedural-lamp/scene.mjs',
+        'examples/trace-reference-object/README.md',
+        'examples/trace-reference-object/index.html',
+        'examples/trace-reference-object/scene.mjs',
+        'examples/trace-reference-object/trace.mjs',
+        'entries/praxis-soundscape-examples.json',
+        'examples/tidebell-generative-soundscape/LICENSE-TONE.txt',
+        'examples/tidebell-generative-soundscape/README.md',
+        'examples/tidebell-generative-soundscape/index.html',
+        'examples/tidebell-generative-soundscape/lib/Tone.js',
+        'examples/tidebell-generative-soundscape/scene.mjs',
+        'examples/tidebell-generative-soundscape/score.mjs',
+        'examples/tidebell-generative-soundscape/shore.mjs',
+        'entries/praxis-interface-sound-examples.json',
+        'examples/detent-interface-sounds/README.md',
+        'examples/detent-interface-sounds/index.html',
+        'examples/detent-interface-sounds/timer.mjs',
+        'examples/detent-interface-sounds/ui-sound.mjs',
+        'entries/praxis-audio-reactive-examples.json',
+        'examples/pressing-audio-print/README.md',
+        'examples/pressing-audio-print/deck.mjs',
+        'examples/pressing-audio-print/index.html',
+        'examples/pressing-audio-print/listen.mjs',
+        'examples/pressing-audio-print/press.mjs',
+        'examples/pressing-audio-print/print.mjs',
+        'entries/praxis-typography-examples.json',
+        'examples/shared-type/LICENSE-ANYBODY.txt',
+        'examples/shared-type/LICENSE-FRAUNCES.txt',
+        'examples/shared-type/LICENSE-LITERATA.txt',
+        'examples/shared-type/README.md',
+        'examples/shared-type/anybody.woff2',
+        'examples/shared-type/fonts.css',
+        'examples/shared-type/fraunces.woff2',
+        'examples/shared-type/literata-italic.woff2',
+        'examples/shared-type/literata.woff2',
+        'examples/cadence-text-motion/LICENSE-ESM-ENV.txt',
+        'examples/cadence-text-motion/LICENSE-NUMBER-FLOW.txt',
+        'examples/cadence-text-motion/README.md',
+        'examples/cadence-text-motion/cadence.mjs',
+        'examples/cadence-text-motion/index.html',
+        'examples/cadence-text-motion/lib/build.sh',
+        'examples/cadence-text-motion/lib/number-flow.module.js',
+        'examples/cadence-text-motion/page.mjs',
+        'examples/elastic-variable-type/README.md',
+        'examples/elastic-variable-type/elastic.mjs',
+        'examples/elastic-variable-type/index.html',
+        'examples/elastic-variable-type/page.mjs',
+        'examples/folio-editorial/README.md',
+        'examples/folio-editorial/index.html',
+        'examples/monolith-lettering/README.md',
+        'examples/monolith-lettering/index.html',
+        'examples/monolith-lettering/lettering.mjs',
+        'examples/monolith-lettering/lib/FontLoader.js',
+        'examples/monolith-lettering/lib/anybody-black.typeface.json',
+        'examples/monolith-lettering/lib/convert.py',
+        'examples/monolith-lettering/scene.mjs',
+        'examples/slipstream-text-flow/LICENSE-PRETEXT.txt',
+        'examples/slipstream-text-flow/README.md',
+        'examples/slipstream-text-flow/flow.mjs',
+        'examples/slipstream-text-flow/index.html',
+        'examples/slipstream-text-flow/lib/build.sh',
+        'examples/slipstream-text-flow/lib/pretext.module.js',
+        'examples/slipstream-text-flow/page.mjs',
+        'entries/praxis-complete-templates.json',
+        'entries/praxis-star-flight-examples.json',
+        'examples/outbound-star-flight/LICENSE-HOSHI-STARS.txt',
+        'examples/outbound-star-flight/README.md',
+        'examples/outbound-star-flight/flight.mjs',
+        'examples/outbound-star-flight/index.html',
+        'examples/outbound-star-flight/scene.mjs',
+        'examples/outbound-star-flight/stars.mjs',
+        'entries/praxis-immersive-template.json',
+        'examples/template-adit-descent/README.md',
+        'examples/template-adit-descent/index.html',
+        'examples/template-adit-descent/journey.mjs',
+        'examples/template-adit-descent/mine.mjs',
+        'examples/template-adit-descent/page.mjs',
+        'examples/template-adit-descent/styles.css',
+        'entries/praxis-component-kit-examples.json',
+        'examples/template-quay-operations/README.md',
+        'examples/template-quay-operations/app.js',
+        'examples/template-quay-operations/index.html',
+        'examples/template-quay-operations/styles.css',
+        'examples/template-tidehouse-restaurant/README.md',
+        'examples/template-tidehouse-restaurant/app.js',
+        'examples/template-tidehouse-restaurant/fonts/LICENSE-YOUNG-SERIF.txt',
+        'examples/template-tidehouse-restaurant/fonts/young-serif-latin-400-normal.woff2',
+        'examples/template-tidehouse-restaurant/index.html',
+        'examples/template-tidehouse-restaurant/styles.css',
+        'examples/template-loudfield-festival/README.md',
+        'examples/template-loudfield-festival/app.js',
+        'examples/template-loudfield-festival/fonts/LICENSE-BIG-SHOULDERS.txt',
+        'examples/template-loudfield-festival/fonts/big-shoulders-display-latin-wght-normal.woff2',
+        'examples/template-loudfield-festival/index.html',
+        'examples/template-loudfield-festival/styles.css',
+        'examples/template-margin-longread/README.md',
+        'examples/template-margin-longread/app.js',
+        'examples/template-margin-longread/fonts/LICENSE-LITERATA.txt',
+        'examples/template-margin-longread/fonts/literata-latin-wght-italic.woff2',
+        'examples/template-margin-longread/fonts/literata-latin-wght-normal.woff2',
+        'examples/template-margin-longread/index.html',
+        'examples/template-margin-longread/styles.css',
+        'examples/components-tactile-controls/LICENSE-UIVERSE.txt',
+        'examples/components-tactile-controls/README.md',
+        'examples/components-tactile-controls/controls.css',
+        'examples/components-tactile-controls/controls.js',
+        'examples/components-tactile-controls/index.html',
+        'examples/components-working-parts/README.md',
+        'examples/components-working-parts/index.html',
+        'examples/components-working-parts/parts.css',
+        'examples/components-working-parts/parts.js',
+        'entries/praxis-asset-optimization-examples.json',
+        'examples/tare-model-weight/LICENSES.txt',
+        'examples/tare-model-weight/README.md',
+        'examples/tare-model-weight/index.html',
+        'examples/tare-model-weight/jar.mjs',
+        'examples/tare-model-weight/lib/build.mjs',
+        'examples/tare-model-weight/lib/gltf-loader.module.js',
+        'examples/tare-model-weight/lib/model-tools.module.js',
+        'examples/tare-model-weight/scene.mjs',
+        'examples/tare-model-weight/tare-cli.mjs',
+        'examples/tare-model-weight/tare.mjs',
+        'examples/tare-model-weight/worker.mjs',
+        'entries/praxis-rigid-body-examples.json',
+        'entries/praxis-constraint-examples.json',
+        'entries/praxis-walkable-examples.json',
+        'examples/shared-rapier-0-21/LICENSE-RAPIER.txt',
+        'examples/shared-rapier-0-21/LICENSE-RUST-CRATES.txt',
+        'examples/shared-rapier-0-21/README.md',
+        'examples/shared-rapier-0-21/rapier.mjs',
+        'examples/shared-rapier-0-21/stage.mjs',
+        'examples/heft-rigid-bodies/README.md',
+        'examples/heft-rigid-bodies/bodies.mjs',
+        'examples/heft-rigid-bodies/index.html',
+        'examples/heft-rigid-bodies/scene.mjs',
+        'examples/tether-balanced-mobile/README.md',
+        'examples/tether-balanced-mobile/index.html',
+        'examples/tether-balanced-mobile/mobile.mjs',
+        'examples/tether-balanced-mobile/scene.mjs',
+        'examples/atrium-walkable-gallery/LICENSE-RECAST.txt',
+        'examples/atrium-walkable-gallery/README.md',
+        'examples/atrium-walkable-gallery/gallery.mjs',
+        'examples/atrium-walkable-gallery/index.html',
+        'examples/atrium-walkable-gallery/lib/recast-core.mjs',
+        'examples/atrium-walkable-gallery/lib/recast-generators.mjs',
+        'examples/atrium-walkable-gallery/lib/recast-wasm.mjs',
+        'examples/atrium-walkable-gallery/light.mjs',
+        'examples/atrium-walkable-gallery/looks.mjs',
+        'examples/atrium-walkable-gallery/scene.mjs',
+        'examples/atrium-walkable-gallery/walk.mjs',
+        'entries/praxis-motion-examples.json',
+        'examples/shared-motion/LICENSE-EMIL.txt',
+        'examples/shared-motion/README.md',
+        'examples/shared-motion/gesture.mjs',
+        'examples/shared-motion/layout.mjs',
+        'examples/shared-motion/loop.mjs',
+        'examples/shared-motion/measure.mjs',
+        'examples/shared-motion/spring.mjs',
+        'examples/shared-motion/timeline.mjs',
+        'examples/hawser-gesture-sheet/README.md',
+        'examples/hawser-gesture-sheet/app.mjs',
+        'examples/hawser-gesture-sheet/index.html',
+        'examples/relay-shared-continuity/README.md',
+        'examples/relay-shared-continuity/app.mjs',
+        'examples/relay-shared-continuity/index.html',
+        'examples/relay-shared-continuity/moths.mjs',
+        'examples/overture-timeline-scene/README.md',
+        'examples/overture-timeline-scene/app.mjs',
+        'examples/overture-timeline-scene/index.html',
+        'examples/overture-timeline-scene/pavilion.mjs',
+        'examples/overture-timeline-scene/score.mjs',
+        'examples/reversal-interruption-bench/README.md',
+        'examples/reversal-interruption-bench/app.mjs',
+        'examples/reversal-interruption-bench/index.html',
     )}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
     relations = {b'relations/technology-requirements.json', b'relations/practical-roles.json'}
     test.assertEqual({k:v for k,v in new.items() if k in old and k not in relations},
                      {k:v for k,v in old.items() if k not in relations})
+    kits = {
+        'praxis:templates:quay-operations': '5fa60eeae6ee7dfaca5f29d8c851bb097e6f36f6',
+        'praxis:templates:tidehouse-restaurant': 'cc57aea4e652c5bcbaa4d9d7ffdce9df4a50fe4a',
+        'praxis:templates:loudfield-festival': 'f67f08d46f81f086f24ef43030acc2e90f19b7cb',
+        'praxis:templates:margin-longread': '5bb51aff184c2a6b92ab56dd040f083e9b95c4c6',
+        'praxis:examples:tactile-controls': '26c3afada506ffc091af53480050841230175bd6',
+        'praxis:examples:working-parts': 'ac92968c8cb9e3a2bfc07d2da0ed76b3a8c739d0',
+    }
     before = json.loads(p.git(root, 'show', baseline + ':relations/technology-requirements.json'))
     after = json.loads(p.git(root, 'show', commit + ':catalog/relations/technology-requirements.json'))
     item = after['records'].pop('praxis:examples:section-geometric-cutaway')
@@ -117,6 +331,18 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:landscape-motion-optional')
     test.assertEqual(item['inspected_source_blob'], '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl'])
+    item = after['records'].pop('praxis:examples:cumulus-volumetric-clouds')
+    test.assertEqual(item['inspected_source_blob'], '93bb39445145e47213ed07b3a87f3a8aa912e6d2')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:nave-light-shafts')
+    test.assertEqual(item['inspected_source_blob'], '7b2101fce61ecc8e5b8ce3a2daa2a43269a9bfc1')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
+    item = after['records'].pop('praxis:examples:meld-distance-sculpture')
+    test.assertEqual(item['inspected_source_blob'], 'ace8c7849f9a85277df87d6193ecc05e7a8f346d')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:seachange-environment-transition')
+    test.assertEqual(item['inspected_source_blob'], '1f372716cf51e5b5793b8267bc226f7470058d64')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
     item = after['records'].pop('praxis:examples:doorway-portal')
     test.assertEqual(item['inspected_source_blob'], '4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
@@ -126,9 +352,65 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:ascent-atmosphere')
     test.assertEqual(item['inspected_source_blob'], '73715bdfe71c76126615e3894cdb92f8e9467a0d')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:filament-procedural-lamp')
+    test.assertEqual(item['inspected_source_blob'], '54d8edbec9396b370f80527052479c5e1313f72b')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:trace-reference-object')
+    test.assertEqual(item['inspected_source_blob'], 'edb7ee2e9fc7db6ca990764d3e4d289974f0241b')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
+    item = after['records'].pop('praxis:examples:tare-model-weight')
+    test.assertEqual(item['inspected_source_blob'], '57507b50b0ee7aa9991c1ed319b63e10c4a42fe7')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
+    for name, blob, technologies in (
+        ('hawser-gesture-sheet', '975c7f7181400a375ff8b9a92643d9debeca245d', ['html', 'css', 'javascript']),
+        ('relay-shared-continuity', 'e12338067e67c576de9c0c3a61867b5e34e618c6', ['html', 'css', 'javascript']),
+        ('overture-timeline-scene', '9982748c2eaef4b5875ccc6bc972a5296021bf56', ['html', 'css', 'javascript', 'webgl2']),
+        ('reversal-interruption-bench', 'd9ead5fc38b947590a521b50a4f8f52eb436b4b0', ['html', 'css', 'javascript']),
+    ):
+        item = after['records'].pop('praxis:examples:' + name)
+        test.assertEqual(item['inspected_source_blob'], blob)
+        test.assertEqual(item['technologies_present'], technologies)
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d','webgl2'])
+    item = after['records'].pop('praxis:examples:tidebell-generative-soundscape')
+    test.assertEqual(item['inspected_source_blob'], 'ededdbf82862d1b480d8353b57f309733c87e4e5')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:detent-interface-sounds')
+    test.assertEqual(item['inspected_source_blob'], '8390c7817f15d7585cc50aa09c254ffc36d2ba22')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d'])
+    item = after['records'].pop('praxis:examples:pressing-audio-print')
+    test.assertEqual(item['inspected_source_blob'], 'f754247cd6a3cecea021f3eca89495c6d60275e0')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d'])
+    for cid, blob, expected in (
+        ('praxis:examples:cadence-text-motion', '7fc1d30bb4ea808b08f205bccbc624772a2d0af8', ['html', 'css', 'javascript']),
+        ('praxis:examples:elastic-variable-type', 'e948c224eada69d9eb63decd296e447842ade6b8', ['html', 'css', 'javascript']),
+        ('praxis:examples:slipstream-text-flow', '500b696f573f2c51ab2889b8d9f52c9b070fe140', ['html', 'css', 'javascript', 'canvas2d']),
+        ('praxis:examples:monolith-lettering', 'a01804f4e578649c07bb9a568cb4ffc6804ab973', ['html', 'css', 'javascript', 'canvas2d', 'webgl2']),
+        ('praxis:examples:folio-editorial', '79b5e097cbc4b0117a66998b5a6fd9abf996f776', ['html', 'css']),
+    ):
+        item = after['records'].pop(cid)
+        test.assertEqual(item['inspected_source_blob'], blob)
+        test.assertEqual(item['technologies_present'], expected)
+    for cid, blob in kits.items():
+        item = after['records'].pop(cid)
+        test.assertEqual(item['inspected_source_blob'], blob)
+        test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript'])
+    item = after['records'].pop('praxis:examples:outbound-star-flight')
+    test.assertEqual(item['inspected_source_blob'], '29114f10ab44cf4d00ee8231531a7089b734b2b1')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:templates:adit-descent')
+    test.assertEqual(item['inspected_source_blob'], '2db565d557eb8fff27522c96ab485e172732af11')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:heft-rigid-bodies')
+    test.assertEqual(item['inspected_source_blob'], 'a45ea5048fab2c7309b8f5fdea2d742f7d3ca3a3')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
+    item = after['records'].pop('praxis:examples:tether-balanced-mobile')
+    test.assertEqual(item['inspected_source_blob'], '0188122fa46f3a63d83e6fb1501cb84c4fc263f7')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:atrium-walkable-gallery')
+    test.assertEqual(item['inspected_source_blob'], '5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
     test.assertEqual(after, before)
     before = json.loads(p.git(root, 'show', baseline + ':relations/practical-roles.json'))
     after = json.loads(p.git(root, 'show', commit + ':catalog/relations/practical-roles.json'))
@@ -147,6 +429,18 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:landscape-motion-optional')
     test.assertEqual(item['inspected_source_blob'], '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc')
     test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:cumulus-volumetric-clouds')
+    test.assertEqual(item['inspected_source_blob'], '93bb39445145e47213ed07b3a87f3a8aa912e6d2')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:nave-light-shafts')
+    test.assertEqual(item['inspected_source_blob'], '7b2101fce61ecc8e5b8ce3a2daa2a43269a9bfc1')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:meld-distance-sculpture')
+    test.assertEqual(item['inspected_source_blob'], 'ace8c7849f9a85277df87d6193ecc05e7a8f346d')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:seachange-environment-transition')
+    test.assertEqual(item['inspected_source_blob'], '1f372716cf51e5b5793b8267bc226f7470058d64')
+    test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:doorway-portal')
     test.assertEqual(item['inspected_source_blob'], '4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63')
     test.assertEqual(item['role'], 'graphics_study')
@@ -156,9 +450,65 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:ascent-atmosphere')
     test.assertEqual(item['inspected_source_blob'], '73715bdfe71c76126615e3894cdb92f8e9467a0d')
     test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:filament-procedural-lamp')
+    test.assertEqual(item['inspected_source_blob'], '54d8edbec9396b370f80527052479c5e1313f72b')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:trace-reference-object')
+    test.assertEqual(item['inspected_source_blob'], 'edb7ee2e9fc7db6ca990764d3e4d289974f0241b')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:tare-model-weight')
+    test.assertEqual(item['inspected_source_blob'], '57507b50b0ee7aa9991c1ed319b63e10c4a42fe7')
+    test.assertEqual(item['role'], 'technique_study')
+    for name, blob, role in (
+        ('hawser-gesture-sheet', '975c7f7181400a375ff8b9a92643d9debeca245d', 'interaction_study'),
+        ('relay-shared-continuity', 'e12338067e67c576de9c0c3a61867b5e34e618c6', 'interaction_study'),
+        ('overture-timeline-scene', '9982748c2eaef4b5875ccc6bc972a5296021bf56', 'technique_study'),
+        ('reversal-interruption-bench', 'd9ead5fc38b947590a521b50a4f8f52eb436b4b0', 'technique_study'),
+    ):
+        item = after['records'].pop('praxis:examples:' + name)
+        test.assertEqual(item['inspected_source_blob'], blob)
+        test.assertEqual(item['role'], role)
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:tidebell-generative-soundscape')
+    test.assertEqual(item['inspected_source_blob'], 'ededdbf82862d1b480d8353b57f309733c87e4e5')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:detent-interface-sounds')
+    test.assertEqual(item['inspected_source_blob'], '8390c7817f15d7585cc50aa09c254ffc36d2ba22')
+    test.assertEqual(item['role'], 'interaction_study')
+    item = after['records'].pop('praxis:examples:pressing-audio-print')
+    test.assertEqual(item['inspected_source_blob'], 'f754247cd6a3cecea021f3eca89495c6d60275e0')
+    test.assertEqual(item['role'], 'graphics_study')
+    for cid, blob, expected in (
+        ('praxis:examples:cadence-text-motion', '7fc1d30bb4ea808b08f205bccbc624772a2d0af8', 'technique_study'),
+        ('praxis:examples:elastic-variable-type', 'e948c224eada69d9eb63decd296e447842ade6b8', 'interaction_study'),
+        ('praxis:examples:slipstream-text-flow', '500b696f573f2c51ab2889b8d9f52c9b070fe140', 'interaction_study'),
+        ('praxis:examples:monolith-lettering', 'a01804f4e578649c07bb9a568cb4ffc6804ab973', 'graphics_study'),
+        ('praxis:examples:folio-editorial', '79b5e097cbc4b0117a66998b5a6fd9abf996f776', 'page_layout'),
+    ):
+        item = after['records'].pop(cid)
+        test.assertEqual(item['inspected_source_blob'], blob)
+        test.assertEqual(item['role'], expected)
+    for cid, blob in kits.items():
+        item = after['records'].pop(cid)
+        test.assertEqual(item['inspected_source_blob'], blob)
+        test.assertEqual(item['role'], 'complete_composition' if ':templates:' in cid else 'interaction_study')
+    item = after['records'].pop('praxis:examples:heft-rigid-bodies')
+    test.assertEqual(item['inspected_source_blob'], 'a45ea5048fab2c7309b8f5fdea2d742f7d3ca3a3')
+    test.assertEqual(item['role'], 'interaction_study')
+    item = after['records'].pop('praxis:examples:tether-balanced-mobile')
+    test.assertEqual(item['inspected_source_blob'], '0188122fa46f3a63d83e6fb1501cb84c4fc263f7')
+    test.assertEqual(item['role'], 'interaction_study')
+    item = after['records'].pop('praxis:examples:atrium-walkable-gallery')
+    test.assertEqual(item['inspected_source_blob'], '5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2')
+    test.assertEqual(item['role'], 'complete_composition')
+    item = after['records'].pop('praxis:examples:outbound-star-flight')
+    test.assertEqual(item['inspected_source_blob'], '29114f10ab44cf4d00ee8231531a7089b734b2b1')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:templates:adit-descent')
+    test.assertEqual(item['inspected_source_blob'], '2db565d557eb8fff27522c96ab485e172732af11')
+    test.assertEqual(item['role'], 'complete_composition')
     test.assertEqual(after, before)
 
 

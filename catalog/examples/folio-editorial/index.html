@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FOLIO / A quiet page, properly set</title>
+<link rel="stylesheet" href="../shared-type/fonts.css">
+<style>
+/* Everything vertical is a multiple of --line, so text beside text shares its baselines. */
+:root{--line:28px;--size:18.5px;--ink:#17231d;--soft:#55635b;--mark:#1d6243;--rule:#b9c4bd;--measure:31rem;--note:13.5rem;background:#fff;color:var(--ink);font:400 var(--size)/var(--line) Literata,Georgia,serif;font-optical-sizing:auto;font-variant-numeric:oldstyle-nums proportional-nums;font-kerning:normal;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}body{margin:0;padding:calc(var(--line)*2) clamp(20px,6vw,96px) calc(var(--line)*4)}
+.page{display:grid;grid-template-columns:minmax(0,var(--measure)) var(--note);column-gap:calc(var(--line)*2);max-width:52rem;margin-inline:auto}.page>*{grid-column:1}
+.top{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px;font-size:15px;color:var(--soft);margin-bottom:calc(var(--line)*4)}
+.page>h1{grid-column:1/-1;font-size:clamp(42px,6.4vw,76px);line-height:calc(var(--line)*3);font-weight:420;letter-spacing:-.028em;margin:0 0 var(--line);text-wrap:balance;max-width:13em}
+@media(max-width:760px){.page>h1{line-height:calc(var(--line)*1.75)}}
+/* Text that wraps sits on whole lines, so the grid holds however many lines a browser breaks it into. */
+.lead{font-size:22px;line-height:var(--line);font-weight:360;letter-spacing:-.008em;margin:0 0 calc(var(--line)*2);text-wrap:pretty;color:var(--soft)}
+h2{font-size:24px;line-height:var(--line);font-weight:600;letter-spacing:-.012em;margin:calc(var(--line)*2) 0 var(--line);text-wrap:balance;break-after:avoid}
+p{margin:0;text-wrap:pretty;hanging-punctuation:first allow-end;hyphens:manual;orphans:2;widows:2}p+p{text-indent:1.5em}
+.page>.opening{text-indent:0}.opening::first-line{font-weight:560}
+.opening::first-letter{float:left;font-size:calc(var(--line)*3.62);line-height:calc(var(--line)*3);font-weight:420;padding-right:.07em;margin-left:-.045em;color:var(--mark)}
+@supports(initial-letter:3) or (-webkit-initial-letter:3){.opening::first-letter{float:none;font-size:inherit;line-height:inherit;margin:0;padding:0;-webkit-initial-letter:3;initial-letter:3;margin-right:.12em}}
+.note{grid-column:2;font-size:14.5px;line-height:calc(var(--line)*.75);color:var(--soft);font-weight:430;margin:0;text-indent:0!important}.note b{color:var(--mark);font-weight:650}
+sup{font-size:.68em;line-height:0;vertical-align:.42em;font-weight:650;color:var(--mark);font-variant-numeric:lining-nums}
+blockquote{margin:calc(var(--line)*1.5) 0;font-style:italic;font-size:24px;line-height:var(--line);font-weight:360;letter-spacing:-.012em}blockquote p{text-indent:-.44em;text-wrap:balance}
+table{border-collapse:collapse;width:100%;margin:var(--line) 0 calc(var(--line)*.5);font-size:16.5px;font-variant-numeric:lining-nums tabular-nums}caption{text-align:left;font-weight:600;padding-bottom:calc(var(--line)/2);line-height:var(--line)}
+th,td{padding:0 0 0 16px;height:var(--line);line-height:var(--line);text-align:right;font-weight:400;box-shadow:0 1px var(--rule)}th:first-child,td:first-child{text-align:left;padding-left:0}thead th{font-weight:600}tr.ours{color:var(--mark);font-weight:640}
+.frac{font-variant-numeric:diagonal-fractions}abbr{letter-spacing:.045em;font-size:.88em;text-decoration:none;font-variant-numeric:lining-nums}
+label.grid{cursor:pointer;color:var(--ink)}label.grid input{accent-color:var(--mark);width:16px;height:16px;vertical-align:-2px;margin:0 6px 0 0}:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+body:has(#lines:checked) .page{background:repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),#7fb79b 0 var(--line))}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,var(--measure))}.note{grid-column:1;margin:calc(var(--line)/2) 0 calc(var(--line)/2) 1.5em;padding-left:1em;border-left:2px solid var(--rule)}.note+p{text-indent:1.5em}.top{margin-bottom:calc(var(--line)*2)}}
+@media(max-width:480px){:root{--size:17.5px;--line:27px}.lead{font-size:21px}}
+@media print{:root{--size:10.5pt;--line:15pt;background:none}body{padding:0}.grid{display:none}.page{grid-template-columns:minmax(0,1fr) 38mm;column-gap:8mm;max-width:none}h1{font-size:32pt}.note{font-size:8pt}h2,.lead{font-size:14pt}blockquote{font-size:16pt}table{font-size:9.5pt;break-inside:avoid}@page{margin:20mm 18mm}}
+</style></head><body>
+<article class="page">
+<div class="top"><span>Notes on setting a page</span><label class="grid"><input type="checkbox" id="lines">Show the line grid</label></div>
+<h1>The width of a comfortable sentence</h1>
+<p class="lead">Before the typeface, before the color, one decision settles whether anybody will finish reading: how far the eye must travel before it is allowed to turn back.</p>
+<p class="opening">Reading is a series of small jumps. The eye lands, takes in a few letters on either side, and jumps again. At the end of the line it makes one long return, and that return is where things go wrong. If the line was too long, the eye comes back to the wrong place and reads a sentence twice. If it was too short, it spends the whole time turning around, like a swimmer in a very small pool.</p>
+<p>Printers settled on a comfortable range long before anyone measured it.<sup>1</sup> Somewhere between 45 and 75 characters suits a single column of continuous text. On a wide screen this one holds about 64. You did not notice, which is the point.</p>
+<p class="note"><b>1</b> Robert Bringhurst gives this range in <i>The Elements of Typographic Style</i>, with 66 as his ideal for a single column.</p>
+<h2>Space between the lines belongs to the length of the lines</h2>
+<p>A long line needs more space beneath it, because the eye needs a clear lane to travel home in. A short one can sit closer. Here the text is 18½ pixels tall on a line of 28, close to <span class="frac">3/2</span>, and everything else on the page is counted in the same 28.<sup>2</sup> Headings, notes and tables each take a whole number of lines or a simple share of one, so that columns standing side by side agree with each other.</p>
+<p class="note"><b>2</b> Tick “Show the line grid” at the top to see it. Small notes use three quarters of a line, and so meet the main text again every fourth line.</p>
+<blockquote><p>“A page is well set when the reader remembers the argument and not the page.”</p></blockquote>
+<p>None of this is decoration. The figures in a sentence, such as 1984 or 365, are drawn with tails and shoulders like lowercase letters, so they do not shout. The figures in a table stand at one height and one width, so they can be compared at a glance. Both sets live in the same font file. Someone only has to ask for them.</p>
+<table><caption>The main text of this essay, measured at three widths on a computer</caption><thead><tr><th scope="col">Setting</th><th scope="col">Characters</th><th scope="col">Lines</th><th scope="col">Per 100 words</th></tr></thead>
+<tbody><tr><td>Narrow column</td><td>33</td><td>57</td><td>16.0</td></tr><tr class="ours"><td>This page</td><td>64</td><td>29</td><td>8.1</td></tr><tr><td>Full browser window</td><td>209</td><td>11</td><td>3.1</td></tr></tbody></table>
+<h2>Leave the last word to the reader</h2>
+<p>There are smaller courtesies. The opening quotation mark above hangs outside the column, because a mark that light would otherwise leave a dent in the edge. The titles break into lines of similar length instead of dropping one word on its own. Large type is drawn finer and small type sturdier, since a letter enlarged from 9 points to 70 looks as clumsy as a child in a parent’s coat.<sup>3</sup></p>
+<p class="note"><b>3</b> The typeface, Literata, carries these drawings on an optical size axis, and the browser picks the right one by itself.</p>
+<p>Do all of it and nobody will say a word about it. They will simply get to the end, as you have.</p>
+</article></body></html>
