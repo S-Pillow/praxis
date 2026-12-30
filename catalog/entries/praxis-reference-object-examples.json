@@ -1,0 +1,66 @@
+[
+  {
+    "catalog_id": "praxis:examples:trace-reference-object",
+    "entry_type": "example",
+    "original_name": "TRACE",
+    "normalized_name": "TRACE picture to editable 3D object",
+    "description": "Turns one picture of an object on a plain backdrop into an editable 3D object in the browser. Reads the outline and front colors, spins round objects or cuts flat ones with their holes, scores how well the front outline matches, and lists what the picture cannot show. Drag outline points to correct it, then save the 3D file or its numbers. No upload and no AI model.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/3727d2296eab0e818f253d644dddf58e71e64937/catalog/examples/trace-reference-object/trace.mjs",
+    "source_path_or_key": "catalog/examples/trace-reference-object/trace.mjs",
+    "source_ref": "3727d2296eab0e818f253d644dddf58e71e64937",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/3727d2296eab0e818f253d644dddf58e71e64937/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)",
+      "Praxis shared object kit (catalog/examples/shared-object-kit; Apache-2.0)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/trace-reference-object/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-three-r182 and shared-object-kit folders",
+      "Needs a level, straight-on picture of one whole object on a plain backdrop; only spun or flat shapes",
+      "Depth, back, inside and real size are assumptions; the match score covers the front outline only",
+      "WebGL2 is needed for the 3D view; tracing and saving work without it",
+      "Light and shadow in the picture stay in the colors; output is not certified for fabrication",
+      "Checked only in Chromium with software rendering and drawn test pictures, not real photographs; no real GPU, Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "image to 3D",
+      "picture to 3D object",
+      "photo to 3D model",
+      "reference image",
+      "reference-based modeling",
+      "turn a photo into an object",
+      "silhouette tracing",
+      "outline extraction",
+      "background removal",
+      "surface of revolution",
+      "lathe profile",
+      "extruded outline",
+      "vectorize an image",
+      "editable profile points",
+      "drag points to reshape",
+      "single image reconstruction",
+      "silhouette comparison",
+      "match score",
+      "vertex colors",
+      "local image processing",
+      "GLB export"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:filament-procedural-lamp"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering: three drawn pictures matched 98 to 99 percent of the front outline, a wrong method scored low and said so, point editing by keyboard and drag, undo, own picture, unreadable and empty pictures, both downloads, repeated unmount and mount, lost context, no-WebGL use and phone layout. Known shapes were recovered within 4 percent of exact volume. Saved files had no errors or warnings in Khronos glTF Validator 2.0.0-dev.3.10.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

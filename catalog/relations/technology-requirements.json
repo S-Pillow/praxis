@@ -858,6 +858,35 @@
         "webgl2"
       ],
       "observation": "ES modules, GLSL ES 3.00 shaders, half-float render targets and the Three.js r182 WebGLRenderer, which require WebGL2. An SVG diagram is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:filament-procedural-lamp": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "3727d2296eab0e818f253d644dddf58e71e64937",
+      "catalog_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
+      "inspected_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
+      "inspected_source_blob": "54d8edbec9396b370f80527052479c5e1313f72b",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules building all geometry in code with the Three.js r182 WebGLRenderer, which requires WebGL2. An SVG drawing is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:trace-reference-object": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "3727d2296eab0e818f253d644dddf58e71e64937",
+      "catalog_source_path": "catalog/examples/trace-reference-object/trace.mjs",
+      "inspected_source_path": "catalog/examples/trace-reference-object/trace.mjs",
+      "inspected_source_blob": "edb7ee2e9fc7db6ca990764d3e4d289974f0241b",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "ES modules; reference pictures are drawn and read with Canvas 2D, the outline editor is SVG, and the object is drawn by the Three.js r182 WebGLRenderer, which requires WebGL2. Tracing and saving work without WebGL."
     }
   }
 }

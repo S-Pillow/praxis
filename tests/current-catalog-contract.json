@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_catalog_tree": "0078d3edfe7d7a36011a46a98bc6a210816cd75b",
   "baseline_records": 5518,
-  "current_records": 5527,
+  "current_records": 5529,
   "datasets": {
     "mengto-landscape-examples.json": 1,
     "praxis-cutaway-examples.json": 1,
@@ -56,7 +56,9 @@
     "praxis-landscape-adaptation-examples.json": 1,
     "praxis-planet-atmosphere-examples.json": 1,
     "praxis-portal-examples.json": 1,
-    "praxis-glass-examples.json": 1
+    "praxis-glass-examples.json": 1,
+    "praxis-procedural-object-examples.json": 1,
+    "praxis-reference-object-examples.json": 1
   },
   "approved_bundle_ids": [
     "mengto:examples:threejs-landscape",
@@ -66,8 +68,10 @@
     "praxis:examples:landscape-motion-optional",
     "praxis:examples:ascent-atmosphere",
     "praxis:examples:doorway-portal",
-    "praxis:examples:glasswork-refraction"
+    "praxis:examples:glasswork-refraction",
+    "praxis:examples:filament-procedural-lamp",
+    "praxis:examples:trace-reference-object"
   ],
-  "technology_records": 62,
-  "practical_role_records": 56
+  "technology_records": 64,
+  "practical_role_records": 58
 }

@@ -218,3 +218,8 @@ ASCENT, a ground-to-space atmosphere with no data files; catalog 5,525. See [rec
 ## Doorway and glass samples added — 30 December 2026
 
 DOORWAY, GLASSWORK and a one-command sample starter; catalog 5,527. See [record](../research/v17-creative-toolbox/DREI-DOORWAY-GLASSWORK.md). Next: not chosen yet. Emil motion is already being worked on separately, as the owner confirmed on 30 December 2026; do not start it again here.
+
+
+## 3D object samples added — 30 December 2026
+
+FILAMENT (an object built from numbers) and TRACE (one picture to an editable object); catalog 5,529 once combined with the doorway and glass samples. See [record](../research/v17-creative-toolbox/PROCEDURAL-AND-REFERENCE-OBJECTS.md).

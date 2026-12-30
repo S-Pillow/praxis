@@ -409,6 +409,14 @@ def source_identity(files, commit, tree, version, state):
         'praxis-planet-atmosphere-examples': '659eea1638920617e2837c367abf05cd7de5e1dd',
         'praxis-portal-examples': 'b6291a500fccdc7aee4774b10d3a78db5141b454',
         'praxis-glass-examples': 'b6291a500fccdc7aee4774b10d3a78db5141b454',
+        'praxis-procedural-object-examples': '3727d2296eab0e818f253d644dddf58e71e64937',
+        'praxis-reference-object-examples': '3727d2296eab0e818f253d644dddf58e71e64937',
+    }
+    # Original geometry helpers shared by the two object samples.
+    object_kit = {
+        'shared-object-kit/README.md': 'a211b4efea19678a6cefff9748e14e726fa41878',
+        'shared-object-kit/glb.mjs': '6c7517ba4a3f19a3247e8722422f69c4758f675c',
+        'shared-object-kit/shapes.mjs': '7d79e465621b5d4ae0dc9add4c77ca9e5e0e8e93',
     }
     for name, catalog_id, source, blobs in (
         ('praxis-boolean-examples', 'praxis:examples:carve-boolean-solid', 'carve-boolean-solid/solid.mjs', {
@@ -458,6 +466,20 @@ def source_identity(files, commit, tree, version, state):
             'glasswork-refraction/glass.mjs': 'f344d9a8dd5f5476f530b083bf9d7df5a30a07a8',
             'glasswork-refraction/index.html': '0446f8f2bb9f26ddfae1be14b29e595238a470dd',
             'glasswork-refraction/scene.mjs': '36076790ff0087a72c471b4960b0f0baa123befa',
+        }),
+        ('praxis-procedural-object-examples', 'praxis:examples:filament-procedural-lamp', 'filament-procedural-lamp/lamp.mjs', {
+            **object_kit,
+            'filament-procedural-lamp/README.md': 'c127838669d572d7c365e58d6491179023d0f821',
+            'filament-procedural-lamp/index.html': 'fd6128c68c98f459e93c5188e8b0bc97b63f6fa3',
+            'filament-procedural-lamp/lamp.mjs': '54d8edbec9396b370f80527052479c5e1313f72b',
+            'filament-procedural-lamp/scene.mjs': '76ac0512f24133b7c17890ec2e1bb027e394a07e',
+        }),
+        ('praxis-reference-object-examples', 'praxis:examples:trace-reference-object', 'trace-reference-object/trace.mjs', {
+            **object_kit,
+            'trace-reference-object/README.md': '5ce3f4dd38bf815df90b3752facbc9a8e27ec903',
+            'trace-reference-object/index.html': 'febcc185b8c2a5b67f2d63b88eb7801e24dba7b5',
+            'trace-reference-object/scene.mjs': '0da3c98229eff5921d0a86981b155c809b45b9d4',
+            'trace-reference-object/trace.mjs': 'edb7ee2e9fc7db6ca990764d3e4d289974f0241b',
         }),
     ):
         entry_path = 'catalog/entries/' + name + '.json'
