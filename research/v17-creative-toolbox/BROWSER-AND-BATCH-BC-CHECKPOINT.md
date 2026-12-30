@@ -39,3 +39,10 @@ Real graphics cards and frame rate, Firefox, Safari, physical phones, screen rea
 ## Next
 
 Batch B atmosphere (three-geospatial): its lookup tables and any data or service rights need checking before anything is bundled. Then Drei Vanilla and Emil motion work, as already queued. VESPER stays private until its rights are settled.
+
+
+## Independent handover, green checkpoint and known defects
+
+Remote 82a91550926210e859cd5c6e3e930ecad802cfdb, tree bb1f05c1c1bf3aad27a9bf623d3a4d0e36bf6705. Run 52664920161: all four jobs passed (browser 5/5; Linux and Windows 462 Python including one skipped, Cursor 20, VS Code 9, geometry/source 9; retrieval passed). Job conclusions independently read back; detailed counts and screenshot retention through 2027-03-30 reported by Claude. Screenshots not independently downloaded or inspected. Earlier failure preserved. Browser test uses smaller viewport, controlled landscape frames, afterEach cleanup and longer timeout, not production changes. Software rendering evidence only.
+
+Claude's local documentation commit d6c9717 is not available on the remote; this handover records its reported findings without claiming to reproduce that commit. CARVE uncut parts reportedly passed strict edge tests; nine cut cases failed with 333–2752 unmatched edges despite volume agreement. T-junctions are a hypothesis, not proven. Do not claim watertightness, CAD or printable geometry. WAKE uses both time and distance emission; ribbons time only. Paused pointer changes target without immediate redraw. CARVE/WAKE lack full teardown. Preserve original MengTo landscape bytes and investigate separate accessible adaptation. Next: correct metadata and claims, topology diagnostics, paused pointer, teardown and lifecycle verification; continue source-level atmospheric, Drei Vanilla and Emil acquisitions and vocabulary. No release, merge, version bump, canonical changes or private VESPER distribution.

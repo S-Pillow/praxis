@@ -198,3 +198,8 @@ Owner approved expanded graphics, physics, geospatial, modeling, particle, audio
 ## CT browser evidence and first B/C samples — 29 December 2026
 
 SECTION, landscape and underwater now have real browser evidence. CARVE (true solid cutting) and WAKE (particle trails) added; catalog 5,523. See [checkpoint](../research/v17-creative-toolbox/BROWSER-AND-BATCH-BC-CHECKPOINT.md). Next: three-geospatial atmosphere, after a rights check. No release, version or canonical AIPF change.
+
+
+## Green Creative Toolbox handover
+
+All four jobs passed at 82a9155 (run 52664920161), five software-rendered browser samples, 5523 records. See [handover and limitations](../research/v17-creative-toolbox/BROWSER-AND-BATCH-BC-CHECKPOINT.md). CARVE topology and WAKE semantics/lifecycle corrections pending; no release authority.

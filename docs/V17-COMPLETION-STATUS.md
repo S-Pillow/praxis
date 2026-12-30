@@ -92,3 +92,8 @@ See [checkpoint](../research/v17-creative-toolbox/CT-01-02-CHECKPOINT.md) and [f
 ## CT browser evidence and first B/C samples
 
 This supersedes the earlier "5,520 records, regressions failing, no browser acceptance" checkpoint. Run 52648682262 passed at bd8bf5bb. Five toolbox samples have now been exercised in software-rendered Chromium; real GPU, other browsers, phones and screen readers remain untested. Details: [checkpoint](../research/v17-creative-toolbox/BROWSER-AND-BATCH-BC-CHECKPOINT.md). CT-03 is still in progress, CT-04–09 are open, and v1.7 is not ready to release.
+
+
+## Green Creative Toolbox handover
+
+All four jobs passed at 82a9155 (run 52664920161), five software-rendered browser samples, 5523 records. See [handover and limitations](../research/v17-creative-toolbox/BROWSER-AND-BATCH-BC-CHECKPOINT.md). CARVE topology and WAKE semantics/lifecycle corrections pending; no release authority.
