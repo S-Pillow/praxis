@@ -30,14 +30,14 @@ Milliseconds to draw one moving frame at 640 by 480 in Chromium with software re
 | SEACHANGE, midway through a change | 279 | 1052 |
 | FILAMENT, changing daylight | 56 | 163 |
 
-The new scenes cost about 3 to 4 times more to draw. CUMULUS also draws its clouds smaller in flight when frames take longer than about 26 ms, then returns to full detail at rest. OVERTURE was not timed.
+The new scenes cost about 3 to 4 times more to draw at full detail. When DOORWAY, SEACHANGE or OVERTURE falls behind while moving, it lowers sharpness and thins its grass, then returns to full detail at rest. In the same software test at one pixel per point, that brought DOORWAY's walk from about 430 to 300 ms and a SEACHANGE change from about 1010 to 660 ms. Windows under 600 pixels wide start with 60 percent of the grass; in pictures at phone size the difference is hard to see. CUMULUS also draws its clouds smaller in flight when frames take longer than about 26 ms, then returns to full detail at rest. OVERTURE took 37 ms after; its old version was not timed.
 
 ## Checked
 
 - Chromium suites covering the five changed samples and NAVE pass.
 - Firefox 162: all five changed samples opened, drew correctly and answered a slider, by a hand-written script. The official suites were not run in Firefox here; the workflow does that.
 - Phone-sized window in Chromium for the four new looks.
-- The DOORWAY crossing check now compares the step through the door with an ordinary step of the same size. A fixed limit no longer works, because close grass changes about half the picture at any step.
+- The DOORWAY crossing check now averages 16-pixel blocks, so grass cancels out, and compares the step through the door with an ordinary step of the same length. An ordinary step differs by about 2.7 levels. Three deliberate faults each failed it: a 25 cm sideways shift (5.6), a 50 cm leap ahead (8.3) and 12 percent more brightness (7.1).
 
 ## Not established
 

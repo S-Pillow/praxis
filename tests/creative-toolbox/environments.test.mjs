@@ -53,3 +53,13 @@ test('the nature kit repeats itself, and makes shapes with no broken numbers or 
   assert.deepEqual(kit.tree(3).wood.attributes.position.array, trunk.attributes.position.array); assert.notDeepEqual(other.wood.attributes.position.array, trunk.attributes.position.array);
   assert.deepEqual(kit.rock(7).attributes.position.array, made.rock.attributes.position.array);
 });
+test('a device that falls behind gets a lighter picture while things move, and all of it back at rest', async () => {
+  const {pacer, plant} = await import(new URL('shared-nature-kit/nature.mjs', base)), scene = new T.Scene(), spots = Array.from({length: 100}, (_, x) => ({x, z: 0}));
+  const grass = plant(scene, new T.BoxGeometry(), new T.MeshBasicMaterial(), spots, {cast: false}), tree = plant(scene, new T.BoxGeometry(), new T.MeshBasicMaterial(), spots);
+  let ratio = 0; const tempo = pacer({setPixelRatio(v) { ratio = v; }, setSize() {}}); tempo.size(1200, 800); let now = 1000; const run = (n, gap) => { for (let i = 0; i < n; i++) tempo.before([scene], true, now += gap); };
+  run(60, 16); assert.equal(tempo.level, 0); assert.deepEqual([ratio, grass.count, tree.count], [1, 100, 100]);
+  for (let i = 0; i < 20; i++) { run(3, 40); run(1, 16); } assert.equal(tempo.level, 0, 'a few late frames change nothing');
+  run(9, 40); assert.equal(tempo.level, 1); assert.ok(ratio < 1 && grass.count === 70 && tree.count === 100);
+  run(40, 40); assert.equal(tempo.level, 2); tempo.before([scene]); assert.deepEqual([ratio, grass.count], [1, 100]);
+  tempo.size(390, 700); tempo.before([scene]); assert.equal(grass.count, 60, 'fewer plants on a narrow screen');
+});

@@ -2,29 +2,31 @@
 import * as T from 'three';
 import {animate, stop, calm, onCalmChange} from '../shared-motion/loop.mjs';
 import {Spring} from '../shared-motion/spring.mjs';
+import {pacer} from '../shared-nature-kit/nature.mjs';
 import {score} from './score.mjs';
 import {buildPavilion} from './pavilion.mjs';
 
 const $ = id => document.getElementById(id), canvas = $('canvas'), chapters = [...$('chapters').children];
 const LENGTH = 26; // seconds from first light to lamps
-let time = 0, playing = 0, ownScroll = -1, renderer, place, drawn;
+let time = 0, playing = 0, ownScroll = -1, renderer, place, drawn, tempo, travelling = false, scrolled = 0, settle = 0;
 
 $('stillFins').innerHTML = Array.from({length: 19}, (_, i) => `<rect x="${112 + i * 26.1}" y="378" width="5" height="22"/>`).join('');
 try {
   renderer = new T.WebGLRenderer({canvas, antialias: true}); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-  place = buildPavilion(); $('still').remove();
+  place = buildPavilion(); tempo = pacer(renderer); $('still').remove();
 } catch (error) { canvas.hidden = true; $('note').textContent = 'This browser could not start WebGL2, so the plan is shown instead. The text still follows the day.'; }
 
+const jump = new Spring(0, {response: 1.5, rest: .02});
 /** With reduced motion there is no journey between chapters, only the moment that sums each one up. */
 const shownTime = () => calm() ? score.cue(time).rest : time;
 let words = '';
-function draw() {
+function draw(clock = 0) {
   const t = shownTime(), cue = calm() ? score.cue(time) : score.cue(t);
   if (cue.id !== words) { words = cue.id; for (const li of chapters) li.dataset.id === words ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); }
   $('scrub').value = time; $('scrub').setAttribute('aria-valuetext', `${cue.id}, ${Math.round(time)} percent`);
   if (!renderer) return false;
-  const {clientWidth: w, clientHeight: h} = $('view'), now = `${t}|${w}|${h}`; if (now === drawn || !w || !h) return false;
-  drawn = now; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); place.pose(score.at(t), w / h); renderer.render(place.scene, place.camera);
+  const {clientWidth: w, clientHeight: h} = $('view'), rolling = playing || travelling, moving = rolling || scrolled > 0, now = `${t}|${w}|${h}|${moving ? tempo.level : 0}`; if (now === drawn || !w || !h) return false;
+  drawn = now; tempo.size(w, h); tempo.before([place.scene], moving, rolling || (scrolled > 0 && matchMedia('(pointer: coarse)').matches) ? clock : 0); place.pose(score.at(t), w / h); renderer.render(place.scene, place.camera);
   return false;
 }
 const room = () => Math.max(1, $('track').offsetHeight - innerHeight);
@@ -34,7 +36,7 @@ function go(t, scroll = true) {
   if (scroll) { ownScroll = Math.round(time / score.duration * room()); scrollTo({top: ownScroll, behavior: 'instant'}); }
   animate(draw);
 }
-addEventListener('scroll', () => { if (Math.abs(scrollY - ownScroll) <= 1.5) return; halt(); ownScroll = -1; go(scrollY / room() * score.duration, false); }, {passive: true});
+addEventListener('scroll', () => { if (Math.abs(scrollY - ownScroll) <= 1.5) return; halt(); ownScroll = -1; scrolled = 1; clearTimeout(settle); settle = setTimeout(() => { scrolled = 0; animate(draw); }, 180); go(scrollY / room() * score.duration, false); }, {passive: true});
 
 let last = 0;
 const roll = now => {
@@ -50,15 +52,14 @@ function play(direction) {
   if (direction > 0 && time >= score.duration) go(0); if (direction < 0 && time <= 0) return;
   playing = direction; last = performance.now(); animate(roll); buttons();
 }
-function halt() { playing = 0; stop(roll); stop(travel); buttons(); }
+function halt() { playing = 0; travelling = false; stop(roll); stop(travel); buttons(); if (tempo?.level) animate(draw); }
 function buttons() {
   $('play').textContent = calm() ? 'Next' : playing > 0 ? 'Pause' : 'Play'; $('back').textContent = calm() ? 'Previous' : playing < 0 ? 'Pause' : 'Rewind';
   $('play').setAttribute('aria-pressed', String(playing > 0)); $('back').setAttribute('aria-pressed', String(playing < 0));
   for (const b of [$('play'), $('back')]) if (calm()) b.removeAttribute('aria-pressed');
 }
-const jump = new Spring(0, {response: 1.5, rest: .02});
-const travel = now => { go(jump.tick(now)); return !jump.resting; };
-function visit(cue) { const speed = jump.resting ? 0 : jump.read().velocity; halt(); if (calm()) return go(cue.rest); jump.set(time).to(cue.rest, {velocity: speed}); animate(travel); }
+const travel = now => { go(jump.tick(now)); return travelling = !jump.resting; };
+function visit(cue) { const speed = jump.resting ? 0 : jump.read().velocity; halt(); if (calm()) return go(cue.rest); jump.set(time).to(cue.rest, {velocity: speed}); travelling = true; animate(travel); }
 function step(direction) { const i = score.cues.indexOf(score.cue(time)); visit(score.cues[Math.min(score.cues.length - 1, Math.max(0, i + direction))]); }
 
 $('play').addEventListener('click', () => play(1)); $('back').addEventListener('click', () => play(-1));

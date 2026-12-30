@@ -372,6 +372,14 @@ const edges = async (sample, name) => {
   const small = await open(sample, {init: FRAME_BY_FRAME, ...phone, deviceScaleFactor: 1}); await step(small.page, 2); assert.ok(await noOverflow(small.page)); await shot(small.page, 'body', name); assert.deepEqual(small.faults, []); await small.close();
 };
 
+// How far two pictures differ once each 16-pixel block is averaged. Blades of grass cancel out; a shifted or recolored view does not.
+const drift = (a, b) => judge.evaluate(async pair => {
+  const [p, q] = await Promise.all(pair.map(async s => {
+    const i = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), g = new OffscreenCanvas(i.width, i.height).getContext('2d'); g.drawImage(i, 0, 0);
+    const {data} = g.getImageData(0, 0, i.width, i.height), w = i.width >> 4, h = i.height >> 4, sum = new Float64Array(w * h * 3); for (let y = 0; y < h * 16; y++) for (let x = 0; x < w * 16; x++) for (let k = 0; k < 3; k++) sum[((y >> 4) * w + (x >> 4)) * 3 + k] += data[(y * i.width + x) * 4 + k] / 256; return sum;
+  }));
+  return p.reduce((all, v, i) => all + Math.abs(v - q[i]), 0) / p.length;
+}, [a, b]);
 test('DOORWAY: another world shows only through the door, and you can walk through and look back', {skip}, async () => {
   const sample = 'doorway-portal/index.html', {page, faults, close} = await open(sample, {init: FRAME_BY_FRAME, viewport: {width: 640, height: 520}});
   const w = watcher(page), first = await w.begin('doorway'), where = () => page.textContent('#whereOut');
@@ -387,9 +395,9 @@ test('DOORWAY: another world shows only through the door, and you can walk throu
   await w.slide('walk', 300); assert.equal(await where(), 'in the snow');
   // Crossing: the picture just before the door and just after it must nearly match.
   await page.locator('#walk').fill('493'); await step(page, 2); const before = await shot(page, '#view'); await page.locator('#walk').fill('500'); await step(page, 2); const inside = await shot(page, '#view'); await page.locator('#walk').fill('507'); await step(page, 2); const after = w.state.last = await shot(page, '#view', 'doorway-meadow');
-  // Grass close by changes a lot at any step, so compare with two more steps of the same length, clear of the door.
-  await page.locator('#walk').fill('514'); await step(page, 2); const past = await shot(page, '#view'), usual = await changed(w.state.last, past); w.state.last = past;
-  assert.ok(await changed(before, inside) < usual * 1.15 + .02 && await changed(inside, after) < usual * 1.15 + .02, 'no jump at the door'); assert.equal(await where(), 'in the meadow');
+  // Compare with another step of the same length, clear of the door. Checked by hand: a sideways shift, a leap ahead and a change of brightness at the door each fail.
+  await page.locator('#walk').fill('514'); await step(page, 2); const past = await shot(page, '#view'), usual = await drift(w.state.last, past); w.state.last = past;
+  for (const d of [await drift(before, inside), await drift(inside, after)]) assert.ok(d < usual * 1.35, `no jump at the door: ${d} against ${usual}`); assert.equal(await where(), 'in the meadow');
   await w.slide('walk', 640); await w.answers('turn', () => page.click('#turn')); await shot(page, '#view', 'doorway-looking-back');
   await page.focus('#view'); for (const key of ['ArrowLeft', 'ArrowUp']) await w.answers(key, () => page.keyboard.press(key), .01);
   await w.answers('drag', async () => { await page.mouse.move(300, 200); await page.mouse.down(); await page.mouse.move(380, 190, {steps: 4}); await page.mouse.up(); });

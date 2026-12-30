@@ -8,6 +8,8 @@
 
 **Cost.** Grass and leaves are the expensive part. Use `tuft(..., {light: true})` away from the camera, `tree(seed, {twigs: false})` for the background and a lower `detail` for small rocks. Work out shadows once if nothing moves.
 
+**Keeping up.** `pacer(renderer)` lowers sharpness and thins grass and flowers while things move if frames keep taking longer than 26 ms, and brings everything back at rest. A window under 600 pixels wide starts with 60 percent of the grass. Call `size(w, h)` on resize and `before([scenes], moving, now)` ahead of each drawing.
+
 **Limits:** no wind, no distance-based detail, and not botanically exact. Surface patterns follow position, so a moving object needs `vLocal` rather than `vAt` in its code.
 
 Original Praxis code. Keep the sibling `shared-three-r182` folder.

@@ -223,9 +223,30 @@ void main() {`).replace('#include <color_fragment>', `#include <color_fragment>
 export function plant(scene, geometry, material, spots, {cast = true, receive = true} = {}) {
   const mesh = new T.InstancedMesh(geometry, material, Math.max(1, spots.length)), o = new T.Object3D(), c = new T.Color(); mesh.count = spots.length;
   spots.forEach((s, i) => { o.position.set(s.x, s.y ?? 0, s.z); o.rotation.set(s.lean ?? 0, s.turn ?? 0, s.roll ?? 0, 'YXZ'); if (Array.isArray(s.size)) o.scale.set(...s.size); else o.scale.setScalar(s.size ?? 1); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix); if (s.color !== undefined) mesh.setColorAt(i, c.set(s.color)); });
-  mesh.castShadow = cast; mesh.receiveShadow = receive; mesh.computeBoundingSphere(); scene.add(mesh); return mesh;
+  mesh.castShadow = cast; mesh.receiveShadow = receive; if (!cast && receive) mesh.userData.all = spots.length; /* grass and flowers: `pacer` may draw fewer */ mesh.computeBoundingSphere(); scene.add(mesh); return mesh;
 }
 // Plants several shapes over the same spots in turn, so neighbors differ.
 export const plantMixed = (scene, shapes, material, spots, options) => shapes.map((g, k) => plant(scene, g, material, spots.filter((_, i) => i % shapes.length === k), options));
+// ---------- Keeping up ----------
+// Sharpness, and the share of grass and flowers kept, at each step down.
+const STEPS = [[1, 1], [.78, .7], [.6, .45]], SMALL = 600;
+// Draws less while things move if a device falls behind, and everything again at rest. A narrow screen starts with fewer
+// plants, which are too small to tell apart there. Call `size` on resize and `before` ahead of each drawing. Pass `now`
+// only while frames follow one another by themselves, because a gap between two key presses says nothing about speed.
+export function pacer(renderer, {cap = 2, limit = 26} = {}) {
+  let level = 0, slow = 0, last = 0, w = 1, h = 1, sharpness = 0, sized = '';
+  return {
+    get level() { return level; },
+    size(width, height) { w = width; h = height; },
+    before(scenes, moving = false, now = 0) {
+      const gap = now && last ? now - last : 0; last = now; slow = gap > limit ? slow + 1 : 0;
+      if (slow > 5 && level < STEPS.length - 1) { level++; slow = 0; }
+      const [sharp, share] = STEPS[moving ? level : 0], full = Math.min(globalThis.devicePixelRatio || 1, cap), keep = share * (w < SMALL ? .6 : 1);
+      sharpness = Math.min(full, Math.max(.7, full * sharp)); const next = `${sharpness} ${w} ${h}`;
+      if (next !== sized) { sized = next; renderer.setPixelRatio(sharpness); renderer.setSize(w, h, false); }
+      for (const scene of scenes) scene.traverse(o => { if (o.userData.all !== undefined) o.count = Math.ceil(o.userData.all * keep); });
+    },
+  };
+}
 // Frees a scene built from this kit. The shared textures upload again by themselves if another scene needs them.
 export function clear(scene) { scene.traverse(o => { o.geometry?.dispose(); for (const m of [o.material ?? []].flat()) m.dispose(); if (o.isInstancedMesh) o.dispose(); o.shadow?.dispose(); }); scene.clear(); grain?.dispose(); for (const t of Object.values(sprigs)) t.dispose(); }
