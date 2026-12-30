@@ -226,14 +226,23 @@ class DecisionFocusTests(unittest.TestCase):
                      'Build a scroll storytelling page. Do not use 3D.', 'Build a festival landing page, no 3D effects',
                      'Build a hero with glass refraction and light shafts, no 3D graphics',
                      'Landing page for a clinic without 3D or video', 'Build a non-3D hero with large lettering',
-                     'Large hero lettering, flat rather than 3D', 'Large hero lettering, no three-dimensional effects'):
+                     'Large hero lettering, flat rather than 3D', 'Large hero lettering, no three-dimensional effects',
+                     'Night sky website but skip the 3D stuff', 'Museum gallery page, 3D is not allowed',
+                     'Particles that follow the cursor, nothing three-dimensional',
+                     "Lettering for a bakery, we don't want any 3D on the homepage",
+                     'Large lettering, no 3D effects in the hero', 'Museum gallery site. The client hates 3D'):
             for options in ({}, {'decision': 'graphics'}):
                 found = recommend(task, self.rows, platform='web', **options)
                 shown = [s['catalog_id'] for s in found.get('runnable_samples', []) + found['references']]
                 self.assertEqual([i for i in shown if webgl(i)], [], task)
                 self.assertTrue(any('3d' in p for p in found['task_signals']['prohibited']), task)
+        # Dropping the place keeps the next prohibition.
+        found = recommend('Lettering for a bakery, no 3D on the homepage and no video', self.rows, platform='web')
+        self.assertEqual(found['task_signals']['prohibited'], ['3d', 'video'])
         # Only 3D charts are ruled out here, and "not just" rules out nothing.
-        for task in ('Create 3D lettering for a hero, no 3D charts', 'Create lettering for a hero, not just 3D'):
+        for task in ('Create 3D lettering for a hero, no 3D charts', 'Create lettering for a hero, not just 3D',
+                     'Create lettering for a hero, no 3D in the charts',
+                     'Create 3D lettering for a hero, no 3D on the checkout page'):
             shown = recommend(task, self.rows, platform='web').get('runnable_samples', [])
             self.assertIn('praxis:examples:monolith-lettering', [s['catalog_id'] for s in shown], task)
 
