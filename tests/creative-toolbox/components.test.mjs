@@ -29,7 +29,9 @@ async function open(name, {clock, init, shot, ...options} = {}) {
   await page.goto(pathToFileURL(path.join(ROOT, 'catalog/examples', name, 'index.html')).href);
   await page.evaluate(() => document.fonts.ready);
   // One picture per page and size, taken in the load checks. The behaviour checks reopen pages many times and need none.
-  if (shot && process.env.PRAXIS_SHOTS) { fs.mkdirSync(process.env.PRAXIS_SHOTS, {recursive: true}); await page.screenshot({path: path.join(process.env.PRAXIS_SHOTS, `${name}-${options.viewport?.width || 1280}.png`), fullPage: true}); }
+  if (shot && process.env.PRAXIS_SHOTS) { fs.mkdirSync(process.env.PRAXIS_SHOTS, {recursive: true}); const picture = {path: path.join(process.env.PRAXIS_SHOTS, `${name}-${options.viewport?.width || 1280}.png`), fullPage: true};
+    // GitHub's Chromium now and then refuses its first capture. The picture is a record, not a check, so ask once more.
+    await page.screenshot(picture).catch(async () => { await page.waitForTimeout(500); await page.screenshot(picture); }); }
   return {page, faults, text: s => page.locator(s).innerText(), attr: (s, a) => page.locator(s).getAttribute(a)};
 }
 const phone = {viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true};
