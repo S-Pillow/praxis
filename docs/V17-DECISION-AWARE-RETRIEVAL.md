@@ -64,3 +64,5 @@ Known limits: subjects outside the list still depend on shared words. A furnitur
 Words with several everyday meanings, such as "space", "star" and "galaxy", name a subject only inside a phrase (`SUBJECT_PHRASES`): "outer space" is astronomy, while a coworking space, a star rating and a Galaxy phone are not. The first version got these wrong; the star flight thread found it.
 
 `runnable_samples` now keeps its second place for a complete template when one matches, so a single effect does not hide a whole page that fits. Everyday words no longer count towards the two matching words.
+
+"3D" and "2D" now count as evidence. Before 30 December 2026 every word under three letters was dropped, so a request for "3D text for a hero" was read as "text hero" and missed MONOLITH. They do not choose the direction, palette or font, because 3D is a medium and not a look. "big" counts for nothing, because it matched a "Big-Four" slide deck. Limit: "big bold animated heading" still finds no lettering sample, because the catalog says "headline".

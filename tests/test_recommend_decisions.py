@@ -208,6 +208,22 @@ class DecisionFocusTests(unittest.TestCase):
         self.assertEqual(recommend('Keep current theme. Editorial style.', identity,
                                    decision='direction')['references'], [])
 
+    def test_3d_counts_as_evidence_but_does_not_choose_the_look(self):
+        names = lambda items: [r['original_name'] for r in items]
+        # The last wording was written before the change and not tuned for.
+        for task in ('3D text for a hero', '3D logo lettering for an intro'):
+            self.assertIn('MONOLITH', names(recommend(task, self.rows, platform='web')['runnable_samples']), task)
+            self.assertIn('MONOLITH', names(recommend(task, self.rows, platform='web', decision='typography')['references']), task)
+        flat = recommend('gallery visitors can walk through', self.rows, platform='web')['references']
+        solid = recommend('3D gallery visitors can walk through', self.rows, platform='web')['references']
+        self.assertEqual(names(flat), names(solid))
+
+    def test_size_word_is_not_a_subject(self):
+        for decision in ('typography', 'graphics'):
+            found = recommend('big animated title', self.rows, platform='web', decision=decision)
+            self.assertEqual(found['references'][0]['original_name'], 'CADENCE')
+            self.assertNotIn('big', found['request_terms'])
+
     def test_nonvisual_and_accessibility_precedence(self):
         rows = [
             candidate('fixture:visual', 'example', 'Database migration'),

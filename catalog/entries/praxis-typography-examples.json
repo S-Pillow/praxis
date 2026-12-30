@@ -49,6 +49,9 @@
       "words light up on scroll",
       "word swap",
       "rotating headline word",
+      "animated headline",
+      "animated page title",
+      "title animation",
       "rolling numbers",
       "odometer digits",
       "animated number counter",
@@ -225,6 +228,8 @@
       "text geometry",
       "font to 3D outline",
       "title sequence",
+      "giant 3D letters",
+      "3D hero lettering",
       "camera pull back"
     ],
     "related_entry_ids": [
