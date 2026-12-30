@@ -30,6 +30,10 @@ Searches for a portal between two scenes, a doorway into another world, glass th
 
 Real graphics card speed, Firefox, Safari, physical phones or screen readers for these two samples. GitHub CI had not run when this was written.
 
+## Owner feedback
+
+30 December 2026: GLASSWORK was "really cool"; DOORWAY was less impressive but served its purpose. He did not say which computer or browser he used, so this is not a compatibility result.
+
 ## Next
 
-Emil Kowalski motion work.
+Not chosen yet. Emil Kowalski motion work is already being worked on separately, as the owner confirmed on 30 December 2026; do not start it again here.

@@ -30,4 +30,4 @@ All four GitHub jobs passed on the first attempt at 173b5e93 (run 52703004351). 
 
 ## Next
 
-Drei Vanilla is [done](DREI-DOORWAY-GLASSWORK.md); Emil motion work is next. The upstream volumetric clouds package needs its own rights and data review.
+Drei Vanilla is [done](DREI-DOORWAY-GLASSWORK.md); Emil motion work is already being worked on separately, as the owner confirmed on 30 December 2026; do not start it again here. The upstream volumetric clouds package needs its own rights and data review.
