@@ -1,6 +1,6 @@
 # Expressive components and complete templates
 
-2026-12-30. Roadmap phase 4. Sample source commit 073103dec22cd3f3a130d92543135537e25c5a08. Baseline: dev/v17-creative-toolbox at 173b5e9, 5,525 records.
+2026-12-30. Roadmap phase 4. Sample source commit f40d331dccf97ce0e0259bfb4be0d5781960cf31. Baseline: dev/v17-creative-toolbox at 173b5e9, 5,525 records.
 
 ## The gap
 
@@ -34,6 +34,7 @@ This was a judgement from reading the source and recognising the work, not a ful
 
 - MARGIN's contents links did not scroll on wide screens, because their targets had no layout box. Fixed, and all six pages are now checked for this.
 - MARGIN's year slider had no accessible name. Fixed.
+- A quick drag in WORKING PARTS dropped the row one place short, because moving it in the page ended its pointer capture. GitHub's browser run found this. Fixed, with a check for quick drags.
 - In forced colours mode the chosen price and the key cap edges were invisible, and some headings were clipped. Fixed after viewing.
 
 ## Lookup change
