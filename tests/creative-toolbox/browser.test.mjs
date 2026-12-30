@@ -221,3 +221,46 @@ test('CARVE and WAKE: explicit teardown and remount', {skip}, async () => {
   assert.deepEqual(faults,[]);await close();
  }
 });
+
+test('ASCENT: sky colors follow the physics from ground to space, and every control works', {skip}, async () => {
+  const wide = {init: FRAME_BY_FRAME, viewport: {width: 640, height: 480}}, sample = 'ascent-atmosphere/index.html';
+  const settled = page => page.waitForFunction(() => document.getElementById('status').textContent === '' && !document.getElementById('controls').disabled, null, {timeout: 600000, polling: 200});
+  const {page, faults, close} = await open(sample + '?bounces=1', wide), waiting = () => page.evaluate(() => window.framesWaiting());
+  assert.ok(await page.locator('#still').isVisible(), 'diagram while loading');
+  await settled(page); await step(page, 2); assert.equal(await waiting(), 0, 'no frames while still');
+  const set = async (climb, sun, cloud = 0) => { for (const [id, v] of [['climb', climb], ['sun', sun], ['cloud', cloud]]) await page.locator('#' + id).fill(String(v)); await step(page, 2); };
+  const picture = name => shot(page, '#view', name);
+  // Average color of a patch, given as fractions of the picture, on the side away from the sun.
+  const patch = async y => judge.evaluate(async ([s, y]) => {
+    const i = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), c = new OffscreenCanvas(i.width, i.height), g = c.getContext('2d'); g.drawImage(i, 0, 0);
+    const d = g.getImageData(i.width * .08, i.height * y, i.width * .2, 8).data, sum = [0, 0, 0]; for (let k = 0; k < d.length; k += 4) for (let j = 0; j < 3; j++) sum[j] += d[k + j] / (d.length / 4); return sum;
+  }, [await picture(), y]);
+  await set(100, 50); const [dayR, , dayB] = await patch(.04); assert.ok(dayB > dayR * 1.25, `day sky is blue: ${dayR}, ${dayB}`);
+  await set(100, -2); const [duskR, , duskB] = await patch(.36); assert.ok(duskR > duskB * 1.25, `low sky after sunset is red: ${duskR}, ${duskB}`);
+  await set(620, 50); const space = await patch(.04); assert.ok(Math.max(...space) < 12, `sky is black in orbit: ${space}`);
+  await set(300, 12, 45); let last = await picture('ascent-low');
+  const answers = async (name, act, least = .02) => { await act(); assert.ok(await waiting() > 0, name + ' asks for a frame'); await step(page, 2); assert.equal(await waiting(), 0, name + ' then rests'); const now = await picture(); assert.ok(await changed(last, now) > least, name); last = now; };
+  for (const [id, v] of [['climb', 450], ['sun', 40], ['cloud', 95]]) await answers(id, () => page.locator('#' + id).fill(String(v)));
+  await page.focus('#view'); for (const key of ['ArrowLeft', 'ArrowDown']) await answers(key, () => page.keyboard.press(key), .01);
+  await answers('drag', async () => { await page.mouse.move(300, 200); await page.mouse.down(); await page.mouse.move(420, 180, {steps: 4}); await page.mouse.up(); }, .01);
+  assert.equal(await page.evaluate(() => { const e = new KeyboardEvent('keydown', {key: 'ArrowLeft', altKey: true, bubbles: true, cancelable: true}); document.getElementById('view').dispatchEvent(e); return e.defaultPrevented; }), false, 'browser shortcuts still work');
+  // The climb: opt-in, pausable, interrupted by a reduced-motion change, and it finishes at the top.
+  const height = () => page.textContent('#height');
+  await set(0, 20); const low = await height(); await page.click('#motion'); await step(page, 10); assert.notEqual(await height(), low); assert.equal(await waiting(), 1);
+  await page.click('#motion'); await step(page, 2); const held = await height(); await step(page, 3); assert.equal(await height(), held); assert.equal(await waiting(), 0, 'paused');
+  await page.click('#motion'); await step(page, 2); await page.emulateMedia({reducedMotion: 'reduce'}); await page.waitForFunction(() => document.getElementById('motion').textContent !== 'Pause', null, {timeout: 15000, polling: 100}); await step(page, 2); assert.equal(await waiting(), 0, 'reduced motion stops the climb');
+  await page.locator('#climb').fill('990'); await step(page, 1); await page.click('#motion'); await step(page, 12); assert.equal(await height(), '20,000 km'); assert.equal(await waiting(), 0, 'stops at the top');
+  await set(200, 12, 45); last = await picture(); await page.locator('input[value=dusty]').check({force: true}); await page.waitForTimeout(300); await settled(page); await step(page, 2); assert.ok(await changed(last, last = await picture('ascent-dust')) > .3, 'different air, different sky');
+  // Teardown twice, then start again.
+  await page.evaluate(async () => { const m = await import('./scene.mjs'); m.unmount(); m.unmount(); }); assert.ok(await page.locator('#climb').isDisabled()); assert.ok(await page.locator('#still').isVisible());
+  const fresh = [];
+  for (let i = 0; i < 2; i++) { await page.evaluate(async () => { (await import('./scene.mjs')).mount(); }); await settled(page); await step(page, 2); fresh.push(await picture()); }
+  assert.ok(await changed(...fresh) < .001, 'every fresh start looks the same');
+  await page.focus('#view'); last = fresh[1]; await answers('keys after remount', () => page.keyboard.press('ArrowLeft'), .01);
+  assert.deepEqual(faults, []);
+  await page.evaluate(() => document.getElementById('view').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()); await page.waitForTimeout(300);
+  assert.match(await page.textContent('#status'), /context was lost/); assert.ok(await page.locator('#climb').isDisabled()); await close();
+  const none = await open(sample, {init: NO_WEBGL}); assert.ok(await none.page.locator('#still').isVisible()); assert.match(await none.page.textContent('#status'), /diagram is shown/); await none.close();
+  // Default quality, on a phone-sized screen.
+  const small = await open(sample, {init: FRAME_BY_FRAME, ...phone, deviceScaleFactor: 1}); await settled(small.page); await step(small.page, 2); assert.ok(await noOverflow(small.page)); await shot(small.page, 'body', 'ascent-phone'); assert.deepEqual(small.faults, []); await small.close();
+});

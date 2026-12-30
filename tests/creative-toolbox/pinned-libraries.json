@@ -28,6 +28,11 @@
     "carve-boolean-solid/LICENSE-CDT2D-FAMILY.txt": "f9820d7a853cd21aca95b31fbb5fbac3eef25e9c",
     "wake-particle-trails/lib/three.quarks.module.js": "8c1927ee8e05909d194a7d56ddf89a2c8cb3f822",
     "wake-particle-trails/lib/quarks.core.module.js": "31e3598eed6a217920cfc29c419b43ddfbae0b3f",
-    "wake-particle-trails/LICENSE-QUARKS.txt": "890b3cad25fc3b6aeeb50c7a1c5d2a21646744f5"
+    "wake-particle-trails/LICENSE-QUARKS.txt": "890b3cad25fc3b6aeeb50c7a1c5d2a21646744f5",
+    "ascent-atmosphere/lib/bruneton-atmosphere.module.js": "70ab45ccaf6724190e37f3b740704f9d422f4915",
+    "ascent-atmosphere/lib/build.mjs": "5d2e51894082244f45495930c695cd6f87932a1c",
+    "ascent-atmosphere/LICENSE-TAKRAM.txt": "90e987ab9a4a06db5891d74f048c41e946d8d7c8",
+    "ascent-atmosphere/LICENSE-BRUNETON.txt": "ceac418bdb6742cf12d102c070863a3964ec37f5",
+    "ascent-atmosphere/LICENSE-TINY-INVARIANT.txt": "f3dcb580722abf344fe352e2ac43c5c7ac0a37cf"
   }
 }
