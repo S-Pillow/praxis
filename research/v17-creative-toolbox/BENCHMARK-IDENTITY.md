@@ -17,3 +17,7 @@ An ordinary build lookup now adds a separate `runnable_samples` list. The refere
 ## Directions, palettes and fonts chosen by subject
 
 An ordinary build lookup now chooses its direction, palette and font by the subject of the request. All frozen historical results stayed the same, including scores. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 4f46c2d926a5439d6284144b170e15d740a7f8bd38f91c65f418c100ebd1d594.
+
+## Short words that name the request
+
+The lookup dropped every word under three letters, so "3D" never counted. "2d" and "3d" now count towards references and samples, but not towards the choice of direction, palette or font. "big" no longer counts as evidence. All frozen historical results stayed the same, including scores. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 9a2ad65862c2387a86b1b21f1d31d52f92b97160e0ecf36487562dd0b8d74854.

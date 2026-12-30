@@ -25,7 +25,10 @@ its not our their while where which whose should could would will must every eac
 there here also very just only show clearly quick quicker refine
 does did can may might whether how what why when who is are was were been being has have had
 they them without never rely relying relies
+big
 '''.split())
+# Two-letter words are mostly noise, but these name what is wanted.
+SHORT_TERMS = frozenset({'2d', '3d'})
 # Platform context ("a web app") is not topical evidence; platform fit is handled by --platform.
 PLATFORM_CONTEXT = frozenset({'web'})
 # Words that name an interface feature only in interface context ("help center", "support chat");
@@ -485,7 +488,7 @@ def query_terms(task, signals=None):
     excluded |= AMBIGUOUS_TERMS - set(signals.get('ambiguous_kept', AMBIGUOUS_TERMS))
     found = []
     for term in terms(text):
-        if term not in FILLER and len(term) > 2 and term not in excluded:
+        if term not in FILLER and (len(term) > 2 or term in SHORT_TERMS) and term not in excluded:
             found.extend(terms(ALIASES.get(term, term)))
     return list(dict.fromkeys(found))
 
@@ -793,6 +796,7 @@ def rank_identity(task, words, pool, fields, named):
     its name or keywords, or on a subject (named=True), because font descriptions praise features
     of any page. No reference is better than one chosen by a stray word.
     """
+    words = [w for w in words if w not in SHORT_TERMS]  # 3D is a medium, not a look
     ordinary = rank_entries(' '.join(words), pool, limit=1, fields=fields)
     verbs = set(VERB_OR_THING.findall(str(task).lower()))
     topical = [w for w in words if w not in INCIDENTAL_WORDS and w not in verbs]
