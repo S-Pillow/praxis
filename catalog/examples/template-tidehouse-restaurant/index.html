@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidehouse · Fish over fire</title>
+<meta name="description" content="A small harbour restaurant that cooks the day's catch over fire.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+<header class="top"><nav aria-label="Main"><a href="#menu">Menu</a><a href="#visit">Find us</a><a class="book" href="#book">Book a table</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="name">
+  <h1 id="name">Tidehouse</h1>
+  <!-- Original drawing. Replace it with one strong picture of your own. -->
+  <svg class="fish" viewBox="0 0 1200 420" role="img" aria-label="Drawing of a mackerel">
+    <defs><clipPath id="body"><path d="M70 214C190 92 420 58 640 92c170 26 300 78 400 110-104 40-232 104-404 128C410 362 190 336 70 214Z"/></clipPath></defs>
+    <g class="fins"><path d="M430 82c30-46 82-62 122-60-10 22-14 44-12 64ZM742 112c22-20 48-28 74-26-8 14-12 28-10 42ZM470 344c14 34 48 54 84 58-8-22-8-44 0-66ZM770 306c18 24 42 36 70 38-6-18-6-34 0-54Z"/><path d="M1016 202c54-22 96-76 158-112-18 46-26 78-26 112 0 32 8 66 28 114-64-38-106-92-160-114Z"/></g>
+    <path class="belly" d="M70 214C190 92 420 58 640 92c170 26 300 78 400 110-104 40-232 104-404 128C410 362 190 336 70 214Z"/>
+    <g clip-path="url(#body)"><path class="back" d="M60 214C200 180 420 170 640 178c160 6 290 16 420 24V20H60Z"/><g class="bars"><path d="M300 60c40 30-14 62 22 116M352 54c40 34-14 66 22 122M404 48c40 36-14 68 22 128M456 46c40 38-14 70 22 130M508 46c40 38-14 70 22 132M560 50c40 36-14 68 22 128M612 56c38 34-14 66 20 124M664 66c36 32-14 60 20 114M716 78c34 28-12 54 18 104M768 92c30 26-10 48 18 92M820 108c28 22-8 40 16 78M872 126c24 18-6 32 14 62M922 144c20 14-4 24 12 46"/></g></g>
+    <path class="gill" d="M232 116c44 46 48 142 4 198"/><path class="mouth" d="M70 214c28 4 50 4 74-2"/><circle class="eye" cx="152" cy="180" r="19"/><circle class="pupil" cx="150" cy="180" r="9"/>
+  </svg>
+  <p class="line">We buy what the boats land, cook it over oak, and close when it runs out.</p>
+</section>
+
+<section class="today" aria-label="Today">
+  <p id="open-now">Open Wednesday to Sunday from 17:30</p><p>12 Harbour Steps, Port Ellery</p><p><a href="tel:+15550100142">(555) 010-0142</a></p>
+</section>
+
+<section id="menu" aria-labelledby="menu-title">
+  <div class="menu-head"><h2 id="menu-title">Tonight’s menu</h2>
+  <!-- Diet words in data-diet drive this filter. Ask the kitchen to confirm every one of them. -->
+  <fieldset id="diet" hidden><legend>Show dishes that are</legend><label><input type="checkbox" value="vegetarian">Vegetarian</label><label><input type="checkbox" value="no-gluten">Made without gluten</label><label><input type="checkbox" value="no-dairy">Made without dairy</label></fieldset></div>
+  <p id="menu-count" role="status"></p>
+  <div class="courses">
+    <section aria-labelledby="c1"><h3 id="c1">To start</h3><ul>
+      <li data-diet="no-gluten no-dairy"><b>Oysters on ice</b><span class="price">4 each</span><p>Green chilli and cider vinegar</p></li>
+      <li data-diet="vegetarian no-dairy"><b>Grilled bread, burnt tomato</b><span class="price">7</span><p>Good oil and a lot of garlic</p></li>
+      <li data-diet="no-dairy"><b>Mackerel toast</b><span class="price">11</span><p>Pickled cucumber, horseradish</p></li>
+      <li data-diet="vegetarian no-gluten"><b>Charred leeks</b><span class="price">10</span><p>Soft egg, brown butter, hazelnuts</p></li></ul></section>
+    <section aria-labelledby="c2"><h3 id="c2">Over the fire</h3><ul>
+      <li data-diet="no-gluten no-dairy"><b>Whole sea bream</b><span class="price">29</span><p>Fennel, lemon, salt</p></li>
+      <li data-diet="no-gluten"><b>Skate wing</b><span class="price">26</span><p>Brown butter and capers</p></li>
+      <li data-diet="no-gluten no-dairy"><b>Mussels in smoked broth</b><span class="price">21</span><p>White beans and parsley</p></li>
+      <li data-diet="vegetarian no-gluten no-dairy"><b>Hispi cabbage</b><span class="price">18</span><p>Almond sauce, crisp shallots</p></li></ul></section>
+    <section aria-labelledby="c3"><h3 id="c3">On the side</h3><ul>
+      <li data-diet="vegetarian no-gluten no-dairy"><b>Ember potatoes</b><span class="price">6</span></li>
+      <li data-diet="vegetarian no-gluten no-dairy"><b>Bitter leaves</b><span class="price">6</span></li>
+      <li data-diet="vegetarian no-gluten"><b>Corn, seaweed butter</b><span class="price">7</span></li></ul></section>
+    <section aria-labelledby="c4"><h3 id="c4">Sweet</h3><ul>
+      <li data-diet="vegetarian"><b>Burnt honey tart</b><span class="price">9</span></li>
+      <li data-diet="vegetarian no-gluten no-dairy"><b>Lemon ice, vodka</b><span class="price">8</span></li></ul></section>
+    <p class="allergy">We cook on one grill. Tell us about any allergy before you order, even if a dish is marked.</p>
+  </div>
+</section>
+
+<section id="book" aria-labelledby="book-title">
+  <div><h2 id="book-title">Book a table</h2><p>We hold tables for 15 minutes. For seven or more, please call.</p></div>
+  <!-- Demo only: the form checks the answers and sends nothing. Point it at your booking service. -->
+  <form id="form" action="#book" method="post">
+    <p id="problems" class="problems" role="alert" tabindex="-1" hidden></p>
+    <label class="wide">Name<input id="who" name="name" autocomplete="name" required></label>
+    <label class="wide">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+    <label>Day<input id="day" name="day" type="date" required aria-describedby="day-help"><small id="day-help">Closed Monday and Tuesday</small></label>
+    <label>People<select id="people" name="people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <fieldset class="wide times"><legend>Time</legend><label><input type="radio" name="time" value="17:30" required><span>17:30</span></label><label><input type="radio" name="time" value="18:15"><span>18:15</span></label><label><input type="radio" name="time" value="19:00"><span>19:00</span></label><label><input type="radio" name="time" value="19:45"><span>19:45</span></label><label><input type="radio" name="time" value="20:30"><span>20:30</span></label></fieldset>
+    <button class="wide">Request this table</button>
+  </form>
+  <div id="done" tabindex="-1" hidden><p class="big"></p><p>This is a sample page, so nothing was sent.</p><button type="button" id="again">Change something</button></div>
+</section>
+
+<section id="visit" aria-labelledby="visit-title">
+  <h2 id="visit-title">Find us</h2>
+  <p class="big">Down the harbour steps, last door before the water.</p>
+  <table><caption class="hide">Opening hours</caption><tbody id="hours">
+    <tr data-day="1"><th scope="row">Monday</th><td>Closed</td></tr><tr data-day="2"><th scope="row">Tuesday</th><td>Closed</td></tr><tr data-day="3" data-open="17:30" data-close="22:00"><th scope="row">Wednesday</th><td>17:30 to 22:00</td></tr><tr data-day="4" data-open="17:30" data-close="22:00"><th scope="row">Thursday</th><td>17:30 to 22:00</td></tr><tr data-day="5" data-open="17:30" data-close="23:00"><th scope="row">Friday</th><td>17:30 to 23:00</td></tr><tr data-day="6" data-open="17:30" data-close="23:00"><th scope="row">Saturday</th><td>17:30 to 23:00</td></tr><tr data-day="0" data-open="17:30" data-close="21:00"><th scope="row">Sunday</th><td>17:30 to 21:00</td></tr></tbody></table>
+</section>
+</main>
+<footer><p>Tidehouse is an invented restaurant. Names, prices and address are samples.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>

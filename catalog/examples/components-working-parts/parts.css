@@ -1,0 +1,41 @@
+/* WORKING PARTS: theme with the --wp tokens. Each part is marked with its data attribute and can be used alone. */
+:root{--wp-ink:#1f2430;--wp-soft:#5a6275;--wp-paper:#fff;--wp-line:#cfd4de;--wp-mark:#3a3fd1;--wp-on-mark:#fff;--wp-danger:#b3202c;--wp-focus:#3a3fd1;--wp-radius:10px;--wp-font:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wp-btn{font:600 16px var(--wp-font);min-height:44px;padding:0 18px;border:1px solid var(--wp-line);border-radius:var(--wp-radius);background:var(--wp-paper);color:var(--wp-ink);cursor:pointer}.wp-btn:hover{border-color:var(--wp-soft)}
+:is(.wp-btn,[data-wp] button,[data-wp] input,[data-wp-row]):focus-visible{outline:3px solid var(--wp-focus);outline-offset:2px}
+
+/* Before and after: a range input moves the divider. --at is the share of the first layer shown. */
+[data-wp=compare]{--at:50%;position:relative;overflow:hidden;border-radius:var(--wp-radius);isolation:isolate}
+[data-wp=compare]>*{display:block;width:100%}[data-wp=compare] [data-layer=after]{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--at))}
+[data-wp=compare] .edge{position:absolute;inset:0 auto 0 var(--at);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none;box-shadow:0 0 0 1px #0004}
+[data-wp=compare] .edge::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:46px;height:46px;translate:-50% -50%;display:grid;place-items:center;border-radius:50%;background:#fff;color:#1f2430;font:700 20px/1 var(--wp-font);box-shadow:0 1px 6px #0006}
+[data-wp=compare] input{position:absolute;inset:0;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}[data-wp=compare]:has(input:focus-visible) .edge::after{outline:4px solid var(--wp-focus);outline-offset:2px}
+
+/* Hold to confirm: the fill is the timer. */
+[data-wp=hold] button{position:relative;overflow:hidden;isolation:isolate;font:650 16px var(--wp-font);min-height:52px;min-width:230px;padding:0 22px;border:2px solid var(--wp-danger);border-radius:var(--wp-radius);background:var(--wp-paper);color:var(--wp-danger);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+[data-wp=hold] button>span{position:relative;z-index:1;pointer-events:none}[data-wp=hold] button::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--wp-danger) 24%,var(--wp-paper));transform:scaleX(var(--held,0));transform-origin:0 0}
+[data-wp=hold] .ask{display:flex;gap:10px;flex-wrap:wrap}[data-wp=hold] .ask button{min-width:0}[data-wp=hold] .ask button.no{border-color:var(--wp-line);color:var(--wp-ink)}[data-wp=hold] .yes{background:var(--wp-danger);color:#fff}
+
+/* Notices stack, wait while you read them, and offer undo. */
+.wp-notices{position:fixed;z-index:50;right:16px;bottom:16px;width:min(360px,calc(100vw - 32px));display:grid;gap:10px;margin:0;padding:0;list-style:none;font:500 16px/1.4 var(--wp-font)}
+.wp-notices li{position:relative;overflow:hidden;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 16px;border-radius:var(--wp-radius);background:var(--wp-ink);color:var(--wp-paper);box-shadow:0 6px 20px #0003;animation:wp-in .22s cubic-bezier(.2,.8,.3,1)}
+.wp-notices p{margin:0 auto 0 0}.wp-notices button{font:650 16px var(--wp-font);min-height:44px;padding:0 12px;border:0;border-radius:6px;background:none;color:inherit;cursor:pointer}.wp-notices button:hover{background:#fff2}.wp-notices button:focus-visible{outline:3px solid currentColor;outline-offset:-3px}.wp-notices .undo{text-decoration:underline;text-underline-offset:4px}
+.wp-notices .left{position:absolute;inset:auto 0 0;height:3px;background:currentColor;opacity:.6;transform-origin:0 0;transform:scaleX(var(--left,1))}
+@keyframes wp-in{from{opacity:0;transform:translateY(14px)}}
+
+/* Reorder by dragging the handle, or with the keyboard. */
+[data-wp=reorder]{list-style:none;margin:0;padding:0;font-family:var(--wp-font);position:relative}
+[data-wp=reorder] li{display:flex;align-items:center;gap:10px;background:var(--wp-paper);border:1px solid var(--wp-line);border-radius:var(--wp-radius);margin-bottom:8px;padding:4px 16px 4px 4px}
+[data-wp=reorder] .grip{all:unset;display:grid;place-items:center;width:44px;height:48px;border-radius:7px;cursor:grab;touch-action:none;color:var(--wp-soft)}[data-wp=reorder] .grip:focus-visible{outline:3px solid var(--wp-focus)}[data-wp=reorder] .grip svg{width:16px;fill:currentColor;pointer-events:none}
+[data-wp=reorder] .lifted{position:relative;z-index:2;border-color:var(--wp-mark);box-shadow:0 0 0 2px var(--wp-mark),0 8px 22px #0003}[data-wp=reorder] .lifted .grip{cursor:grabbing;color:var(--wp-mark)}
+
+/* Command search inside a native dialog. */
+.wp-command{width:min(580px,calc(100vw - 28px));max-height:min(520px,80vh);margin:12vh auto auto;padding:0;border:1px solid var(--wp-line);border-radius:14px;background:var(--wp-paper);color:var(--wp-ink);font:500 17px var(--wp-font);box-shadow:0 20px 70px #0005;overflow:hidden}.wp-command[open]{display:flex;flex-direction:column}.wp-command::backdrop{background:#1f243080}
+.wp-command input{font:inherit;font-size:20px;width:100%;min-height:62px;padding:0 20px;border:0;border-bottom:1px solid var(--wp-line);background:none;color:inherit;outline:0}.wp-command:has(input:focus-visible){outline:3px solid var(--wp-focus)}
+.wp-command ul{list-style:none;margin:0;padding:8px;overflow:auto}.wp-command li{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:46px;padding:4px 14px;border-radius:8px;cursor:pointer}.wp-command li small{color:var(--wp-soft);font-size:15px}.wp-command li[aria-selected=true]{background:var(--wp-mark);color:var(--wp-on-mark)}.wp-command li[aria-selected=true] small{color:inherit}.wp-command mark{background:none;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}.wp-command .none{margin:0;padding:18px 22px 24px;color:var(--wp-soft)}
+
+/* Billing switch: prices roll to their new value and keep their column width. */
+[data-wp=prices] .choice{display:inline-flex;border:1px solid var(--wp-line);border-radius:99px;padding:4px;background:var(--wp-paper);font:600 16px var(--wp-font);margin:0}[data-wp=prices] .choice label{position:relative;padding:10px 20px;border-radius:99px;cursor:pointer}[data-wp=prices] .choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}[data-wp=prices] .choice label:has(:checked){background:var(--wp-ink);color:var(--wp-paper)}[data-wp=prices] .choice label:has(:focus-visible){outline:3px solid var(--wp-focus);outline-offset:2px}
+[data-price]{font-variant-numeric:tabular-nums}
+.wp-hide{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.wp-notices li{animation:none}}
+@media(forced-colors:active){[data-wp=reorder] .lifted,.wp-command li[aria-selected=true]{outline:3px solid Highlight}[data-wp=hold] button::before{background:Highlight}}
