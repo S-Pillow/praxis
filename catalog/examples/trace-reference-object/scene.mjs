@@ -123,8 +123,10 @@ function start() {
   });
 
   const turn = (dx, dy) => { view.yaw -= dx; view.pitch = Math.max(-.3, Math.min(1.35, view.pitch + dy)); redraw(); };
-  on(canvas, 'pointerdown', e => canvas.setPointerCapture(e.pointerId));
-  on(canvas, 'pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) turn(e.movementX * .009, e.movementY * .007); });
+  // Firefox reports no movementX for a finger, so the distance comes from the position. A second finger is left to pinch-zoom.
+  let grip = null;
+  on(canvas, 'pointerdown', e => { if (!e.isPrimary) return; canvas.setPointerCapture(e.pointerId); grip = [e.clientX, e.clientY]; });
+  on(canvas, 'pointermove', e => { if (e.isPrimary && canvas.hasPointerCapture(e.pointerId)) { const dx = e.clientX - grip[0], dy = e.clientY - grip[1]; grip = [e.clientX, e.clientY]; turn(dx * .009, dy * .007); } });
   on(canvas, 'keydown', e => { const a = plain(e) && ARROWS[e.key]; if (a) { e.preventDefault(); turn(-a[0] * .14, -a[1] * .1); } });
   on(canvas, 'webglcontextlost', e => { e.preventDefault(); stage.lost = true; $('controls').disabled = true; status.textContent = 'The graphics context was lost. Reload the page to continue.'; });
   on(window, 'pagehide', e => { if (!e.persisted) unmount(); });
