@@ -49,6 +49,9 @@ export async function createRig(Tone, {seed = 7, mood = 'dawn', volume = .7, onN
   const bed = keep(new Tone.Gain(0)).connect(mix);
   const meter = keep(new Tone.Meter({normalRange: true, smoothing: .85})); bed.connect(meter); // before the gate: mute does not stop the picture
 
+  // Chromium skips a panner that has nothing to play, so after a turn in silence the next note
+  // would begin at its old position. An inaudible constant keeps every panner up to date.
+  const awake = keep(new Tone.Signal(1e-5));
   const bells = STONES.map(({x, z}) => {
     const panner = keep(new Tone.Panner3D({panningModel: 'HRTF', positionX: x, positionY: .6, positionZ: z, refDistance: 5, rolloffFactor: .7})).connect(mix);
     const bell = keep(new Tone.FMSynth({
@@ -57,7 +60,7 @@ export async function createRig(Tone, {seed = 7, mood = 'dawn', volume = .7, onN
       envelope: {attack: .003, decay: 3.6, sustain: 0, release: 1.5},
       modulationEnvelope: {attack: .002, decay: .7, sustain: .04, release: .8},
     }));
-    bell.connect(panner); bell.connect(send);
+    awake.connect(panner); bell.connect(panner); bell.connect(send);
     return {bell, last: 0};
   });
   const air = keep(new Tone.Filter({type: 'lowpass', frequency: MOODS[mood].brightness, Q: .4})).connect(bed);
