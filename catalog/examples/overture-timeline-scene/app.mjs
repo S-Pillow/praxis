@@ -39,8 +39,9 @@ addEventListener('scroll', () => { if (Math.abs(scrollY - ownScroll) <= 1.5) ret
 let last = 0;
 const roll = now => {
   if (!playing) return false;
-  go(time + playing * Math.min(.1, (now - last) / 1000) * score.duration / LENGTH); last = now;
-  if (time <= 0 || time >= score.duration) { halt(); return false; }
+  // A frame can carry a time from just before the click, so never step backwards.
+  go(time + playing * Math.max(0, Math.min(.1, (now - last) / 1000)) * score.duration / LENGTH); last = Math.max(last, now);
+  if (playing > 0 ? time >= score.duration : time <= 0) { halt(); return false; }
   return true;
 };
 function play(direction) {
