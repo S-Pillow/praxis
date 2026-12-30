@@ -1,6 +1,6 @@
 # Typography and text animation: sources, rights and results
 
-2026-12-30. Roadmap phase 3, branch `claude/project-thread-70cpu5` from `dev/v17-creative-toolbox` at 173b5e9. Sample source commit 859af8bcbf4f8da95917872176f10d7f0ef894d0. This branch adds five records: 5,525 to 5,530.
+2026-12-30. Roadmap phase 3, branch `claude/project-thread-70cpu5` from `dev/v17-creative-toolbox` at 173b5e9. Sample source commit e4e1ab3c7c75fa2b2df9acc2358cb8125f30f425. This branch adds five records: 5,525 to 5,530.
 
 ## What was missing
 

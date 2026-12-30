@@ -567,11 +567,11 @@ def source_identity(files, commit, tree, version, state):
             'cadence-text-motion/lib/number-flow.module.js': '9ddb5aa348e32a0b0caa7cef1c6a39a95f66f80f',
             'cadence-text-motion/page.mjs': '4d7211cded9783e9e318b7b928f65c192379f79a',
             'elastic-variable-type/README.md': 'e80d1fb94708cea6c7cf972cee9afa08f5da8fd8',
-            'elastic-variable-type/elastic.mjs': '8e5a93d5d04fc16bbdcc3e3b9a578789387d28db',
+            'elastic-variable-type/elastic.mjs': 'e948c224eada69d9eb63decd296e447842ade6b8',
             'elastic-variable-type/index.html': 'b5da1f7cbeed82c2b57014ccbf5ca7017f4e9f04',
             'elastic-variable-type/page.mjs': '3a0b1b478e86c3ba97eeca9eddb2807ecdbada8c',
-            'folio-editorial/README.md': '19d6d42f6acc5bffd8a1c1f6e812bf448c301487',
-            'folio-editorial/index.html': 'a2602b3a3abd59af4ccf02fcb416d00e99557525',
+            'folio-editorial/README.md': '6f94f1b08b3c41bcf2107d2ca805dee0c7cb0895',
+            'folio-editorial/index.html': '79b5e097cbc4b0117a66998b5a6fd9abf996f776',
             'monolith-lettering/README.md': '9151ccc7bceccba2d44314e65ebc1bacfd41bd3c',
             'monolith-lettering/index.html': 'dcd2e56fb13e58bf84bdc987ff57e5cbfced00a9',
             'monolith-lettering/lettering.mjs': 'a01804f4e578649c07bb9a568cb4ffc6804ab973',
@@ -589,7 +589,7 @@ def source_identity(files, commit, tree, version, state):
         }.items()}}
         if (len(rows) != len(sources) or {row['catalog_id'] for row in rows} != set(sources)
                 or any(row['source_repo'] != 'S-Pillow/praxis'
-                       or row['source_ref'] != '859af8bcbf4f8da95917872176f10d7f0ef894d0'
+                       or row['source_ref'] != 'e4e1ab3c7c75fa2b2df9acc2358cb8125f30f425'
                        or row['source_path_or_key'] != 'catalog/examples/' + sources[row['catalog_id']]
                        or row['preview_reference'] != 'catalog/examples/' + sources[row['catalog_id']].split('/')[0] + '/index.html'
                        or row['entry_type'] != 'example'
