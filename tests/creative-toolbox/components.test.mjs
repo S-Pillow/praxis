@@ -20,7 +20,7 @@ after(() => browser?.close());
 afterEach(async () => { const all = opened; opened = []; await Promise.all(all.map(c => c.close())); });
 
 // Opened as plain files, because the pages promise to work without a server.
-async function open(name, {clock, init, ...options} = {}) {
+async function open(name, {clock, init, shot, ...options} = {}) {
   const context = await browser.newContext({viewport: {width: 1280, height: 860}, ...options}), page = await context.newPage(), faults = [];
   opened.push(context); context.setDefaultTimeout(15000);
   page.on('pageerror', e => faults.push('error: ' + e.message)); page.on('console', m => m.type() === 'error' && faults.push('console: ' + m.text()));
@@ -28,7 +28,8 @@ async function open(name, {clock, init, ...options} = {}) {
   if (clock) await page.clock.install({time: clock}); if (init) await page.addInitScript(init);
   await page.goto(pathToFileURL(path.join(ROOT, 'catalog/examples', name, 'index.html')).href);
   await page.evaluate(() => document.fonts.ready);
-  if (process.env.PRAXIS_SHOTS) { fs.mkdirSync(process.env.PRAXIS_SHOTS, {recursive: true}); await page.screenshot({path: path.join(process.env.PRAXIS_SHOTS, `${name}-${options.viewport?.width || 1280}.png`), fullPage: true}); }
+  // One picture per page and size, taken in the load checks. The behaviour checks reopen pages many times and need none.
+  if (shot && process.env.PRAXIS_SHOTS) { fs.mkdirSync(process.env.PRAXIS_SHOTS, {recursive: true}); await page.screenshot({path: path.join(process.env.PRAXIS_SHOTS, `${name}-${options.viewport?.width || 1280}.png`), fullPage: true}); }
   return {page, faults, text: s => page.locator(s).innerText(), attr: (s, a) => page.locator(s).getAttribute(a)};
 }
 const phone = {viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true};
@@ -52,13 +53,13 @@ const lowContrast = page => page.evaluate(() => {
 });
 
 for (const name of PAGES) test(`${name}: clean load, readable text, phone layout, names, and content without scripts`, {skip}, async () => {
-  const wide = await open(name); assert.deepEqual(await lowContrast(wide.page), []);
+  const wide = await open(name, {shot: true}); assert.deepEqual(await lowContrast(wide.page), []);
   const unnamed = await wide.page.evaluate(() => [...document.querySelectorAll('button,input,select,a')].filter(e => e.checkVisibility() && !(e.ariaLabel || e.textContent.trim() || e.labels?.[0]?.textContent.trim())).map(e => e.outerHTML)); assert.deepEqual(unnamed, []);
   assert.equal(await wide.page.evaluate(() => { const ids = [...document.querySelectorAll('[id]')].map(e => e.id); return ids.length - new Set(ids).size; }), 0, 'ids are unique');
   const dead = () => [...document.querySelectorAll('a[href^="#"]')].filter(a => a.checkVisibility() && a.hash && a.hash !== '#top' && !document.querySelector(a.hash)?.getClientRects().length).map(a => a.hash);
   assert.deepEqual(await wide.page.evaluate(dead), [], 'in-page links have somewhere to land');
   assert.deepEqual(wide.faults, []);
-  const small = await open(name, phone); assert.deepEqual(await small.page.evaluate(dead), []);
+  const small = await open(name, {...phone, shot: true}); assert.deepEqual(await small.page.evaluate(dead), []);
   assert.ok(await small.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no sideways scroll'); assert.deepEqual(await lowContrast(small.page), []); assert.deepEqual(small.faults, []);
   const plain = await open(name, {javaScriptEnabled: false}); assert.ok((await plain.text('body')).length > 200);
 });
@@ -88,10 +89,15 @@ test('Working parts: compare, prices and reorder', {skip}, async () => {
   const first = await order(); await page.focus('[data-id=mill] .grip'); for (const k of ['Space', 'ArrowDown', 'ArrowDown']) await page.keyboard.press(k); assert.equal(await order(), 'weir,orchard,mill,chapel');
   await page.keyboard.press('Escape'); assert.equal(await order(), first, 'Escape puts it back'); assert.equal(await active(page), 'grip');
   for (const k of ['Space', 'ArrowDown', 'Space']) await page.keyboard.press(k); assert.equal(await order(), 'weir,mill,orchard,chapel'); assert.match(await text('.wp-notices'), /Route order saved/);
+  // Rows slide to their new places, so measure only once they have stopped.
+  const settled = () => page.waitForFunction(() => !document.querySelector('#stops').getAnimations({subtree: true}).length); await settled();
   const from = await page.locator('[data-id=chapel] .grip').boundingBox(), row = await page.locator('[data-id=chapel]').boundingBox(), to = await page.locator('[data-id=weir]').boundingBox();
   await page.mouse.move(from.x + 20, from.y + 20); await page.mouse.down(); await page.mouse.move(from.x + 20, to.y + 60, {steps: 8}); await page.mouse.move(from.x + 20, to.y - 10, {steps: 4});
   const lifted = await page.locator('[data-id=chapel]').boundingBox(); assert.ok(Math.abs(lifted.y - (to.y - 10 - (from.y + 20 - row.y))) < 2, 'the row stays under the pointer');
-  await page.mouse.up(); assert.equal(await order(), 'chapel,weir,mill,orchard'); assert.deepEqual(faults, []);
+  await page.mouse.up(); assert.equal(await order(), 'chapel,weir,mill,orchard');
+  // A quick drag reports only a few positions, and the pointer leaves the handle between them.
+  await settled(); const grip = await page.locator('[data-id=orchard] .grip').boundingBox(), start = await page.locator('[data-id=chapel]').boundingBox();
+  await page.mouse.move(grip.x + 20, grip.y + 20); await page.mouse.down(); await page.mouse.move(grip.x + 20, start.y - 10, {steps: 2}); await page.mouse.up(); assert.equal(await order(), 'orchard,chapel,weir,mill', 'a quick drag lands where it is dropped'); assert.deepEqual(faults, []);
 });
 
 test('Working parts: hold, undo and command search', {skip}, async () => {

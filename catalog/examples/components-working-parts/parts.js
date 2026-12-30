@@ -69,11 +69,13 @@ window.WorkingParts = (() => {
     });
     on(list, 'focusout', e => { if (held?.by === 'key' && e.relatedTarget && !held.row.contains(e.relatedTarget)) drop(); });
     on(list, 'pointerdown', e => {
-      const grip = e.target.closest('.grip'); if (!grip || e.button || held) return; e.preventDefault(); const row = grip.closest('li'); lift(row, 'pointer'); grip.setPointerCapture(e.pointerId); let grab = e.clientY - row.getBoundingClientRect().top; const mine = new AbortController();
+      const grip = e.target.closest('.grip'); if (!grip || e.button || held) return; e.preventDefault(); const row = grip.closest('li'); row.getAnimations().forEach(a => a.cancel()); lift(row, 'pointer'); grip.setPointerCapture(e.pointerId); let grab = e.clientY - row.getBoundingClientRect().top; const mine = new AbortController();
       const move = ev => {
-        row.style.transform = ''; const y = ev.clientY - grab, mid = y + row.offsetHeight / 2; let next;
-        while ((next = row.previousElementSibling) && mid < next.getBoundingClientRect().top + next.offsetHeight / 2) slide(() => next.before(row), row);
-        while ((next = row.nextElementSibling) && mid > next.getBoundingClientRect().top + next.offsetHeight / 2) slide(() => next.after(row), row);
+        // The neighbours move, never the held row: moving a node in the page would end its pointer capture.
+        // offsetTop ignores the neighbours' slide, so a quick drag is judged by where rows belong, not where they are mid-slide.
+        row.style.transform = ''; const y = ev.clientY - grab, mid = y + row.offsetHeight / 2 - (row.getBoundingClientRect().top - row.offsetTop), centre = r => r.offsetTop + r.offsetHeight / 2; let next;
+        while ((next = row.previousElementSibling) && mid < centre(next)) slide(() => row.after(next), row);
+        while ((next = row.nextElementSibling) && mid > centre(next)) slide(() => row.before(next), row);
         row.style.transform = `translateY(${y - row.getBoundingClientRect().top}px)`;
       };
       const end = cancel => { mine.abort(); if (held?.row === row) drop(cancel); }, opts = {signal: mine.signal};
