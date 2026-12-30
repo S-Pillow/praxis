@@ -1,6 +1,6 @@
 # Motion and interaction: sources, gaps and result
 
-2026-12-30. Roadmap phase 2 (CT-04). Built on dev/v17-creative-toolbox 173b5e9, on its own branch. Sample source commit f7c1f9c5b32dfe155ce5ada223b4636246d6bf07. Four new catalog entries, 5,529 on this branch.
+2026-12-30. Roadmap phase 2 (CT-04). Built on dev/v17-creative-toolbox 173b5e9, on its own branch. Sample source commit c2358a7732e2554d18b2c5fcc965e3ec7d310091. Four new catalog entries, 5,529 on this branch.
 
 ## Sources read at their queue pins
 
@@ -17,7 +17,7 @@ The motion guides UX-M01 to UX-M16 already advise on interruption, continuity an
 
 | Sample | Fills |
 |---|---|
-| TETHER | Sheet with resting heights, catching a moving object, throwing, swipe with undo, hold to confirm |
+| HAWSER | Sheet with resting heights, catching a moving object, throwing, swipe with undo, hold to confirm |
 | RELAY | Shared element both ways, reversal at any point, filter, sort and rearrange in motion, direction-aware paging |
 | OVERTURE | Camera, light, objects and text on one reversible timeline |
 | REVERSAL | Recording real motion and detecting jumps, ignored clicks and abrupt turns |
