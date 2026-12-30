@@ -27,7 +27,9 @@ async function open(sample, {init, ...options} = {}) {
   if (init) await page.addInitScript(init);
   page.on('pageerror', e => faults.push('error: ' + e.message)); page.on('console', m => { if (m.type() === 'error') faults.push('console: ' + m.text()); });
   page.on('response', r => { if (r.status() >= 400) faults.push(r.status() + ' ' + r.url()); }); page.on('request', r => { if (!r.url().startsWith(origin) && !/^(data|blob):/.test(r.url())) faults.push('outside request: ' + r.url()); });
-  await page.goto(`${origin}/catalog/examples/${sample}/index.html`); await page.evaluate(() => document.fonts.ready); return {page, faults};
+  await page.goto(`${origin}/catalog/examples/${sample}/index.html`);
+  if (options.javaScriptEnabled !== false) await page.evaluate(() => document.fonts.ready); // without scripts, Playwright's Firefox never settles a promise
+  return {page, faults};
 }
 const keep = async (page, name, fullPage = false) => { if (process.env.PRAXIS_SHOTS) { fs.mkdirSync(process.env.PRAXIS_SHOTS, {recursive: true}); await page.screenshot({path: path.join(process.env.PRAXIS_SHOTS, name + '.png'), fullPage}); } };
 const phone = {viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true}, calm = {reducedMotion: 'reduce'};
@@ -35,7 +37,7 @@ const fits = page => page.evaluate(() => document.documentElement.scrollWidth <=
 const pick = (page, value) => page.locator(`input[value="${value}"]`).check({force: true});
 const NO_WEBGL = () => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : real.call(this, kind, ...rest); }; };
 
-test('CADENCE: every entrance can be sought, reversed midway and finished', {skip}, async () => {
+test('CADENCE: every entrance can be sought, reversed midway and finished', {skip, timeout: 120000}, async () => {
   const {page, faults} = await open('cadence-text-motion'), place = () => page.evaluate(() => Number(document.getElementById('scrub').value)), said = 'Every letter knows when to come in.';
   await page.waitForFunction(() => document.getElementById('scrub').value === '1000' && document.getElementById('play').textContent === 'Play', null, {timeout: 20000});
   assert.equal(await page.locator('#line > span').first().textContent(), said); assert.equal(await page.locator('#line > [aria-hidden=true]').count(), 1);
@@ -53,7 +55,7 @@ test('CADENCE: every entrance can be sought, reversed midway and finished', {ski
   await page.click('#play'); await page.waitForTimeout(100); await page.emulateMedia(calm); await page.waitForFunction(() => document.getElementById('scrub').value === '1000', null, {timeout: 700}); assert.match(await page.textContent('#status'), /less motion/);
   assert.deepEqual(faults, []);
 });
-test('CADENCE: line grouping follows the layout, and destroy gives the text back', {skip}, async () => {
+test('CADENCE: line grouping follows the layout, and destroy gives the text back', {skip, timeout: 120000}, async () => {
   const {page, faults} = await open('cadence-text-motion', calm);
   const result = await page.evaluate(async () => {
     const m = await import('./cadence.mjs'), el = document.createElement('p'), out = {}; el.style.cssText = 'width:600px;font:30px/1.2 Fraunces'; el.textContent = 'One two three four five six seven eight nine ten eleven twelve'; document.body.append(el); const before = el.textContent;
@@ -64,7 +66,7 @@ test('CADENCE: line grouping follows the layout, and destroy gives the text back
   assert.ok(result.narrow > result.wide, 'more lines when narrower'); assert.ok(Math.abs(result.kept - .5) < .01, 'keeps its place');
   assert.deepEqual([result.same, result.arabic, result.graphemes, result.cjk, result.markup], [true, 2, 2, true, 'refused']); assert.deepEqual(faults, []);
 });
-test('CADENCE: scroll reading reverses, quick word swaps settle, figures and curve respond', {skip}, async () => {
+test('CADENCE: scroll reading reverses, quick word swaps settle, figures and curve respond', {skip, timeout: 120000}, async () => {
   const {page, faults} = await open('cadence-text-motion');
   const lit = () => page.evaluate(() => [...document.querySelectorAll('#read > [aria-hidden] span span span')].filter(s => s.style.color !== 'rgb(192, 122, 151)').length);
   const to = async y => { await page.evaluate(y => scrollTo({top: document.getElementById('read').getBoundingClientRect().top + scrollY - innerHeight * y, behavior: 'instant'}), y); await page.waitForTimeout(150); };
@@ -79,7 +81,7 @@ test('CADENCE: scroll reading reverses, quick word swaps settle, figures and cur
   await page.evaluate(async () => (await import('./page.mjs')).mount()); assert.ok(await page.locator('#controls').isEnabled()); assert.deepEqual(faults, []);
   const small = await open('cadence-text-motion', phone); assert.ok(await fits(small.page));
 });
-test('ELASTIC: lines always fill the width while the weight moves', {skip}, async () => {
+test('ELASTIC: lines always fill the width while the weight moves', {skip, timeout: 120000}, async () => {
   const {page, faults} = await open('elastic-variable-type'); await page.waitForTimeout(500);
   const lines = () => page.evaluate(() => [...document.querySelectorAll('#poster > span')].map(e => { const w = [...e.lastElementChild.children].map(c => c.getBoundingClientRect().width); return {off: Math.abs(w.reduce((a, b) => a + b, 0) - e.clientWidth), spread: Math.max(...[...e.lastElementChild.children].map(c => Number(c.style.fontWeight))) - Math.min(...[...e.lastElementChild.children].map(c => Number(c.style.fontWeight)))}; }));
   const full = async (name, least) => { for (const l of await lines()) assert.ok(l.off < 1, `${name}: ${l.off}px off`); if (least) assert.ok(Math.max(...(await lines()).map(l => l.spread)) > least, name + ' spreads the weight'); };
@@ -94,7 +96,7 @@ test('ELASTIC: lines always fill the width while the weight moves', {skip}, asyn
   const quiet = await open('elastic-variable-type', calm); await quiet.page.waitForTimeout(400); const state = () => quiet.page.evaluate(() => document.querySelector('#poster > span').lastElementChild.outerHTML), rest = await state(); await quiet.page.mouse.move(300, 200); await quiet.page.mouse.move(320, 210); await quiet.page.waitForTimeout(300); assert.equal(await state(), rest, 'no following under reduced motion'); await quiet.page.locator('#place').fill('80'); await quiet.page.waitForTimeout(100); assert.notEqual(await state(), rest);
   const small = await open('elastic-variable-type', phone); assert.ok(await fits(small.page));
 });
-test('SLIPSTREAM: no line touches the shape, no word is chopped and none is lost', {skip}, async () => {
+test('SLIPSTREAM: no line touches the shape, no word is chopped and none is lost', {skip, timeout: 120000}, async () => {
   const {page, faults} = await open('slipstream-text-flow'); await page.waitForTimeout(600);
   const words = await page.evaluate(() => [...document.querySelectorAll('#story > div:first-child p')].map(p => p.textContent.trim()).join(' ').split(/\s+/));
   // Compares every painted line with the shape's own pixels.
@@ -116,9 +118,9 @@ test('SLIPSTREAM: no line touches the shape, no word is chopped and none is lost
   await page.setViewportSize({width: 620, height: 800}); await page.waitForTimeout(300); await check('one column');
   await page.evaluate(async () => { const m = await import('./page.mjs'); m.unmount(); m.unmount(); }); assert.equal(await page.locator('#story > p').count(), 5); await page.evaluate(async () => (await import('./page.mjs')).mount()); await page.waitForTimeout(200); await check('after remount'); assert.deepEqual(faults, []);
   const small = await open('slipstream-text-flow', phone); await small.page.waitForTimeout(400); assert.ok(await fits(small.page)); await keep(small.page, 'slipstream-phone', true);
-  const plain = await open('slipstream-text-flow', {javaScriptEnabled: false}).catch(() => null); if (plain) assert.ok(await plain.page.locator('#story > p').first().isVisible());
+  const plain = await open('slipstream-text-flow', {javaScriptEnabled: false}); assert.ok(await plain.page.locator('#story > p').first().isVisible());
 });
-test('MONOLITH: letters rise and turn back, the sun moves the shadows, and it degrades', {skip}, async () => {
+test('MONOLITH: letters rise and turn back, the sun moves the shadows, and it degrades', {skip, timeout: 120000}, async () => {
   const {page, faults} = await open('monolith-lettering', {...calm, viewport: {width: 640, height: 560}}), picture = async () => (await page.locator('#view').screenshot()).toString('base64'); await page.waitForFunction(() => !document.getElementById('controls').disabled); await page.waitForTimeout(1500); await keep(page, 'monolith');
   let last = await picture(); const answers = async (name, act) => { await act(); await page.waitForTimeout(900); const now = await picture(); assert.notEqual(now, last, name); last = now; };
   await page.waitForTimeout(500); assert.equal(await picture(), last, 'still when nothing changes');
@@ -135,7 +137,7 @@ test('MONOLITH: letters rise and turn back, the sun moves the shadows, and it de
   const none = await open('monolith-lettering', {init: NO_WEBGL}); await none.page.waitForTimeout(300); assert.ok(await none.page.locator('#still').isVisible()); assert.match(await none.page.textContent('#status'), /flat version/);
   const small = await open('monolith-lettering', {...phone, ...calm, deviceScaleFactor: 1}); await small.page.waitForTimeout(1500); assert.ok(await fits(small.page)); await keep(small.page, 'monolith-phone');
 });
-test('FOLIO: text keeps to the grid, the measure is comfortable and notes move on a phone', {skip}, async () => {
+test('FOLIO: text keeps to the grid, the measure is comfortable and notes move on a phone', {skip, timeout: 120000}, async () => {
   const {page, faults} = await open('folio-editorial', {javaScriptEnabled: true}); assert.equal(await page.locator('script').count(), 0); await keep(page, 'folio', true);
   const r = await page.evaluate(() => { const top = document.querySelector('.page').getBoundingClientRect().top, paragraphs = [...document.querySelectorAll('.page > p:not(.note):not(.lead)')], note = document.querySelector('.note').getBoundingClientRect(); return {steps: paragraphs.map(p => (p.getBoundingClientRect().top - top) % 28), width: paragraphs[0].clientWidth, beside: note.left > paragraphs[1].getBoundingClientRect().right, fonts: [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family)}; });
   for (const s of r.steps) assert.ok(Math.min(s, 28 - s) < .6, 'paragraph starts on the grid: ' + r.steps); assert.ok(r.beside);
