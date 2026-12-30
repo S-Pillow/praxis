@@ -171,16 +171,16 @@ test('CARVE and WAKE: explicit teardown and remount', {skip}, async () => {
  for (const sample of ['carve-boolean-solid','wake-particle-trails']) {
   const {page,faults,close}=await open(sample+'/index.html',still);
   await page.evaluate(async()=>{const mod=await import('./scene.mjs'); mod.unmount(); mod.unmount();});
-  assert.ok(await page.locator('#controls').isDisabled());
+  assert.ok(await page.locator('#controls').evaluate(el=>el.disabled));
   for(let i=0;i<2;i++) {
    await page.evaluate(async()=>{const mod=await import('./scene.mjs');mod.mount();});
    await page.waitForTimeout(500);
-   assert.ok(await page.locator('#controls').isEnabled());
+   assert.ok(await page.locator('#controls').evaluate(el=>!el.disabled));
    const first=await shot(page,'#view');
    await page.focus('#view');await page.keyboard.press('ArrowRight');await page.waitForTimeout(500);
    assert.ok(await changed(first,await shot(page,'#view'))>.001,sample+' responds after remount');
    await page.evaluate(async()=>{const mod=await import('./scene.mjs');mod.unmount();});
-   assert.ok(await page.locator('#controls').isDisabled());
+   assert.ok(await page.locator('#controls').evaluate(el=>el.disabled));
   }
   assert.deepEqual(faults,[]);await close();
  }
