@@ -74,4 +74,4 @@
 @media(prefers-reduced-motion:reduce){:is([class^=tc-],[class*=" tc-"]),:is([class^=tc-],[class*=" tc-"]) :is(*,::before,::after),[class^=tc-]::before{transition:none!important;animation:none!important}}
 /* The same rule, switched on by the page's own setting. */
 .tc-calm :is([class^=tc-],[class^=tc-] *),.tc-calm :is([class^=tc-],[class^=tc-] *)::before{transition:none!important;animation:none!important}
-@media(forced-colors:active){.tc-lever .arm,.tc-lever .slot::before,.tc-knob .dial{forced-color-adjust:none}.tc-knob label:has(:checked){outline:3px solid Highlight}.tc-lever :checked~.slot{outline:2px solid Highlight}}
+@media(forced-colors:active){.tc-lever .arm,.tc-lever .slot::before,.tc-knob .dial{forced-color-adjust:none}.tc-key{border:2px solid ButtonText}.tc-key[aria-pressed=true]{border-color:Highlight}.tc-knob label:has(:checked){outline:3px solid Highlight}.tc-lever :checked~.slot{outline:2px solid Highlight}}

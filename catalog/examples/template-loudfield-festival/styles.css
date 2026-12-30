@@ -41,5 +41,6 @@ h1{font-size:clamp(150px,41vw,720px);line-height:.765;letter-spacing:-.025em;pad
   .js .grid{--m:1.95px;grid-template-columns:44px repeat(3,minmax(0,1fr));gap:0 5px}.js .clock{font-size:13px}.js .clock span::after{left:44px;width:calc(100vw - 2*var(--pad) - 44px)}.js .stage h4{font-size:24px}.act{padding:7px 5px;border-width:3px}.act b{font-size:17px}.act span{font-size:13px;line-height:1.2;display:block}.act::after{top:auto;bottom:6px;right:6px;width:18px;height:18px}
   .grid:not(.js *){grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media(forced-colors:active){.act[aria-pressed=true]{outline:4px solid Highlight;outline-offset:-8px}.rings{display:none}}
-@media print{body *{color:#000!important}.hero,.top,.bill,#times,#go,#tickets,.actions{display:none!important}#plan{background:none}}
+@media(forced-colors:active){.act[aria-pressed=true]{outline:4px solid Highlight;outline-offset:-8px}.rings{display:none}h1,.bill *{forced-color-adjust:none;color:CanvasText!important}[role=tab][aria-selected=true]{outline:4px solid Highlight;outline-offset:-4px}}
+/* Prints the personal plan. With nothing picked, prints the line-up and the open day instead. */
+@media print{body,body *{color:#000!important;background-color:#fff!important}.top,.actions,[role=tablist],body:not(:has(#picks li)) #plan,body:has(#picks li) :is(.hero,.bill,#times,#go,#tickets){display:none!important}}

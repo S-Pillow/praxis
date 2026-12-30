@@ -38,4 +38,4 @@
 [data-price]{font-variant-numeric:tabular-nums}
 .wp-hide{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.wp-notices li{animation:none}}
-@media(forced-colors:active){[data-wp=reorder] .lifted,.wp-command li[aria-selected=true]{outline:3px solid Highlight}[data-wp=hold] button::before{background:Highlight}}
+@media(forced-colors:active){[data-wp=prices] label:has(:checked){outline:3px solid Highlight}[data-wp=reorder] .lifted,.wp-command li[aria-selected=true]{outline:3px solid Highlight}[data-wp=hold] button::before{background:Highlight}}
