@@ -452,6 +452,65 @@ def source_identity(files, commit, tree, version, state):
                 or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
             raise ValueError(catalog_id + ' inventory, source, library or license identity mismatch')
         expected_count += 1
+    typography_path = 'catalog/entries/praxis-typography-examples.json'
+    if typography_path in files:
+        rows = json.loads(files[typography_path])
+        sources = {
+            'praxis:examples:cadence-text-motion': 'cadence-text-motion/cadence.mjs',
+            'praxis:examples:elastic-variable-type': 'elastic-variable-type/elastic.mjs',
+            'praxis:examples:slipstream-text-flow': 'slipstream-text-flow/flow.mjs',
+            'praxis:examples:monolith-lettering': 'monolith-lettering/lettering.mjs',
+            'praxis:examples:folio-editorial': 'folio-editorial/index.html',
+        }
+        expected_blobs = {**shared_r182, **{'catalog/examples/' + path: sha for path, sha in {
+            'shared-type/LICENSE-ANYBODY.txt': '56c7c2c5efd308df1b18e246728688fd5732aa01',
+            'shared-type/LICENSE-FRAUNCES.txt': '22fa7ce5733434d0c634f6e55116f410858e938c',
+            'shared-type/LICENSE-LITERATA.txt': '9d3b4e3b1e9068fbda799f57833ff831d05cc271',
+            'shared-type/README.md': '35c1d40e2c5799882586b67098dd5330a5fd9867',
+            'shared-type/anybody.woff2': 'f6eacc4d3c64fe6f151abfd01bd1373111718e75',
+            'shared-type/fonts.css': 'f7670fe1b6fcd8e87747633158c7a842605d4eea',
+            'shared-type/fraunces.woff2': '5c63a25fbc4733f557c6ae1f5991bbc3ec654701',
+            'shared-type/literata-italic.woff2': '39910c23bc7e1ee3ff8cc7ce43301a5e1e79aff3',
+            'shared-type/literata.woff2': '65eba03090be711297f4ebc4c2abec714ec40dd2',
+            'cadence-text-motion/LICENSE-ESM-ENV.txt': '124fd2cab2eedaefcf6b32fabc9346f036953128',
+            'cadence-text-motion/LICENSE-NUMBER-FLOW.txt': '36fb6d8571ba3d6bff597ca5657eb0027c1041cf',
+            'cadence-text-motion/README.md': 'ba38039425cfa6e2d911dbbc0f8586b55c2bc24d',
+            'cadence-text-motion/cadence.mjs': '7fc1d30bb4ea808b08f205bccbc624772a2d0af8',
+            'cadence-text-motion/index.html': 'c1d1e3f2d55d1f3b3e515fd327a83bcd56bdd490',
+            'cadence-text-motion/lib/build.sh': '8bdac0b4a7ac67df1fb07af14371434f9b43f66e',
+            'cadence-text-motion/lib/number-flow.module.js': '9ddb5aa348e32a0b0caa7cef1c6a39a95f66f80f',
+            'cadence-text-motion/page.mjs': '4d7211cded9783e9e318b7b928f65c192379f79a',
+            'elastic-variable-type/README.md': 'e80d1fb94708cea6c7cf972cee9afa08f5da8fd8',
+            'elastic-variable-type/elastic.mjs': '8e5a93d5d04fc16bbdcc3e3b9a578789387d28db',
+            'elastic-variable-type/index.html': 'b5da1f7cbeed82c2b57014ccbf5ca7017f4e9f04',
+            'elastic-variable-type/page.mjs': '3a0b1b478e86c3ba97eeca9eddb2807ecdbada8c',
+            'folio-editorial/README.md': '19d6d42f6acc5bffd8a1c1f6e812bf448c301487',
+            'folio-editorial/index.html': 'a2602b3a3abd59af4ccf02fcb416d00e99557525',
+            'monolith-lettering/README.md': '9151ccc7bceccba2d44314e65ebc1bacfd41bd3c',
+            'monolith-lettering/index.html': 'dcd2e56fb13e58bf84bdc987ff57e5cbfced00a9',
+            'monolith-lettering/lettering.mjs': 'a01804f4e578649c07bb9a568cb4ffc6804ab973',
+            'monolith-lettering/lib/FontLoader.js': 'a47d0b7545587a78263fc36f4140c59b0aed5c50',
+            'monolith-lettering/lib/anybody-black.typeface.json': '094274fea7102be58605d84ed2d9040cde55cea4',
+            'monolith-lettering/lib/convert.py': 'a139bc492bae004644167b40929ccb4f0f7db2bd',
+            'monolith-lettering/scene.mjs': '8458633135905774374932f1b4099dc81fa9635b',
+            'slipstream-text-flow/LICENSE-PRETEXT.txt': '7b2c0883ac2e14cde4297d0033fab296b6cfece5',
+            'slipstream-text-flow/README.md': '79d719b3db86a6983a73049dd45998e725c7743e',
+            'slipstream-text-flow/flow.mjs': '500b696f573f2c51ab2889b8d9f52c9b070fe140',
+            'slipstream-text-flow/index.html': 'e341c7002a303d8434033ee971b8bfb3bfa5c379',
+            'slipstream-text-flow/lib/build.sh': 'dff011e6cfc9f179301d5281f763277c4a25ad31',
+            'slipstream-text-flow/lib/pretext.module.js': '3db733ef81ef0295bd6b6084a269b77b6a153ed7',
+            'slipstream-text-flow/page.mjs': 'abdc3cabbc6c335c50f564a3503e0e1d0397c2f5',
+        }.items()}}
+        if (len(rows) != len(sources) or {row['catalog_id'] for row in rows} != set(sources)
+                or any(row['source_repo'] != 'S-Pillow/praxis'
+                       or row['source_ref'] != '859af8bcbf4f8da95917872176f10d7f0ef894d0'
+                       or row['source_path_or_key'] != 'catalog/examples/' + sources[row['catalog_id']]
+                       or row['preview_reference'] != 'catalog/examples/' + sources[row['catalog_id']].split('/')[0] + '/index.html'
+                       or row['entry_type'] != 'example'
+                       or row['redistribution_status'] != 'approved_for_bundle' for row in rows)
+                or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
+            raise ValueError('Typography samples inventory, source, font or license identity mismatch')
+        expected_count += len(rows)
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.12', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

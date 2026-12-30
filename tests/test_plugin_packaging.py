@@ -78,6 +78,44 @@ def assert_catalog_extension(test, root, commit):
         'examples/ascent-atmosphere/lib/bruneton-atmosphere.module.js',
         'examples/ascent-atmosphere/lib/build.mjs',
         'examples/ascent-atmosphere/scene.mjs',
+        'entries/praxis-typography-examples.json',
+        'examples/shared-type/LICENSE-ANYBODY.txt',
+        'examples/shared-type/LICENSE-FRAUNCES.txt',
+        'examples/shared-type/LICENSE-LITERATA.txt',
+        'examples/shared-type/README.md',
+        'examples/shared-type/anybody.woff2',
+        'examples/shared-type/fonts.css',
+        'examples/shared-type/fraunces.woff2',
+        'examples/shared-type/literata-italic.woff2',
+        'examples/shared-type/literata.woff2',
+        'examples/cadence-text-motion/LICENSE-ESM-ENV.txt',
+        'examples/cadence-text-motion/LICENSE-NUMBER-FLOW.txt',
+        'examples/cadence-text-motion/README.md',
+        'examples/cadence-text-motion/cadence.mjs',
+        'examples/cadence-text-motion/index.html',
+        'examples/cadence-text-motion/lib/build.sh',
+        'examples/cadence-text-motion/lib/number-flow.module.js',
+        'examples/cadence-text-motion/page.mjs',
+        'examples/elastic-variable-type/README.md',
+        'examples/elastic-variable-type/elastic.mjs',
+        'examples/elastic-variable-type/index.html',
+        'examples/elastic-variable-type/page.mjs',
+        'examples/folio-editorial/README.md',
+        'examples/folio-editorial/index.html',
+        'examples/monolith-lettering/README.md',
+        'examples/monolith-lettering/index.html',
+        'examples/monolith-lettering/lettering.mjs',
+        'examples/monolith-lettering/lib/FontLoader.js',
+        'examples/monolith-lettering/lib/anybody-black.typeface.json',
+        'examples/monolith-lettering/lib/convert.py',
+        'examples/monolith-lettering/scene.mjs',
+        'examples/slipstream-text-flow/LICENSE-PRETEXT.txt',
+        'examples/slipstream-text-flow/README.md',
+        'examples/slipstream-text-flow/flow.mjs',
+        'examples/slipstream-text-flow/index.html',
+        'examples/slipstream-text-flow/lib/build.sh',
+        'examples/slipstream-text-flow/lib/pretext.module.js',
+        'examples/slipstream-text-flow/page.mjs',
     )}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
@@ -107,6 +145,16 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d','webgl2'])
+    for cid, blob, expected in (
+        ('praxis:examples:cadence-text-motion', '7fc1d30bb4ea808b08f205bccbc624772a2d0af8', ['html', 'css', 'javascript']),
+        ('praxis:examples:elastic-variable-type', '8e5a93d5d04fc16bbdcc3e3b9a578789387d28db', ['html', 'css', 'javascript']),
+        ('praxis:examples:slipstream-text-flow', '500b696f573f2c51ab2889b8d9f52c9b070fe140', ['html', 'css', 'javascript', 'canvas2d']),
+        ('praxis:examples:monolith-lettering', 'a01804f4e578649c07bb9a568cb4ffc6804ab973', ['html', 'css', 'javascript', 'canvas2d', 'webgl2']),
+        ('praxis:examples:folio-editorial', 'a2602b3a3abd59af4ccf02fcb416d00e99557525', ['html', 'css']),
+    ):
+        item = after['records'].pop(cid)
+        test.assertEqual(item['inspected_source_blob'], blob)
+        test.assertEqual(item['technologies_present'], expected)
     test.assertEqual(after, before)
     before = json.loads(p.git(root, 'show', baseline + ':relations/practical-roles.json'))
     after = json.loads(p.git(root, 'show', commit + ':catalog/relations/practical-roles.json'))
@@ -131,6 +179,16 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['role'], 'graphics_study')
+    for cid, blob, expected in (
+        ('praxis:examples:cadence-text-motion', '7fc1d30bb4ea808b08f205bccbc624772a2d0af8', 'technique_study'),
+        ('praxis:examples:elastic-variable-type', '8e5a93d5d04fc16bbdcc3e3b9a578789387d28db', 'interaction_study'),
+        ('praxis:examples:slipstream-text-flow', '500b696f573f2c51ab2889b8d9f52c9b070fe140', 'interaction_study'),
+        ('praxis:examples:monolith-lettering', 'a01804f4e578649c07bb9a568cb4ffc6804ab973', 'graphics_study'),
+        ('praxis:examples:folio-editorial', 'a2602b3a3abd59af4ccf02fcb416d00e99557525', 'page_layout'),
+    ):
+        item = after['records'].pop(cid)
+        test.assertEqual(item['inspected_source_blob'], blob)
+        test.assertEqual(item['role'], expected)
     test.assertEqual(after, before)
 
 

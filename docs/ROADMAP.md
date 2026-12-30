@@ -213,3 +213,8 @@ The motion-optional landscape is registered, packaged and browser-checked beside
 ## Atmosphere sample added — 30 December 2026
 
 ASCENT, a ground-to-space atmosphere with no data files; catalog 5,525. See [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). Next: Drei Vanilla, Emil motion.
+
+
+## Typography and text animation samples — 30 December 2026
+
+Phase 3 on branch `claude/project-thread-70cpu5`: CADENCE, ELASTIC, SLIPSTREAM, MONOLITH and FOLIO; five records on that branch. See [record](../research/v17-creative-toolbox/TYPOGRAPHY-SAMPLES.md).
