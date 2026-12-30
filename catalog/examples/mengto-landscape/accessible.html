@@ -48,7 +48,7 @@ header{position:absolute;left:0;right:0;top:0;height:54px;padding:0 30px;display
 #fallback{position:absolute;top:45%;left:10%;right:10%;padding:1em;background:var(--paper)}
 body.still,body.still header{transition:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
-@media(max-width:720px){.stat{top:auto;bottom:16px}.note{top:70px;max-width:75%}}
+@media(max-width:720px){header{flex-wrap:wrap;height:auto;row-gap:4px;padding-top:12px;padding-bottom:12px}.btn{padding-top:6px;padding-bottom:6px}.stat{top:auto;bottom:16px}.note{top:112px;max-width:75%}}
 </style>
 </head>
 <body>
@@ -604,6 +604,7 @@ motion.addEventListener('click',()=>setPlaying(!playing));
 reduced.addEventListener('change',e=>{if(e.matches)setPlaying(false);});
 document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);raf=0;prev=0;if(!document.hidden)invalidate();});
 cvs.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return; // leave browser zoom, back and system shortcuts alone
   if(e.key==='ArrowLeft')orbAz-=.12;else if(e.key==='ArrowRight')orbAz+=.12;
   else if(e.key==='ArrowUp')orbEl=Math.min(EL_MAX,orbEl+.02);else if(e.key==='ArrowDown')orbEl=Math.max(EL_MIN,orbEl-.02);
   else if(e.key==='+'||e.key==='=')zoomT=Math.min(ZMAX,zoomT*1.15);else if(e.key==='-')zoomT=Math.max(ZMIN,zoomT/1.15);else return;
