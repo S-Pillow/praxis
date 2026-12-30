@@ -52,6 +52,33 @@ class DecisionFocusTests(unittest.TestCase):
                 self.assertEqual(row['redistribution_status'], 'reference_only')
                 self.assertIn(row['source_ref'], row['source_url'])
 
+    def test_unfocused_build_names_working_samples_beside_its_shortlist(self):
+        task = ('Build a website for a planetarium: a memorable 3D opening, a journey '
+                'through the night sky as you scroll, show times and prices')
+        result = recommend(task, self.rows, platform='web')
+        samples = result['runnable_samples']
+        self.assertEqual(samples[0]['catalog_id'], 'praxis:templates:adit-descent')
+        self.assertLessEqual(len(samples), 2)
+        for sample in samples:
+            self.assertTrue((ROOT / sample['open']).is_file(), sample['open'])
+            self.assertGreaterEqual(len(sample['matched_terms']), 2)
+        # The shortlist itself keeps its three places and never holds a sample.
+        self.assertLessEqual(len(result['references']), 3)
+        self.assertFalse({r['entry_type'] for r in result['references']} & {'example', 'template'})
+        context = retrieve(resolve('ui-build', [14]), task, 'web')
+        lookup = next(s['lookup'] for s in context['specialists'] if s.get('lookup'))
+        self.assertEqual(lookup['runnable_samples'], samples)
+
+    def test_working_samples_stay_out_where_they_do_not_belong(self):
+        for task, options in (
+                ('Create a settings page for a CRM', {}),
+                ('Build a login form', {}),
+                ('Rename the CSV export column header in the backend serializer.', {}),
+                ('Audit the 3D scroll journey for keyboard access', {'mode': 'audit'}),
+                ('Build an immersive 3D scroll journey', {'decision': 'graphics'})):
+            with self.subTest(task=task):
+                self.assertNotIn('runnable_samples', recommend(task, self.rows, **options))
+
     def test_typography_returns_samples_but_font_choices_stay_fonts(self):
         def ids(task):
             return [row['catalog_id'] for row in recommend(task, self.rows, decision='typography')['references']]

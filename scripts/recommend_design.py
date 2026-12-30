@@ -873,7 +873,8 @@ def resource_form(entry):
     return None
 
 
-def decision_references(decision, entries, mode, platform, signals, words, limit, task=None, form=None):
+def decision_references(decision, entries, mode, platform, signals, words, limit, task=None, form=None,
+                        advisory_links=None):
     """Rank within one agent-selected decision and/or resource form using existing BM25.
 
     An explicit form replaces the decision's type scope: it states what kind of
@@ -942,7 +943,7 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
                if score >= FILL_MIN_SHARE * ranked[0][0]]
     matches = complementary_matches(ranked, primary, clauses, pool, fields, words, limit)
     selected = []
-    advisory_links = load_advisory_links()
+    advisory_links = load_advisory_links() if advisory_links is None else advisory_links
     roles = load_practical_roles()
     for score, entry in matches:
         item = reference((decision or 'requested') + '_reference', entry, score)
@@ -970,6 +971,28 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
             item['advisory_context'] = advisory
         selected.append(item)
     return selected
+
+
+def runnable_samples(task, entries, mode, platform, signals, words, limit=2):
+    """Name bundled working samples beside an unfocused build shortlist.
+
+    An unfocused lookup spends its references on direction, palette and type.
+    Without this list the agent would not learn that a sample exists. Samples
+    stay separate, so they never displace or reorder a reference.
+    """
+    pool = [e for e in entries
+            if e.get('entry_type') in ('template', 'example')
+            and e.get('redistribution_status') == 'approved_for_bundle'
+            and str(e.get('preview_reference') or '').startswith('catalog/examples/')
+            and str(e.get('preview_reference')).endswith('.html')]
+    # Advisory links belong to focused lookups, so an ordinary lookup does not read them.
+    found = decision_references('graphics', pool, mode, platform, signals, words, 5, task=task, advisory_links={})
+    # One shared word is usually incidental, as in "event" for a festival page and an event log.
+    found = [item for item in found if len({word_form(w) for w in item['matched_terms']}) >= 2]
+    return [{**{key: item[key] for key in ('catalog_id', 'entry_type', 'original_name', 'description')},
+             'open': item['preview_reference'], 'matched_terms': item['matched_terms'],
+             **({'practical_role': item['practical_role']} if 'practical_role' in item else {})}
+            for item in found[:limit]]
 
 
 def preservation_only_style_mentions(task, signals):
@@ -1102,6 +1125,8 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
                         selected.append(reference(role, entry, score))
             if len(selected) >= limit:
                 break
+    samples = (runnable_samples(task, entries, mode, platform, signals, words)
+               if mode == 'build' and scope == 'normal' and words and not preserved else [])
     return {
         **({'decision': decision} if decision is not None else {}),
         # "applied" is false when a nonvisual task or focused repair takes precedence.
@@ -1122,6 +1147,7 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
             'not_sole_reliance': [' '.join(item) for item in signals['reliance']],
         },
         'references': selected,
+        **({'runnable_samples': samples} if samples else {}),
         'selection_method': 'heuristic text matching; not design or legal approval',
         'use_boundary': (
             'Suggestions are optional and unapproved. Existing project identity, '
