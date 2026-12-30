@@ -1,0 +1,67 @@
+/* Adit: change these first. */
+:root { --dark: #14141f; --slate: #23222f; --line: #4b485c; --text: #eceaf2; --soft: #c0bccd; --lamp: #ffc27d;
+  --head: 'Anybody', 'Arial Narrow', sans-serif; --body: 'Literata', Georgia, serif; --edge: clamp(20px, 5vw, 76px); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--dark); color: var(--text); font: 400 clamp(1.05rem, .98rem + .3vw, 1.22rem)/1.55 var(--body); }
+body { margin: 0; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 4px; border-radius: 2px; }
+a { color: inherit; }
+.skip { position: fixed; z-index: 9; left: 12px; top: -80px; background: var(--lamp); color: #1b1408; padding: 12px 18px; }
+.skip:focus { top: 12px; }
+
+/* The view. Without WebGL or JavaScript this drawing of the shaft stays instead. */
+#stage { position: fixed; inset: 0; height: 100lvh; z-index: -1; overflow: hidden;
+  background: repeating-linear-gradient(177deg, #0000 0 17px, #0b0b1430 17px 19px, #0000 19px 44px, #ffffff08 44px 46px), linear-gradient(90deg, #14141f 30%, #14141f00 46% 86%, #14141f), radial-gradient(60% 45% at 66% 0, #b9c8d6, #56657c 45%, #0000), linear-gradient(#56657c, #6b5a78 40%, #3d4f4a 70%, #14141f); }
+#view { display: block; width: 100%; height: 100%; visibility: hidden; }
+.live #view { visibility: visible; }
+/* Keeps the words readable over anything the camera meets. */
+#stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #14141fd9, #14141fa6 30%, #14141f00 58%), linear-gradient(#14141f8c, #14141f00 16%); }
+
+header { position: fixed; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 16px var(--edge) 26px; pointer-events: none; background: linear-gradient(#14141ff0 45%, #14141f00); }
+header a { pointer-events: auto; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.arrived header { padding-bottom: 16px; background: var(--slate); box-shadow: 0 1px var(--line); }
+.name { font: 800 1.7rem/1 var(--head); font-stretch: 140%; }
+.book { background: var(--lamp); color: #1b1408; font: 650 1rem/1 var(--head); font-stretch: 95%; padding: 0 20px; border-radius: 3px; transition: background .15s; }
+.book:hover { background: #ffd8a8; }
+
+#gauge { position: fixed; z-index: 2; right: var(--edge); top: 50%; translate: 0 -50%; font: 500 .95rem/1 var(--head); text-align: right; transition: opacity .25s, visibility .25s; }
+.arrived #gauge { opacity: 0; visibility: hidden; }
+#gauge p { margin: 0 0 12px; font-variant-numeric: tabular-nums; } #gauge:not(.live *) p { display: none; }
+#depth { font-weight: 800; font-size: 2.1rem; font-stretch: 75%; }
+#gauge ol { list-style: none; margin: 0; padding: 0 14px 0 0; position: relative; }
+#gauge ol::before, #gauge ol::after { content: ''; position: absolute; right: 0; top: 22px; bottom: 22px; width: 2px; background: #ffffff59; }
+#gauge ol::after { background: var(--lamp); transform-origin: top; scale: 1 var(--at, 0); }
+#gauge a { display: flex; justify-content: flex-end; align-items: center; min-height: 44px; min-width: 44px; text-decoration: none; text-shadow: 0 0 8px #000c, 0 1px 2px #000; }
+#gauge a:hover { text-decoration: underline; text-underline-offset: 4px; }
+#gauge [aria-current] { color: var(--lamp); font-weight: 750; }
+
+.chapter { min-height: 100svh; margin-bottom: 85svh; display: flex; flex-direction: column; justify-content: center; padding: 96px var(--edge); max-width: calc(var(--edge) + 35rem); }
+#lake { margin-bottom: 50svh; }
+.chapter p { margin: 0 0 .9em; max-width: 31rem; text-wrap: pretty; }
+h1, h2 { font-family: var(--head); font-weight: 780; line-height: .92; margin: 0 0 .32em; text-wrap: balance; }
+/* The letters get narrower and taller as the shaft goes down. */
+h1 { font-stretch: 125%; font-size: clamp(2.7rem, 7.4vw, 6.4rem); }
+#seam h2 { font-stretch: 105%; font-size: clamp(3rem, 7.6vw, 6.6rem); }
+#hall h2 { font-stretch: 78%; font-size: clamp(3.8rem, 9.4vw, 8rem); }
+#lake h2 { font-stretch: 50%; font-size: clamp(5rem, 13vw, 11rem); }
+
+#visit { position: relative; z-index: 1; background: var(--slate); padding: clamp(64px, 10vw, 130px) var(--edge); }
+#visit h2 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); font-stretch: 90%; }
+h3 { font: 750 1.35rem/1.2 var(--head); margin: 0 0 .7em; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: 44px clamp(32px, 5vw, 76px); margin-top: 48px; }
+dl { margin: 0; display: grid; grid-template-columns: 1fr auto; }
+dt, dd { margin: 0; padding: .6em 0; border-top: 1px solid var(--line); } dt { padding-right: 1em; color: var(--soft); } dd { text-align: right; font-variant-numeric: tabular-nums; }
+.facts ul { margin: 0; padding-left: 1.1em; } .facts li { margin-bottom: .6em; } .facts li::marker { color: var(--lamp); }
+.act { margin: 56px 0 0; } .act a { display: inline-flex; align-items: center; min-height: 54px; padding: 8px 26px; background: var(--lamp); color: #1b1408; font: 650 1.1rem/1.2 var(--head); text-decoration: none; border-radius: 3px; transition: background .15s; } .act a:hover { background: #ffd8a8; }
+footer { position: relative; z-index: 1; background: var(--dark); color: var(--soft); padding: 26px var(--edge); font-size: .92rem; } footer p { margin: 0; }
+
+/* Tall or narrow screens: the place above, the words below. */
+@media (max-aspect-ratio: 11/10), (max-width: 760px) {
+  #gauge a { font-size: 0; min-height: 32px; } #gauge { right: 14px; top: 34%; } #gauge ol { padding: 0; } #gauge p { text-shadow: 0 0 8px #000c; margin-bottom: 4px; } #gauge ol::before, #gauge ol::after { top: 16px; bottom: 16px; }
+  .chapter { justify-content: flex-end; padding-bottom: 40px; max-width: none; }
+  #stage::after { background: linear-gradient(#14141f8c, #14141f00 18% 36%, #14141fcc 68%, #14141ff2); }
+}
+@media (max-height: 560px) { #gauge { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (forced-colors: active) { #stage { display: none; } #gauge ol::before, #gauge ol::after { background: CanvasText; } .book, .act a { border: 2px solid LinkText; } #gauge [aria-current] { text-decoration: underline; } }
+@media print { #stage, #gauge, header, .skip { display: none; } .chapter { min-height: 0; margin: 0 0 1em; padding: 0; } html, #visit, footer { background: none; color: #000; } dt, footer { color: #333; } }
