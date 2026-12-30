@@ -26,9 +26,9 @@
     "compatibility_restrictions": [
       "Serve over HTTP and keep the sibling shared-three-r182 folder",
       "Needs WebGL2 with float render targets; a still diagram is shown without WebGL2",
-      "Pauses to compute tables at start and when the air changes: about a minute in software rendering, not yet timed on a real graphics card; ?bounces=2 starts faster",
+      "Pauses to compute tables at start and when the air changes: about 3 seconds on one RX 9070 XT, about a minute in software rendering; ?bounces=2 starts faster",
       "Invented smooth planet for visual work; not scientific, navigation or flight data",
-      "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim"
+      "Automated checks use Chromium with software rendering; the owner also ran it once in Firefox on an RX 9070 XT. No Safari, slower graphics card, physical phone or screen reader claim"
     ],
     "platforms": [
       "web"

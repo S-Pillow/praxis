@@ -215,6 +215,11 @@ The motion-optional landscape is registered, packaged and browser-checked beside
 ASCENT, a ground-to-space atmosphere with no data files; catalog 5,525. See [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). Next: Drei Vanilla, Emil motion.
 
 
+## Doorway and glass samples added — 30 December 2026
+
+DOORWAY, GLASSWORK and a one-command sample starter; catalog 5,527. See [record](../research/v17-creative-toolbox/DREI-DOORWAY-GLASSWORK.md). Next: not chosen yet. Emil motion is already being worked on separately, as the owner confirmed on 30 December 2026; do not start it again here.
+
+
 ## Typography and text animation samples — 30 December 2026
 
 Phase 3 on branch `claude/project-thread-70cpu5`: CADENCE, ELASTIC, SLIPSTREAM, MONOLITH and FOLIO; five records on that branch. See [record](../research/v17-creative-toolbox/TYPOGRAPHY-SAMPLES.md).

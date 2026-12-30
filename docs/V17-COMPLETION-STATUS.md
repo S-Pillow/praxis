@@ -109,6 +109,11 @@ Catalog 5,524. Details and limits: [record](../research/v17-creative-toolbox/LAN
 Catalog 5,525. Rights, limits and findings: [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). CT-03 is still in progress and v1.7 is not ready to release.
 
 
+## Doorway and glass samples added
+
+Catalog 5,527. Rights, limits and findings: [record](../research/v17-creative-toolbox/DREI-DOORWAY-GLASSWORK.md). CT-03 is still in progress and v1.7 is not ready to release.
+
+
 ## Typography samples added
 
 Five records, on branch `claude/project-thread-70cpu5`. Rights, limits and the typography lookup gap: [record](../research/v17-creative-toolbox/TYPOGRAPHY-SAMPLES.md). Owner review and integration pending; v1.7 is not ready to release.

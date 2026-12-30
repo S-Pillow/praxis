@@ -68,6 +68,22 @@ def assert_catalog_extension(test, root, commit):
         'examples/wake-particle-trails/scene.mjs',
         'entries/praxis-landscape-adaptation-examples.json',
         'examples/mengto-landscape/accessible.html',
+        'examples/start.py',
+        'entries/praxis-portal-examples.json',
+        'examples/doorway-portal/README.md',
+        'examples/doorway-portal/doorway.mjs',
+        'examples/doorway-portal/index.html',
+        'examples/doorway-portal/scene.mjs',
+        'examples/doorway-portal/worlds.mjs',
+        'examples/shared-drei-vanilla/LICENSE-DREI-VANILLA.txt',
+        'examples/shared-drei-vanilla/README.md',
+        'examples/shared-drei-vanilla/build.mjs',
+        'examples/shared-drei-vanilla/drei-subset.module.js',
+        'entries/praxis-glass-examples.json',
+        'examples/glasswork-refraction/README.md',
+        'examples/glasswork-refraction/glass.mjs',
+        'examples/glasswork-refraction/index.html',
+        'examples/glasswork-refraction/scene.mjs',
         'entries/praxis-planet-atmosphere-examples.json',
         'examples/ascent-atmosphere/LICENSE-BRUNETON.txt',
         'examples/ascent-atmosphere/LICENSE-TAKRAM.txt',
@@ -139,6 +155,12 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:landscape-motion-optional')
     test.assertEqual(item['inspected_source_blob'], '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl'])
+    item = after['records'].pop('praxis:examples:doorway-portal')
+    test.assertEqual(item['inspected_source_blob'], '4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:glasswork-refraction')
+    test.assertEqual(item['inspected_source_blob'], 'f344d9a8dd5f5476f530b083bf9d7df5a30a07a8')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
     item = after['records'].pop('praxis:examples:ascent-atmosphere')
     test.assertEqual(item['inspected_source_blob'], '73715bdfe71c76126615e3894cdb92f8e9467a0d')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
@@ -172,6 +194,12 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:landscape-motion-optional')
     test.assertEqual(item['inspected_source_blob'], '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:doorway-portal')
+    test.assertEqual(item['inspected_source_blob'], '4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:glasswork-refraction')
+    test.assertEqual(item['inspected_source_blob'], 'f344d9a8dd5f5476f530b083bf9d7df5a30a07a8')
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:ascent-atmosphere')
     test.assertEqual(item['inspected_source_blob'], '73715bdfe71c76126615e3894cdb92f8e9467a0d')

@@ -32,6 +32,9 @@ catalog/examples/shared-three-r182/** -text
 catalog/examples/carve-boolean-solid/** -text
 catalog/examples/wake-particle-trails/** -text
 catalog/examples/ascent-atmosphere/** -text
+catalog/examples/shared-drei-vanilla/** -text
+catalog/examples/doorway-portal/** -text
+catalog/examples/glasswork-refraction/** -text
 catalog/examples/shared-type/** -text
 catalog/examples/cadence-text-motion/** -text
 catalog/examples/elastic-variable-type/** -text
