@@ -30,11 +30,16 @@ big
 # Two-letter words are mostly noise, but these name what is wanted.
 SHORT_TERMS = frozenset({'2d', '3d'})
 NOT_3D = ((re.compile(r'\bthree[- ]dimensional\b'), '3d'), (re.compile(r'\bnon[- ]3d\b|\b3d[- ]free\b'), 'without 3d;'),
-          (re.compile(r'\b(?:instead of|rather than) 3d\b'), 'without 3d'))
+          (re.compile(r'\b(?:instead of|rather than|skip|omit|leave out|nothing|hates?|dislikes?|zero)(?: (?:the|any|all|in))* 3d\b'), 'without 3d'),
+          (re.compile(r"\b3d((?: \w+)?) (?:(?:is|are) (?:not|never)|isn't|aren't) (?:allowed|permitted|wanted|needed|welcome|an option)\b"), r'without 3d\1;'),
+          (re.compile(r'\b3d((?: \w+)?) (?:is|are) (?:forbidden|banned|off the table)\b'), r'without 3d\1;'),
+          (re.compile(r'\bkeep 3d out\b(?: of \w+)?'), 'without 3d;'))
+# "No 3D on the homepage" names where the page is, not a kind of 3D. "No 3D in the charts" does name a kind.
+PLACE_3D = re.compile(r'\b(3d(?: \w+)?) (?:on|in|for|at|across|throughout|anywhere)\b(?!(?: \w+){0,2} (?:charts?|graphs?|icons?|logos?|text|lettering)\b)(?: (?!(?:and|or|nor|but|while|because)\b)\w+){0,6}')
 NOT_JUST = re.compile(r'^(?:just|merely|simply)\b')
 # "No 3D graphics" rules out 3D as a whole; "no 3D charts" rules out only 3D charts.
 WHOLE_3D = frozenset('''3d animation animations asset assets content effect effects element elements
-graphics model models object objects render renders rendering scene scenes visuals'''.split())
+graphics model models object objects render renders rendering scene scenes stuff things visuals'''.split())
 # Platform context ("a web app") is not topical evidence; platform fit is handled by --platform.
 PLATFORM_CONTEXT = frozenset({'web'})
 # Words that name an interface feature only in interface context ("help center", "support chat");
@@ -330,6 +335,8 @@ def negation_scopes(text):
     text = RESOURCE_DISCLAIMER.sub(';', text.lower())
     for phrase, plain in NOT_3D:
         text = phrase.sub(plain, text)
+    if len(re.findall(r'\b3d\b', text)) == 1:  # "a 3D hero, no 3D on the checkout page" wants both
+        text = PLACE_3D.sub(r'\1', text)
     for match in NEGATION.finditer(LOOK_AND_FEEL.sub('look_and_feel', normalize_technology_spelling(text.lower()))):
         preserving = False
         for part in re.split(r',|\bor\b|\bnor\b|\band\b', match.group('scope')):

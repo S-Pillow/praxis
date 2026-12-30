@@ -24,4 +24,4 @@ The lookup dropped every word under three letters, so "3D" never counted. "2d" a
 
 ## Ruling out 3D
 
-"No 3D" was dropped as a short word, so 3D samples were still offered. It is now a prohibition, and it also excludes records whose reviewed technology includes WebGL. Each runnable sample also carries the command that opens it. All frozen historical results stayed the same, including scores. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 ab6ec2a0f9b30313e56e254ce77dca0ee44939eda3ae4aa4e9fe450b7e397651.
+"No 3D" was dropped as a short word, so 3D samples were still offered. It is now a prohibition, and it also excludes records whose reviewed technology includes WebGL. Each runnable sample also carries the command that opens it. All frozen historical results stayed the same, including scores. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 e506caf70ed07e2683f0a4df6c78afa2a43507052b2bc485a368bcdee5790c61.
