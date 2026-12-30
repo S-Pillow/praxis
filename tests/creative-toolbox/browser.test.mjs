@@ -386,8 +386,10 @@ test('DOORWAY: another world shows only through the door, and you can walk throu
   await w.choose('night'); await w.slide('soft', 80); await w.slide('soft', 0); await w.choose('meadow');
   await w.slide('walk', 300); assert.equal(await where(), 'in the snow');
   // Crossing: the picture just before the door and just after it must nearly match.
-  await page.locator('#walk').fill('493'); await step(page, 2); const before = await shot(page, '#view'); await page.locator('#walk').fill('500'); await step(page, 2); const inside = await shot(page, '#view'); await page.locator('#walk').fill('507'); await step(page, 2); w.state.last = await shot(page, '#view', 'doorway-meadow');
-  assert.ok(await changed(before, inside) < .25 && await changed(inside, w.state.last) < .25, 'no jump at the door'); assert.equal(await where(), 'in the meadow');
+  await page.locator('#walk').fill('493'); await step(page, 2); const before = await shot(page, '#view'); await page.locator('#walk').fill('500'); await step(page, 2); const inside = await shot(page, '#view'); await page.locator('#walk').fill('507'); await step(page, 2); const after = w.state.last = await shot(page, '#view', 'doorway-meadow');
+  // Grass close by changes a lot at any step, so compare with two more steps of the same length, clear of the door.
+  await page.locator('#walk').fill('514'); await step(page, 2); const past = await shot(page, '#view'), usual = await changed(w.state.last, past); w.state.last = past;
+  assert.ok(await changed(before, inside) < usual * 1.15 + .02 && await changed(inside, after) < usual * 1.15 + .02, 'no jump at the door'); assert.equal(await where(), 'in the meadow');
   await w.slide('walk', 640); await w.answers('turn', () => page.click('#turn')); await shot(page, '#view', 'doorway-looking-back');
   await page.focus('#view'); for (const key of ['ArrowLeft', 'ArrowUp']) await w.answers(key, () => page.keyboard.press(key), .01);
   await w.answers('drag', async () => { await page.mouse.move(300, 200); await page.mouse.down(); await page.mouse.move(380, 190, {steps: 4}); await page.mouse.up(); });

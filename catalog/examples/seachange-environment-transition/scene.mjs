@@ -19,7 +19,7 @@ mount();
 
 function start() {
   const lifetime = new AbortController(), on = (target, type, handler) => target.addEventListener(type, handler, {signal: lifetime.signal});
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = true; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
   const camera = new T.PerspectiveCamera(52, 1, .1, 220), passage = createPassage(), places = Object.fromEntries(NAMES.map(n => [n, passage.adopt(buildPlace(n))])), calm = matchMedia('(prefers-reduced-motion: reduce)'), shadowed = new Set();
   const view = {yaw: .5, pitch: .16}, picked = name => document.querySelector(`input[name=${name}]:checked`).value, origin = new T.Vector3();
   let from = picked('place'), to = NAMES[(NAMES.indexOf(from) + 1) % 3], next = null, amount = 0, way = 0, frame = 0, last = 0, lost = false, disposed = false;

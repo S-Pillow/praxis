@@ -50,9 +50,11 @@ float density(vec3 p, bool fine) {
   // Large weather patches decide where clouds stand and how tall they grow.
   float weather = textureLod(noise, vec3(p.x / 21.0, .37, p.z / 21.0), 0.0).b * .6 + textureLod(noise, vec3(p.z / 9.3, .71, p.x / 9.3), 0.0).b * .4;
   float amount = clamp(cover * 1.5 - .25 + (weather - .5) * 1.5 * (1.0 - cover * .6), 0.0, 1.0) * smoothstep(0.0, .1, cover);
+  if (amount <= 0.0) return 0.0; // clear sky: no need to look any closer
   float tall = mix(.3, 1.0, remap(weather, .38, .68));
   // Flat bases, rounded tops.
   float body = smoothstep(0.0, .1, h) * (1.0 - smoothstep(tall * .45, tall, h));
+  if (body <= 1.0 - amount * .82) return 0.0; // even the thickest heap would not reach here
   float heap = textureLod(noise, p / vec3(4.3, 3.6, 4.3), 0.0).r;
   float d = remap(heap * body, 1.0 - amount * .82, 1.0);
   if (d <= 0.0 || !fine) return d;
@@ -93,7 +95,8 @@ vec4 march(vec3 ray, float limit, float jitter) {
     vec3 p = eye + ray * t; float water = density(p, true);
     if (water <= .001) continue;
     float extinct = water * thickness, tau = 0.0, stride = .035;
-    vec3 q = p; for (int k = 0; k < 6; k++) { q += sun * stride; tau += density(q, k < 2) * stride; stride *= 1.7; }
+    // Deep inside, where little of what is seen comes from, two longer steps toward the sun are enough.
+    vec3 q = p; if (light < .3) { tau = density(p + sun * .06, false) * .12 + density(p + sun * .36, false) * .75; } else for (int k = 0; k < 6; k++) { q += sun * stride; tau += density(q, k < 2) * stride; stride *= 1.7; }
     tau *= thickness;
     // Light bounces many times in a cloud. Each round is weaker, spreads wider and gets deeper.
     float shine = 0.0, w = 1.0, e = 1.0;
@@ -122,6 +125,8 @@ export function createClouds(renderer, {bottom = 1.2, top = 2.9, scale = .5, ste
   const pass = createVolumePass(renderer, {common: COMMON, march: MARCH, surface: SURFACE, uniforms, scale});
   return {
     get settled() { return pass.settled; },
+    // `detail` is the size of the cloud picture against the screen, like `scale`; it can be changed at any time.
+    get detail() { return pass.scale; }, set detail(value) { pass.scale = value; },
     setSize: pass.setSize, render: pass.render,
     // cover 0 to 1, thickness (how quickly cloud blocks light), haze, time in seconds, and the light from `daylight`.
     set({cover, thickness, time, haze, sun, sunColor, zenith, horizon} = {}) {

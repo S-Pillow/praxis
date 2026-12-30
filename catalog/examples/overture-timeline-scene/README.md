@@ -2,7 +2,7 @@
 
 An invented pavilion over one day, in five chapters. It starts as a plan seen from above, the walls stand up, the roof closes, the slats open to let the sun in, and the lamps come on. Camera, lens, sun, sky, building and captions all follow one score, so they stay in step at any speed and in either direction.
 
-**Run:** from the repository root, `python -m http.server 8000`, then open `/catalog/examples/overture-timeline-scene/index.html`. Opening the file directly will not work because browsers block modules from disk. Keep the sibling `shared-motion` and `shared-three-r182` folders.
+**Run:** from the repository root, `python -m http.server 8000`, then open `/catalog/examples/overture-timeline-scene/index.html`. Opening the file directly will not work because browsers block modules from disk. Keep the sibling `shared-motion`, `shared-three-r182` and `shared-nature-kit` folders.
 
 **What to look for**
 

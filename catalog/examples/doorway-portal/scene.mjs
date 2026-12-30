@@ -1,7 +1,7 @@
 // Host page for DOORWAY: walking, looking and the controls. Original Praxis code.
 import * as T from 'three';
 import {createDoorway} from './doorway.mjs';
-import {buildWorld, disposeWorld} from './worlds.mjs';
+import {buildWorld, disposeWorld, doorStone} from './worlds.mjs';
 
 const $ = id => document.getElementById(id), canvas = $('view'), status = $('status');
 const START = 9, END = -9, EYE = 1.65, SECONDS = 9;
@@ -19,11 +19,11 @@ mount();
 
 function start() {
   const lifetime = new AbortController(), on = (target, type, handler) => target.addEventListener(type, handler, {signal: lifetime.signal});
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  const camera = new T.PerspectiveCamera(55, 1, .02, 90), doorway = createDoorway(renderer), home = buildWorld('winter');
+  const camera = new T.PerspectiveCamera(55, 1, .02, 90), doorway = createDoorway(renderer, {material: doorStone()}), home = doorway.shadowIn(buildWorld('winter'));
   const picked = () => document.querySelector('input[name=world]:checked').value;
-  let name = picked(), away = buildWorld(name), frame = 0, last = 0, walking = false, lost = false, disposed = false, place = Number($('walk').value);
+  let name = picked(), away = doorway.shadowIn(buildWorld(name)), frame = 0, last = 0, walking = false, lost = false, disposed = false, place = Number($('walk').value);
   const look = {yaw: 0, pitch: 0};
 
   function draw(now) {
@@ -52,7 +52,7 @@ function start() {
   on($('turn'), 'click', () => { look.yaw += Math.PI; redraw(); });
   for (const input of document.querySelectorAll('input[name=world]')) on(input, 'change', () => {
     if (picked() === name) return;
-    doorway.object.removeFromParent(); disposeWorld(away); name = picked(); away = buildWorld(name); redraw();
+    doorway.object.removeFromParent(); disposeWorld(away); name = picked(); away = doorway.shadowIn(buildWorld(name)); redraw();
   });
   const turn = (x, y) => { look.yaw += x; look.pitch = T.MathUtils.clamp(look.pitch + y, -1.2, 1.2); redraw(); };
   const stride = d => { if (walking) walk(false); place = T.MathUtils.clamp(place + d * (Math.cos(look.yaw) < 0 ? -1 : 1), 0, 1000); $('walk').value = place; redraw(); };

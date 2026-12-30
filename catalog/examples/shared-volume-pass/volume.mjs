@@ -26,7 +26,8 @@ vec3 place(vec2 uv, float d) { vec4 v = unproject * vec4(vec3(uv, d) * 2.0 - 1.0
 export function createVolumePass(renderer, {common = '', march, surface = 'vec3 surface(vec3 c, vec3 p, vec3 r, bool open) { return c; }', uniforms = {}, scale = .5, samples = 0}) {
   const picture = new T.WebGLRenderTarget(1, 1, {type: T.HalfFloatType, samples, depthTexture: new T.DepthTexture(1, 1, T.UnsignedIntType)});
   const small = () => new T.WebGLRenderTarget(1, 1, {type: T.HalfFloatType, depthBuffer: false, minFilter: T.NearestFilter, magFilter: T.NearestFilter});
-  let fresh = small(), kept = small(), spare = small(), count = 0;
+  let fresh = small(), kept = small(), spare = small(), count = 0, full = [1, 1];
+  const fit = () => { for (const t of [fresh, kept, spare]) t.setSize(Math.max(1, Math.round(full[0] * scale)), Math.max(1, Math.round(full[1] * scale))); count = 0; };
   const shared = {...uniforms, depth: {value: picture.depthTexture}, unproject: {value: new T.Matrix4()}, toWorld: {value: new T.Matrix4()}, eye: {value: new T.Vector3()}};
   const pass = (fragmentShader, own, glslVersion = T.GLSL3) => new T.ShaderMaterial({glslVersion, vertexShader: COVER, fragmentShader, uniforms: {...shared, ...own}, depthTest: false, depthWrite: false});
   const walk = pass(/* glsl */ `${COMMON}${common}${march}
@@ -41,7 +42,7 @@ void main() {
   const join = pass(/* glsl */ `${COMMON}${common}${surface}
 uniform sampler2D picture, volume; uniform float sharp;
 void main() {
-  float d = textureLod(depth, at, 0.0).r; vec3 p = place(at, min(d, .99999)), color = surface(textureLod(picture, at, 0.0).rgb, p, normalize(p - eye), d >= 1.0);
+  float d = textureLod(depth, at, 0.0).r; vec3 p = place(at, min(d, .99999));
   vec2 size = vec2(textureSize(volume, 0)), spot = at * size; vec4 sum = vec4(0.0); float total = 0.0, here = length(p - eye);
   for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
     vec2 q = clamp(floor(spot) + vec2(x, y) + .5, vec2(.5), size - .5), gap = q - spot; float e = textureLod(depth, q / size, 0.0).r;
@@ -49,6 +50,8 @@ void main() {
     sum += texelFetch(volume, ivec2(q), 0) * w; total += w;
   }
   sum /= total;
+  // Working out the surface can be slow. Where the volume hides everything behind it, there is nothing to work out.
+  vec3 color = sum.a > .002 ? surface(textureLod(picture, at, 0.0).rgb, p, normalize(p - eye), d >= 1.0) : vec3(0.0);
   gl_FragColor = vec4(color * sum.a + sum.rgb, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -58,7 +61,9 @@ void main() {
   return {
     get settled() { return count >= REFINE; },
     // Real pixels, not CSS pixels.
-    setSize(width, height) { picture.setSize(width, height); for (const t of [fresh, kept, spare]) t.setSize(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale))); count = 0; },
+    setSize(width, height) { full = [width, height]; picture.setSize(width, height); fit(); },
+    // The size of the volume picture against the screen. Lower it while things move if frames come too slowly.
+    get scale() { return scale; }, set scale(value) { if (value !== scale) { scale = value; fit(); } },
     // Pass `changed` as true after anything moves or a value changes. Then keep calling with false until `settled`.
     render(scene, camera, changed) {
       if (changed || !count) {
