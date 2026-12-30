@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_catalog_tree": "0078d3edfe7d7a36011a46a98bc6a210816cd75b",
   "baseline_records": 5518,
-  "current_records": 5555,
+  "current_records": 5556,
   "datasets": {
     "mengto-landscape-examples.json": 1,
     "praxis-cutaway-examples.json": 1,
@@ -73,7 +73,8 @@
     "praxis-volumetric-cloud-examples.json": 1,
     "praxis-light-shaft-examples.json": 1,
     "praxis-distance-field-examples.json": 1,
-    "praxis-environment-transition-examples.json": 1
+    "praxis-environment-transition-examples.json": 1,
+    "praxis-immersive-template.json": 1
   },
   "approved_bundle_ids": [
     "mengto:examples:threejs-landscape",
@@ -111,8 +112,9 @@
     "praxis:examples:cumulus-volumetric-clouds",
     "praxis:examples:nave-light-shafts",
     "praxis:examples:meld-distance-sculpture",
-    "praxis:examples:seachange-environment-transition"
+    "praxis:examples:seachange-environment-transition",
+    "praxis:templates:adit-descent"
   ],
-  "technology_records": 90,
-  "practical_role_records": 84
+  "technology_records": 91,
+  "practical_role_records": 85
 }

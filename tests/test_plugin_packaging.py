@@ -190,6 +190,13 @@ def assert_catalog_extension(test, root, commit):
         'examples/slipstream-text-flow/lib/pretext.module.js',
         'examples/slipstream-text-flow/page.mjs',
         'entries/praxis-complete-templates.json',
+        'entries/praxis-immersive-template.json',
+        'examples/template-adit-descent/README.md',
+        'examples/template-adit-descent/index.html',
+        'examples/template-adit-descent/journey.mjs',
+        'examples/template-adit-descent/mine.mjs',
+        'examples/template-adit-descent/page.mjs',
+        'examples/template-adit-descent/styles.css',
         'entries/praxis-component-kit-examples.json',
         'examples/template-quay-operations/README.md',
         'examples/template-quay-operations/app.js',
@@ -380,6 +387,9 @@ def assert_catalog_extension(test, root, commit):
         item = after['records'].pop(cid)
         test.assertEqual(item['inspected_source_blob'], blob)
         test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript'])
+    item = after['records'].pop('praxis:templates:adit-descent')
+    test.assertEqual(item['inspected_source_blob'], '2db565d557eb8fff27522c96ab485e172732af11')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
     item = after['records'].pop('praxis:examples:heft-rigid-bodies')
     test.assertEqual(item['inspected_source_blob'], 'a45ea5048fab2c7309b8f5fdea2d742f7d3ca3a3')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
@@ -480,6 +490,9 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['role'], 'interaction_study')
     item = after['records'].pop('praxis:examples:atrium-walkable-gallery')
     test.assertEqual(item['inspected_source_blob'], '5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2')
+    test.assertEqual(item['role'], 'complete_composition')
+    item = after['records'].pop('praxis:templates:adit-descent')
+    test.assertEqual(item['inspected_source_blob'], '2db565d557eb8fff27522c96ab485e172732af11')
     test.assertEqual(item['role'], 'complete_composition')
     test.assertEqual(after, before)
 

@@ -103,6 +103,8 @@ class PopulatedCatalogTests(unittest.TestCase):
             if x["catalog_id"].startswith('praxis:templates:') or x["catalog_id"] in ('praxis:examples:tactile-controls', 'praxis:examples:working-parts'):
                 expected = 'f40d331dccf97ce0e0259bfb4be0d5781960cf31'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
+            if x["catalog_id"] == 'praxis:templates:adit-descent':
+                expected = '93445ebf7a91b551a1906c1dd0cda0c8ad889519'
             if x["catalog_id"] == 'praxis:examples:tare-model-weight':
                 expected = '3ff6704855c6595dedd9738049da8c71c21616c8'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")

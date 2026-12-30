@@ -1244,6 +1244,20 @@
         "webgl2"
       ],
       "observation": "ES modules extending built-in Three.js r182 materials with GLSL and drawing instanced meshes with the WebGLRenderer, which requires WebGL2. Ground patterns are drawn with Canvas 2D. An SVG drawing is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:templates:adit-descent": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "93445ebf7a91b551a1906c1dd0cda0c8ad889519",
+      "catalog_source_path": "catalog/examples/template-adit-descent/index.html",
+      "inspected_source_path": "catalog/examples/template-adit-descent/index.html",
+      "inspected_source_blob": "2db565d557eb8fff27522c96ab485e172732af11",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules using the Three.js r182 WebGLRenderer, which requires WebGL2. The complete text stays readable without WebGL2 or JavaScript."
     }
   }
 }

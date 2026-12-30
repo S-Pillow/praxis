@@ -36,7 +36,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, firefox]
-        suite: [browser, objects-browser, audio-browser, typography, components, tare-browser, physics.browser, motion-browser, environments-browser, every-sample]
+        suite: [browser, objects-browser, audio-browser, typography, components, tare-browser, physics.browser, motion-browser, environments-browser, adit-browser, every-sample]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -123,10 +123,11 @@ jobs:
           node --check catalog/examples/components-tactile-controls/controls.js
           node --check catalog/examples/components-working-parts/parts.js
           node --check catalog/examples/cumulus-volumetric-clouds/scene.mjs
+          node --check catalog/examples/template-adit-descent/page.mjs
           node --check catalog/examples/nave-light-shafts/scene.mjs
           node --check catalog/examples/meld-distance-sculpture/scene.mjs
           node --check catalog/examples/seachange-environment-transition/scene.mjs
-          node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs tests/creative-toolbox/ascent.test.mjs tests/creative-toolbox/glass-and-doorway.test.mjs tests/creative-toolbox/objects.test.mjs tests/creative-toolbox/audio.test.mjs tests/creative-toolbox/tare.test.mjs tests/creative-toolbox/physics.test.mjs tests/creative-toolbox/motion.test.mjs tests/creative-toolbox/environments.test.mjs
+          node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs tests/creative-toolbox/ascent.test.mjs tests/creative-toolbox/glass-and-doorway.test.mjs tests/creative-toolbox/objects.test.mjs tests/creative-toolbox/audio.test.mjs tests/creative-toolbox/tare.test.mjs tests/creative-toolbox/physics.test.mjs tests/creative-toolbox/motion.test.mjs tests/creative-toolbox/environments.test.mjs tests/creative-toolbox/adit.test.mjs
       - name: Python regressions
         run: python -m unittest discover -s tests -v
       - name: Cursor regression

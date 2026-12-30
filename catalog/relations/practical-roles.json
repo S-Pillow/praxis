@@ -771,6 +771,15 @@
       "inspected_source_blob": "1f372716cf51e5b5793b8267bc226f7470058d64",
       "role": "graphics_study",
       "observed": "Focused environment-change study with a reusable module; not a complete website, game or scroll story."
+    },
+    "praxis:templates:adit-descent": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "93445ebf7a91b551a1906c1dd0cda0c8ad889519",
+      "catalog_source_path": "catalog/examples/template-adit-descent/index.html",
+      "inspected_source_path": "catalog/examples/template-adit-descent/index.html",
+      "inspected_source_blob": "2db565d557eb8fff27522c96ab485e172732af11",
+      "role": "complete_composition",
+      "observed": "Complete scroll-driven 3D visitor website with four camera stops and visitor information; booking is only an example email link."
     }
   }
 }

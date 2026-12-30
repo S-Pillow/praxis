@@ -131,7 +131,7 @@ Five records, catalog 5,537 combined. Rights, limits and the typography lookup g
 
 ## Components and complete templates added
 
-Catalog 5,543 combined. Sources, findings and limits: [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md). An immersive 3D website template is still missing and v1.7 is not ready to release.
+Catalog 5,543 combined. Sources, findings and limits: [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md). v1.7 is not ready to release.
 
 
 ## Asset optimization sample added
@@ -151,3 +151,7 @@ HAWSER, RELAY, OVERTURE and REVERSAL, with shared motion code; catalog 5,551 com
 ## Environment samples added
 
 Catalog 5,555 combined. Rights, limits and findings: [record](../research/v17-creative-toolbox/ENVIRONMENTS.md). v1.7 is not ready to release.
+
+## Immersive website template added
+
+Catalog 5,556 combined. Limits: [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md). Owner review pending; v1.7 is not ready to release.

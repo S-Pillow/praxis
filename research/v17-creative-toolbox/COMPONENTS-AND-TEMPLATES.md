@@ -43,4 +43,13 @@ Records of type `template` were always described as "structural pattern row; no 
 
 ## Not established
 
-Safari, Firefox, real phones, screen readers and printed paper. The booking form and ticket links are not connected to any service. None of the four templates is an immersive 3D site: that part of the roadmap still depends on the graphics phases.
+Safari, Firefox, real phones, screen readers and printed paper. The booking form and ticket links are not connected to any service. The first four templates are not immersive 3D sites; ADIT, added after the graphics phases were combined, is.
+
+## ADIT, the immersive 3D website
+
+Sample source commit 93445ebf7a91b551a1906c1dd0cda0c8ad889519. One place, a slate mine, is traveled by scrolling. Original code and geometry using the bundled Three.js r182 and shared open typefaces.
+
+- Each page section owns one camera stop. A scene module can be swapped without touching the page.
+- Found while testing: the first camera path cut through the hill and the rock, so stops can now name points to pass through, and a check proves the camera stays inside the shaft. The 3D view also kept drawing behind the visitor information.
+- Every shaded surface is built from numbers. The lake is a mirrored copy of the cave under dark glass, so it costs one extra copy and cannot ripple.
+- Not established: speed on real phones and graphics cards, Safari and screen readers. Steven has not reviewed the look.

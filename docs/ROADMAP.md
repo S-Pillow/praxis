@@ -257,3 +257,7 @@ HAWSER, RELAY, OVERTURE and REVERSAL, with shared motion code; catalog 5,551 com
 ## Environment samples added — 30 December 2026
 
 CUMULUS (clouds), NAVE (light shafts), MELD (shapes that melt together) and SEACHANGE (one place becoming another); catalog 5,555 combined. See [record](../research/v17-creative-toolbox/ENVIRONMENTS.md).
+
+## Immersive website template added — 30 December 2026
+
+ADIT, a complete website that scrolls down through one 3D place; catalog 5,556 combined. See [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md).

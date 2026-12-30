@@ -734,6 +734,31 @@ def source_identity(files, commit, tree, version, state):
                 or any(blob_sha(files['catalog/examples/' + path]) != sha for path, sha in blobs.items())):
             raise ValueError(name + ' inventory, source, font or license identity mismatch')
         expected_count += len(rows)
+    immersive_template_path = 'catalog/entries/praxis-immersive-template.json'
+    if immersive_template_path in files:
+        # ADIT needs the shared Three.js build and shared typefaces beside it.
+        rows = json.loads(files[immersive_template_path])
+        folder = 'catalog/examples/template-adit-descent/'
+        expected_blobs = {**shared_r182, **{'catalog/examples/' + path: sha for path, sha in {
+            'template-adit-descent/README.md': 'dd4299b94b9a15558cf807ad74f2f140f07c7228',
+            'template-adit-descent/index.html': '2db565d557eb8fff27522c96ab485e172732af11',
+            'template-adit-descent/journey.mjs': 'f1c34c06e3e0add54c6dcec9f0f510457ff448b5',
+            'template-adit-descent/mine.mjs': '4efb4c32b372e9b6dfa715cf01a20f84c664649c',
+            'template-adit-descent/page.mjs': '56524bd33f7a2ffe987efa5fa9240a4bb1845969',
+            'template-adit-descent/styles.css': '19bb41a17a3a245f4121d265af47ba31e9ba236e',
+        }.items()}}
+        shared_type = ('fonts.css', 'anybody.woff2', 'literata.woff2', 'LICENSE-ANYBODY.txt', 'LICENSE-LITERATA.txt')
+        if (len(rows) != 1 or rows[0]['catalog_id'] != 'praxis:templates:adit-descent'
+                or rows[0]['source_repo'] != 'S-Pillow/praxis'
+                or rows[0]['source_ref'] != '93445ebf7a91b551a1906c1dd0cda0c8ad889519'
+                or rows[0]['source_path_or_key'] != folder + 'index.html'
+                or rows[0]['preview_reference'] != folder + 'index.html'
+                or rows[0]['entry_type'] != 'template'
+                or rows[0]['redistribution_status'] != 'approved_for_bundle'
+                or any('catalog/examples/shared-type/' + name not in files for name in shared_type)
+                or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
+            raise ValueError('ADIT inventory, source, library, font or license identity mismatch')
+        expected_count += 1
     motion_path = 'catalog/entries/praxis-motion-examples.json'
     if motion_path in files:
         # Four samples and the modules they share are one unit: all present, or none.
