@@ -81,14 +81,15 @@ test('HAWSER boats, tide and hold', {skip}, async () => {
 });
 test('RELAY: turns round half way without a jump, and never blocks the page', {skip}, async () => {
   const {page, faults} = await open('relay-shared-continuity'); await shot(page, 'relay');
-  const {widths, free} = await page.evaluate(async () => {
-    const widths = [], frame = () => new Promise(requestAnimationFrame); let on = true, free;
-    (async () => { while (on) { const now = await frame(), v = document.querySelector('.view .big'); if (v) { const s = /scale\(([\d.]+)/.exec(v.style.transform), c = v.style.clipPath.match(/[\d.]+/g).map(Number); widths.push([now, (v.offsetWidth - 2 * c[1]) * (s ? +s[1] : 1)]); } } })();
-    document.querySelectorAll('.open')[3].click(); await new Promise(r => setTimeout(r, 130)); document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
-    free = !document.getElementById('page').inert && document.activeElement.className === 'open'; await new Promise(r => setTimeout(r, 1200)); on = false; return {widths, free};
+  const {take, free} = await page.evaluate(async () => {
+    const {record} = await import('../shared-motion/measure.mjs'); let last = 0, free;
+    const width = () => { const v = document.querySelector('.view .big'); if (v) { const s = /scale\(([\d.]+)/.exec(v.style.transform), c = v.style.clipPath.match(/[\d.]+/g).map(Number); last = (v.offsetWidth - 2 * c[1]) * (s ? +s[1] : 1); } return last; };
+    document.querySelectorAll('.open')[3].click(); const seen = record(width);
+    await new Promise(r => setTimeout(r, 130)); document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true})); seen.mark('close');
+    free = !document.getElementById('page').inert && document.activeElement.className === 'open'; return {take: await seen.done, free};
   });
-  assert.ok(free, 'the page answers at once, with focus back on the tile'); assert.ok(widths.length > 8);
-  const {analyse} = await import('../../catalog/examples/shared-motion/measure.mjs'); assert.deepEqual(analyse({samples: widths.map(([t, value]) => ({t, value}))}, {least: 12}).jumps, []);
+  assert.ok(free, 'the page answers at once, with focus back on the tile'); assert.ok(take.samples.length > 8);
+  const {analyse} = await import('../../catalog/examples/shared-motion/measure.mjs'); assert.deepEqual(analyse(take, {least: 12}).jumps, [], JSON.stringify(take));
   await page.waitForFunction(() => !document.querySelector('.view'), null, {timeout: 5000}); // nothing left behind
   await page.evaluate(async () => { for (const i of [0, 1, 2]) { document.querySelectorAll('.open')[i].click(); await new Promise(r => setTimeout(r, 60)); document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true})); } document.querySelectorAll('.open')[4].click(); });
   await page.waitForTimeout(1400); assert.equal(await page.locator('.view').count(), 1); assert.match(await page.textContent('.view h2'), /Brazier/);
@@ -124,6 +125,16 @@ test('OVERTURE: stills with reduced motion, a plan without WebGL', {skip}, async
   assert.equal(await picture(35), await picture(50), 'one still for the whole chapter'); assert.notEqual(await picture(50), await picture(60)); assert.equal(await calm.page.textContent('#play'), 'Next'); await calm.page.click('#play'); await calm.page.waitForTimeout(300); assert.equal(await calm.page.locator('li[aria-current] button').textContent(), 'Dusk'); assert.deepEqual(calm.faults, []);
   const bare = await open('overture-timeline-scene', {init: () => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : real.call(this, kind, ...rest); }; }});
   assert.ok(await bare.page.isVisible('#still')); await bare.page.locator('#scrub').fill('90'); await bare.page.waitForTimeout(200); assert.equal(await bare.page.locator('li[aria-current] button').textContent(), 'Dusk'); assert.deepEqual(bare.faults.filter(f => !/WebGL/.test(f)), []);
+});
+test('measure: pairs each picture with its own frame, however uneven the frames', {skip}, async () => {
+  const {page} = await open('reversal-interruption-bench');
+  const off = await page.evaluate(async () => {
+    const [{record}, {animate}] = await Promise.all([import('../shared-motion/measure.mjs'), import('../shared-motion/loop.mjs')]); let value = 0, begin, frames = 0;
+    const seen = record(() => value, {quiet: 100}); await new Promise(r => setTimeout(r, 60)); // the recorder is there first
+    animate(now => { begin ??= now; value = (now - begin) / 2; const busy = performance.now() + (frames++ % 3 ? 0 : 40); while (performance.now() < busy); return frames < 30; });
+    const moving = (await seen.done).samples.filter((s, i, all) => i && s.value > all[i - 1].value), gap = s => s.value - s.t / 2; return moving.map(s => Math.abs(gap(s) - gap(moving[0])));
+  });
+  assert.ok(off.length > 15); assert.ok(Math.max(...off) < .5, 'worst mismatch ' + Math.max(...off));
 });
 test('REVERSAL: finds the known fault in each way of building it', {skip}, async () => {
   const {page, faults} = await open('reversal-interruption-bench'); let seen;
