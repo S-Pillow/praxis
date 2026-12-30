@@ -31,7 +31,15 @@ after(async () => { await browser?.close(); server?.close(); });
 afterEach(async () => { const all = opened; opened = []; await Promise.all(all.map(c => c.close().catch(() => {}))); });
 
 // Frames run only when a test asks, so results do not depend on how fast the machine draws.
-const BY_FRAME = () => { let queue = [], id = 0; window.requestAnimationFrame = f => { queue.push([++id, f]); return id; }; window.cancelAnimationFrame = i => { queue = queue.filter(q => q[0] !== i); }; window.framesWaiting = () => queue.length; window.stepFrames = (n, start) => { for (let i = 0; i < n && queue.length; i++) { const run = queue; queue = []; for (const [, f] of run) f(start + i * 50); } }; };
+// Of several frames asked for at once only the last is drawn (the page's own last one, if it
+// stops asking early), and the step ends when that
+// picture is finished. Otherwise frames are issued far faster than software can draw them,
+// and the pile left by one page holds up the next page, which shares the same drawing process.
+const BY_FRAME = () => {
+  let skip = false; for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'clear', 'generateMipmap']) { const real = WebGL2RenderingContext.prototype[name]; WebGL2RenderingContext.prototype[name] = function (...a) { if (!skip) real.apply(this, a); }; }
+  const finish = () => { const g = document.getElementById('view').getContext('webgl2'); if (g && !g.isContextLost()) g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); };
+  let queue = [], id = 0; window.requestAnimationFrame = f => { queue.push([++id, f]); return id; }; window.cancelAnimationFrame = i => { queue = queue.filter(q => q[0] !== i); }; window.framesWaiting = () => queue.length; window.stepFrames = (n, start) => { for (let i = 0; i < n && queue.length; i++) { const run = queue; queue = []; skip = i < n - 1; for (const [, f] of run) f(start + i * 50); if (skip && !queue.length) { skip = false; for (const [, f] of run) f(start + i * 50); break; } } skip = false; finish(); };
+};
 const NO_WEBGL = () => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : real.call(this, kind, ...rest); }; };
 const NO_WASM = () => { WebAssembly.instantiate = () => Promise.reject(new Error('blocked')); };
 const phone = {viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true}, still = {reducedMotion: 'reduce'};
