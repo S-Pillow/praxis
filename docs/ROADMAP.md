@@ -223,3 +223,8 @@ DOORWAY, GLASSWORK and a one-command sample starter; catalog 5,527. See [record]
 ## 3D object samples added — 30 December 2026
 
 FILAMENT (an object built from numbers) and TRACE (one picture to an editable object); catalog 5,529 on this branch. See [record](../research/v17-creative-toolbox/PROCEDURAL-AND-REFERENCE-OBJECTS.md).
+
+
+## Asset optimization sample added — 30 December 2026
+
+TARE makes 3D files lighter for the size they are shown at, as a page, a module and a command line; catalog 5,530 on this branch. TRELLIS.2 and UniRig are written records only. See [record](../research/v17-creative-toolbox/ASSET-OPTIMIZATION.md).

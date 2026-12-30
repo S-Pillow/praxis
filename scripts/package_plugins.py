@@ -411,6 +411,7 @@ def source_identity(files, commit, tree, version, state):
         'praxis-glass-examples': 'b6291a500fccdc7aee4774b10d3a78db5141b454',
         'praxis-procedural-object-examples': '3727d2296eab0e818f253d644dddf58e71e64937',
         'praxis-reference-object-examples': '3727d2296eab0e818f253d644dddf58e71e64937',
+        'praxis-asset-optimization-examples': '3ff6704855c6595dedd9738049da8c71c21616c8',
     }
     # Original geometry helpers shared by the two object samples.
     object_kit = {
@@ -480,6 +481,21 @@ def source_identity(files, commit, tree, version, state):
             'trace-reference-object/index.html': 'febcc185b8c2a5b67f2d63b88eb7801e24dba7b5',
             'trace-reference-object/scene.mjs': '0da3c98229eff5921d0a86981b155c809b45b9d4',
             'trace-reference-object/trace.mjs': 'edb7ee2e9fc7db6ca990764d3e4d289974f0241b',
+        }),
+        ('praxis-asset-optimization-examples', 'praxis:examples:tare-model-weight', 'tare-model-weight/tare.mjs', {
+            **object_kit,
+            'filament-procedural-lamp/lamp.mjs': '54d8edbec9396b370f80527052479c5e1313f72b',
+            'tare-model-weight/LICENSES.txt': '4a603b9e8de9a9129e942311956dd457cf41fd4d',
+            'tare-model-weight/README.md': '18a2c8c2e52be2747f3ff96ff4dbb7a1630b621a',
+            'tare-model-weight/index.html': '608fd76e1e6d0fda188db095473180711932b1e8',
+            'tare-model-weight/jar.mjs': '80b312a8fd7195fcbdb25edd03dda196699d16b7',
+            'tare-model-weight/lib/build.mjs': '061fb1619d9eae636d031fcb4ee112623b8aa0b3',
+            'tare-model-weight/lib/gltf-loader.module.js': '1730d8cd06be99a7b6069fa248583d5c0fca4b61',
+            'tare-model-weight/lib/model-tools.module.js': 'a313846878cacc7ded0ac104a742e5ee5b419d38',
+            'tare-model-weight/scene.mjs': 'c1698abec4bb7e08e5639ff9d31e8427db5ab6f9',
+            'tare-model-weight/tare-cli.mjs': 'e467cf28ee64551212e5a96761d00699c4b67cf8',
+            'tare-model-weight/tare.mjs': '57507b50b0ee7aa9991c1ed319b63e10c4a42fe7',
+            'tare-model-weight/worker.mjs': '383e2827c2f987bf0f7c06c551759ea502f72181',
         }),
     ):
         entry_path = 'catalog/entries/' + name + '.json'

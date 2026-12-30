@@ -887,6 +887,21 @@
         "webgl2"
       ],
       "observation": "ES modules; reference pictures are drawn and read with Canvas 2D, the outline editor is SVG, and the object is drawn by the Three.js r182 WebGLRenderer, which requires WebGL2. Tracing and saving work without WebGL."
+    },
+    "praxis:examples:tare-model-weight": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "3ff6704855c6595dedd9738049da8c71c21616c8",
+      "catalog_source_path": "catalog/examples/tare-model-weight/tare.mjs",
+      "inspected_source_path": "catalog/examples/tare-model-weight/tare.mjs",
+      "inspected_source_blob": "57507b50b0ee7aa9991c1ed319b63e10c4a42fe7",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "ES modules with bundled WebAssembly mesh code. The module and command line need no page, canvas or WebGL. The page uses a module worker, resizes pictures with Canvas 2D and compares both versions with the Three.js r182 WebGLRenderer, which requires WebGL2."
     }
   }
 }

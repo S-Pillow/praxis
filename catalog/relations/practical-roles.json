@@ -537,6 +537,15 @@
       "inspected_source_blob": "edb7ee2e9fc7db6ca990764d3e4d289974f0241b",
       "role": "graphics_study",
       "observed": "Focused picture-to-object study limited to spun and flat shapes; not photogrammetry, a machine-learning reconstruction or a complete website."
+    },
+    "praxis:examples:tare-model-weight": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "3ff6704855c6595dedd9738049da8c71c21616c8",
+      "catalog_source_path": "catalog/examples/tare-model-weight/tare.mjs",
+      "inspected_source_path": "catalog/examples/tare-model-weight/tare.mjs",
+      "inspected_source_blob": "57507b50b0ee7aa9991c1ed319b63e10c4a42fe7",
+      "role": "technique_study",
+      "observed": "Reusable 3D file lightening module with a comparison page and command line; not a modeling program, asset pipeline service or complete website."
     }
   }
 }

@@ -117,3 +117,8 @@ Catalog 5,527. Rights, limits and findings: [record](../research/v17-creative-to
 ## 3D object samples added
 
 Catalog 5,529 on this branch. Sources, limits and findings: [record](../research/v17-creative-toolbox/PROCEDURAL-AND-REFERENCE-OBJECTS.md). v1.7 is not ready to release.
+
+
+## Asset optimization sample added
+
+Catalog 5,530 on this branch. Sources, measurements and limits: [record](../research/v17-creative-toolbox/ASSET-OPTIMIZATION.md). v1.7 is not ready to release.

@@ -107,6 +107,18 @@ def assert_catalog_extension(test, root, commit):
         'examples/trace-reference-object/index.html',
         'examples/trace-reference-object/scene.mjs',
         'examples/trace-reference-object/trace.mjs',
+        'entries/praxis-asset-optimization-examples.json',
+        'examples/tare-model-weight/LICENSES.txt',
+        'examples/tare-model-weight/README.md',
+        'examples/tare-model-weight/index.html',
+        'examples/tare-model-weight/jar.mjs',
+        'examples/tare-model-weight/lib/build.mjs',
+        'examples/tare-model-weight/lib/gltf-loader.module.js',
+        'examples/tare-model-weight/lib/model-tools.module.js',
+        'examples/tare-model-weight/scene.mjs',
+        'examples/tare-model-weight/tare-cli.mjs',
+        'examples/tare-model-weight/tare.mjs',
+        'examples/tare-model-weight/worker.mjs',
     )}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
@@ -145,6 +157,9 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:trace-reference-object')
     test.assertEqual(item['inspected_source_blob'], 'edb7ee2e9fc7db6ca990764d3e4d289974f0241b')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
+    item = after['records'].pop('praxis:examples:tare-model-weight')
+    test.assertEqual(item['inspected_source_blob'], '57507b50b0ee7aa9991c1ed319b63e10c4a42fe7')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d','webgl2'])
@@ -181,6 +196,9 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:trace-reference-object')
     test.assertEqual(item['inspected_source_blob'], 'edb7ee2e9fc7db6ca990764d3e4d289974f0241b')
     test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:tare-model-weight')
+    test.assertEqual(item['inspected_source_blob'], '57507b50b0ee7aa9991c1ed319b63e10c4a42fe7')
+    test.assertEqual(item['role'], 'technique_study')
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['role'], 'graphics_study')
