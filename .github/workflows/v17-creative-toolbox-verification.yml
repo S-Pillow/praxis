@@ -31,6 +31,11 @@ jobs:
           if-no-files-found: error
   browser:
     # Software rendering in Chromium: proves the samples run and respond, not GPU speed.
+    # One machine per suite: they compete for the processor when they share one.
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [browser, objects-browser, audio-browser, typography, components]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -52,11 +57,11 @@ jobs:
           PLAYWRIGHT_DIR: ${{ runner.temp }}/browser
           PRAXIS_REQUIRE_BROWSER: '1'
           PRAXIS_SHOTS: ${{ runner.temp }}/shots
-        run: node --test tests/creative-toolbox/browser.test.mjs tests/creative-toolbox/objects-browser.test.mjs tests/creative-toolbox/audio-browser.test.mjs tests/creative-toolbox/typography.test.mjs tests/creative-toolbox/components.test.mjs
+        run: node --test tests/creative-toolbox/${{ matrix.suite }}.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ct-browser-${{ github.sha }}
+          name: ct-browser-${{ matrix.suite }}-${{ github.sha }}
           path: ${{ runner.temp }}/shots
           if-no-files-found: warn
   regression:
