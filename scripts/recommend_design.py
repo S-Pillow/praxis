@@ -77,12 +77,15 @@ DECISION_TYPES = {
     'interaction': ('example', 'motion_preset', 'design_knowledge', 'guideline', 'anti_pattern'),
     'motion': ('motion_preset', 'example', 'template', 'design_knowledge', 'guideline'),
     'graphics': ('example', 'template', 'illustration_style', 'design_knowledge'),
-    'typography': ('font_pairing', 'font_family', 'design_knowledge', 'guideline'),
+    'typography': ('font_pairing', 'font_family', 'example', 'design_knowledge', 'guideline'),
     'data-visualization': ('chart_type', 'example', 'template', 'design_knowledge', 'guideline'),
     'implementation': ('example', 'design_knowledge', 'guideline', 'anti_pattern'),
     'verification': ('guideline', 'anti_pattern', 'design_knowledge'),
     'icons': ('design_knowledge',),
 }
+# A request to pick a font is answered by fonts, not by a sample that sets type.
+# A variable font is a technique, so it does not count as picking one.
+FONT_CHOICE = re.compile(r'(?<!variable )(?<!variable-)\b(?:fonts?|typefaces?|font[- ]?pairings?)\b', re.I)
 # These two imported inventories contain individual icon references, not design
 # techniques. Keep them accessible for icon decisions and direct search.
 ICON_PREFIXES = ('uupm:icons:', 'uupm:phosphor-icon:')
@@ -888,6 +891,8 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
                             'keywords': [k for k in entry.get('keywords', [])
                                          if str(k).casefold() not in DECISION_GENERIC]})
 
+    choosing_font = (decision == 'typography' and 'typography' not in signals['preserved']
+                     and bool(FONT_CHOICE.search(task or '')))
     pool = []
     paths = load_implementation_paths() if signals.get('prohibited') else {}
     requirements = load_technology_requirements() if technology_exclusions(signals) else {}
@@ -898,6 +903,8 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
             if (resource_form(e) or (None,))[0] != form:
                 continue
         elif kind not in DECISION_TYPES[decision] or icon != (decision == 'icons'):
+            continue
+        elif choosing_font and kind == 'example':
             continue
         if e.get('evidence_status') != 'source_inspected':
             continue

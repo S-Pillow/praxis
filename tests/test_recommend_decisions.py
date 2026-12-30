@@ -52,6 +52,25 @@ class DecisionFocusTests(unittest.TestCase):
                 self.assertEqual(row['redistribution_status'], 'reference_only')
                 self.assertIn(row['source_ref'], row['source_url'])
 
+    def test_typography_returns_samples_but_font_choices_stay_fonts(self):
+        def ids(task):
+            return [row['catalog_id'] for row in recommend(task, self.rows, decision='typography')['references']]
+        for task, cid in (
+            ('text travels along a curved path', 'praxis:examples:cadence-text-motion'),
+            ('make a headline always fill the full width of the page', 'praxis:examples:elastic-variable-type'),
+            ('variable font weight follows the mouse', 'praxis:examples:elastic-variable-type'),
+            ('keep my fonts but animate the headline word by word', 'praxis:examples:cadence-text-motion'),
+        ):
+            with self.subTest(task=task):
+                self.assertEqual(ids(task)[0], cid)
+        kinds = {row['catalog_id']: row['entry_type'] for row in self.rows}
+        for task in ('headline font for a music festival poster', 'retro display typeface',
+                     'elegant serif and sans font pairing for a wedding site'):
+            with self.subTest(task=task):
+                found = [kinds[cid] for cid in ids(task)]
+                self.assertIn('font_pairing', found)
+                self.assertNotIn('example', found)
+
     def test_focused_motion_retains_prohibitions_and_rights(self):
         rows = [
             candidate('fixture:effect', 'example', 'Parallax hover reveal'),

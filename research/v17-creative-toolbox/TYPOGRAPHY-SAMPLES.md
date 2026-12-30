@@ -36,7 +36,7 @@ The catalog had one animated type study (AURORA), a text scramble, a masked sing
 
 [Probe results](TYPOGRAPHY-PROBES.json). The seven motion and graphics requests all return the intended sample. With the typography focus, none of the eight requests returns any example, because that focus only searches font pairings, families, guides and guidelines. Adding `--form example` returns the intended sample for seven of the eight; the plain "blog post, no JavaScript" request returns another page. The security, dashboard and font-pairing controls are unchanged.
 
-Ranking code was not changed: it is shared by every phase and pinned by tests. Letting the typography focus return examples is recommended for the retrieval step (CT-06).
+This was fixed when the phases were combined: the typography focus now searches examples too, unless the request picks a font. Scoring is unchanged.
 
 ## Not established
 

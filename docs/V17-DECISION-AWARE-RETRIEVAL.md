@@ -13,7 +13,7 @@ Introduce an optional agent-selected `--decision` on the existing recommender an
 | interaction | example, motion preset, design knowledge, guideline, anti-pattern |
 | motion | motion preset, example, template, design knowledge, guideline |
 | graphics | example, template, illustration style, design knowledge |
-| typography | font pairing, font family, design knowledge, guideline |
+| typography | font pairing, font family, example, design knowledge, guideline. Examples are left out when the request picks a font |
 | data-visualization | chart type, example, template, design knowledge, guideline |
 | implementation | example, design knowledge, guideline, anti-pattern |
 | verification | guideline, anti-pattern, design knowledge |

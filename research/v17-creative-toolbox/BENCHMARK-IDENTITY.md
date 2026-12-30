@@ -5,3 +5,7 @@ Run 52631301372: retrieval job passed; both platforms ran 462 tests with one fai
 ## Runnable template labels, 30 December 2026
 
 A template that points to an HTML file is now described as HTML source. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 80274aa961b6ba84c67e61371baec39e09deb108f4464321fa85101fab94c2fe. The original expected hash, fixtures, historical catalog and raw output comparisons are unchanged. Any other branch that edits this script needs a new value at merge time.
+
+## Typography examples, 30 December 2026
+
+The typography focus now searches examples, unless the request picks a font. Before this, it never returned the phase 3 samples. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 8b04f8861798a1e414afed5d3ae7e080bc9604eebd63853acfaf14e5aea95b78.
