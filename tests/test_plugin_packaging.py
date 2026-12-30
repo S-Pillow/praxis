@@ -101,6 +101,8 @@ def assert_catalog_extension(test, root, commit):
         'examples/atrium-walkable-gallery/lib/recast-core.mjs',
         'examples/atrium-walkable-gallery/lib/recast-generators.mjs',
         'examples/atrium-walkable-gallery/lib/recast-wasm.mjs',
+        'examples/atrium-walkable-gallery/light.mjs',
+        'examples/atrium-walkable-gallery/looks.mjs',
         'examples/atrium-walkable-gallery/scene.mjs',
         'examples/atrium-walkable-gallery/walk.mjs',
     )}

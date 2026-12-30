@@ -461,13 +461,15 @@ def source_identity(files, commit, tree, version, state):
         ('praxis-walkable-examples', 'praxis:examples:atrium-walkable-gallery', 'atrium-walkable-gallery/walk.mjs', {
             **shared_rapier,
             'atrium-walkable-gallery/LICENSE-RECAST.txt': '1e4493a19e906c7866f689379a4a0827c800aee4',
-            'atrium-walkable-gallery/README.md': '40560a718a7e6524f62c85cd9d42dc70d4590f3d',
+            'atrium-walkable-gallery/README.md': 'b73b4955eefe31ca13e75c9d4f46bfb3523aab8d',
             'atrium-walkable-gallery/gallery.mjs': '3c104f1359ce3e0e9c9e817d291be2e622bcf41c',
             'atrium-walkable-gallery/index.html': '9b1bab2d6ea841b5e5443f92ad460c206e0b3833',
             'atrium-walkable-gallery/lib/recast-core.mjs': '61ddb4c17d5c32cb30721c95e40d113a76bb6a70',
             'atrium-walkable-gallery/lib/recast-generators.mjs': 'a002e08c445e28bd71cf3fbad603688891aa076e',
             'atrium-walkable-gallery/lib/recast-wasm.mjs': '178a17c9474066742e944399c8695053310e71e0',
-            'atrium-walkable-gallery/scene.mjs': '9c98ddabe3d0a174cc86290307521a40ec55c785',
+            'atrium-walkable-gallery/light.mjs': '5f56794ef0b2eb57a3cc026d199b82cd1abb8632',
+            'atrium-walkable-gallery/looks.mjs': '3798085a023955f5049b22e66c6257add7be3a42',
+            'atrium-walkable-gallery/scene.mjs': 'da3ae49cb7ead1237a9001c204186bd891144400',
             'atrium-walkable-gallery/walk.mjs': '5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2',
         }),
     ):
@@ -478,7 +480,7 @@ def source_identity(files, commit, tree, version, state):
         expected_blobs = {**shared_r182, **{'catalog/examples/' + path: sha for path, sha in blobs.items()}}
         if (len(rows) != 1 or rows[0]['catalog_id'] != catalog_id
                 or rows[0]['source_repo'] != 'S-Pillow/praxis'
-                or rows[0]['source_ref'] != ('6366ca6696ed86d61cbdfd06cf78525f13e8c122' if name in physics else '659eea1638920617e2837c367abf05cd7de5e1dd' if name == 'praxis-planet-atmosphere-examples' else '0317c09b9936ed1f3e87c37c3f70075ff79d0da7')
+                or rows[0]['source_ref'] != ('5a2a3620bfa6805f19f2dd19e7479ff1a6c11a6c' if name == 'praxis-walkable-examples' else '6366ca6696ed86d61cbdfd06cf78525f13e8c122' if name in physics else '659eea1638920617e2837c367abf05cd7de5e1dd' if name == 'praxis-planet-atmosphere-examples' else '0317c09b9936ed1f3e87c37c3f70075ff79d0da7')
                 or rows[0]['source_path_or_key'] != 'catalog/examples/' + source
                 or rows[0]['preview_reference'] != 'catalog/examples/' + source.split('/')[0] + '/index.html'
                 or rows[0]['entry_type'] != 'example'
