@@ -1,6 +1,6 @@
 # Audio and reactive experiences: rights and result
 
-2026-12-30. Roadmap phase 8, acquisition queue batch F. Branch `dev/v17-audio`, from `dev/v17-creative-toolbox` at 173b5e9.
+2026-12-30. Roadmap phase 8, acquisition queue batch F. Branch `claude/project-thread-edoby7`, from `dev/v17-creative-toolbox` at 173b5e9.
 
 ## The gap
 

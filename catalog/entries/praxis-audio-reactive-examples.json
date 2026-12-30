@@ -1,0 +1,62 @@
+[
+  {
+    "catalog_id": "praxis:examples:pressing-audio-print",
+    "entry_type": "example",
+    "original_name": "PRESSING",
+    "normalized_name": "PRESSING audio print",
+    "description": "A visualizer that turns a song into a printed spiral. Play a built-in groove, a file from the device or the microphone, and bass, body, bright edge and hits print from the outer edge to the centre, then save as PNG. Reusable listen.mjs gives steady loudness, four bands, brightness, hits and a pulse limited to under three a second, independent of frame rate and recording level. Nothing is uploaded or recorded.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/5a23f2542d9d5c79734578f7233ca01531d989c8/catalog/examples/pressing-audio-print/listen.mjs",
+    "source_path_or_key": "catalog/examples/pressing-audio-print/listen.mjs",
+    "source_ref": "5a23f2542d9d5c79734578f7233ca01531d989c8",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/5a23f2542d9d5c79734578f7233ca01531d989c8/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Praxis attribution under Apache-2.0.",
+    "upstream_dependencies": [],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/pressing-audio-print/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP; the microphone needs https or localhost",
+      "Needs Web Audio; playable file types depend on the browser",
+      "Detects hits, not tempo, beats, notes or instruments",
+      "Listens in real time, so a print takes as long as the song",
+      "Checked only in Chromium with software rendering; sound was measured, not listened to. No Safari, Firefox, physical phone, screen reader, Bluetooth delay or real speaker claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "music visualizer",
+      "audio visualizer",
+      "visualizer that reacts to music",
+      "reacts to my voice",
+      "microphone reactive",
+      "audio reactive graphics",
+      "frequency bands",
+      "FFT spectrum",
+      "onset detection",
+      "beat pulse",
+      "bass treble levels",
+      "upload a song",
+      "drop an audio file",
+      "song artwork",
+      "sound print poster",
+      "spiral waveform",
+      "vinyl record",
+      "save visual as PNG",
+      "flash safe pulse",
+      "Web Audio analyser"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:tidebell-generative-soundscape",
+      "praxis:examples:detent-interface-sounds"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering: Groove, generated WAV file and simulated microphone print; pause, stop, save, unreadable file, refused microphone and released microphone track; hit and flash limits by arithmetic tests; reduced motion, no Web Audio, remount and phone layout.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

@@ -830,6 +830,48 @@
         "webgl2"
       ],
       "observation": "ES modules using a bundled scattering library, GLSL ES 3.00 shaders, 3D float render targets and the Three.js r182 WebGLRenderer, which require WebGL2. An SVG diagram is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:tidebell-generative-soundscape": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "5a23f2542d9d5c79734578f7233ca01531d989c8",
+      "catalog_source_path": "catalog/examples/tidebell-generative-soundscape/score.mjs",
+      "inspected_source_path": "catalog/examples/tidebell-generative-soundscape/score.mjs",
+      "inspected_source_blob": "c32e1ae52f0e7eb30311a335136c4f85e1d14dcc",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules, GLSL shaders on the Three.js r182 WebGLRenderer (WebGL2) and Web Audio through a bundled Tone.js build loaded on first request. Without WebGL2 the music and buttons remain, not an equivalent picture."
+    },
+    "praxis:examples:detent-interface-sounds": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "5a23f2542d9d5c79734578f7233ca01531d989c8",
+      "catalog_source_path": "catalog/examples/detent-interface-sounds/ui-sound.mjs",
+      "inspected_source_path": "catalog/examples/detent-interface-sounds/ui-sound.mjs",
+      "inspected_source_blob": "78bd09df1bfcc1b51b41d7e7beb2fe342b90db2c",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d"
+      ],
+      "observation": "ES modules, SVG dial, Web Audio synthesis and Canvas 2D waveform drawings. The timer works without Web Audio."
+    },
+    "praxis:examples:pressing-audio-print": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "5a23f2542d9d5c79734578f7233ca01531d989c8",
+      "catalog_source_path": "catalog/examples/pressing-audio-print/listen.mjs",
+      "inspected_source_path": "catalog/examples/pressing-audio-print/listen.mjs",
+      "inspected_source_blob": "1181588e034d8eee0cc56f5a007324a4d5f8db57",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d"
+      ],
+      "observation": "ES modules, Canvas 2D drawing and a Web Audio analyser. No WebGL."
     }
   }
 }

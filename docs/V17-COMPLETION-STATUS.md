@@ -107,3 +107,8 @@ Catalog 5,524. Details and limits: [record](../research/v17-creative-toolbox/LAN
 ## Atmosphere sample added
 
 Catalog 5,525. Rights, limits and findings: [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). CT-03 is still in progress and v1.7 is not ready to release.
+
+
+## Audio samples added
+
+Branch `claude/project-thread-edoby7`, 5,528 records there. Rights, limits and findings: [record](../research/v17-creative-toolbox/AUDIO-REACTIVE.md). Sound has been measured but not listened to. v1.7 is not ready to release.

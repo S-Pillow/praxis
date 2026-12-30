@@ -1,7 +1,7 @@
 name: Creative Toolbox development verification
 on:
   push:
-    branches: [dev/v17-creative-toolbox]
+    branches: [dev/v17-creative-toolbox, claude/project-thread-edoby7]
 permissions:
   contents: read
 jobs:
@@ -52,7 +52,7 @@ jobs:
           PLAYWRIGHT_DIR: ${{ runner.temp }}/browser
           PRAXIS_REQUIRE_BROWSER: '1'
           PRAXIS_SHOTS: ${{ runner.temp }}/shots
-        run: node --test tests/creative-toolbox/browser.test.mjs
+        run: node --test tests/creative-toolbox/browser.test.mjs tests/creative-toolbox/audio-browser.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -88,7 +88,15 @@ jobs:
           node --check catalog/examples/carve-boolean-solid/scene.mjs
           node --check catalog/examples/wake-particle-trails/scene.mjs
           node --check catalog/examples/ascent-atmosphere/scene.mjs
-          node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs tests/creative-toolbox/ascent.test.mjs
+          node --check catalog/examples/detent-interface-sounds/timer.mjs
+          node --check catalog/examples/detent-interface-sounds/ui-sound.mjs
+          node --check catalog/examples/pressing-audio-print/listen.mjs
+          node --check catalog/examples/pressing-audio-print/press.mjs
+          node --check catalog/examples/pressing-audio-print/print.mjs
+          node --check catalog/examples/tidebell-generative-soundscape/scene.mjs
+          node --check catalog/examples/tidebell-generative-soundscape/score.mjs
+          node --check catalog/examples/tidebell-generative-soundscape/shore.mjs
+          node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs tests/creative-toolbox/ascent.test.mjs tests/creative-toolbox/audio.test.mjs
       - name: Python regressions
         run: python -m unittest discover -s tests -v
       - name: Cursor regression

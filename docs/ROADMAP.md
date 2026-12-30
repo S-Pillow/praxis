@@ -213,3 +213,8 @@ The motion-optional landscape is registered, packaged and browser-checked beside
 ## Atmosphere sample added — 30 December 2026
 
 ASCENT, a ground-to-space atmosphere with no data files; catalog 5,525. See [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). Next: Drei Vanilla, Emil motion.
+
+
+## Audio samples added — 30 December 2026
+
+TIDEBELL (generated music and landscape), DETENT (interface sounds) and PRESSING (reacts to a song or microphone), on `claude/project-thread-edoby7`; that branch holds 5,528 records. See [record](../research/v17-creative-toolbox/AUDIO-REACTIVE.md). Not yet combined with the other v1.7 branches.
