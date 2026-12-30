@@ -49,9 +49,9 @@ async function drag(page, from, by, {steps = 6, rest = 0, up = true} = {}) {
 }
 const middle = async locator => { const b = await locator.boundingBox(); return {x: b.x + b.width / 2, y: b.y + b.height / 2}; };
 
-test('TETHER sheet: follows the hand, settles, and can be caught while moving', {skip}, async () => {
-  const {page, faults} = await open('tether-gesture-sheet'), top = () => page.evaluate(() => document.getElementById('sheet').getBoundingClientRect().top);
-  await shot(page, 'tether'); const half = await top(), title = await middle(page.locator('#title')); title.x -= 60;
+test('HAWSER sheet: follows the hand, settles, and can be caught while moving', {skip}, async () => {
+  const {page, faults} = await open('hawser-gesture-sheet'), top = () => page.evaluate(() => document.getElementById('sheet').getBoundingClientRect().top);
+  await shot(page, 'hawser'); const half = await top(), title = await middle(page.locator('#title')); title.x -= 60;
   await drag(page, title, {x: 0, y: -100}, {up: false, rest: 90, steps: 10}); assert.ok(Math.abs(half - await top() - 90) < 1.5, 'moves exactly with the pointer, less the 10 px that decided it was a drag');
   await page.mouse.up(); assert.equal(await settled(page, top), half, 'a rested hand with a short drag goes back');
   await drag(page, title, {x: 0, y: -160}, {steps: 3}); await page.waitForTimeout(30);
@@ -61,8 +61,8 @@ test('TETHER sheet: follows the hand, settles, and can be caught while moving', 
   await page.keyboard.press('Escape'); assert.ok(await settled(page, top) > half + 100); assert.equal(await page.getAttribute('#grip', 'aria-expanded'), 'false'); assert.ok(await page.locator('#body').evaluate(e => e.inert), 'hidden list cannot be reached');
   await page.keyboard.press('Enter'); assert.equal(await settled(page, top), half); assert.deepEqual(faults, []);
 });
-test('TETHER boats, tide and hold', {skip}, async () => {
-  const {page, faults} = await open('tether-gesture-sheet'), boats = () => page.locator('#count').textContent(), row = async i => { const b = await page.locator('#boats li').nth(i).boundingBox(); return {x: b.x + 50, y: b.y + 24}; };
+test('HAWSER boats, tide and hold', {skip}, async () => {
+  const {page, faults} = await open('hawser-gesture-sheet'), boats = () => page.locator('#count').textContent(), row = async i => { const b = await page.locator('#boats li').nth(i).boundingBox(); return {x: b.x + 50, y: b.y + 24}; };
   await page.focus('#grip'); await page.keyboard.press('End'); await page.waitForTimeout(700);
   await drag(page, await row(1), {x: 60, y: 0}, {rest: 90}); await page.waitForTimeout(500); assert.match(await boats(), /^6/, 'a short slow drag is not a swipe');
   for (let i = 0; i < 4 && /^6/.test(await boats()); i++) { await page.waitForTimeout(500); await drag(page, await row(1), {x: 70, y: 0}, {steps: 3}); } // a stalled machine can turn a flick into a slow drag
@@ -132,8 +132,8 @@ test('REVERSAL: finds the known fault in each way of building it', {skip}, async
   await shot(page, 'reversal'); assert.match(seen.keyframes, /Jumped/); assert.match(seen.locked, /Ignored a click/); assert.match(seen.transition, /^No jump/); assert.match(seen.spring, /^No jump/); assert.deepEqual(faults, []);
 });
 test('all four on a phone and with reduced motion', {skip}, async () => {
-  for (const name of ['tether-gesture-sheet', 'relay-shared-continuity', 'overture-timeline-scene', 'reversal-interruption-bench']) { const {page, faults} = await open(name, phone); assert.ok(await noOverflow(page), name); await shot(page, name + '-phone'); assert.deepEqual(faults, []); await page.context().close(); }
-  const {page: t} = await open('tether-gesture-sheet', still); const top = () => t.evaluate(() => document.getElementById('sheet').getBoundingClientRect().top); await t.focus('#grip'); await t.keyboard.press('ArrowUp'); await t.waitForTimeout(40); const now = await top(); await t.waitForTimeout(400); assert.equal(await top(), now, 'the sheet is simply there');
+  for (const name of ['hawser-gesture-sheet', 'relay-shared-continuity', 'overture-timeline-scene', 'reversal-interruption-bench']) { const {page, faults} = await open(name, phone); assert.ok(await noOverflow(page), name); await shot(page, name + '-phone'); assert.deepEqual(faults, []); await page.context().close(); }
+  const {page: t} = await open('hawser-gesture-sheet', still); const top = () => t.evaluate(() => document.getElementById('sheet').getBoundingClientRect().top); await t.focus('#grip'); await t.keyboard.press('ArrowUp'); await t.waitForTimeout(40); const now = await top(); await t.waitForTimeout(400); assert.equal(await top(), now, 'the sheet is simply there');
   await t.getByRole('button', {name: 'Clear Merrin'}).click(); assert.equal(await t.locator('#boats li').count(), 5);
   const {page: r} = await open('relay-shared-continuity', still); await r.locator('.open').first().click(); assert.equal(await r.locator('.big').evaluate(e => e.style.transform), ''); await r.keyboard.press('Escape'); assert.equal(await r.locator('.view').count(), 0);
 });

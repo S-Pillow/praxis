@@ -62,7 +62,7 @@ test('measure: tells a jump from fast but continuous motion', () => {
 });
 test('samples: notice kept, nothing fetched, nothing but local modules', () => {
   assert.match(fs.readFileSync(new URL('LICENSE-EMIL.txt', here), 'utf8'), /MIT License[\s\S]*2026 Emil Kowalski/);
-  for (const dir of ['shared-motion', 'tether-gesture-sheet', 'relay-shared-continuity', 'overture-timeline-scene', 'reversal-interruption-bench']) for (const name of fs.readdirSync(new URL(dir + '/', base))) {
+  for (const dir of ['shared-motion', 'hawser-gesture-sheet', 'relay-shared-continuity', 'overture-timeline-scene', 'reversal-interruption-bench']) for (const name of fs.readdirSync(new URL(dir + '/', base))) {
     if (/\.(txt|md)$/.test(name)) continue; assert.match(name, /\.(mjs|html)$/, `${dir}/${name}`);
     const text = fs.readFileSync(new URL(`${dir}/${name}`, base), 'utf8'); assert.doesNotMatch(text, /https?:\/\/|\bfetch\(|XMLHttpRequest/, `${dir}/${name}`);
     for (const [, from] of text.matchAll(/^import .* from '([^']+)'/gm)) assert.ok(from === 'three' || from.startsWith('.'), from);

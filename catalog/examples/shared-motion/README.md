@@ -11,7 +11,7 @@ Six small modules with no outside dependencies and no page code. `spring.mjs` an
 | `measure.mjs` | Records an element each frame and reports jumps, delay, overshoot and settling |
 | `loop.mjs` | One animation loop that sleeps when nothing moves, the time of the frame on screen, and the live reduced-motion setting |
 
-Used by `tether-gesture-sheet`, `relay-shared-continuity`, `overture-timeline-scene` and `reversal-interruption-bench`.
+Used by `hawser-gesture-sheet`, `relay-shared-continuity`, `overture-timeline-scene` and `reversal-interruption-bench`.
 
 **Reduced motion:** `calm()` reports the setting. `Glide` obeys it by itself. A `Spring` does not, so call `set` instead of `to`, as the samples do. Direct dragging stays on because the person is causing it.
 

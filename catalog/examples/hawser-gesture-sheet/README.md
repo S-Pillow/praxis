@@ -1,8 +1,8 @@
-# TETHER: gestures that hold on
+# HAWSER: gestures that hold on
 
 An invented harbour with four things to handle: a sheet with three resting places, a tide strip you can throw, boats you swipe away, and a button you hold to clear them all.
 
-**Run:** from the repository root, `python -m http.server 8000`, then open `/catalog/examples/tether-gesture-sheet/index.html`. Opening the file directly will not work because browsers block modules from disk. Keep the sibling `shared-motion` folder.
+**Run:** from the repository root, `python -m http.server 8000`, then open `/catalog/examples/hawser-gesture-sheet/index.html`. Opening the file directly will not work because browsers block modules from disk. Keep the sibling `shared-motion` folder.
 
 **What to look for**
 
