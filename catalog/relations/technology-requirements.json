@@ -830,6 +830,84 @@
         "webgl2"
       ],
       "observation": "ES modules using a bundled scattering library, GLSL ES 3.00 shaders, 3D float render targets and the Three.js r182 WebGLRenderer, which require WebGL2. An SVG diagram is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:templates:quay-operations": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "073103dec22cd3f3a130d92543135537e25c5a08",
+      "catalog_source_path": "catalog/examples/template-quay-operations/index.html",
+      "inspected_source_path": "catalog/examples/template-quay-operations/index.html",
+      "inspected_source_blob": "5fa60eeae6ee7dfaca5f29d8c851bb097e6f36f6",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Plain HTML, CSS and one script; the tables stay readable without JavaScript."
+    },
+    "praxis:templates:tidehouse-restaurant": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "073103dec22cd3f3a130d92543135537e25c5a08",
+      "catalog_source_path": "catalog/examples/template-tidehouse-restaurant/index.html",
+      "inspected_source_path": "catalog/examples/template-tidehouse-restaurant/index.html",
+      "inspected_source_blob": "cc57aea4e652c5bcbaa4d9d7ffdce9df4a50fe4a",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Plain HTML, CSS and one script with a local font; the menu stays readable without JavaScript."
+    },
+    "praxis:templates:loudfield-festival": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "073103dec22cd3f3a130d92543135537e25c5a08",
+      "catalog_source_path": "catalog/examples/template-loudfield-festival/index.html",
+      "inspected_source_path": "catalog/examples/template-loudfield-festival/index.html",
+      "inspected_source_blob": "f67f08d46f81f086f24ef43030acc2e90f19b7cb",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Plain HTML, CSS and one script with a local font; every day stays readable without JavaScript."
+    },
+    "praxis:templates:margin-longread": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "073103dec22cd3f3a130d92543135537e25c5a08",
+      "catalog_source_path": "catalog/examples/template-margin-longread/index.html",
+      "inspected_source_path": "catalog/examples/template-margin-longread/index.html",
+      "inspected_source_blob": "5bb51aff184c2a6b92ab56dd040f083e9b95c4c6",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Plain HTML, CSS and one script with local fonts, inline SVG figure; the article and its table stay readable without JavaScript."
+    },
+    "praxis:examples:tactile-controls": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "073103dec22cd3f3a130d92543135537e25c5a08",
+      "catalog_source_path": "catalog/examples/components-tactile-controls/index.html",
+      "inspected_source_path": "catalog/examples/components-tactile-controls/index.html",
+      "inspected_source_blob": "26c3afada506ffc091af53480050841230175bd6",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Native form controls styled with CSS, inline SVG and a small script."
+    },
+    "praxis:examples:working-parts": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "073103dec22cd3f3a130d92543135537e25c5a08",
+      "catalog_source_path": "catalog/examples/components-working-parts/index.html",
+      "inspected_source_path": "catalog/examples/components-working-parts/index.html",
+      "inspected_source_blob": "ac92968c8cb9e3a2bfc07d2da0ed76b3a8c739d0",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript"
+      ],
+      "observation": "Plain JavaScript behaviours over native HTML controls; no framework."
     }
   }
 }

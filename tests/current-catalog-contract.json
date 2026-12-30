@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_catalog_tree": "0078d3edfe7d7a36011a46a98bc6a210816cd75b",
   "baseline_records": 5518,
-  "current_records": 5525,
+  "current_records": 5531,
   "datasets": {
     "mengto-landscape-examples.json": 1,
     "praxis-cutaway-examples.json": 1,
@@ -54,7 +54,9 @@
     "praxis-boolean-examples.json": 1,
     "praxis-particle-trail-examples.json": 1,
     "praxis-landscape-adaptation-examples.json": 1,
-    "praxis-planet-atmosphere-examples.json": 1
+    "praxis-planet-atmosphere-examples.json": 1,
+    "praxis-complete-templates.json": 4,
+    "praxis-component-kit-examples.json": 2
   },
   "approved_bundle_ids": [
     "mengto:examples:threejs-landscape",
@@ -62,8 +64,14 @@
     "praxis:examples:carve-boolean-solid",
     "praxis:examples:wake-particle-trails",
     "praxis:examples:landscape-motion-optional",
-    "praxis:examples:ascent-atmosphere"
+    "praxis:examples:ascent-atmosphere",
+    "praxis:templates:quay-operations",
+    "praxis:templates:tidehouse-restaurant",
+    "praxis:templates:loudfield-festival",
+    "praxis:templates:margin-longread",
+    "praxis:examples:tactile-controls",
+    "praxis:examples:working-parts"
   ],
-  "technology_records": 60,
-  "practical_role_records": 54
+  "technology_records": 66,
+  "practical_role_records": 60
 }

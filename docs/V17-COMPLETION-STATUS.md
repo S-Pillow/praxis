@@ -107,3 +107,8 @@ Catalog 5,524. Details and limits: [record](../research/v17-creative-toolbox/LAN
 ## Atmosphere sample added
 
 Catalog 5,525. Rights, limits and findings: [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). CT-03 is still in progress and v1.7 is not ready to release.
+
+
+## Components and complete templates added
+
+Catalog 5,531 on this branch. Sources, findings and limits: [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md). An immersive 3D website template is still missing and v1.7 is not ready to release.

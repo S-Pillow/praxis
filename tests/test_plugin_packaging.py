@@ -78,12 +78,54 @@ def assert_catalog_extension(test, root, commit):
         'examples/ascent-atmosphere/lib/bruneton-atmosphere.module.js',
         'examples/ascent-atmosphere/lib/build.mjs',
         'examples/ascent-atmosphere/scene.mjs',
+        'entries/praxis-complete-templates.json',
+        'entries/praxis-component-kit-examples.json',
+        'examples/template-quay-operations/README.md',
+        'examples/template-quay-operations/app.js',
+        'examples/template-quay-operations/index.html',
+        'examples/template-quay-operations/styles.css',
+        'examples/template-tidehouse-restaurant/README.md',
+        'examples/template-tidehouse-restaurant/app.js',
+        'examples/template-tidehouse-restaurant/fonts/LICENSE-YOUNG-SERIF.txt',
+        'examples/template-tidehouse-restaurant/fonts/young-serif-latin-400-normal.woff2',
+        'examples/template-tidehouse-restaurant/index.html',
+        'examples/template-tidehouse-restaurant/styles.css',
+        'examples/template-loudfield-festival/README.md',
+        'examples/template-loudfield-festival/app.js',
+        'examples/template-loudfield-festival/fonts/LICENSE-BIG-SHOULDERS.txt',
+        'examples/template-loudfield-festival/fonts/big-shoulders-display-latin-wght-normal.woff2',
+        'examples/template-loudfield-festival/index.html',
+        'examples/template-loudfield-festival/styles.css',
+        'examples/template-margin-longread/README.md',
+        'examples/template-margin-longread/app.js',
+        'examples/template-margin-longread/fonts/LICENSE-LITERATA.txt',
+        'examples/template-margin-longread/fonts/literata-latin-wght-italic.woff2',
+        'examples/template-margin-longread/fonts/literata-latin-wght-normal.woff2',
+        'examples/template-margin-longread/index.html',
+        'examples/template-margin-longread/styles.css',
+        'examples/components-tactile-controls/LICENSE-UIVERSE.txt',
+        'examples/components-tactile-controls/README.md',
+        'examples/components-tactile-controls/controls.css',
+        'examples/components-tactile-controls/controls.js',
+        'examples/components-tactile-controls/index.html',
+        'examples/components-working-parts/README.md',
+        'examples/components-working-parts/index.html',
+        'examples/components-working-parts/parts.css',
+        'examples/components-working-parts/parts.js',
     )}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
     relations = {b'relations/technology-requirements.json', b'relations/practical-roles.json'}
     test.assertEqual({k:v for k,v in new.items() if k in old and k not in relations},
                      {k:v for k,v in old.items() if k not in relations})
+    kits = {
+        'praxis:templates:quay-operations': '5fa60eeae6ee7dfaca5f29d8c851bb097e6f36f6',
+        'praxis:templates:tidehouse-restaurant': 'cc57aea4e652c5bcbaa4d9d7ffdce9df4a50fe4a',
+        'praxis:templates:loudfield-festival': 'f67f08d46f81f086f24ef43030acc2e90f19b7cb',
+        'praxis:templates:margin-longread': '5bb51aff184c2a6b92ab56dd040f083e9b95c4c6',
+        'praxis:examples:tactile-controls': '26c3afada506ffc091af53480050841230175bd6',
+        'praxis:examples:working-parts': 'ac92968c8cb9e3a2bfc07d2da0ed76b3a8c739d0',
+    }
     before = json.loads(p.git(root, 'show', baseline + ':relations/technology-requirements.json'))
     after = json.loads(p.git(root, 'show', commit + ':catalog/relations/technology-requirements.json'))
     item = after['records'].pop('praxis:examples:section-geometric-cutaway')
@@ -107,6 +149,10 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d','webgl2'])
+    for cid, blob in kits.items():
+        item = after['records'].pop(cid)
+        test.assertEqual(item['inspected_source_blob'], blob)
+        test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript'])
     test.assertEqual(after, before)
     before = json.loads(p.git(root, 'show', baseline + ':relations/practical-roles.json'))
     after = json.loads(p.git(root, 'show', commit + ':catalog/relations/practical-roles.json'))
@@ -131,6 +177,10 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['role'], 'graphics_study')
+    for cid, blob in kits.items():
+        item = after['records'].pop(cid)
+        test.assertEqual(item['inspected_source_blob'], blob)
+        test.assertEqual(item['role'], 'complete_composition' if ':templates:' in cid else 'interaction_study')
     test.assertEqual(after, before)
 
 

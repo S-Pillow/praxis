@@ -213,3 +213,8 @@ The motion-optional landscape is registered, packaged and browser-checked beside
 ## Atmosphere sample added — 30 December 2026
 
 ASCENT, a ground-to-space atmosphere with no data files; catalog 5,525. See [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). Next: Drei Vanilla, Emil motion.
+
+
+## Components and complete templates added — 30 December 2026
+
+Four runnable templates (QUAY, TIDEHOUSE, LOUDFIELD, MARGIN) and two component kits (TACTILE, WORKING PARTS); catalog 5,531 on this branch. See [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md). Developed beside the other phase branches; the total changes when they are merged.
