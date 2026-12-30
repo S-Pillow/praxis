@@ -4,6 +4,10 @@ on:
     branches: [dev/v17-creative-toolbox, claude/project-thread-ccfl8x]
 permissions:
   contents: read
+# A newer push replaces the run of an older one on the same branch.
+concurrency:
+  group: creative-toolbox-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   retrieval:
     runs-on: ubuntu-latest
