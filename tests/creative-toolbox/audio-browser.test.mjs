@@ -68,14 +68,29 @@ test('TIDEBELL: silent until asked, then notes, picture and controls stay in ste
 });
 test('TIDEBELL: rendered sound has direction, headroom and a real mute', {skip}, async () => {
   const {page, faults} = await open(BELL);
-  const measure = options => page.evaluate(async ({stone, yaw = 0, muted, all}) => {
-    if (!window.Tone) await import('./lib/Tone.js'); const {createRig} = await import('./score.mjs');
-    const b = await window.Tone.Offline(async () => { const rig = await createRig(window.Tone, {volume: 1}); rig.setMuted(!!muted); rig.face(yaw); if (all) { rig.play(); for (let i = 0; i < 7; i++) rig.strike(i, .8); } else rig.strike(stone, .8); }, 1.6, 2, 44100);
-    const sum = [0, 0]; let peak = 0; for (const c of [0, 1]) for (const v of b.getChannelData(c)) { sum[c] += v * v; peak = Math.max(peak, Math.abs(v)); } return {left: Math.sqrt(sum[0] / b.length), right: Math.sqrt(sum[1] / b.length), peak};
+  // The reverb is made from random noise, so its left and right differ on every run. Direction is
+  // therefore measured on the direct sound, which repeats, and on the attack of the full mix.
+  // The turn comes first and the note 0.3 s later, as when a person turns and then rings a stone.
+  const measure = options => page.evaluate(async ({stone, yaw = 0, muted, all, dry}) => {
+    if (!window.Tone) await import('./lib/Tone.js'); const {createRig} = await import('./score.mjs'), real = window.Tone;
+    class Silent extends real.Gain { constructor() { super(0); this.ready = Promise.resolve(); } }
+    const kit = dry ? Object.create(real, {Reverb: {value: Silent}}) : real;
+    const b = await real.Offline(async () => {
+      const rig = await createRig(kit, {volume: 1}); rig.setMuted(!!muted); rig.face(yaw);
+      if (all) { rig.play(); for (let i = 0; i < 7; i++) rig.strike(i, .8); } else real.getContext().setTimeout(() => rig.strike(stone, .8), .3);
+    }, 1.9, 2, 44100);
+    const data = [0, 1].map(c => b.getChannelData(c)), from = Math.max(0, data[0].findIndex(v => Math.abs(v) > 1e-3)), rms = (d, to) => { let sum = 0; for (let i = from; i < to; i++) sum += d[i] * d[i]; return Math.sqrt(sum / (to - from)); };
+    let peak = 0; for (const d of data) for (const v of d) peak = Math.max(peak, Math.abs(v));
+    return {ratio: rms(data[1], b.length) / rms(data[0], b.length), attack: rms(data[1], from + 4410) / rms(data[0], from + 4410), peak}; // above 1 is louder on the right
   }, options);
-  const left = await measure({stone: 0}), right = await measure({stone: 6}), turned = await measure({stone: 6, yaw: 1.7}), all = await measure({all: true}), mute = await measure({all: true, muted: true});
-  assert.ok(left.left > left.right * 1.2, JSON.stringify(left)); assert.ok(right.right > right.left * 1.2, JSON.stringify(right));
-  assert.ok(Math.abs(turned.right / turned.left - 1) < Math.abs(right.right / right.left - 1) * .7, 'facing a stone centres it: ' + JSON.stringify(turned));
+  const angles = await page.evaluate(async () => (await import('./score.mjs')).STONES.map(s => s.angle * Math.PI / 180)), dry = true;
+  const left = await measure({stone: 0, dry}), right = await measure({stone: 6, dry});
+  assert.ok(left.ratio < 1 / 1.3 && left.attack < 1 / 1.3, JSON.stringify(left)); assert.ok(right.ratio > 1.3 && right.attack > 1.3, JSON.stringify(right));
+  for (const stone of [0, 6]) { const facing = await measure({stone, dry, yaw: angles[stone]}); for (const k of ['ratio', 'attack']) assert.ok(Math.abs(facing[k] - 1) < .06, `facing stone ${stone} centres it, from its first moment: ${JSON.stringify(facing)}`); }
+  const past = await measure({stone: 6, dry, yaw: angles[6] + .6}); assert.ok(past.ratio < .85 && past.attack < .85, 'turning past a stone moves it to the other side: ' + JSON.stringify(past));
+  assert.ok(Math.abs((await measure({stone: 6, dry})).ratio - right.ratio) < 1e-6, 'the direct sound repeats');
+  const mixed = await measure({stone: 6}), all = await measure({all: true}), mute = await measure({all: true, muted: true});
+  assert.ok(mixed.attack > 1.3, 'direction survives the reverb: ' + JSON.stringify(mixed));
   assert.ok(all.peak > .1 && all.peak < 1, 'all at once does not clip: ' + all.peak); assert.ok(mute.peak < 1e-4, 'mute: ' + mute.peak); assert.deepEqual(faults, []);
 });
 test('TIDEBELL: reduced motion, missing WebGL, missing audio and a phone', {skip}, async () => {

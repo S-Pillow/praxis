@@ -36,6 +36,8 @@ The four inner packages were identified from the build's source map; their versi
 
 - Two notes on one bell at the same instant raise an error in Tone.js. The instrument spaces them.
 - Work started before audio is confirmed can fail unnoticed. PRESSING now starts it afterwards.
+- After a turn in silence, Chromium began the next note at the stone's old direction and moved it over about a tenth of a second, because it skips a 3D panner that has nothing to play. An inaudible constant now keeps the panners current. Measured on the direct sound: facing the leftmost stone gave a right-to-left ratio of 0.84 in the note's first tenth of a second before the fix, and within 6% of even after it.
+- Tone.js builds its reverb from random noise, so left and right differ from run to run. The direction test measures the direct sound and the attack instead.
 
 ## Not established
 
