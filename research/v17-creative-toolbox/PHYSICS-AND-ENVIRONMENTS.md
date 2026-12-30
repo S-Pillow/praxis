@@ -8,7 +8,7 @@
 |---|---|---|
 | HEFT | Falling, bouncing, sliding, throwing; four materials; three gravities | `bodies.mjs` |
 | TETHER | Joints: a hanging mobile that balances, leans and can be cut | `mobile.mjs` |
-| ATRIUM | Walking through a building; visitors who route around doors and each other | `walk.mjs`, `gallery.mjs` |
+| ATRIUM | Walking through a building; visitors who route around doors and each other | `walk.mjs`, `gallery.mjs`, `light.mjs`, `looks.mjs` |
 
 All three share `shared-rapier-0-21`: one engine copy and helpers for steady stepping, dragging and playback.
 
@@ -46,3 +46,11 @@ The last commit holds all shared registration and can be dropped and redone. The
 ## Not taken up
 
 Soft bodies and cloth (new in this Rapier release), vehicles, and doors that update only part of the map.
+
+## ATRIUM visual pass, 30 December 2026
+
+After trying the samples, the owner asked for better lighting and materials in ATRIUM and liked how it plays, so `walk.mjs`, `gallery.mjs` and the page controls are unchanged. New and original: a skylit roof, light traced once through the floor plan so walls tint the floor and each other, a soft floor reflection, drawn plaster, terrazzo, timber and stone, lamps on the artworks, a view outside, and visitors with clothes and walking legs.
+
+Cost: starting takes about 0.6 seconds more on the test machine's processor (0.4 for the light, 0.2 for the textures), plus shader preparation. In software rendering at 1200 by 760 a frame went from about 56 ms to about 480 ms at full quality, and about 280 ms after the page lowers its own resolution. That says the picture asks for much more from a graphics card; it is not a measurement of one.
+
+Checked: the existing ATRIUM tests in Chromium, unchanged except for a new check of the traced light, and a guided walk, a closed door and both views in desktop Firefox 162 with software rendering. Still unchecked: real graphics cards, Safari, physical phones.
