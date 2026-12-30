@@ -107,3 +107,8 @@ Catalog 5,524. Details and limits: [record](../research/v17-creative-toolbox/LAN
 ## Atmosphere sample added
 
 Catalog 5,525. Rights, limits and findings: [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). CT-03 is still in progress and v1.7 is not ready to release.
+
+
+## Motion and interaction samples added — 30 December 2026
+
+Phase 2, on its own branch. TETHER, RELAY, OVERTURE and REVERSAL, with shared motion code; catalog 5,529 on that branch. See [record](../research/v17-creative-toolbox/MOTION-INTERACTION.md). CT-04 is not closed until the parallel phase branches are combined and checked together.

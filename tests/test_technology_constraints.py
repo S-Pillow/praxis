@@ -23,7 +23,7 @@ class TechnologyConstraints(unittest.TestCase):
     def test_evidence_identity(self):
         self.assertEqual(len(self.index), CONTRACT['technology_records'])
         expected = {r["catalog_id"] for r in self.rows if r["catalog_id"].startswith("praxis:examples:") or r["catalog_id"].startswith("open-design:examples:webgl-")}
-        self.assertEqual(len(expected), 37)
+        self.assertEqual(len(expected), 41)
         self.assertTrue(expected <= self.index.keys())
         self.assertTrue({AURORA, UNDERTOW, METAL, IRIDESCENCE} <= self.index.keys())
         for cid, e in self.index.items():
