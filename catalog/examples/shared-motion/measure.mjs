@@ -5,17 +5,21 @@
 /** Sample `read()` every frame until it has been still for `quiet` ms or `limit` ms have passed. */
 export function record(read, {quiet = 250, limit = 5000} = {}) {
   // Frame timestamps, not the clock: a frame that starts late still shows the picture meant for its timestamp.
-  const samples = [], marks = []; let begin, stillSince;
+  // Ask for the next frame only after this one is over, so that we look last, after everything that moves
+  // has moved. Looking first would pair each picture with the next frame's timestamp, and with uneven
+  // frames that reads as a jump that nobody saw.
+  const samples = [], marks = [], {port1, port2} = new MessageChannel(); let begin, stillSince;
   const done = new Promise(resolve => {
     const look = now => {
       begin ??= stillSince = now;
       const value = read(), last = samples.at(-1);
       if (!last || Math.abs(value - last.value) > .05) stillSince = now;
       samples.push({t: now - begin, value});
-      if (now - stillSince > quiet && samples.length > 3 || now - begin > limit) resolve({samples, marks});
-      else requestAnimationFrame(look);
+      if (now - stillSince > quiet && samples.length > 3 || now - begin > limit) { port1.close(); resolve({samples, marks}); }
+      else port2.postMessage(0);
     };
-    requestAnimationFrame(look);
+    port1.onmessage = () => requestAnimationFrame(look);
+    port2.postMessage(0);
   });
   return {done, mark: name => { const now = performance.now(); marks.push({t: begin === undefined ? 0 : now - begin, name}); stillSince = now; }};
 }

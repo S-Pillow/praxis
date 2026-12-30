@@ -1,6 +1,6 @@
 # Motion and interaction: sources, gaps and result
 
-2026-12-30. Roadmap phase 2 (CT-04). Built on dev/v17-creative-toolbox 173b5e9, on its own branch. Sample source commit c2358a7732e2554d18b2c5fcc965e3ec7d310091. Four new catalog entries, 5,529 on this branch.
+2026-12-30. Roadmap phase 2 (CT-04). Built on dev/v17-creative-toolbox 173b5e9, on its own branch. Sample source commit 876faedb63a0fe01a7f43695aa3d9e34cc2326be. Four new catalog entries, 5,529 on this branch.
 
 ## Sources read at their queue pins
 
