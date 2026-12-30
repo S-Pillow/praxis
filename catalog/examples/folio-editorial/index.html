@@ -9,7 +9,8 @@
 .top{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px;font-size:15px;color:var(--soft);margin-bottom:calc(var(--line)*4)}
 .page>h1{grid-column:1/-1;font-size:clamp(42px,6.4vw,76px);line-height:calc(var(--line)*3);font-weight:420;letter-spacing:-.028em;margin:0 0 var(--line);text-wrap:balance;max-width:13em}
 @media(max-width:760px){.page>h1{line-height:calc(var(--line)*1.75)}}
-.lead{font-size:24px;line-height:calc(var(--line)*1.25);font-weight:360;letter-spacing:-.008em;margin:0 0 calc(var(--line)*2.25);text-wrap:pretty;color:var(--soft)}
+/* Text that wraps sits on whole lines, so the grid holds however many lines a browser breaks it into. */
+.lead{font-size:22px;line-height:var(--line);font-weight:360;letter-spacing:-.008em;margin:0 0 calc(var(--line)*2);text-wrap:pretty;color:var(--soft)}
 h2{font-size:24px;line-height:var(--line);font-weight:600;letter-spacing:-.012em;margin:calc(var(--line)*2) 0 var(--line);text-wrap:balance;break-after:avoid}
 p{margin:0;text-wrap:pretty;hanging-punctuation:first allow-end;hyphens:manual;orphans:2;widows:2}p+p{text-indent:1.5em}
 .page>.opening{text-indent:0}.opening::first-line{font-weight:560}
@@ -17,13 +18,13 @@ p{margin:0;text-wrap:pretty;hanging-punctuation:first allow-end;hyphens:manual;o
 @supports(initial-letter:3) or (-webkit-initial-letter:3){.opening::first-letter{float:none;font-size:inherit;line-height:inherit;margin:0;padding:0;-webkit-initial-letter:3;initial-letter:3;margin-right:.12em}}
 .note{grid-column:2;font-size:14.5px;line-height:calc(var(--line)*.75);color:var(--soft);font-weight:430;margin:0;text-indent:0!important}.note b{color:var(--mark);font-weight:650}
 sup{font-size:.68em;line-height:0;vertical-align:.42em;font-weight:650;color:var(--mark);font-variant-numeric:lining-nums}
-blockquote{margin:calc(var(--line)*1.5) 0;font-style:italic;font-size:30px;line-height:calc(var(--line)*1.5);font-weight:360;letter-spacing:-.012em}blockquote p{text-indent:-.44em;text-wrap:balance}
+blockquote{margin:calc(var(--line)*1.5) 0;font-style:italic;font-size:24px;line-height:var(--line);font-weight:360;letter-spacing:-.012em}blockquote p{text-indent:-.44em;text-wrap:balance}
 table{border-collapse:collapse;width:100%;margin:var(--line) 0 calc(var(--line)*.5);font-size:16.5px;font-variant-numeric:lining-nums tabular-nums}caption{text-align:left;font-weight:600;padding-bottom:calc(var(--line)/2);line-height:var(--line)}
 th,td{padding:0 0 0 16px;height:var(--line);line-height:var(--line);text-align:right;font-weight:400;box-shadow:0 1px var(--rule)}th:first-child,td:first-child{text-align:left;padding-left:0}thead th{font-weight:600}tr.ours{color:var(--mark);font-weight:640}
 .frac{font-variant-numeric:diagonal-fractions}abbr{letter-spacing:.045em;font-size:.88em;text-decoration:none;font-variant-numeric:lining-nums}
 label.grid{cursor:pointer;color:var(--ink)}label.grid input{accent-color:var(--mark);width:16px;height:16px;vertical-align:-2px;margin:0 6px 0 0}:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
 body:has(#lines:checked) .page{background:repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),#7fb79b 0 var(--line))}
-@media(max-width:860px){.page{grid-template-columns:minmax(0,var(--measure))}.note{grid-column:1;margin:calc(var(--line)/2) 0 calc(var(--line)/2) 1.5em;padding-left:1em;border-left:2px solid var(--rule)}.note+p{text-indent:1.5em}.top{margin-bottom:calc(var(--line)*2)}blockquote{font-size:26px;line-height:calc(var(--line)*1.25)}}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,var(--measure))}.note{grid-column:1;margin:calc(var(--line)/2) 0 calc(var(--line)/2) 1.5em;padding-left:1em;border-left:2px solid var(--rule)}.note+p{text-indent:1.5em}.top{margin-bottom:calc(var(--line)*2)}}
 @media(max-width:480px){:root{--size:17.5px;--line:27px}.lead{font-size:21px}}
 @media print{:root{--size:10.5pt;--line:15pt;background:none}body{padding:0}.grid{display:none}.page{grid-template-columns:minmax(0,1fr) 38mm;column-gap:8mm;max-width:none}h1{font-size:32pt}.note{font-size:8pt}h2,.lead{font-size:14pt}blockquote{font-size:16pt}table{font-size:9.5pt;break-inside:avoid}@page{margin:20mm 18mm}}
 </style></head><body>
