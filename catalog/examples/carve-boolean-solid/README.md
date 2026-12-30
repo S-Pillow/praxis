@@ -1,6 +1,6 @@
 # CARVE: cut a real solid
 
-Three nested parts cut by a block, sphere or drill using true boolean operations. The result is a new closed mesh with its own walls, so light falls inside it, it casts correct shadows, it can be exported, and its volume can be measured. SECTION (`section-geometric-cutaway.html`) is different: it clips what is drawn and leaves no new solid.
+Three nested parts cut by a block, sphere or drill using true boolean operations. The result is new triangle geometry with cut surfaces, so light falls inside it and the mesh can cast shadows. Signed triangle volumes provide a useful approximate measure for this study. Strict edge checks reported in the handover found unmatched edges in cut results: output is not certified watertight or manifold, and is not suitable for CAD or fabrication without further repair and validation. SECTION (`section-geometric-cutaway.html`) is different: it clips what is drawn and leaves no new solid.
 
 **Run:** from the repository root, `python -m http.server 8000`, then open `/catalog/examples/carve-boolean-solid/index.html`. Opening the file directly will not work because browsers block modules from disk. Keep the sibling `shared-three-r182` folder.
 

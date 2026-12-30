@@ -75,7 +75,7 @@ function start() {
     const b = canvas.getBoundingClientRect();
     point.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2);
     ray.setFromCamera(point, camera);
-    if (ray.ray.intersectPlane(plane, goal)) { limit(); drift(false); }
+    if (ray.ray.intersectPlane(plane, goal)) { limit(); drift(false); settle(.35); }
   });
   canvas.addEventListener('keydown', e => {
     const d = {ArrowLeft: [-.55, 0], ArrowRight: [.55, 0], ArrowUp: [0, .35], ArrowDown: [0, -.35]}[e.key];

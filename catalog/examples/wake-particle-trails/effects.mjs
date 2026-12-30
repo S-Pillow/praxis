@@ -2,8 +2,8 @@
 // Original Praxis code and presets. The particle engine is three.quarks (MIT), unmodified.
 //
 // `emissionOverDistance` is the idea to take away: particles are released per
-// unit travelled, not per second. Move fast and the trail stays continuous;
-// stop, and it stops.
+// unit travelled, in addition to time-based emission for sparks and mist.
+// Stopping movement stops distance-based emission only. Ribbons emit over time.
 import {AdditiveBlending, CanvasTexture, DoubleSide, MeshBasicMaterial, Vector3} from 'three';
 import {
   ApplyCollision, ApplyForce, Bezier, ColorOverLife, ConstantColor, ConstantValue, Gradient, IntervalValue,

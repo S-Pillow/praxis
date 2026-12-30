@@ -1,9 +1,10 @@
 // CARVE: real solid geometry, cut with real boolean operations.
 // Original Praxis code. The boolean evaluator is three-bvh-csg (MIT), unmodified.
 //
-// Nothing here is masked or clipped at draw time. Every result is a new closed
-// mesh with its own interior walls, so it lights, shadows, exports and
-// measures like any other solid. No DOM or renderer is needed to use this file.
+// Nothing here is masked or clipped at draw time. Results are new triangle
+// meshes with cut surfaces. They are not certified watertight or manifold;
+// signed volumes are estimates for visual studies, not CAD/fabrication.
+// No DOM or renderer is needed to use this file.
 import {BoxGeometry, CylinderGeometry, SphereGeometry, TorusKnotGeometry} from 'three';
 import {Brush, Evaluator, SUBTRACTION, INTERSECTION} from 'three-bvh-csg';
 
@@ -66,4 +67,26 @@ export function volumeOf(geometry) {
     sum += ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx);
   }
   return sum / 6;
+}
+
+// Strict edge-incidence diagnostic, after positional quantization. A T-junction
+// can appear as unmatched edges; this does not establish the cause, nor prove
+// absence of self-intersections or geometric cracks even when counts are zero.
+export function topologyOf(geometry, tolerance = 1e-5) {
+  if (!Number.isFinite(tolerance) || tolerance <= 0) throw new RangeError('positive finite tolerance required');
+  const p = geometry.attributes.position, index = geometry.index;
+  const end = Math.min(index ? index.count : p.count, geometry.drawRange.start + geometry.drawRange.count);
+  const key = i => { const v = index ? index.getX(i) : i; return [p.getX(v), p.getY(v), p.getZ(v)].map(x => Math.round(x / tolerance)).join(','); };
+  const edges = new Map(); let degenerate = 0, triangles = 0;
+  for (let i = geometry.drawRange.start; i + 2 < end; i += 3) {
+    const a = key(i), b = key(i+1), c = key(i+2); triangles++;
+    if (a === b || b === c || c === a) { degenerate++; continue; }
+    for (const [u,v] of [[a,b],[b,c],[c,a]]) {
+      const forward = u < v, k = forward ? u+'|'+v : v+'|'+u;
+      const e = edges.get(k) || {count:0,balance:0}; e.count++; e.balance += forward ? 1 : -1; edges.set(k,e);
+    }
+  }
+  let boundary = 0, nonManifold = 0, inconsistent = 0;
+  for (const e of edges.values()) { if (e.count === 1) boundary++; else if (e.count > 2) nonManifold++; else if (e.balance !== 0) inconsistent++; }
+  return {triangles, edges:edges.size, boundary, nonManifold, inconsistent, degenerate, passesStrictEdgeCheck: triangles > 0 && boundary === 0 && nonManifold === 0 && inconsistent === 0 && degenerate === 0};
 }

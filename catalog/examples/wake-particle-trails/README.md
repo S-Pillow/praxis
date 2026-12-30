@@ -4,7 +4,7 @@ Three trails attached to one moving light: sparks that fall and bounce, mist pus
 
 **Run:** from the repository root, `python -m http.server 8000`, then open `/catalog/examples/wake-particle-trails/index.html`. Opening the file directly will not work. Keep the sibling `shared-three-r182` folder.
 
-**Reuse:** `effects.mjs` holds the presets and has no page code. Attach a system's `emitter` to any object. The useful idea is `emissionOverDistance`: particles are released per unit travelled, so fast movement leaves no gaps. `Follow` shows how small a custom behavior is. The dots are drawn at run time, so there are no image files.
+**Reuse:** `effects.mjs` holds the presets and has no page code. Attach a system's `emitter` to any object. The useful idea is `emissionOverDistance`: sparks and mist add particles per unit travelled alongside time-based emission. Stopping movement stops only distance-based emission; time-based emission continues while playing. Ribbons emit over time only. Distance-based emission helps reduce gaps but does not guarantee continuity at arbitrary speeds. `Follow` shows how small a custom behavior is. The dots are drawn at run time, so there are no image files.
 
 **Motion:** plays on open with a Pause button; starts paused, with a formed trail, when the system asks for reduced motion. Stops while the tab is hidden. Pointer, drag or arrow keys steer. While paused, keys and trail choices still show a new still frame.
 
