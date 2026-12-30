@@ -5,21 +5,23 @@
 /** Sample `read()` every frame until it has been still for `quiet` ms or `limit` ms have passed. */
 export function record(read, {quiet = 250, limit = 5000} = {}) {
   // Frame timestamps, not the clock: a frame that starts late still shows the picture meant for its timestamp.
-  // Ask for the next frame only after this one is over, so that we look last, after everything that moves
-  // has moved. Looking first would pair each picture with the next frame's timestamp, and with uneven
-  // frames that reads as a jump that nobody saw.
-  const samples = [], marks = [], {port1, port2} = new MessageChannel(); let begin, stillSince;
+  // Read once the frame is over, when everything that moves has moved, including what only just started.
+  // Reading sooner would pair each picture with the next frame's timestamp, and with uneven frames that
+  // reads as a jump that nobody saw.
+  const samples = [], marks = [], {port1, port2} = new MessageChannel(); let begin, stillSince, frame, waiting;
   const done = new Promise(resolve => {
-    const look = now => {
-      begin ??= stillSince = now;
-      const value = read(), last = samples.at(-1);
+    // A frame that ends unread, because the next has already begun, is left out rather than guessed at.
+    const look = now => { begin ??= stillSince = now; waiting = now; frame = requestAnimationFrame(look); port2.postMessage(0); };
+    port1.onmessage = () => {
+      if (waiting === undefined) return;
+      const now = waiting, value = read(); waiting = undefined;
+      if (samples.at(-1)?.t === now - begin) samples.pop(); // two frames can carry the same time: keep the later picture
+      const last = samples.at(-1);
       if (!last || Math.abs(value - last.value) > .05) stillSince = now;
       samples.push({t: now - begin, value});
-      if (now - stillSince > quiet && samples.length > 3 || now - begin > limit) { port1.close(); resolve({samples, marks}); }
-      else port2.postMessage(0);
+      if (now - stillSince > quiet && samples.length > 3 || now - begin > limit) { cancelAnimationFrame(frame); port1.close(); resolve({samples, marks}); }
     };
-    port1.onmessage = () => requestAnimationFrame(look);
-    port2.postMessage(0);
+    frame = requestAnimationFrame(look);
   });
   return {done, mark: name => { const now = performance.now(); marks.push({t: begin === undefined ? 0 : now - begin, name}); stillSince = now; }};
 }
