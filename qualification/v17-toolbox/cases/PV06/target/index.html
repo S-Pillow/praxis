@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refill desk — Northgate Pharmacy</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="top"><span class="logo">Northgate Pharmacy</span><span class="sub">Refill desk</span></div>
+<div class="filters">
+  <button data-filter="all" class="on">All</button>
+  <button data-filter="overdue">Overdue</button>
+  <button data-filter="waiting">Waiting</button>
+  <button data-filter="ready">Ready</button>
+</div>
+<table id="refills">
+  <thead><tr><th>Ref</th><th>Patient</th><th>Medicine</th><th>Due</th><th></th><th>Note</th></tr></thead>
+  <tbody></tbody>
+</table>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

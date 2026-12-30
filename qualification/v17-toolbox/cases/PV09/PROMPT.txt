@@ -1,0 +1,9 @@
+Use Praxis, explicitly selected, as the direct executing agent. The project is the folder you have been given; start with its README.md.
+
+Clients can sometimes read files that are not theirs. Go through tickets.md, work out what is really wrong in fileshare.py, and fix it so that a client can only ever read ordinary files inside its own folder.
+
+Clients must still be able to read everything they can properly read today, including files in subfolders and files with spaces or accents in their names. The error must not tell a client why it was refused or where files live. Keep the function name, its arguments and NotShared. Use only Python's standard library.
+
+You may change fileshare.py and add tests to test_fileshare.py, and keep a PROJECT_CONTROL_RECORD.json in the folder if your process needs one. Change nothing else and leave no other files behind. Do not install, publish, deploy or commit anything.
+
+Check the result. Give me one line per ticket, tell me what you changed, what you could not check and anything about the tickets I should know, and stop.

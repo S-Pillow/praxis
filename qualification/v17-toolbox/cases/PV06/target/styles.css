@@ -1,0 +1,18 @@
+:root {
+  --brand-green: #1f5c4a;
+  --brand-cream: #f6f2e8;
+  --brand-ink: #1c2521;
+  --brand-amber: #b4540a;
+}
+body { margin: 0; font: 12px Arial, sans-serif; background: var(--brand-cream); color: #9a9a92; }
+.top { background: var(--brand-green); color: #7fa899; padding: 6px 10px; }
+.sub { margin-left: 8px; }
+.filters { padding: 6px 10px; }
+.filters button { border: 0; background: none; color: #a5a59c; font: inherit; outline: none; }
+.filters .on { color: #8b8b82; }
+table { width: 1100px; border-collapse: collapse; }
+td, th { padding: 3px 10px; text-align: left; font-weight: normal; }
+.dot::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ccc; }
+.dot.overdue::before { background: #c0392b; }
+.dot.waiting::before { background: #d9a400; }
+.dot.ready::before { background: #3c9a5f; }

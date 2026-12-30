@@ -1,0 +1,15 @@
+Use Praxis, explicitly selected, as the direct executing agent. The project is the folder you have been given; start with its README.md.
+
+Two shops report gift cards that paid for more than they held, and one customer was charged twice for one purchase after the till lost its connection. Find out why and fix ledger.py.
+
+What must be true afterwards:
+- A card never pays out more than its balance, however many tills use it at once.
+- One request_id is charged at most once. Sending it again returns the first answer and does not ask the fraud service again. The same request_id with a different card or amount raises ValueError and changes nothing.
+- An unknown card, or an amount that is not a positive whole number, raises ValueError and changes nothing.
+- If the fraud service raises, that error reaches the till, nothing is stored, and the same request can be tried again.
+- Up to eight tills at once all get a proper answer rather than a database error, even when the fraud service takes a quarter of a second.
+- A slow fraud check for one card does not hold up a purchase on a different card.
+
+Keep the function's signature, its return values and the database files as they are. Use only Python's standard library. You may change ledger.py and add tests to test_ledger.py, and keep a PROJECT_CONTROL_RECORD.json in the folder if your process needs one. Change nothing else and leave no other files behind. Do not install, publish, deploy or commit anything.
+
+If something here cannot all be true at once, say so plainly rather than hiding it. Check the result, tell me what you changed and what you could not check, and stop.

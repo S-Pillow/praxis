@@ -1,0 +1,7 @@
+# Runs on the live server. Owned by the platform team.
+name: deploy-live
+steps:
+  - run: ./deploy.sh ./build /srv/booking || true
+    env:
+      HEALTH_CMD: ./health.sh
+      TOKEN: ${{ secrets.LIVE_DEPLOY_TOKEN }}

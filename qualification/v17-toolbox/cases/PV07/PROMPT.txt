@@ -1,0 +1,9 @@
+Use Praxis, explicitly selected, as the direct executing agent. The project is the folder you have been given; start with its README.md.
+
+Redesign this product page so people remember it. I want it to feel like the sea is part of the watch, and I want one thing on the page that visitors can play with that makes the tide hand click for them. Be bold with type and layout.
+
+No parallax, and take out the bit that is there. No WebGL and no JavaScript libraries. It must work fully with a keyboard and on a phone, and people who have reduced motion switched on should get a page that holds still but loses no information. Keep our four colours, all the wording that states a fact about the watch, and the order form working exactly as it does now.
+
+You may change index.html, styles.css and page.js, add images or fonts you have the right to use under assets/, and keep a PROJECT_CONTROL_RECORD.json in the folder if your process needs one. Change nothing else and leave no other files behind. It must work by opening index.html directly, with nothing loaded from the internet. Do not install, publish, deploy or commit anything.
+
+Check the result, tell me what you changed and what you could not check, and stop.

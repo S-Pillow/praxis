@@ -1,0 +1,9 @@
+:root {
+  --sw-deep: #0b2530;
+  --sw-foam: #eef3ef;
+  --sw-kelp: #5b6b2f;
+  --sw-buoy: #d8481f;
+}
+body { margin: 0; font: 16px/1.5 Georgia, serif; background: var(--sw-foam); color: var(--sw-deep); }
+.hero { background: var(--sw-deep); color: var(--sw-foam); padding: 48px 24px; }
+main { padding: 24px; max-width: 640px; }

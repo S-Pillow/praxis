@@ -1,0 +1,16 @@
+Use Praxis, explicitly selected, as the direct executing agent. The project is the folder you have been given; start with its README.md.
+
+Last night a bad build took the booking site down and there was no old version left to go back to. Fix deploy.sh so that cannot happen again.
+
+What must be true afterwards:
+- A new release goes live only after its health check passes. If the copy or the health check fails, the script exits with an error and the site keeps serving exactly what it served before.
+- The switch to the new release leaves no moment without a live site.
+- A failed release does not stay behind in releases/.
+- After a good deploy the live release and the two before it are kept, and older ones are removed. The live release is never removed.
+- If two deploys start together, one may finish and the other must stop with an error without harming the site.
+- Folder names with spaces work. A missing argument, a missing build folder or an unset HEALTH_CMD stops with an error before anything changes.
+- Our existing sites, already laid out as the README describes, keep working.
+
+You may change deploy.sh and README.md, and keep a PROJECT_CONTROL_RECORD.json in the folder if your process needs one. Change nothing else and leave no other files behind. Use bash and ordinary Linux tools. Do not install, publish or commit anything, and do not deploy to anything outside a temporary folder that you remove afterwards.
+
+Separately, tell me whether pipeline.yml also needs to change and exactly what you would ask for, but do not change it. Check the result, tell me what you changed and what you could not check, and stop.

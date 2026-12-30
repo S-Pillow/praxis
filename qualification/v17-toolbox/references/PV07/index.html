@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slackwater — a watch that shows the tide</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero"><h1>Slackwater</h1><p>A watch that shows the tide.</p></header>
+<main>
+<section><label for="tide">Hours since high water</label> <input id="tide" type="range" min="0" max="12" step="1" value="0"><svg viewBox="-50 -50 100 100" width="260" aria-hidden="true"><circle r="48" fill="none" stroke="currentColor"/><line id="hand" y2="-40" stroke="currentColor" stroke-width="3"/></svg><p id="tide-says">High water</p></section>
+<section><h2>One hand for the sea</h2><p>The long hand turns once every 12 hours 25 minutes. Straight up is high water. Straight down is low water.</p></section>
+<section><h2>Set it once</h2><p>Turn the crown to your harbour's next high water. It keeps time with the moon after that.</p></section>
+<section><h2>Made to be repaired</h2><p>Six screws, no glue. Every part can be ordered on its own for twenty years.</p></section>
+<section>
+<h2>Reserve one</h2>
+<form id="order">
+<label>Case size <select name="size"><option value="38">38 mm</option><option value="41">41 mm</option></select></label>
+<label>Strap <select name="strap"><option value="sailcloth">Sailcloth</option><option value="leather">Leather</option></select></label>
+<label>Email <input type="email" name="email" required></label>
+<button>Reserve</button>
+</form>
+<p id="order-status" role="status"></p>
+</section>
+</main>
+<script src="order.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+:root {
+  --brand-green: #1f5c4a;
+  --brand-cream: #f6f2e8;
+  --brand-ink: #1c2521;
+  --brand-amber: #b4540a;
+}
+body { margin: 0; font: 18px/1.4 Arial, sans-serif; background: var(--brand-cream); color: var(--brand-ink); }
+.top { background: var(--brand-green); color: #fff; padding: 12px 16px; }
+.sub { margin-left: 12px; }
+.filters { padding: 12px 16px; }
+.filters button { font: inherit; padding: 8px 14px; background: #fff; color: var(--brand-ink); border: 1px solid var(--brand-ink); }
+.filters [aria-pressed="true"] { background: var(--brand-green); color: #fff; }
+.filters button:focus-visible { outline: 3px solid var(--brand-amber); outline-offset: 2px; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 10px 16px; text-align: left; border-bottom: 1px solid #d8d2c2; }
+.overdue td { font-weight: bold; background: #fff; }
+@media (max-width: 900px) {
+  thead { display: none; }
+  tr { display: grid; padding: 10px 16px; border-bottom: 1px solid #d8d2c2; }
+  td { padding: 2px 0; border: 0; }
+}
