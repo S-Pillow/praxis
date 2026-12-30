@@ -18,7 +18,6 @@ const tiles = MOTHS.map(moth => {
   grip.setAttribute('aria-label', `Move ${moth.name}. Use the arrow keys.`);
   const li = make('li', {}, open, grip); Object.assign(li, {moth, art, open, grip}); drawer.append(li);
   open.addEventListener('click', () => show(li));
-  li.addEventListener('transitionend', e => { if (e.target === li && e.propertyName === 'opacity' && li.classList.contains('out')) li.hidden = true; });
   reorder(li); return li;
 });
 let family = 'All', sort = 'own';
@@ -29,6 +28,11 @@ function arrange(act) {
   const visible = inOrder().filter(li => !li.hidden);
   glide.change(visible, act);
 }
+/** Hide a tile once it has faded. A tile caught before it was ever seen has no fade to wait for, so do not count on an event. */
+function hideAfterFade(li) {
+  const turn = li.turn = {};
+  Promise.allSettled(li.getAnimations().map(a => a.finished)).then(() => { if (li.turn === turn && li.classList.contains('out')) li.hidden = true; });
+}
 function filter(next) {
   family = next; const wanted = li => family === 'All' || li.moth.family === family, back = [];
   arrange(() => {
@@ -36,7 +40,7 @@ function filter(next) {
     for (const li of inOrder()) {
       const out = li.classList.contains('out');
       if (wanted(li)) { if (out) { back.push(li); li.hidden = false; li.style.cssText = li.style.translate ? `translate:${li.style.translate}` : ''; } }
-      else if (!out) { const [left, top, width] = spots.get(li); Object.assign(li.style, {position: 'absolute', left: left + 'px', top: top + 'px', width: width + 'px'}); li.classList.add('out'); if (calm()) li.hidden = true; li.inert = true; }
+      else if (!out) { const [left, top, width] = spots.get(li); Object.assign(li.style, {position: 'absolute', left: left + 'px', top: top + 'px', width: width + 'px'}); li.classList.add('out'); if (calm()) li.hidden = true; else hideAfterFade(li); li.inert = true; }
     }
   });
   if (back.length) { drawer.offsetWidth; for (const li of back) { li.classList.remove('out'); li.inert = false; } }
@@ -90,6 +94,7 @@ function slideTab(jump) { const b = $('tabs').children[FAMILIES.indexOf(family)]
 /* ---------- Opening: the same picture travels, both ways, and can turn round anywhere ---------- */
 let serial = 0, current = null; const views = new Set();
 function show(tile) {
+  if (tile.classList.contains('out')) return; // it is leaving, so it has no place in the row to open from
   const again = [...views].find(v => v.tile === tile); if (again) return again.open();
   current?.close(false); const view = new View(tile); views.add(view); view.open();
 }
