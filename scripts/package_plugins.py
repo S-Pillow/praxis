@@ -519,14 +519,14 @@ def source_identity(files, commit, tree, version, state):
             'slipstream-text-flow/LICENSE-PRETEXT.txt': '7b2c0883ac2e14cde4297d0033fab296b6cfece5',
             'slipstream-text-flow/README.md': '79d719b3db86a6983a73049dd45998e725c7743e',
             'slipstream-text-flow/flow.mjs': '500b696f573f2c51ab2889b8d9f52c9b070fe140',
-            'slipstream-text-flow/index.html': 'e341c7002a303d8434033ee971b8bfb3bfa5c379',
+            'slipstream-text-flow/index.html': 'eccc8a1d389fe1630f5adea64b66fcb4ab4af87d',
             'slipstream-text-flow/lib/build.sh': 'dff011e6cfc9f179301d5281f763277c4a25ad31',
             'slipstream-text-flow/lib/pretext.module.js': '3db733ef81ef0295bd6b6084a269b77b6a153ed7',
             'slipstream-text-flow/page.mjs': 'abdc3cabbc6c335c50f564a3503e0e1d0397c2f5',
         }.items()}}
         if (len(rows) != len(sources) or {row['catalog_id'] for row in rows} != set(sources)
                 or any(row['source_repo'] != 'S-Pillow/praxis'
-                       or row['source_ref'] != 'e4e1ab3c7c75fa2b2df9acc2358cb8125f30f425'
+                       or row['source_ref'] != 'a324679a9c8871642e2bfd3c307833d697539d52'
                        or row['source_path_or_key'] != 'catalog/examples/' + sources[row['catalog_id']]
                        or row['preview_reference'] != 'catalog/examples/' + sources[row['catalog_id']].split('/')[0] + '/index.html'
                        or row['entry_type'] != 'example'
