@@ -468,7 +468,7 @@
     },
     "praxis:examples:carve-boolean-solid": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "0317c09b9936ed1f3e87c37c3f70075ff79d0da7",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/carve-boolean-solid/solid.mjs",
       "inspected_source_path": "catalog/examples/carve-boolean-solid/solid.mjs",
       "inspected_source_blob": "63265a5ba7a450d79d7d0b9a542554c2618e0050",
@@ -477,7 +477,7 @@
     },
     "praxis:examples:wake-particle-trails": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "0317c09b9936ed1f3e87c37c3f70075ff79d0da7",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/wake-particle-trails/effects.mjs",
       "inspected_source_path": "catalog/examples/wake-particle-trails/effects.mjs",
       "inspected_source_blob": "c1376ce5ce60188169f8beabc830a07124c5ec82",
@@ -495,7 +495,7 @@
     },
     "praxis:examples:ascent-atmosphere": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "659eea1638920617e2837c367abf05cd7de5e1dd",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
       "inspected_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
       "inspected_source_blob": "73715bdfe71c76126615e3894cdb92f8e9467a0d",
@@ -504,7 +504,7 @@
     },
     "praxis:examples:doorway-portal": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "b6291a500fccdc7aee4774b10d3a78db5141b454",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/doorway-portal/doorway.mjs",
       "inspected_source_path": "catalog/examples/doorway-portal/doorway.mjs",
       "inspected_source_blob": "4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63",
@@ -513,7 +513,7 @@
     },
     "praxis:examples:glasswork-refraction": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "b6291a500fccdc7aee4774b10d3a78db5141b454",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/glasswork-refraction/glass.mjs",
       "inspected_source_path": "catalog/examples/glasswork-refraction/glass.mjs",
       "inspected_source_blob": "f344d9a8dd5f5476f530b083bf9d7df5a30a07a8",
@@ -522,7 +522,7 @@
     },
     "praxis:examples:filament-procedural-lamp": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "3727d2296eab0e818f253d644dddf58e71e64937",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
       "inspected_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
       "inspected_source_blob": "54d8edbec9396b370f80527052479c5e1313f72b",
@@ -738,7 +738,7 @@
     },
     "praxis:examples:cumulus-volumetric-clouds": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
       "inspected_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
       "inspected_source_blob": "93bb39445145e47213ed07b3a87f3a8aa912e6d2",
@@ -747,7 +747,7 @@
     },
     "praxis:examples:nave-light-shafts": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/nave-light-shafts/shafts.mjs",
       "inspected_source_path": "catalog/examples/nave-light-shafts/shafts.mjs",
       "inspected_source_blob": "7b2101fce61ecc8e5b8ce3a2daa2a43269a9bfc1",
@@ -765,7 +765,7 @@
     },
     "praxis:examples:seachange-environment-transition": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "a2e9800d09433bdf96f04059815be25b86b07a9b",
+      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
       "catalog_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
       "inspected_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
       "inspected_source_blob": "1f372716cf51e5b5793b8267bc226f7470058d64",

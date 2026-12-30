@@ -155,7 +155,7 @@ test('Underwater: shaders compile, light responds, motion is opt-in and pauses',
   const moved = await shot(page, '#view'); assert.ok(await changed(first, moved) > .01, 'moved');
   await page.waitForTimeout(500); assert.equal(await changed(moved, await shot(page, '#view')), 0, 'paused');
   assert.deepEqual(faults, []); await close();
-  const none = await open('mengto-underwater/index.html', {init: NO_WEBGL}); assert.match(await none.page.textContent('#status'), /Renderer unavailable/); await none.close();
+  const none = await open('mengto-underwater/index.html', {init: NO_WEBGL}); assert.match(await none.page.textContent('#status'), /Renderer unavailable/); assert.match(await (await none.page.request.get(none.page.url())).text(), /role="status">[^<]*WebGL2/, 'says what it needs before trying'); await none.close();
   const small = await open('mengto-underwater/index.html', phone); assert.ok(await noOverflow(small.page)); await small.close();
 });
 test('CARVE: tools, keep, depth, turn and pull apart all work, and the numbers add up', {skip}, async () => {
@@ -222,11 +222,80 @@ test('CARVE and WAKE: explicit teardown and remount', {skip}, async () => {
  }
 });
 
+// Playwright's touch screen only taps, so a real finger drag goes through Chromium's own protocol.
+const swipe = async (page, [x, y], [dx, dy]) => {
+  const cdp = await page.context().newCDPSession(page), touch = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', {type, touchPoints});
+  await touch('touchStart', [{x, y}]);
+  for (let i = 1; i <= 10; i++) await touch('touchMove', [{x: x + dx * i, y: y + dy * i}]);
+  await touch('touchEnd', []); await page.waitForTimeout(250);
+};
+const TURNED_BY_TOUCH = ['ascent-atmosphere', 'carve-boolean-solid', 'cumulus-volumetric-clouds', 'doorway-portal', 'filament-procedural-lamp', 'glasswork-refraction', 'nave-light-shafts', 'seachange-environment-transition', 'wake-particle-trails'];
+test('phones: a finger on the picture drives it in every direction, and there is always room beside it to scroll', {skip}, async () => {
+  const chromiumOnly = browser.browserType().name() === 'chromium';
+  for (const size of [phone.viewport, {width: 844, height: 390}]) for (const sample of TURNED_BY_TOUCH) {
+    // How a touch is shared out depends on the page, not the scene, so the scene is left out to keep this quick.
+    const context = await browser.newContext({...phone, viewport: size, deviceScaleFactor: 1}), page = await context.newPage(); opened.push(context);
+    await page.route(/\.mjs$/, route => route.abort()); await page.goto(`${origin}/catalog/examples/${sample}/index.html`);
+    const found = await page.evaluate(() => {
+      const view = document.getElementById('view'), still = document.getElementById('still'), end = document.documentElement.scrollHeight - innerHeight;
+      view.hidden = false; if (still) still.style.display = 'none';
+      window.seen = {}; for (const type of ['pointermove', 'pointercancel', 'pointerup']) view.addEventListener(type, () => { seen[type] = (seen[type] || 0) + 1; });
+      let room = 1;
+      for (let top = 0; top <= end; top += 40) {
+        scrollTo(0, top); let free = 0, all = 0;
+        for (let y = 5; y < innerHeight; y += 10) for (let x = 10; x < innerWidth; x += 20) { all++; if (document.elementFromPoint(x, y) !== view) free++; }
+        room = Math.min(room, free / all);
+      }
+      scrollTo(0, 0);
+      const on = (x, y) => document.elementFromPoint(x, y) === view; let at = null;
+      for (let y = innerHeight - 10; y > 70 && !at; y -= 10) for (const x of [60, 195, 330]) if (on(x, y) && on(x, y - 30) && on(x, y - 60)) { at = [x, y]; break; }
+      return {touch: getComputedStyle(view).touchAction, end, room, at};
+    });
+    const name = `${sample} at ${size.width}x${size.height}`;
+    assert.equal(found.touch, 'pinch-zoom', name); assert.ok(found.end === 0 || found.room > .2, `${name}: ${found.room} left to scroll with`); assert.ok(found.at, name);
+    if (chromiumOnly) {
+      await swipe(page, found.at, [0, -6]);
+      assert.deepEqual(await page.evaluate(() => ({...seen, top: scrollY})), {pointermove: 10, pointerup: 1, top: 0}, name);
+    }
+    await context.close();
+  }
+});
+test('CARVE and WAKE: an upward finger drag changes the picture, and CARVE still scrolls from its controls', {skip}, async t => {
+  if (browser.browserType().name() !== 'chromium') return t.skip('needs the Chromium protocol to drag a finger');
+  for (const sample of ['carve-boolean-solid', 'wake-particle-trails']) {
+    const {page, faults, close} = await open(sample + '/index.html', {...phone, ...still, deviceScaleFactor: 1}), old = await shot(page, '#view');
+    await swipe(page, [195, 420], [0, -12]); await page.waitForTimeout(400);
+    assert.ok(await changed(old, await shot(page, '#view')) > .005, sample); assert.equal(await page.evaluate(() => scrollY), 0, sample);
+    if (sample.startsWith('carve')) { await swipe(page, [195, 700], [0, -20]); assert.ok(await page.evaluate(() => scrollY) > 50, 'the page scrolls from outside the picture'); }
+    assert.deepEqual(faults, []); await close();
+  }
+});
+test('dragging does not rely on movementX, which Firefox leaves at zero for a finger', () => {
+  for (const sample of TURNED_BY_TOUCH) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'catalog/examples', sample, 'scene.mjs'), 'utf8'), /\.movement[XY]/, sample);
+});
+test('CARVE and WAKE: browser shortcuts are left alone, and a refused restart says so', {skip}, async () => {
+  for (const sample of ['carve-boolean-solid', 'wake-particle-trails']) {
+    const {page, faults, close} = await open(sample + '/index.html', still);
+    const taken = await page.evaluate(() => [{}, {altKey: true}, {ctrlKey: true}, {metaKey: true}].map(k => { const e = new KeyboardEvent('keydown', {key: 'ArrowLeft', ...k, bubbles: true, cancelable: true}); document.getElementById('view').dispatchEvent(e); return e.defaultPrevented; }));
+    assert.deepEqual(taken, [true, false, false, false], sample);
+    await page.evaluate(async () => { (await import('./scene.mjs')).unmount(); }); await page.evaluate(NO_WEBGL);
+    await page.evaluate(async () => { (await import('./scene.mjs')).mount(); });
+    assert.match(await page.textContent('#status'), /could not start WebGL2/, sample); assert.ok(await page.locator('#controls').evaluate(e => e.disabled)); assert.ok(await page.locator('#view').isHidden());
+    assert.ok(!faults.some(f => f.startsWith('error:')), sample + ': ' + faults); await close();
+  }
+});
+
 test('ASCENT: sky colors follow the physics from ground to space, and every control works', {skip}, async () => {
   const wide = {init: FRAME_BY_FRAME, viewport: {width: 640, height: 480}}, sample = 'ascent-atmosphere/index.html';
   const settled = page => page.waitForFunction(() => document.getElementById('status').textContent === '' && !document.getElementById('controls').disabled, null, {timeout: 600000, polling: 200});
-  const {page, faults, close} = await open(sample + '?bounces=1', wide), waiting = () => page.evaluate(() => window.framesWaiting());
-  assert.ok(await page.locator('#still').isVisible(), 'diagram while loading');
+  // Noted by the page at the moment it says it is working, so a fast machine cannot finish before anyone looks.
+  const watch = () => new MutationObserver(() => {
+    const status = document.getElementById('status'), still = document.getElementById('still'), view = document.getElementById('view');
+    if (!window.whileLoading && status?.textContent.startsWith('Working out')) window.whileLoading = {diagram: still.checkVisibility(), sky: view.checkVisibility()};
+  }).observe(document, {subtree: true, childList: true, characterData: true});
+  const {page, faults, close} = await open(sample + '?bounces=1', {...wide, init: {content: `(${FRAME_BY_FRAME})(); (${watch})();`}}), waiting = () => page.evaluate(() => window.framesWaiting());
+  await page.waitForFunction(() => window.whileLoading, null, {timeout: 60000, polling: 100});
+  assert.deepEqual(await page.evaluate(() => window.whileLoading), {diagram: true, sky: false}, 'diagram while loading');
   await settled(page); await step(page, 2); assert.equal(await waiting(), 0, 'no frames while still');
   const set = async (climb, sun, cloud = 0) => { for (const [id, v] of [['climb', climb], ['sun', sun], ['cloud', cloud]]) await page.locator('#' + id).fill(String(v)); await step(page, 2); };
   const picture = name => shot(page, '#view', name);

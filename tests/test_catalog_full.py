@@ -88,13 +88,10 @@ class PopulatedCatalogTests(unittest.TestCase):
             if x["catalog_id"] == 'praxis:examples:section-geometric-cutaway':
                 expected = 'b60fadbb12603f9609f735c3a23c4852d695c2d1'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
-            if x["catalog_id"] in ('praxis:examples:cumulus-volumetric-clouds', 'praxis:examples:nave-light-shafts', 'praxis:examples:meld-distance-sculpture', 'praxis:examples:seachange-environment-transition'):
+            if x["catalog_id"] in {'praxis:examples:meld-distance-sculpture'}:
                 expected = 'a2e9800d09433bdf96f04059815be25b86b07a9b'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
-            if x["catalog_id"] in ('praxis:examples:doorway-portal', 'praxis:examples:glasswork-refraction'):
-                expected = 'b6291a500fccdc7aee4774b10d3a78db5141b454'
-                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
-            if x["catalog_id"] in ('praxis:examples:filament-procedural-lamp', 'praxis:examples:trace-reference-object'):
+            if x["catalog_id"] in {'praxis:examples:trace-reference-object'}:
                 expected = '3727d2296eab0e818f253d644dddf58e71e64937'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in {'praxis:examples:cadence-text-motion', 'praxis:examples:elastic-variable-type', 'praxis:examples:slipstream-text-flow', 'praxis:examples:monolith-lettering', 'praxis:examples:folio-editorial'}:
@@ -114,9 +111,6 @@ class PopulatedCatalogTests(unittest.TestCase):
             if x["catalog_id"] in {'praxis:examples:hawser-gesture-sheet', 'praxis:examples:relay-shared-continuity', 'praxis:examples:overture-timeline-scene', 'praxis:examples:reversal-interruption-bench'}:
                 expected = '958aa963d29678a4c5cb5fa5478c695e3a067195'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
-            if x["catalog_id"] == 'praxis:examples:ascent-atmosphere':
-                expected = '659eea1638920617e2837c367abf05cd7de5e1dd'
-                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:examples:pressing-audio-print':
                 expected = 'dd4c0bf17a85800bcf23e7225ab306ecb8ecd733'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
@@ -129,8 +123,8 @@ class PopulatedCatalogTests(unittest.TestCase):
             if x["catalog_id"] == 'praxis:examples:landscape-motion-optional':
                 expected = '4ac4f34286bcea7a6b1c83e0fc3966cd6582efdf'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
-            if x["catalog_id"] in {'praxis:examples:carve-boolean-solid', 'praxis:examples:wake-particle-trails'}:
-                expected = '0317c09b9936ed1f3e87c37c3f70075ff79d0da7'
+            if x["catalog_id"] in {'praxis:examples:ascent-atmosphere', 'praxis:examples:carve-boolean-solid', 'praxis:examples:cumulus-volumetric-clouds', 'praxis:examples:doorway-portal', 'praxis:examples:filament-procedural-lamp', 'praxis:examples:glasswork-refraction', 'praxis:examples:nave-light-shafts', 'praxis:examples:seachange-environment-transition', 'praxis:examples:wake-particle-trails'}:
+                expected = 'e11f14a639a3613e5cbe752002e1e56b679ec8c4'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in expressive_ids:
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")

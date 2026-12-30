@@ -56,8 +56,10 @@ function start() {
   });
   const turn = (x, y) => { look.yaw += x; look.pitch = T.MathUtils.clamp(look.pitch + y, -1.2, 1.2); redraw(); };
   const stride = d => { if (walking) walk(false); place = T.MathUtils.clamp(place + d * (Math.cos(look.yaw) < 0 ? -1 : 1), 0, 1000); $('walk').value = place; redraw(); };
-  on(canvas, 'pointerdown', e => canvas.setPointerCapture(e.pointerId));
-  on(canvas, 'pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) turn(e.movementX * .004, e.movementY * .003); });
+  // Firefox reports no movementX for a finger, so the distance comes from the position. A second finger is left to pinch-zoom.
+  let grip = null;
+  on(canvas, 'pointerdown', e => { if (!e.isPrimary) return; canvas.setPointerCapture(e.pointerId); grip = [e.clientX, e.clientY]; });
+  on(canvas, 'pointermove', e => { if (e.isPrimary && canvas.hasPointerCapture(e.pointerId)) { const dx = e.clientX - grip[0], dy = e.clientY - grip[1]; grip = [e.clientX, e.clientY]; turn(dx * .004, dy * .003); } });
   on(canvas, 'keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return; // leave browser shortcuts alone
     const act = {ArrowUp: () => stride(25), ArrowDown: () => stride(-25), ArrowLeft: () => turn(.12, 0), ArrowRight: () => turn(-.12, 0)}[e.key];

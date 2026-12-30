@@ -54,8 +54,10 @@ function start() {
   const turn = (x, y) => { view.yaw += x; view.pitch = T.MathUtils.clamp(view.pitch + y, .02, 1.2); redraw(); };
   // A tap chooses where Spread begins; a drag looks around.
   const caster = new T.Raycaster(), spot = new T.Vector2(); let moved = 0;
-  on(canvas, 'pointerdown', e => { canvas.setPointerCapture(e.pointerId); moved = 0; });
-  on(canvas, 'pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) { moved += Math.abs(e.movementX) + Math.abs(e.movementY); if (moved > 4) turn(e.movementX * -.005, e.movementY * .004); } });
+  // Firefox reports no movementX for a finger, so the distance comes from the position. A second finger is left to pinch-zoom.
+  let grip = null;
+  on(canvas, 'pointerdown', e => { if (!e.isPrimary) return; canvas.setPointerCapture(e.pointerId); grip = [e.clientX, e.clientY]; moved = 0; });
+  on(canvas, 'pointermove', e => { if (e.isPrimary && canvas.hasPointerCapture(e.pointerId)) { const dx = e.clientX - grip[0], dy = e.clientY - grip[1]; grip = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy); if (moved > 4) turn(dx * -.005, dy * .004); } });
   on(canvas, 'pointerup', e => {
     if (moved > 4 || way) return; const box = canvas.getBoundingClientRect(); caster.setFromCamera(spot.set((e.clientX - box.left) / box.width * 2 - 1, 1 - (e.clientY - box.top) / box.height * 2), camera);
     for (let t = 1; t < 70; t += .1) { caster.ray.at(t, origin); if (origin.y < ground(origin.x, origin.z)) break; }
