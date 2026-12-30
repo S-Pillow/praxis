@@ -780,6 +780,15 @@
       "inspected_source_blob": "2db565d557eb8fff27522c96ab485e172732af11",
       "role": "complete_composition",
       "observed": "Complete scroll-driven 3D visitor website with four camera stops and visitor information; booking is only an example email link."
+    },
+    "praxis:examples:outbound-star-flight": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "41bf22e638917e96590b37109bd252f624380046",
+      "catalog_source_path": "catalog/examples/outbound-star-flight/index.html",
+      "inspected_source_path": "catalog/examples/outbound-star-flight/index.html",
+      "inspected_source_blob": "29114f10ab44cf4d00ee8231531a7089b734b2b1",
+      "role": "graphics_study",
+      "observed": "Focused scroll-driven star flight with a reusable module and short text; not a complete website."
     }
   }
 }
