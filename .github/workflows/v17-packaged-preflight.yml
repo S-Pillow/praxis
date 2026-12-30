@@ -2,9 +2,13 @@ name: V17 packaged resource preflight
 on:
   workflow_dispatch:
   push:
-    branches: [dev/v17-intelligent-autonomy]
+    branches: [dev/v17-intelligent-autonomy, dev/v17-creative-toolbox]
     paths:
       - 'scripts/audit_packaged_preflight.py'
+      - 'catalog/**'
+      - 'tests/current-catalog-contract.json'
+      - 'scripts/search_catalog.py'
+      - 'scripts/recommend_design.py'
       - 'framework/**'
       - 'scripts/framework_delivery.py'
       - 'scripts/host_initialization.py'
@@ -22,7 +26,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:

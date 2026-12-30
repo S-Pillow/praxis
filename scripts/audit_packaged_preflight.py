@@ -9,6 +9,10 @@ import platform
 import subprocess
 import sys
 import tempfile
+import threading
+import urllib.request
+import urllib.parse
+import importlib.util
 
 import package_distributions as distributions
 import package_plugins as core
@@ -30,7 +34,54 @@ def write_files(root,files):
         with path.open("xb") as f:
             f.write(data)
 
-def observe(root,workspace):
+def inspect_toolbox(root, approved_ids, run):
+    """Exercise exact lookup and actual local preview delivery from each extracted root."""
+    entries = {}
+    for file in sorted((root / "catalog/entries").glob("*.json")):
+        for row in json.loads(file.read_text(encoding="utf-8")):
+            if row["redistribution_status"] == "approved_for_bundle":
+                require(row["catalog_id"] not in entries, "duplicate approved ID")
+                entries[row["catalog_id"]] = row
+    require(set(entries) == set(approved_ids), "approved resource inventory mismatch")
+    if not entries:
+        return []
+    spec = importlib.util.spec_from_file_location("packaged_starter", root / "catalog/examples/start.py")
+    starter = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(starter)
+    listed = set(starter.pages().values())
+    server = starter.make_server()
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    observed = []
+    try:
+        for cid, row in sorted(entries.items()):
+            result = run("search_catalog.py", [cid, "--id"])
+            require(len(result["results"]) == 1, "exact lookup missing " + cid)
+            found = result["results"][0]
+            for key in ("catalog_id", "source_ref", "source_repo", "redistribution_status", "preview_reference"):
+                require(found[key] == row[key], "exact lookup identity mismatch " + cid + " " + key)
+            preview = row["preview_reference"]
+            require(preview.startswith("catalog/examples/") and preview.endswith(".html"), "nonlocal preview " + cid)
+            relative = preview.removeprefix("catalog/examples/")
+            require(relative in listed, "launcher does not list " + cid)
+            local = root / core.safe_path(preview)
+            require(local.is_file(), "missing preview " + cid)
+            with urllib.request.urlopen(f"http://127.0.0.1:{server.server_port}/" + urllib.parse.quote(relative), timeout=15) as response:
+                require(response.headers.get_content_type() == "text/html", "preview MIME " + cid)
+                data = response.read()
+            require(data == local.read_bytes(), "served preview bytes mismatch " + cid)
+            if row["source_repo"] == "S-Pillow/praxis":
+                require((root / core.safe_path(row["source_path_or_key"])).is_file(), "local source missing " + cid)
+            observed.append({"catalog_id": cid, "source_ref": row["source_ref"], "preview": preview,
+                             "sha256": digest(data), "bytes": len(data)})
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+    return observed
+
+
+def observe(root,workspace,approved_ids=()):
     env={k:v for k,v in os.environ.items() if k not in ("PYTHONPATH","PYTHONHOME")}
     env.update(PYTHONIOENCODING="utf-8",PYTHONDONTWRITEBYTECODE="1")
     calls=[]
@@ -111,7 +162,8 @@ def observe(root,workspace):
     require(delivery("plan",route_args)==full,"full route after context loss")
     # Use exact logical outputs for cross-distribution parity; paths/calls are
     # recorded separately because each extracted root is intentionally different.
-    return {"logical":{"guide":guide,"native":native,"mobile":mobile["specialists"][0]["lookup"],
+    toolbox = inspect_toolbox(root, approved_ids, run)
+    return {"logical":{"toolbox":toolbox,"guide":guide,"native":native,"mobile":mobile["specialists"][0]["lookup"],
                        "nonvisual":quiet,"delivery":{"prerequisite":pre,"treatment":treat,"full":full,"held":held,
                          "held_page_digests":[digest(x) for x in route_output],"recovery":rec}},
             "calls":calls}
@@ -128,13 +180,19 @@ def main():
     expected={k:digest(v) for k,v in outputs.items() if k!="SHA256SUMS.txt"}
     actual={name:sha for sha,name in (x.split("  ",1) for x in outputs["SHA256SUMS.txt"].decode().splitlines() if not x.startswith("#"))}
     require(expected==actual,"checksum mismatch")
+    repeated_identity, repeated_outputs = distributions.build(ROOT, commit)
+    require(identity == repeated_identity and outputs == repeated_outputs, "nonreproducible candidate distribution")
+    del repeated_outputs
     names=[("Claude","Claude",""),("Cursor","Cursor_Plugin",""),("OpenAI","OpenAI_Plugin",core.PREFIX),
            ("CopilotPlugin","Copilot_Plugin",core.PREFIX),("AgentSkill","Agent_Skill","praxis/references/release/"),
            ("CopilotSkill","Copilot_Skill","praxis/references/release/")]
     report={"commit":commit,"tree":tree,"version":identity["plugin_version"],"framework":identity["framework_version"],
             "catalog":identity["catalog_unique_records"],"platform":platform.platform(),"python":sys.version,
             "candidate_only":True,"installed_host_qualified":False,"model_session_executed":False,
-            "checksums_verified":len(actual),"distributions":[],"status":"FAIL"}
+            "checksums_verified":len(actual),"repeat_build_identical":True,"distributions":[],"status":"FAIL"}
+    contract_path = "tests/current-catalog-contract.json"
+    approved_ids = json.loads(source[contract_path])["approved_bundle_ids"] if contract_path in source else []
+    report["approved_toolbox_resources"] = len(approved_ids)
     baseline=None
     try:
         for label,kind,prefix in names+[("VSCodeStage",None,vscode.SOURCE)]:
@@ -155,7 +213,7 @@ def main():
                 workspace=Path(temp)/"w"
                 workspace.mkdir()
                 root=dest/prefix
-                observed=observe(root,workspace)
+                observed=observe(root,workspace,approved_ids)
                 if baseline is None:
                     baseline=observed["logical"]
                 require(observed["logical"]==baseline,"cross-package lookup/delivery divergence "+label)
