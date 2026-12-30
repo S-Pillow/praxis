@@ -54,10 +54,10 @@ async function run(clicks) {
 }
 function report(lane, take, end) {
   const a = analyse(take), wrong = lane.open !== lane.wanted; let good = false, text;
-  const jump = a.jumps.sort((x, y) => Math.abs(y.by) - Math.abs(x.by))[0];
+  const sure = a.jumps.filter(j => j.dt <= 40), jump = sure.sort((x, y) => Math.abs(y.by) - Math.abs(x.by))[0];
   if (lane.refused) text = `<b>Ignored ${lane.refused === 1 ? 'a click' : lane.refused + ' clicks'}.</b> ${wrong ? `It should have ended ${lane.wanted ? 'open' : 'shut'} and it is ${lane.open ? 'open' : 'shut'}.` : 'It ended in the right place by luck.'}`;
-  else if (jump) text = `<b>Jumped ${Math.round(Math.abs(jump.by))}% of its width in one frame</b>${a.jumps.length > 1 ? `, ${a.jumps.length} times in all` : ''}, then finished correctly.`;
-  else if (a.longestFrame > 90) text = `No verdict: this browser paused for ${Math.round(a.longestFrame)} ms while recording. Run it again.`;
+  else if (jump) text = `<b>Jumped ${Math.round(Math.abs(jump.by))}% of its width in one frame</b>${sure.length > 1 ? `, ${sure.length} times in all` : ''}, then finished correctly.`;
+  else if (a.longestFrame > 90 || a.jumps.length) text = `No verdict: this browser paused for ${Math.round(a.longestFrame)} ms while recording. Run it again.`;
   else { good = true; text = `<b>No jump.</b> ${a.abruptness === null ? '' : a.abruptness < .5 ? 'It slowed, stopped and came back.' : 'It turned in a single frame, already at speed the other way.'}`; }
   Object.assign(lane, {analysis: a, take, verdict: text.replace(/<\/?b>/g, '')});
   const v = lane.el.querySelector('.verdict'); v.innerHTML = text; v.className = 'verdict ' + (good ? 'good' : jump || lane.refused ? 'bad' : '');

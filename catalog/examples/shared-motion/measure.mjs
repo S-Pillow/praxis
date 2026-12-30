@@ -28,16 +28,18 @@ export function record(read, {quiet = 250, limit = 5000} = {}) {
  * samples: [{t, value}] in milliseconds and any unit. marks: [{t}] when the person acted.
  * jumps         frames that moved in a way no continuous path could: outside the range between the
  *               speed just before and the speed just after, by more than `least` units
+ *               `dt` is the longest of the three frames compared. A long frame can hide a whole turn, so
+ *               treat a jump with a `dt` above 40 ms as unproven
  * abruptness    0 to 1: how much of the turn at the first mark happened in a single frame. Null without a turn
  * overshoot, settled and longestFrame speak for themselves
  */
 export function analyse({samples, marks = []}, {least = 4} = {}) {
   const steps = samples.slice(1).map((s, i) => { const dt = Math.max(1, s.t - samples[i].t), by = s.value - samples[i].value; return {t: s.t, dt, by, speed: by / dt}; });
-  const jumps = steps.filter((s, i) => {
+  const jumps = steps.map((s, i) => ({...s, dt: Math.max(s.dt, steps[i - 1]?.dt ?? 0, steps[i + 1]?.dt ?? 0), own: s.dt})).filter((s, i) => {
     const before = steps[i - 1]?.speed ?? 0, after = steps[i + 1]?.speed ?? 0, low = Math.min(before, after), high = Math.max(before, after);
     const outside = Math.max(s.speed - high, low - s.speed, 0);
-    return outside * s.dt > least && outside > Math.max(Math.abs(before), Math.abs(after)) * .5;
-  }).map(s => ({t: s.t, by: s.by}));
+    return outside * s.own > least && outside > Math.max(Math.abs(before), Math.abs(after)) * .5;
+  }).map(s => ({t: s.t, by: s.by, dt: s.dt}));
   const end = samples.at(-1).value, start = samples[0].value, values = samples.map(s => s.value), span = Math.max(...values) - Math.min(...values);
   const lastMoving = samples.findLastIndex(s => Math.abs(s.value - end) > Math.max(.5, span * .005));
   let abruptness = null; const at = marks.length ? steps.findIndex(s => s.t > marks[0].t) : -1;

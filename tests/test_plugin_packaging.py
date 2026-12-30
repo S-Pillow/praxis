@@ -346,9 +346,9 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
     for name, blob, technologies in (
         ('hawser-gesture-sheet', '975c7f7181400a375ff8b9a92643d9debeca245d', ['html', 'css', 'javascript']),
-        ('relay-shared-continuity', '818f0804ca2b50d152ed59d0b3fb2b0afbf58c27', ['html', 'css', 'javascript']),
+        ('relay-shared-continuity', 'e12338067e67c576de9c0c3a61867b5e34e618c6', ['html', 'css', 'javascript']),
         ('overture-timeline-scene', '9982748c2eaef4b5875ccc6bc972a5296021bf56', ['html', 'css', 'javascript', 'webgl2']),
-        ('reversal-interruption-bench', '567a1cdbc2e213f61d4c91271aec56f75a7c202f', ['html', 'css', 'javascript']),
+        ('reversal-interruption-bench', 'd9ead5fc38b947590a521b50a4f8f52eb436b4b0', ['html', 'css', 'javascript']),
     ):
         item = after['records'].pop('praxis:examples:' + name)
         test.assertEqual(item['inspected_source_blob'], blob)
@@ -438,9 +438,9 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['role'], 'technique_study')
     for name, blob, role in (
         ('hawser-gesture-sheet', '975c7f7181400a375ff8b9a92643d9debeca245d', 'interaction_study'),
-        ('relay-shared-continuity', '818f0804ca2b50d152ed59d0b3fb2b0afbf58c27', 'interaction_study'),
+        ('relay-shared-continuity', 'e12338067e67c576de9c0c3a61867b5e34e618c6', 'interaction_study'),
         ('overture-timeline-scene', '9982748c2eaef4b5875ccc6bc972a5296021bf56', 'technique_study'),
-        ('reversal-interruption-bench', '567a1cdbc2e213f61d4c91271aec56f75a7c202f', 'technique_study'),
+        ('reversal-interruption-bench', 'd9ead5fc38b947590a521b50a4f8f52eb436b4b0', 'technique_study'),
     ):
         item = after['records'].pop('praxis:examples:' + name)
         test.assertEqual(item['inspected_source_blob'], blob)
