@@ -1,6 +1,6 @@
 # Procedural and reference-based 3D objects: sources and result
 
-2026-12-30. Roadmap phase 6, acquisition queue batch D. Sample source commit 3727d2296eab0e818f253d644dddf58e71e64937. Catalog 5,527 on this branch.
+2026-12-30. Roadmap phase 6, acquisition queue batch D. Sample source commit 3727d2296eab0e818f253d644dddf58e71e64937. Catalog 5,529 on this branch, including the Drei samples.
 
 ## Sources
 
@@ -49,6 +49,6 @@ Real photographs (only drawn pictures were used), a real graphics card, Firefox,
 
 ## For integration
 
-The registration is one separate commit after this note. Merge this branch without rebasing or squashing: the catalog entries point at the sample commit above.
+The registration is a separate commit after this note. The toolbox branch was then merged in, and the shared files were rebuilt from its versions plus this registration. Merge this branch without rebasing or squashing: the catalog entries point at the sample commit above.
 
 Asset optimization (phase 9) can use the saved GLB files as test input.

@@ -132,3 +132,8 @@ Five records, catalog 5,537 combined. Rights, limits and the typography lookup g
 ## Components and complete templates added
 
 Catalog 5,543 combined. Sources, findings and limits: [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md). An immersive 3D website template is still missing and v1.7 is not ready to release.
+
+
+## Asset optimization sample added
+
+Catalog 5,544 combined. Sources, measurements and limits: [record](../research/v17-creative-toolbox/ASSET-OPTIMIZATION.md). v1.7 is not ready to release.

@@ -238,3 +238,8 @@ Phase 3: CADENCE, ELASTIC, SLIPSTREAM, MONOLITH and FOLIO; catalog 5,537 combine
 ## Components and complete templates added — 30 December 2026
 
 Four runnable templates (QUAY, TIDEHOUSE, LOUDFIELD, MARGIN) and two component kits (TACTILE, WORKING PARTS); catalog 5,543 combined. See [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md).
+
+
+## Asset optimization sample added — 30 December 2026
+
+TARE makes 3D files lighter for the size they are shown at, as a page, a module and a command line; catalog 5,544 combined. TRELLIS.2 and UniRig are written records only. See [record](../research/v17-creative-toolbox/ASSET-OPTIMIZATION.md).
