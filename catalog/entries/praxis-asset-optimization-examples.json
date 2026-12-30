@@ -1,0 +1,70 @@
+[
+  {
+    "catalog_id": "praxis:examples:tare-model-weight",
+    "entry_type": "example",
+    "original_name": "TARE",
+    "normalized_name": "TARE 3D model file lightener",
+    "description": "Makes a 3D model file (.glb) smaller and shows the original beside the lighter version, with bars for what each weighs. You say how many screen pixels the object will cover; invisible detail goes while part names, joints and animation stay. Simplifies meshes, resizes pictures to WebP, packs shape data and estimates graphics memory. Reusable tare.mjs runs in a page, worker or Node, and a command line adds KTX2 texture compression.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/3ff6704855c6595dedd9738049da8c71c21616c8/catalog/examples/tare-model-weight/tare.mjs",
+    "source_path_or_key": "catalog/examples/tare-model-weight/tare.mjs",
+    "source_ref": "3ff6704855c6595dedd9738049da8c71c21616c8",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; glTF Transform, meshoptimizer and Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/3ff6704855c6595dedd9738049da8c71c21616c8/catalog/examples/tare-model-weight/LICENSES.txt",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep LICENSES.txt and the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "glTF Transform 4.5.1 subset (bundled; MIT)",
+      "meshoptimizer 1.3.0 (bundled; MIT)",
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)",
+      "Praxis shared object kit and FILAMENT lamp, for the example objects (Apache-2.0)",
+      "Optional, not bundled: sharp 0.35.6 and ktx2-encoder 0.6.0 for pictures on the command line"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/tare-model-weight/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-three-r182, shared-object-kit and filament-procedural-lamp folders",
+      "The page needs WebGL2, module workers and OffscreenCanvas; a still drawing is shown without WebGL2",
+      "Packed files need a meshopt decoder where they are loaded; KTX2 pictures need KTX2Loader and its decoder files, not included",
+      "Reads .glb only; Draco-packed files are refused and shapes with morph targets keep every triangle",
+      "Half-pixel movement is an estimate; the worst measured points moved a little under one pixel. Graphics memory is calculated, not measured",
+      "Checked only in Chromium with software rendering and in Node 22; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "optimize 3D model",
+      "asset optimization",
+      "make 3D model smaller",
+      "compress GLB",
+      "glTF optimization",
+      "mesh simplification",
+      "reduce polygon count",
+      "decimate mesh",
+      "level of detail",
+      "LOD",
+      "meshopt compression",
+      "texture compression",
+      "KTX2",
+      "Basis Universal",
+      "WebP textures",
+      "texture resize",
+      "graphics memory",
+      "GPU memory",
+      "model file size",
+      "before and after comparison",
+      "command line"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:filament-procedural-lamp",
+      "praxis:examples:trace-reference-object"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering: both example objects, an opened file, a bad file, every control, saving, rapid slider changes, keyboard, divider drag, repeated unmount and mount, lost context, no-WebGL drawing and phone layout. Surface movement was measured separately on two objects at two sizes. Saved unpacked files had no errors or warnings in Khronos glTF Validator 2.0.0-dev.3.10. A KTX2 file made by the command line was drawn once with Three.js KTX2Loader.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]
