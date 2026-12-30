@@ -504,19 +504,19 @@
     },
     "praxis:examples:tidebell-generative-soundscape": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "dd4c0bf17a85800bcf23e7225ab306ecb8ecd733",
+      "source_ref": "92e0c12384493dba82d100bf1c8db9d8a006add0",
       "catalog_source_path": "catalog/examples/tidebell-generative-soundscape/score.mjs",
       "inspected_source_path": "catalog/examples/tidebell-generative-soundscape/score.mjs",
-      "inspected_source_blob": "a1084ce4c5e28ca75b05e20c1c2f5fd244b17ae6",
+      "inspected_source_blob": "ededdbf82862d1b480d8353b57f309733c87e4e5",
       "role": "graphics_study",
       "observed": "Focused study joining a Tone.js instrument to a Three.js scene; not a complete website, music tool or game."
     },
     "praxis:examples:detent-interface-sounds": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "5a23f2542d9d5c79734578f7233ca01531d989c8",
+      "source_ref": "92e0c12384493dba82d100bf1c8db9d8a006add0",
       "catalog_source_path": "catalog/examples/detent-interface-sounds/ui-sound.mjs",
       "inspected_source_path": "catalog/examples/detent-interface-sounds/ui-sound.mjs",
-      "inspected_source_blob": "78bd09df1bfcc1b51b41d7e7beb2fe342b90db2c",
+      "inspected_source_blob": "8390c7817f15d7585cc50aa09c254ffc36d2ba22",
       "role": "interaction_study",
       "observed": "Working timer that demonstrates a reusable interface sound module; not a complete app and not an accessibility certification."
     },

@@ -406,8 +406,8 @@ def source_identity(files, commit, tree, version, state):
     }
     source_refs = {
         'praxis-planet-atmosphere-examples': '659eea1638920617e2837c367abf05cd7de5e1dd',
-        'praxis-soundscape-examples': 'dd4c0bf17a85800bcf23e7225ab306ecb8ecd733',
-        'praxis-interface-sound-examples': '5a23f2542d9d5c79734578f7233ca01531d989c8',
+        'praxis-soundscape-examples': '92e0c12384493dba82d100bf1c8db9d8a006add0',
+        'praxis-interface-sound-examples': '92e0c12384493dba82d100bf1c8db9d8a006add0',
         'praxis-audio-reactive-examples': 'dd4c0bf17a85800bcf23e7225ab306ecb8ecd733',
     }
     for name, catalog_id, source, blobs in (
@@ -448,14 +448,14 @@ def source_identity(files, commit, tree, version, state):
             'tidebell-generative-soundscape/index.html': '79a9998264b5320232393fc5cfcd7b4b6b2518d6',
             'tidebell-generative-soundscape/lib/Tone.js': 'd7b9e2075a4117d290b95f95c530eec5429eaa27',
             'tidebell-generative-soundscape/scene.mjs': 'adc7724280ccc39c6b2c23024caaa59ea5ed58ee',
-            'tidebell-generative-soundscape/score.mjs': 'a1084ce4c5e28ca75b05e20c1c2f5fd244b17ae6',
+            'tidebell-generative-soundscape/score.mjs': 'ededdbf82862d1b480d8353b57f309733c87e4e5',
             'tidebell-generative-soundscape/shore.mjs': 'ce21a62f6a6e2bd8537fc6de2c8299047d0ff346',
         }),
         ('praxis-interface-sound-examples', 'praxis:examples:detent-interface-sounds', 'detent-interface-sounds/ui-sound.mjs', {
-            'detent-interface-sounds/README.md': '74273a5363476444000e66b36f64956d55152361',
+            'detent-interface-sounds/README.md': '224c6c88310730c33177fc735dca8238ed9d83f3',
             'detent-interface-sounds/index.html': '6d59b99e1de69cecf6fb2373362efbe47fccd3bc',
             'detent-interface-sounds/timer.mjs': '8caf921056983c56b5a965e96398d02228cc5e0d',
-            'detent-interface-sounds/ui-sound.mjs': '78bd09df1bfcc1b51b41d7e7beb2fe342b90db2c',
+            'detent-interface-sounds/ui-sound.mjs': '8390c7817f15d7585cc50aa09c254ffc36d2ba22',
         }),
         ('praxis-audio-reactive-examples', 'praxis:examples:pressing-audio-print', 'pressing-audio-print/listen.mjs', {
             'pressing-audio-print/README.md': '0dbe9340f275b589c95706f832829458e75a728b',
