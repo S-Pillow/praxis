@@ -1,0 +1,61 @@
+[
+  {
+    "catalog_id": "praxis:examples:landscape-motion-optional",
+    "entry_type": "example",
+    "original_name": "Accessible Three.js Landscape",
+    "normalized_name": "Motion-optional procedural landscape",
+    "description": "Adaptation of the MengTo procedural landscape that opens still and only animates when asked. Wind is opt-in with a play and pause button, the scene is drawn on demand and requests no frames while still, arrow keys orbit and plus or minus zoom, and a reduced-motion setting stops the wind. Terrain, instanced grass, sky and time-of-day lighting are kept from the original.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/4ac4f34286bcea7a6b1c83e0fc3966cd6582efdf/catalog/examples/mengto-landscape/accessible.html",
+    "source_path_or_key": "catalog/examples/mengto-landscape/accessible.html",
+    "source_ref": "4ac4f34286bcea7a6b1c83e0fc3966cd6582efdf",
+    "verified_at": "2026-12-30",
+    "source_license": "MIT Meng To demo with Praxis modifications; exact official Three.js r149 MIT build; both full notices bundled",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/4ac4f34286bcea7a6b1c83e0fc3966cd6582efdf/catalog/examples/mengto-landscape/LICENSE-MENGTO.txt",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Retain LICENSE-MENGTO.txt and LICENSE-THREE.txt with copied source and dependency.",
+    "upstream_dependencies": [
+      "MengTo/Skills threejs-landscape demo at 3cc93458c4949c39a04e938ea7892a1d6d3d40bf (MIT)",
+      "Three.js r149 (local assets/three.min.js; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/mengto-landscape/accessible.html",
+    "compatibility_restrictions": [
+      "Keep the assets directory beside the page; WebGL required, with a text message shown without it",
+      "About 1.5 million triangles: drawing on demand saves idle work but each frame stays heavy",
+      "Grass and stone placement is random, so scenes are not reproducible",
+      "Not a WCAG certification; text contrast over the moving scene and screen reader use are untested",
+      "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox or physical phone claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "motion optional immersive environment",
+      "reduced motion 3D graphics",
+      "keyboard controlled 3D navigation",
+      "keyboard orbit and zoom",
+      "on demand rendering",
+      "render only when something changes",
+      "pause animated background",
+      "play and pause wind",
+      "opt in animation",
+      "interactive procedural terrain",
+      "accessible landscape controls",
+      "user controlled environmental animation",
+      "still 3D scene",
+      "idle battery saving scene",
+      "WebGL fallback message",
+      "time of day lighting"
+    ],
+    "related_entry_ids": [
+      "mengto:examples:threejs-landscape",
+      "mengto:knowledge:web-design:threejs-landscape"
+    ],
+    "review_notes": "Separate file beside the byte-identical upstream original; choose the original for continuous motion, this one for user-controlled motion. Observed 2026-12-30 in Chromium with software rendering: opens still with no frames requested, wind play and pause, keyboard, drag and wheel control, all time, grass and grid buttons, live reduced-motion change, hidden tab, lost context, no-WebGL message and phone layout. Browser shortcuts such as Ctrl plus are left alone.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

@@ -3,6 +3,7 @@
 This verifies structure and provenance, NOT content quality, visual acceptance,
 font/image licenses, legal clearance, or upstream asset rights.
 """
+import hashlib
 import json
 import pathlib
 import re
@@ -87,6 +88,9 @@ class PopulatedCatalogTests(unittest.TestCase):
             if x["catalog_id"] == 'praxis:examples:section-geometric-cutaway':
                 expected = 'b60fadbb12603f9609f735c3a23c4852d695c2d1'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
+            if x["catalog_id"] == 'praxis:examples:landscape-motion-optional':
+                expected = '4ac4f34286bcea7a6b1c83e0fc3966cd6582efdf'
+                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in {'praxis:examples:carve-boolean-solid', 'praxis:examples:wake-particle-trails'}:
                 expected = '0317c09b9936ed1f3e87c37c3f70075ff79d0da7'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
@@ -117,6 +121,13 @@ class PopulatedCatalogTests(unittest.TestCase):
         self.assertEqual(row['asset_license_status'], 'not_applicable')
         for name in ('index.html', 'assets/three.min.js', 'LICENSE-MENGTO.txt', 'LICENSE-THREE.txt'):
             self.assertTrue((ROOT / 'catalog/examples/mengto-landscape/' / name).is_file())
+        # The upstream original and its adaptation stay separate files and separate records.
+        adaptation = self.by_id['praxis:examples:landscape-motion-optional']
+        self.assertIn(row['catalog_id'], adaptation['related_entry_ids'])
+        self.assertIn(adaptation['catalog_id'], row['related_entry_ids'])
+        self.assertNotEqual(row['preview_reference'], adaptation['preview_reference'])
+        original = (ROOT / row['preview_reference']).read_bytes()
+        self.assertEqual(hashlib.sha1(b'blob %d\0' % len(original) + original).hexdigest(), '0596646ee26bf7bba7393023f1bd748d732c3023')
         self.assertFalse(list((ROOT / "catalog").rglob("*.ttf")), "bundled fonts not reviewed")
         self.assertFalse(list((ROOT / "catalog").rglob("*.webp")), "bundled image not reviewed")
         self.assertFalse(list((ROOT / "catalog").rglob("*.svg")), "bundled SVG not reviewed")

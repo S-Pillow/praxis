@@ -203,3 +203,8 @@ SECTION, landscape and underwater now have real browser evidence. CARVE (true so
 ## Green Creative Toolbox handover
 
 All four jobs passed at 82a9155 (run 52664920161), five software-rendered browser samples, 5523 records. See [handover and limitations](../research/v17-creative-toolbox/BROWSER-AND-BATCH-BC-CHECKPOINT.md). CARVE topology and WAKE semantics/lifecycle corrections pending; no release authority.
+
+
+## Landscape adaptation integrated — 30 December 2026
+
+The motion-optional landscape is registered, packaged and browser-checked beside the untouched original; catalog 5,524. See [record](../research/v17-creative-toolbox/LANDSCAPE-ADAPTATION.md). Next: atmospheric rendering, Drei Vanilla, Emil motion.

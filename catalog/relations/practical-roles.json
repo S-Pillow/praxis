@@ -483,6 +483,15 @@
       "inspected_source_blob": "c1376ce5ce60188169f8beabc830a07124c5ec82",
       "role": "graphics_study",
       "observed": "Focused particle study with reusable presets; not a complete website."
+    },
+    "praxis:examples:landscape-motion-optional": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "4ac4f34286bcea7a6b1c83e0fc3966cd6582efdf",
+      "catalog_source_path": "catalog/examples/mengto-landscape/accessible.html",
+      "inspected_source_path": "catalog/examples/mengto-landscape/accessible.html",
+      "inspected_source_blob": "8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc",
+      "role": "graphics_study",
+      "observed": "Self-contained landscape with opt-in motion, on-demand drawing and keyboard control; not a complete website and not an accessibility certification."
     }
   }
 }

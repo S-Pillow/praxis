@@ -345,7 +345,7 @@ def source_identity(files, commit, tree, version, state):
             'catalog/examples/mengto-landscape/assets/three.min.js': '4494cf4e8d37049896b6051da6edfe44a83355af',
             'catalog/examples/mengto-landscape/LICENSE-MENGTO.txt': 'b3a5f823a69b4b010f92930ac09e8a776daf65c6',
             'catalog/examples/mengto-landscape/LICENSE-THREE.txt': 'd07e209686512b9ac93d7df5481a4a6f622093e7',
-            'catalog/examples/mengto-landscape/README.md': 'e4cedc56fb74eac34ecc651b7439c2864e13efbd',
+            'catalog/examples/mengto-landscape/README.md': 'da179359720ea91588d71b92decc02e120e8917a',
         }
         if (section_path not in files or len(rows) != 1
                 or rows[0]['catalog_id'] != 'mengto:examples:threejs-landscape'
@@ -357,6 +357,22 @@ def source_identity(files, commit, tree, version, state):
                 or rows[0]['redistribution_status'] != 'approved_for_bundle'
                 or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
             raise ValueError('MengTo landscape inventory, source or license identity mismatch')
+        expected_count += 1
+    adaptation_path = 'catalog/entries/praxis-landscape-adaptation-examples.json'
+    if adaptation_path in files:
+        rows = json.loads(files[adaptation_path])
+        source = 'catalog/examples/mengto-landscape/accessible.html'
+        # The original entry's check above already pins the shared library and both notices.
+        if (landscape_path not in files or len(rows) != 1
+                or rows[0]['catalog_id'] != 'praxis:examples:landscape-motion-optional'
+                or rows[0]['source_repo'] != 'S-Pillow/praxis'
+                or rows[0]['source_ref'] != '4ac4f34286bcea7a6b1c83e0fc3966cd6582efdf'
+                or rows[0]['source_path_or_key'] != source
+                or rows[0]['preview_reference'] != source
+                or rows[0]['entry_type'] != 'example'
+                or rows[0]['redistribution_status'] != 'approved_for_bundle'
+                or source not in files or blob_sha(files[source]) != '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc'):
+            raise ValueError('Landscape adaptation inventory or source identity mismatch')
         expected_count += 1
     underwater_path = 'catalog/entries/mengto-underwater-examples.json'
     if underwater_path in files:

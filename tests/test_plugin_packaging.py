@@ -66,6 +66,8 @@ def assert_catalog_extension(test, root, commit):
         'examples/wake-particle-trails/lib/quarks.core.module.js',
         'examples/wake-particle-trails/lib/three.quarks.module.js',
         'examples/wake-particle-trails/scene.mjs',
+        'entries/praxis-landscape-adaptation-examples.json',
+        'examples/mengto-landscape/accessible.html',
     )}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
@@ -86,6 +88,9 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:carve-boolean-solid')
     test.assertEqual(item['inspected_source_blob'], '63265a5ba7a450d79d7d0b9a542554c2618e0050')
     test.assertEqual(item['technologies_present'], ['html','css','javascript','webgl2'])
+    item = after['records'].pop('praxis:examples:landscape-motion-optional')
+    test.assertEqual(item['inspected_source_blob'], '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl'])
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d','webgl2'])
@@ -103,6 +108,9 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(underwater['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:carve-boolean-solid')
     test.assertEqual(item['inspected_source_blob'], '63265a5ba7a450d79d7d0b9a542554c2618e0050')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:landscape-motion-optional')
+    test.assertEqual(item['inspected_source_blob'], '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc')
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')

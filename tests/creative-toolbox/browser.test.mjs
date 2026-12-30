@@ -36,7 +36,7 @@ after(async () => { await browser?.close(); server?.close(); });
 
 // Hosted CI has no graphics card, so a page that redraws non-stop can use the whole machine.
 // FRAME_BY_FRAME holds animation frames until the test asks for one with `step`.
-const FRAME_BY_FRAME = () => { let queue = [], id = 0; window.requestAnimationFrame = f => { queue.push(f); return ++id; }; window.cancelAnimationFrame = () => {}; window.stepFrame = now => { const run = queue; queue = []; for (const f of run) f(now); }; };
+const FRAME_BY_FRAME = () => { let queue = [], id = 0; window.requestAnimationFrame = f => { queue.push(f); return ++id; }; window.cancelAnimationFrame = () => {}; window.framesWaiting = () => queue.length; window.stepFrame = now => { const run = queue; queue = []; for (const f of run) f(now); }; };
 let clock = 1000;
 const step = async (page, frames = 1) => { for (let i = 0; i < frames; i++) await page.evaluate(now => window.stepFrame(now), clock += 50); };
 let opened = [];
@@ -103,6 +103,42 @@ test('Landscape: renders, and its three buttons and drag work', {skip}, async ()
   const old = await shot(page, '#stage'); await page.mouse.move(250, 250); await page.mouse.down(); await page.mouse.move(450, 240, {steps: 5}); await page.mouse.up(); await step(page, 6);
   assert.ok(await changed(old, await shot(page, '#stage')) > .05, 'drag');
   assert.deepEqual(faults, []); await close();
+});
+test('Landscape adaptation: still until asked, drawn on demand, keyboard driven', {skip}, async () => {
+  const page_ = 'mengto-landscape/accessible.html', {page, faults, close} = await open(page_, {init: FRAME_BY_FRAME, viewport: {width: 640, height: 440}});
+  const waiting = () => page.evaluate(() => window.framesWaiting()), picture = () => shot(page, '#stage'), pressed = id => page.getAttribute('#' + id, 'aria-pressed');
+  await step(page, 3);
+  assert.equal(await waiting(), 0, 'asks for no frames while still'); assert.equal(await pressed('motionBtn'), 'false');
+  let last = await shot(page, '#stage', 'landscape-adaptation');
+  const answers = async (name, act, least = .02) => { await act(); assert.ok(await waiting() > 0, name + ' asks for a frame'); await step(page, 2); assert.equal(await waiting(), 0, name + ' then rests'); const now = await picture(); assert.ok(await changed(last, now) > least, name); last = now; };
+  await page.focus('#stage');
+  for (const key of ['ArrowRight', 'ArrowLeft', '+', '-']) await answers(key, () => page.keyboard.press(key));
+  await answers('ArrowUp', async () => { for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowUp'); }, .005);
+  await answers('drag', async () => { await page.mouse.move(250, 250); await page.mouse.down(); await page.mouse.move(420, 245, {steps: 4}); await page.mouse.up(); });
+  await answers('wheel', () => page.mouse.wheel(0, -300));
+  for (const id of ['timeBtn', 'grassBtn', 'wireBtn']) await answers(id, () => page.click('#' + id));
+  assert.deepEqual([await pressed('grassBtn'), await pressed('wireBtn')], ['false', 'true']);
+  await answers('grass back', () => page.click('#grassBtn'));
+  const blocked = await page.evaluate(() => [{key: '+', ctrlKey: true}, {key: 'ArrowLeft', altKey: true}, {key: 'ArrowLeft', metaKey: true}, {key: 'Tab'}].map(k => { const e = new KeyboardEvent('keydown', {...k, bubbles: true, cancelable: true}); document.getElementById('stage').dispatchEvent(e); return e.defaultPrevented; }));
+  assert.deepEqual(blocked, [false, false, false, false], 'browser shortcuts still work'); assert.equal(await waiting(), 0);
+  // Wind: moves while playing, holds when paused, and stops for a live reduced-motion change or a hidden tab.
+  await page.click('#motionBtn'); await step(page, 12); assert.equal(await pressed('motionBtn'), 'true'); assert.equal(await waiting(), 1);
+  assert.ok(await changed(last, last = await picture()) > .005, 'wind moves the grass');
+  await page.click('#motionBtn'); await step(page, 2); assert.equal(await waiting(), 0); last = await picture(); await page.waitForTimeout(300); assert.equal(await changed(last, await picture()), 0, 'paused');
+  await page.click('#motionBtn'); await step(page, 2); await page.emulateMedia({reducedMotion: 'reduce'});
+  await page.waitForFunction(() => document.getElementById('motionBtn').getAttribute('aria-pressed') === 'false', null, {timeout: 15000, polling: 100}).catch(() => {}); // the browser reports the change on its own next frame
+  await step(page, 2);
+  assert.equal(await pressed('motionBtn'), 'false', 'reduced motion stops the wind'); assert.equal(await waiting(), 0);
+  await page.click('#motionBtn'); await step(page, 2); assert.equal(await waiting(), 1, 'an explicit Play is still honored');
+  await page.evaluate(() => { Object.defineProperty(document, 'hidden', {value: true, configurable: true}); document.dispatchEvent(new Event('visibilitychange')); }); await step(page, 2); assert.equal(await waiting(), 0, 'rests while hidden');
+  await page.evaluate(() => { delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); }); assert.equal(await waiting(), 1, 'resumes when shown');
+  assert.deepEqual(faults, []);
+  await page.evaluate(() => { const c = document.getElementById('stage'); (c.getContext('webgl2') || c.getContext('webgl')).getExtension('WEBGL_lose_context').loseContext(); }); await page.waitForTimeout(300);
+  assert.match(await page.textContent('#fallback'), /context lost/); assert.ok(await page.locator('#motionBtn').isDisabled()); await close();
+  const none = await open(page_, {init: NO_WEBGL}); assert.ok(await none.page.locator('#fallback').isVisible()); assert.ok(await none.page.locator('#motionBtn').isDisabled()); await none.close();
+  const small = await open(page_, {init: FRAME_BY_FRAME, ...phone}); await step(small.page, 2); assert.ok(await noOverflow(small.page));
+  assert.ok(await small.page.evaluate(() => [...document.querySelectorAll('header button')].every(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && b.contains(document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2)); })), 'every control is visible and tappable on a phone');
+  await shot(small.page, 'body', 'landscape-adaptation-phone'); await small.close();
 });
 test('Underwater: shaders compile, light responds, motion is opt-in and pauses', {skip}, async () => {
   const {page, faults, close} = await open('mengto-underwater/index.html');

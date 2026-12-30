@@ -97,3 +97,8 @@ This supersedes the earlier "5,520 records, regressions failing, no browser acce
 ## Green Creative Toolbox handover
 
 All four jobs passed at 82a9155 (run 52664920161), five software-rendered browser samples, 5523 records. See [handover and limitations](../research/v17-creative-toolbox/BROWSER-AND-BATCH-BC-CHECKPOINT.md). CARVE topology and WAKE semantics/lifecycle corrections pending; no release authority.
+
+
+## Landscape adaptation integrated
+
+Catalog 5,524. Details and limits: [record](../research/v17-creative-toolbox/LANDSCAPE-ADAPTATION.md). CT-03 is still in progress and v1.7 is not ready to release.

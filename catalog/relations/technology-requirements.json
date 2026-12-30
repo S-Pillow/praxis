@@ -801,6 +801,21 @@
         "webgl2"
       ],
       "observation": "ES modules using three.quarks and the Three.js r182 WebGLRenderer, which requires WebGL2. Canvas 2D only draws the soft dot texture at run time."
+    },
+    "praxis:examples:landscape-motion-optional": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "4ac4f34286bcea7a6b1c83e0fc3966cd6582efdf",
+      "catalog_source_path": "catalog/examples/mengto-landscape/accessible.html",
+      "inspected_source_path": "catalog/examples/mengto-landscape/accessible.html",
+      "inspected_source_blob": "8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl"
+      ],
+      "observation": "HTML, inline CSS and JS, procedural CanvasTexture drawing and Three.js r149 WebGLRenderer; same local library as the original. No WebGL version exclusivity claimed."
     }
   }
 }

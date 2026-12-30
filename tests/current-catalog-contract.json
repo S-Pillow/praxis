@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_catalog_tree": "0078d3edfe7d7a36011a46a98bc6a210816cd75b",
   "baseline_records": 5518,
-  "current_records": 5523,
+  "current_records": 5524,
   "datasets": {
     "mengto-landscape-examples.json": 1,
     "praxis-cutaway-examples.json": 1,
@@ -52,14 +52,16 @@
     "uupm-phosphor-icons-04.json": 312,
     "mengto-underwater-examples.json": 1,
     "praxis-boolean-examples.json": 1,
-    "praxis-particle-trail-examples.json": 1
+    "praxis-particle-trail-examples.json": 1,
+    "praxis-landscape-adaptation-examples.json": 1
   },
   "approved_bundle_ids": [
     "mengto:examples:threejs-landscape",
     "mengto:examples:underwater-lighting",
     "praxis:examples:carve-boolean-solid",
-    "praxis:examples:wake-particle-trails"
+    "praxis:examples:wake-particle-trails",
+    "praxis:examples:landscape-motion-optional"
   ],
-  "technology_records": 58,
-  "practical_role_records": 52
+  "technology_records": 59,
+  "practical_role_records": 53
 }
