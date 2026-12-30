@@ -461,15 +461,15 @@ def source_identity(files, commit, tree, version, state):
             'shared-motion/README.md': '7444f59752fd5f470b4753c4b97f2922e797596e',
             'shared-motion/gesture.mjs': 'da2677168ae65ec25900b25b78dd5ced0e3a5e9f',
             'shared-motion/layout.mjs': 'c90dbddc19e40dca7c21a9c0958a9f44d38e9897',
-            'shared-motion/loop.mjs': '5e34e6b9d72a361152fa057678601651b7465e67',
-            'shared-motion/measure.mjs': 'fe2cc9e92e36685656733601bf508eafb16642c1',
+            'shared-motion/loop.mjs': '50eec93deaf75a6a5c6303ac671c5c560b35558a',
+            'shared-motion/measure.mjs': 'c797520614ab9546aebfa2127ac6720ce6ee87eb',
             'shared-motion/spring.mjs': 'eb2719f617736dd1c7d8b627fd3136b164ee385b',
             'shared-motion/timeline.mjs': '2d62c663669824e86318da0c3db82c04b66a132d',
             'hawser-gesture-sheet/README.md': 'fdb4f5f9ff1de436855699117568a2bb2c554905',
             'hawser-gesture-sheet/app.mjs': '975c7f7181400a375ff8b9a92643d9debeca245d',
             'hawser-gesture-sheet/index.html': '0e50f276eb506324d76f3e01d06e25af6dc074e5',
             'relay-shared-continuity/README.md': '53da4ee18e3b09964666fe10b96ee0cc7f3c3811',
-            'relay-shared-continuity/app.mjs': '818f0804ca2b50d152ed59d0b3fb2b0afbf58c27',
+            'relay-shared-continuity/app.mjs': 'e12338067e67c576de9c0c3a61867b5e34e618c6',
             'relay-shared-continuity/index.html': 'a5093dcba6c35cf5a5b8e86c84f0bf156e950508',
             'relay-shared-continuity/moths.mjs': '08971c08722a30456ef76a3fd1d53ed0a747090b',
             'overture-timeline-scene/README.md': '354aac421c64b361c1592843f35039980b05422b',
@@ -478,7 +478,7 @@ def source_identity(files, commit, tree, version, state):
             'overture-timeline-scene/pavilion.mjs': '8b483f6135305bc5d7a49109ec487dd75e7da74c',
             'overture-timeline-scene/score.mjs': '9982748c2eaef4b5875ccc6bc972a5296021bf56',
             'reversal-interruption-bench/README.md': 'f5c14e8be39f08b9e65a6a7820defebb6f504390',
-            'reversal-interruption-bench/app.mjs': '567a1cdbc2e213f61d4c91271aec56f75a7c202f',
+            'reversal-interruption-bench/app.mjs': 'd9ead5fc38b947590a521b50a4f8f52eb436b4b0',
             'reversal-interruption-bench/index.html': 'd554251f2a1a1edf1d9fa64025ef7034cf50707e',
         }.items()}}
         sources = {
@@ -488,7 +488,7 @@ def source_identity(files, commit, tree, version, state):
             'praxis:examples:reversal-interruption-bench': 'catalog/examples/reversal-interruption-bench/app.mjs',
         }
         if (list(rows) != list(sources) or len(json.loads(files[motion_path])) != len(sources)
-                or any(row['source_repo'] != 'S-Pillow/praxis' or row['source_ref'] != '876faedb63a0fe01a7f43695aa3d9e34cc2326be'
+                or any(row['source_repo'] != 'S-Pillow/praxis' or row['source_ref'] != 'd632b9101edd3605d2fc75a97981676733d97787'
                        or row['source_path_or_key'] != sources[cid]
                        or row['preview_reference'] != sources[cid].rsplit('/', 1)[0] + '/index.html'
                        or row['entry_type'] != 'example' or row['redistribution_status'] != 'approved_for_bundle'
