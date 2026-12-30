@@ -1,0 +1,155 @@
+// Runs the Creative Toolbox samples in a real Chromium and checks what a person would see.
+// Needs Playwright: `npm i --no-save playwright@1.63.0 && npx playwright install chromium`,
+// or set PLAYWRIGHT_DIR to a folder that has it in node_modules. Skipped when it is absent,
+// unless PRAXIS_REQUIRE_BROWSER=1. Uses software rendering, so it proves nothing about
+// speed or a particular graphics card. Set PRAXIS_SHOTS to a folder to keep the pictures.
+import test, {before, after} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+let chromium;
+try { chromium = createRequire(path.join(process.env.PLAYWRIGHT_DIR || ROOT, 'x.js'))('playwright').chromium; }
+catch (error) { if (process.env.PRAXIS_REQUIRE_BROWSER) throw error; }
+const skip = chromium ? false : 'Playwright is not installed';
+const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript'};
+let server, origin, browser, judge;
+
+before(async () => {
+  if (skip) return;
+  server = http.createServer((q, s) => {
+    const file = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
+    if (file.endsWith('favicon.ico')) return s.writeHead(204).end();
+    if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file)) return s.writeHead(404).end();
+    s.writeHead(200, {'content-type': TYPES[path.extname(file)] || 'application/octet-stream'}).end(fs.readFileSync(file));
+  });
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  origin = `http://127.0.0.1:${server.address().port}`;
+  browser = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+  judge = await browser.newPage();
+});
+after(async () => { await browser?.close(); server?.close(); });
+
+async function open(sample, {init, ...options} = {}) {
+  const context = await browser.newContext({viewport: {width: 1100, height: 760}, ...options}), page = await context.newPage(), faults = [];
+  if (init) await page.addInitScript(init);
+  page.on('pageerror', e => faults.push('error: ' + e.message));
+  page.on('console', m => { if (m.type() === 'error') faults.push('console: ' + m.text()); });
+  page.on('response', r => { if (r.status() >= 400) faults.push(r.status() + ' ' + r.url()); });
+  page.on('request', r => { if (!r.url().startsWith(origin) && !/^(data|blob):/.test(r.url())) faults.push('outside request: ' + r.url()); });
+  await page.goto(`${origin}/catalog/examples/${sample}`);
+  await page.waitForTimeout(1500);
+  return {page, faults, close: () => context.close()};
+}
+const shot = async (page, selector, name) => {
+  const png = await page.locator(selector).screenshot();
+  if (name && process.env.PRAXIS_SHOTS) { fs.mkdirSync(process.env.PRAXIS_SHOTS, {recursive: true}); fs.writeFileSync(path.join(process.env.PRAXIS_SHOTS, name + '.png'), png); }
+  return png.toString('base64');
+};
+// Share of pixels (ignoring a 2 px border) that differ clearly between two pictures.
+const changed = (a, b) => judge.evaluate(async ([a, b]) => {
+  const read = async s => {
+    const i = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob());
+    const c = new OffscreenCanvas(i.width, i.height), g = c.getContext('2d'); g.drawImage(i, 0, 0);
+    return g.getImageData(2, 2, i.width - 4, i.height - 4);
+  };
+  const [p, q] = [await read(a), await read(b)];
+  if (p.width !== q.width || p.height !== q.height) return 1;
+  let n = 0;
+  for (let i = 0; i < p.data.length; i += 4) if (Math.abs(p.data[i] - q.data[i]) + Math.abs(p.data[i + 1] - q.data[i + 1]) + Math.abs(p.data[i + 2] - q.data[i + 2]) > 24) n++;
+  return n / (p.data.length / 4);
+}, [a, b]);
+const slide = async (page, id, value) => { await page.locator('#' + id).fill(String(value)); await page.waitForTimeout(500); };
+const pick = async (page, value) => { await page.locator(`input[value=${value}]`).check({force: true}); await page.waitForTimeout(500); };
+const noOverflow = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+const NO_WEBGL = () => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : real.call(this, kind, ...rest); }; };
+const phone = {viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true};
+const still = {reducedMotion: 'reduce'};
+
+test('SECTION: every control changes the cut, by mouse or keyboard', {skip}, async () => {
+  const {page, faults, close} = await open('section-geometric-cutaway.html');
+  const first = await shot(page, '#view', 'section');
+  for (const [id, value] of [['depth', -.6], ['orbit', -40], ['tilt', -20]]) {
+    const old = await shot(page, '#view'); await slide(page, id, value);
+    assert.ok(await changed(old, await shot(page, '#view')) > .01, id);
+  }
+  await page.click('#reset'); assert.ok(await changed(first, await shot(page, '#view')) < .001, 'reset');
+  await page.focus('#depth'); await page.keyboard.press('Home'); await page.waitForTimeout(200);
+  assert.ok(await changed(first, await shot(page, '#view')) > .01, 'keyboard');
+  assert.deepEqual(faults, []); await close();
+  const small = await open('section-geometric-cutaway.html', phone); assert.ok(await noOverflow(small.page)); await small.close();
+});
+test('Landscape: renders, and its three buttons and drag work', {skip}, async () => {
+  const {page, faults, close} = await open('mengto-landscape/index.html');
+  await page.waitForTimeout(1500);
+  for (const id of ['timeBtn', 'grassBtn', 'wireBtn']) {
+    const old = await shot(page, '#stage', id === 'timeBtn' && 'landscape'); await page.click('#' + id); await page.waitForTimeout(1500);
+    assert.ok(await changed(old, await shot(page, '#stage')) > .02, id);
+  }
+  const old = await shot(page, '#stage'); await page.mouse.move(500, 400); await page.mouse.down(); await page.mouse.move(800, 380, {steps: 5}); await page.mouse.up(); await page.waitForTimeout(1500);
+  assert.ok(await changed(old, await shot(page, '#stage')) > .05, 'drag');
+  assert.deepEqual(faults, []); await close();
+});
+test('Underwater: shaders compile, light responds, motion is opt-in and pauses', {skip}, async () => {
+  const {page, faults, close} = await open('mengto-underwater/index.html');
+  assert.match(await page.textContent('#status'), /Renderer initialized/);
+  const first = await shot(page, '#view', 'underwater');
+  assert.ok(await changed(first, await shot(page, '#view')) === 0, 'starts still');
+  for (const [id, value] of [['pitch', 55], ['sun', 70], ['gain', 0]]) {
+    const old = await shot(page, '#view'); await slide(page, id, value);
+    assert.ok(await changed(old, await shot(page, '#view')) > .02, id);
+  }
+  await page.selectOption('#quality', '.75'); await page.click('#reset'); await page.waitForTimeout(600);
+  assert.ok(await changed(first, await shot(page, '#view')) < .001, 'reset');
+  await page.click('#motion'); await page.waitForTimeout(2000); await page.click('#motion'); await page.waitForTimeout(500);
+  const moved = await shot(page, '#view'); assert.ok(await changed(first, moved) > .01, 'moved');
+  await page.waitForTimeout(500); assert.equal(await changed(moved, await shot(page, '#view')), 0, 'paused');
+  assert.deepEqual(faults, []); await close();
+  const none = await open('mengto-underwater/index.html', {init: NO_WEBGL}); assert.match(await none.page.textContent('#status'), /Renderer unavailable/); await none.close();
+  const small = await open('mengto-underwater/index.html', phone); assert.ok(await noOverflow(small.page)); await small.close();
+});
+test('CARVE: tools, keep, depth, turn and pull apart all work, and the numbers add up', {skip}, async () => {
+  const {page, faults, close} = await open('carve-boolean-solid/index.html');
+  const first = await shot(page, '#view', 'carve'), volume = async () => parseFloat(await page.textContent('#volume'));
+  const left = await volume(); await pick(page, 'keep'); const taken = await volume();
+  assert.ok(left > 1 && taken > 1 && Math.abs(left + taken - 100) < .11, `${left} + ${taken}`);
+  assert.ok(await changed(first, await shot(page, '#view')) > .05, 'keep');
+  await slide(page, 'apart', 80); await shot(page, '#view', 'carve-apart');
+  await page.click('#reset'); await page.waitForTimeout(500);
+  assert.ok(await changed(first, await shot(page, '#view')) < .001, 'reset');
+  for (const tool of ['sphere', 'drill']) { const old = await shot(page, '#view'); await pick(page, tool); assert.ok(await changed(old, await shot(page, '#view', 'carve-' + tool)) > .02, tool); }
+  let last = 100.1;
+  await pick(page, 'block');
+  for (const depth of [0, 40, 80, 100]) { await slide(page, 'depth', depth); const now = await volume(); assert.ok(now < last, `deeper removes more at ${depth}`); last = now; }
+  const old = await shot(page, '#view'); await page.focus('#view'); await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(400);
+  assert.ok(await changed(old, await shot(page, '#view')) > .02, 'keyboard turn');
+  assert.deepEqual(faults, []);
+  await page.evaluate(() => document.getElementById('view').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()); await page.waitForTimeout(300);
+  assert.match(await page.textContent('#status'), /context was lost/); assert.ok(await page.locator('#depth').isDisabled()); await close();
+  const none = await open('carve-boolean-solid/index.html', {init: NO_WEBGL}); assert.ok(await none.page.locator('#still').isVisible()); assert.match(await none.page.textContent('#status'), /diagram is shown/); await none.close();
+  const small = await open('carve-boolean-solid/index.html', phone); assert.ok(await noOverflow(small.page)); await shot(small.page, 'body', 'carve-phone'); await small.close();
+});
+test('WAKE: each trail runs, pauses, steers by keyboard and pointer, and respects reduced motion', {skip}, async () => {
+  const {page, faults, close} = await open('wake-particle-trails/index.html');
+  for (const trail of ['sparks', 'mist', 'ribbons']) {
+    await pick(page, trail); await page.waitForTimeout(3500);
+    const a = await shot(page, '#view', 'wake-' + trail); await page.waitForTimeout(500);
+    assert.ok(await changed(a, await shot(page, '#view')) > .001, trail + ' moves');
+  }
+  await page.click('#motion'); await page.waitForTimeout(400); const held = await shot(page, '#view'); await page.waitForTimeout(500);
+  assert.equal(await changed(held, await shot(page, '#view')), 0, 'paused');
+  await page.click('#motion'); await page.mouse.move(200, 250); await page.waitForTimeout(600);
+  assert.equal(await page.getAttribute('#auto', 'aria-pressed'), 'false', 'pointer takes over');
+  assert.deepEqual(faults, []); await close();
+  const calm = await open('wake-particle-trails/index.html', still);
+  assert.equal(await calm.page.textContent('#motion'), 'Play'); assert.match(await calm.page.textContent('#status'), /reduced motion/);
+  const a = await shot(calm.page, '#view', 'wake-reduced'); await calm.page.waitForTimeout(700); assert.equal(await changed(a, await shot(calm.page, '#view')), 0, 'stays still');
+  await calm.page.focus('#view'); await calm.page.keyboard.press('ArrowRight'); await calm.page.waitForTimeout(400);
+  assert.ok(await changed(a, await shot(calm.page, '#view')) > .001, 'keyboard steers while paused'); await calm.close();
+  const none = await open('wake-particle-trails/index.html', {init: NO_WEBGL}); assert.match(await none.page.textContent('#status'), /could not start WebGL2/); await none.close();
+  const small = await open('wake-particle-trails/index.html', phone); assert.ok(await noOverflow(small.page)); await shot(small.page, 'body', 'wake-phone'); await small.close();
+});

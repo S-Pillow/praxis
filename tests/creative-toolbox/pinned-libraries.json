@@ -1,0 +1,33 @@
+{
+  "npm": {
+    "three": "0.182.0",
+    "three-mesh-bvh": "0.10.1",
+    "three-bvh-csg": "0.0.19",
+    "three.quarks": "0.18.0",
+    "quarks.core": "0.18.0"
+  },
+  "bundled_in_three_bvh_csg": [
+    "cdt2d@1.0.0",
+    "robust-in-sphere@1.2.1",
+    "robust-orientation@1.2.1",
+    "binary-search-bounds@2.0.5",
+    "two-product@1.0.2",
+    "two-sum@1.0.0",
+    "robust-sum@1.0.0",
+    "robust-scale@1.0.2",
+    "robust-subtract@1.0.0"
+  ],
+  "blobs": {
+    "shared-three-r182/three.module.min.js": "261543eb54d196334b22c22e446734d253e9eb86",
+    "shared-three-r182/three.core.min.js": "db045ec27f549562a59fa5b4697ad9f04f04f782",
+    "shared-three-r182/LICENSE-THREE.txt": "cf781430404b0ae0ba7d8dea3457a3515dd7c9b9",
+    "carve-boolean-solid/lib/three-mesh-bvh.module.js": "3476fbcdbc8de0d5e20822f01f5ae68de711a921",
+    "carve-boolean-solid/lib/three-bvh-csg.module.js": "f3a1d2a2b142374fc959a576e8d7674b46ea1db6",
+    "carve-boolean-solid/LICENSE-MESH-BVH.txt": "1ef1648d29324453fcd04a27bb8c6e385f6807c8",
+    "carve-boolean-solid/LICENSE-BVH-CSG.txt": "8a8c70c7a41d7e1e9c6fa5b7bdcb16fa6872dba3",
+    "carve-boolean-solid/LICENSE-CDT2D-FAMILY.txt": "f9820d7a853cd21aca95b31fbb5fbac3eef25e9c",
+    "wake-particle-trails/lib/three.quarks.module.js": "8c1927ee8e05909d194a7d56ddf89a2c8cb3f822",
+    "wake-particle-trails/lib/quarks.core.module.js": "31e3598eed6a217920cfc29c419b43ddfbae0b3f",
+    "wake-particle-trails/LICENSE-QUARKS.txt": "890b3cad25fc3b6aeeb50c7a1c5d2a21646744f5"
+  }
+}
