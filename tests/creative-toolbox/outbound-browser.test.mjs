@@ -46,9 +46,10 @@ async function open({init, ...options} = {}) {
   return {page, faults};
 }
 // Waits inside the page: waitForFunction takes an async check's unfinished promise for a yes, and so waits for nothing.
+// The limit is in frames: a move takes under 200, however slow the machine, while a page that never stops passes any limit.
 const rest = page => page.evaluate(async () => {
-  const wait = ms => new Promise(r => setTimeout(r, ms)), end = performance.now() + 60000;
-  for (let n = -1; waiting_ || n !== frames_; await wait(400)) { if (performance.now() > end) throw new Error('still drawing after a minute'); n = waiting_ ? -1 : frames_; }
+  const wait = ms => new Promise(r => setTimeout(r, ms)), start = frames_;
+  for (let n = -1; waiting_ || n !== frames_; await wait(400)) { if (frames_ - start > 600) throw new Error('still drawing after 600 frames'); n = waiting_ ? -1 : frames_; }
 });
 // Ends once the page has heard about the scroll. A busy browser tells it late, and until then nothing is waiting to be drawn.
 const go = (page, id) => page.evaluate(async id => { const y = scrollY, heard = new Promise(done => addEventListener('scroll', done, {once: true})); document.getElementById(id).scrollIntoView({block: 'center'}); if (scrollY !== y) await heard; }, id);

@@ -33,8 +33,9 @@ before(async () => {
 after(async () => { await browser?.close(); server?.close(); });
 afterEach(async () => { const all = opened; opened = []; await Promise.all(all.map(c => c.close().catch(() => {}))); });
 
+// Half the pixels each way, unless someone wants the pictures: software drawing takes seconds per frame on GitHub.
 async function open({init, ...options} = {}) {
-  const context = await browser.newContext({viewport: {width: 900, height: 600}, ...options}), page = await context.newPage(), faults = [];
+  const context = await browser.newContext({viewport: {width: 900, height: 600}, deviceScaleFactor: process.env.PRAXIS_SHOTS ? 1 : .5, ...options}), page = await context.newPage(), faults = [];
   opened.push(context); context.setDefaultTimeout(60000);
   // Counts drawn frames, and lets a test wait until drawing has stopped.
   await page.addInitScript(() => { const real = requestAnimationFrame; window.frames_ = 0; window.waiting_ = 0; window.requestAnimationFrame = f => { waiting_++; return real(t => { waiting_--; frames_++; f(t); }); }; }); if (init) await page.addInitScript(init);
@@ -46,9 +47,10 @@ async function open({init, ...options} = {}) {
   return {page, faults};
 }
 // Waits inside the page: waitForFunction takes an async check's unfinished promise for a yes, and so waits for nothing.
+// The limit is in frames: a move takes under 200, however slow the machine, while a page that never stops passes any limit.
 const rest = page => page.evaluate(async () => {
-  const wait = ms => new Promise(r => setTimeout(r, ms)), end = performance.now() + 60000;
-  for (let n = -1; waiting_ || n !== frames_; await wait(400)) { if (performance.now() > end) throw new Error('still drawing after a minute'); n = waiting_ ? -1 : frames_; }
+  const wait = ms => new Promise(r => setTimeout(r, ms)), start = frames_;
+  for (let n = -1; waiting_ || n !== frames_; await wait(400)) { if (frames_ - start > 600) throw new Error('still drawing after 600 frames'); n = waiting_ ? -1 : frames_; }
 });
 // Ends once the page has heard about the scroll. A busy browser tells it late, and until then nothing is waiting to be drawn.
 const go = (page, id) => page.evaluate(async id => { const y = scrollY, heard = new Promise(done => addEventListener('scroll', done, {once: true})); document.getElementById(id).scrollIntoView({block: 'center'}); if (scrollY !== y) await heard; }, id);
