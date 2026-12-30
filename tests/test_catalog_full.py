@@ -119,6 +119,7 @@ class PopulatedCatalogTests(unittest.TestCase):
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in {'praxis:examples:carve-boolean-solid', 'praxis:examples:cumulus-volumetric-clouds', 'praxis:examples:doorway-portal', 'praxis:examples:filament-procedural-lamp', 'praxis:examples:glasswork-refraction', 'praxis:examples:nave-light-shafts', 'praxis:examples:seachange-environment-transition', 'praxis:examples:wake-particle-trails'}:
                 expected = 'e11f14a639a3613e5cbe752002e1e56b679ec8c4'
+                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:examples:ascent-atmosphere':
                 expected = 'bd7ee032822dddbdb698d834096e0d7896869eba'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")

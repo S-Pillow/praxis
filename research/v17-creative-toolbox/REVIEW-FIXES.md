@@ -14,3 +14,7 @@ Checked in Chromium with software rendering, and by touch drags in Firefox 162 t
 ## Follow-up: TARE, TRACE and MELD
 
 The same two drag faults were in these three, and are fixed the same way. In TRACE, only the points now hold a finger back from scrolling, not the whole picture around them. Otherwise the two panes together would leave almost no room to scroll on a phone held sideways.
+
+## Combined with the toolbox branch
+
+Commit 9f877db on the toolbox branch corrected part of the same review independently. The combined version keeps its stricter launcher, which replaces ours: a name that fits several pages now lists them, and hidden files, folder listings and unknown file types are refused. It also keeps its extra disposal check in ASCENT. The shortcut fix in CARVE and WAKE was the same in both. The finger drags, remounting and still diagram fixes above are kept.
