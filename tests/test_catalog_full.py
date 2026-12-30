@@ -95,7 +95,7 @@ class PopulatedCatalogTests(unittest.TestCase):
                 expected = 'f40d331dccf97ce0e0259bfb4be0d5781960cf31'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:templates:adit-descent':
-                expected = '93445ebf7a91b551a1906c1dd0cda0c8ad889519'
+                expected = 'd30d214ed29668d95f1394cf04fba5b88fa6234a'
             if x["catalog_id"] == 'praxis:examples:outbound-star-flight':
                 expected = '41bf22e638917e96590b37109bd252f624380046'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")

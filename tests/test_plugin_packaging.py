@@ -201,6 +201,8 @@ def assert_catalog_extension(test, root, commit):
         'examples/template-adit-descent/README.md',
         'examples/template-adit-descent/index.html',
         'examples/template-adit-descent/journey.mjs',
+        'examples/template-adit-descent/light.mjs',
+        'examples/template-adit-descent/looks.mjs',
         'examples/template-adit-descent/mine.mjs',
         'examples/template-adit-descent/page.mjs',
         'examples/template-adit-descent/styles.css',
