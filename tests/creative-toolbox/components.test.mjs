@@ -89,12 +89,14 @@ test('Working parts: compare, prices and reorder', {skip}, async () => {
   const first = await order(); await page.focus('[data-id=mill] .grip'); for (const k of ['Space', 'ArrowDown', 'ArrowDown']) await page.keyboard.press(k); assert.equal(await order(), 'weir,orchard,mill,chapel');
   await page.keyboard.press('Escape'); assert.equal(await order(), first, 'Escape puts it back'); assert.equal(await active(page), 'grip');
   for (const k of ['Space', 'ArrowDown', 'Space']) await page.keyboard.press(k); assert.equal(await order(), 'weir,mill,orchard,chapel'); assert.match(await text('.wp-notices'), /Route order saved/);
+  // Rows slide to their new places, so measure only once they have stopped.
+  const settled = () => page.waitForFunction(() => !document.querySelector('#stops').getAnimations({subtree: true}).length); await settled();
   const from = await page.locator('[data-id=chapel] .grip').boundingBox(), row = await page.locator('[data-id=chapel]').boundingBox(), to = await page.locator('[data-id=weir]').boundingBox();
   await page.mouse.move(from.x + 20, from.y + 20); await page.mouse.down(); await page.mouse.move(from.x + 20, to.y + 60, {steps: 8}); await page.mouse.move(from.x + 20, to.y - 10, {steps: 4});
   const lifted = await page.locator('[data-id=chapel]').boundingBox(); assert.ok(Math.abs(lifted.y - (to.y - 10 - (from.y + 20 - row.y))) < 2, 'the row stays under the pointer');
   await page.mouse.up(); assert.equal(await order(), 'chapel,weir,mill,orchard');
   // A quick drag reports only a few positions, and the pointer leaves the handle between them.
-  const grip = await page.locator('[data-id=orchard] .grip').boundingBox(), start = await page.locator('[data-id=chapel]').boundingBox();
+  await settled(); const grip = await page.locator('[data-id=orchard] .grip').boundingBox(), start = await page.locator('[data-id=chapel]').boundingBox();
   await page.mouse.move(grip.x + 20, grip.y + 20); await page.mouse.down(); await page.mouse.move(grip.x + 20, start.y - 10, {steps: 2}); await page.mouse.up(); assert.equal(await order(), 'orchard,chapel,weir,mill', 'a quick drag lands where it is dropped'); assert.deepEqual(faults, []);
 });
 
