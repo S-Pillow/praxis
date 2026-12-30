@@ -17,7 +17,7 @@ export async function resolve(s,c,n){return m[s]?{url:m[s],format:'module',short
 export async function load(u,c,n){return u.includes('/catalog/examples/')?n(u,{...c,format:'module'}):n(u,c)}`;
 register('data:text/javascript,' + encodeURIComponent(loader));
 const T = await import('three');
-const {createEvaluator, buildParts, makeCutter, cut, volumeOf, CUTTERS} = await import(new URL('carve-boolean-solid/solid.mjs', base));
+const {createEvaluator, buildParts, makeCutter, cut, volumeOf, topologyOf, CUTTERS} = await import(new URL('carve-boolean-solid/solid.mjs', base));
 const {Brush} = await import('three-bvh-csg');
 
 const blob = p => { const b = fs.readFileSync(new URL(p, base)); return createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex'); };
@@ -56,4 +56,19 @@ test('a tool that misses changes nothing, and bad names are refused', () => {
   near(volumeOf(cut(evaluator, solid, cutter, 'keep').geometry), 0, 1e-6, 'nothing taken');
   assert.throws(() => makeCutter('laser'), /Unknown cutter/);
   assert.throws(() => cut(evaluator, solid, cutter, 'melt'), /Unknown mode/);
+});
+
+
+test('strict topology diagnostics distinguish a closed box and an open triangle', () => {
+ const box = new T.BoxGeometry(2,2,2);
+ const open = new T.BufferGeometry(); open.setAttribute('position',new T.Float32BufferAttribute([0,0,0,1,0,0,0,1,0],3));
+ try { assert.equal(topologyOf(box).passesStrictEdgeCheck,true); assert.equal(topologyOf(open).boundary,3); assert.equal(topologyOf(open).passesStrictEdgeCheck,false); assert.throws(()=>topologyOf(box,0),RangeError); }
+ finally { box.dispose(); open.dispose(); }
+});
+test('diagnose actual Boolean output without equating volume with watertightness', t => {
+ const evaluator = createEvaluator(), parts = buildParts(evaluator); let failing=0;
+ try { for(const kind of Object.keys(CUTTERS)) { const cutter=makeCutter(kind); cutter.position.set(.6,.13,.8); cutter.rotation.y=.7;
+  try { for(const {name,solid} of parts){const result=cut(evaluator,solid,cutter,'remove');try{const diag=topologyOf(result.geometry);t.diagnostic(name+'/'+kind+': '+JSON.stringify(diag));assert.ok(diag.triangles>0);if(!diag.passesStrictEdgeCheck)failing++;}finally{result.geometry.dispose();}} }finally{cutter.geometry.dispose();}}
+  t.diagnostic('strict edge failures: '+failing+' of 9; not a geometric crack or fabrication test');
+ }finally{for(const {solid} of parts)solid.geometry.dispose();}
 });

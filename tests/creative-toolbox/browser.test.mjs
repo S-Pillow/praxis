@@ -158,8 +158,10 @@ test('WAKE: each trail runs, pauses, steers by keyboard and pointer, and respect
   const calm = await open('wake-particle-trails/index.html', still);
   assert.equal(await calm.page.textContent('#motion'), 'Play'); assert.match(await calm.page.textContent('#status'), /reduced motion/);
   const a = await shot(calm.page, '#view', 'wake-reduced'); await calm.page.waitForTimeout(700); assert.equal(await changed(a, await shot(calm.page, '#view')), 0, 'stays still');
+  await calm.page.mouse.move(200,250); await calm.page.waitForTimeout(400);
+  const pointerStill = await shot(calm.page, '#view'); assert.ok(await changed(a,pointerStill) > .001, 'pointer steers while paused');
   await calm.page.focus('#view'); await calm.page.keyboard.press('ArrowRight'); await calm.page.waitForTimeout(400);
-  assert.ok(await changed(a, await shot(calm.page, '#view')) > .001, 'keyboard steers while paused'); await calm.close();
+  assert.ok(await changed(pointerStill, await shot(calm.page, '#view')) > .001, 'keyboard steers while paused'); await calm.close();
   const none = await open('wake-particle-trails/index.html', {init: NO_WEBGL}); assert.match(await none.page.textContent('#status'), /could not start WebGL2/); await none.close();
   const small = await open('wake-particle-trails/index.html', phone); assert.ok(await noOverflow(small.page)); await shot(small.page, 'body', 'wake-phone'); await small.close();
 });

@@ -775,10 +775,10 @@
     },
     "praxis:examples:carve-boolean-solid": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "4d293a28f4af0e3ecfcc69d7076241a2d26fa861",
+      "source_ref": "0317c09b9936ed1f3e87c37c3f70075ff79d0da7",
       "catalog_source_path": "catalog/examples/carve-boolean-solid/solid.mjs",
       "inspected_source_path": "catalog/examples/carve-boolean-solid/solid.mjs",
-      "inspected_source_blob": "d94414b24cc697b6eaf226cbbe25dfebba276b04",
+      "inspected_source_blob": "63265a5ba7a450d79d7d0b9a542554c2618e0050",
       "technologies_present": [
         "html",
         "css",
@@ -789,10 +789,10 @@
     },
     "praxis:examples:wake-particle-trails": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "4d293a28f4af0e3ecfcc69d7076241a2d26fa861",
+      "source_ref": "0317c09b9936ed1f3e87c37c3f70075ff79d0da7",
       "catalog_source_path": "catalog/examples/wake-particle-trails/effects.mjs",
       "inspected_source_path": "catalog/examples/wake-particle-trails/effects.mjs",
-      "inspected_source_blob": "ca95f37e6c98483cb72a328f9b838a3dcbab08ba",
+      "inspected_source_blob": "c1376ce5ce60188169f8beabc830a07124c5ec82",
       "technologies_present": [
         "html",
         "css",

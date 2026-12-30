@@ -88,7 +88,7 @@ class PopulatedCatalogTests(unittest.TestCase):
                 expected = 'b60fadbb12603f9609f735c3a23c4852d695c2d1'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in {'praxis:examples:carve-boolean-solid', 'praxis:examples:wake-particle-trails'}:
-                expected = '4d293a28f4af0e3ecfcc69d7076241a2d26fa861'
+                expected = '0317c09b9936ed1f3e87c37c3f70075ff79d0da7'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in expressive_ids:
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")

@@ -393,21 +393,21 @@ def source_identity(files, commit, tree, version, state):
             'carve-boolean-solid/LICENSE-BVH-CSG.txt': '8a8c70c7a41d7e1e9c6fa5b7bdcb16fa6872dba3',
             'carve-boolean-solid/LICENSE-CDT2D-FAMILY.txt': 'f9820d7a853cd21aca95b31fbb5fbac3eef25e9c',
             'carve-boolean-solid/LICENSE-MESH-BVH.txt': '1ef1648d29324453fcd04a27bb8c6e385f6807c8',
-            'carve-boolean-solid/README.md': '890922b68693fd7f2cc8348c400670718f022b1a',
-            'carve-boolean-solid/index.html': 'bbb181f69e39d9d2e737d891aae1995137c9a0a4',
+            'carve-boolean-solid/README.md': 'bb7a54dacd7b18f248537914d70458c6b07c4b49',
+            'carve-boolean-solid/index.html': 'db20fb5137b8c000ea994900dad25cb5d10dad10',
             'carve-boolean-solid/lib/three-bvh-csg.module.js': 'f3a1d2a2b142374fc959a576e8d7674b46ea1db6',
             'carve-boolean-solid/lib/three-mesh-bvh.module.js': '3476fbcdbc8de0d5e20822f01f5ae68de711a921',
             'carve-boolean-solid/scene.mjs': 'a7d4021c4df609574396353dc20e4aaaf4084d8f',
-            'carve-boolean-solid/solid.mjs': 'd94414b24cc697b6eaf226cbbe25dfebba276b04',
+            'carve-boolean-solid/solid.mjs': '63265a5ba7a450d79d7d0b9a542554c2618e0050',
         }),
         ('praxis-particle-trail-examples', 'praxis:examples:wake-particle-trails', 'wake-particle-trails/effects.mjs', {
             'wake-particle-trails/LICENSE-QUARKS.txt': '890b3cad25fc3b6aeeb50c7a1c5d2a21646744f5',
-            'wake-particle-trails/README.md': 'ef5e1bbc3526adb603012f0a5504071919afa896',
-            'wake-particle-trails/effects.mjs': 'ca95f37e6c98483cb72a328f9b838a3dcbab08ba',
+            'wake-particle-trails/README.md': 'eff66dc2af8da9475349df8870335f5cb894d4c8',
+            'wake-particle-trails/effects.mjs': 'c1376ce5ce60188169f8beabc830a07124c5ec82',
             'wake-particle-trails/index.html': 'ad59dd758564c87c056f13c98020255b3e9bbb73',
             'wake-particle-trails/lib/quarks.core.module.js': '31e3598eed6a217920cfc29c419b43ddfbae0b3f',
             'wake-particle-trails/lib/three.quarks.module.js': '8c1927ee8e05909d194a7d56ddf89a2c8cb3f822',
-            'wake-particle-trails/scene.mjs': '8c462d5dc326760679ad2ebcbe002e0e3d907a9b',
+            'wake-particle-trails/scene.mjs': '90e45cdb51670ff8239f2ccd011219f9e51ffde4',
         }),
     ):
         entry_path = 'catalog/entries/' + name + '.json'
@@ -417,7 +417,7 @@ def source_identity(files, commit, tree, version, state):
         expected_blobs = {**shared_r182, **{'catalog/examples/' + path: sha for path, sha in blobs.items()}}
         if (len(rows) != 1 or rows[0]['catalog_id'] != catalog_id
                 or rows[0]['source_repo'] != 'S-Pillow/praxis'
-                or rows[0]['source_ref'] != '4d293a28f4af0e3ecfcc69d7076241a2d26fa861'
+                or rows[0]['source_ref'] != '0317c09b9936ed1f3e87c37c3f70075ff79d0da7'
                 or rows[0]['source_path_or_key'] != 'catalog/examples/' + source
                 or rows[0]['preview_reference'] != 'catalog/examples/' + source.split('/')[0] + '/index.html'
                 or rows[0]['entry_type'] != 'example'
