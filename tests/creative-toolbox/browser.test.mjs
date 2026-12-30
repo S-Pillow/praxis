@@ -3,7 +3,7 @@
 // or set PLAYWRIGHT_DIR to a folder that has it in node_modules. Skipped when it is absent,
 // unless PRAXIS_REQUIRE_BROWSER=1. Uses software rendering, so it proves nothing about
 // speed or a particular graphics card. Set PRAXIS_SHOTS to a folder to keep the pictures.
-import test, {before, after} from 'node:test';
+import test, {before, after, afterEach} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -34,8 +34,18 @@ before(async () => {
 });
 after(async () => { await browser?.close(); server?.close(); });
 
+// Hosted CI has no graphics card, so a page that redraws non-stop can use the whole machine.
+// FRAME_BY_FRAME holds animation frames until the test asks for one with `step`.
+const FRAME_BY_FRAME = () => { let queue = [], id = 0; window.requestAnimationFrame = f => { queue.push(f); return ++id; }; window.cancelAnimationFrame = () => {}; window.stepFrame = now => { const run = queue; queue = []; for (const f of run) f(now); }; };
+let clock = 1000;
+const step = async (page, frames = 1) => { for (let i = 0; i < frames; i++) await page.evaluate(now => window.stepFrame(now), clock += 50); };
+let opened = [];
+// A failed test must not leave its page running and starve the next one.
+afterEach(async () => { const all = opened; opened = []; await Promise.all(all.map(c => c.close().catch(() => {}))); });
+
 async function open(sample, {init, ...options} = {}) {
-  const context = await browser.newContext({viewport: {width: 1100, height: 760}, ...options}), page = await context.newPage(), faults = [];
+  const context = await browser.newContext({viewport: {width: 900, height: 620}, ...options}), page = await context.newPage(), faults = [];
+  opened.push(context); context.setDefaultTimeout(120000);
   if (init) await page.addInitScript(init);
   page.on('pageerror', e => faults.push('error: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') faults.push('console: ' + m.text()); });
@@ -84,13 +94,13 @@ test('SECTION: every control changes the cut, by mouse or keyboard', {skip}, asy
   const small = await open('section-geometric-cutaway.html', phone); assert.ok(await noOverflow(small.page)); await small.close();
 });
 test('Landscape: renders, and its three buttons and drag work', {skip}, async () => {
-  const {page, faults, close} = await open('mengto-landscape/index.html');
-  await page.waitForTimeout(1500);
+  const {page, faults, close} = await open('mengto-landscape/index.html', {init: FRAME_BY_FRAME, viewport: {width: 640, height: 440}});
+  await step(page, 2);
   for (const id of ['timeBtn', 'grassBtn', 'wireBtn']) {
-    const old = await shot(page, '#stage', id === 'timeBtn' && 'landscape'); await page.click('#' + id); await page.waitForTimeout(1500);
+    const old = await shot(page, '#stage', id === 'timeBtn' && 'landscape'); await page.click('#' + id); await step(page, id === 'timeBtn' ? 12 : 2);
     assert.ok(await changed(old, await shot(page, '#stage')) > .02, id);
   }
-  const old = await shot(page, '#stage'); await page.mouse.move(500, 400); await page.mouse.down(); await page.mouse.move(800, 380, {steps: 5}); await page.mouse.up(); await page.waitForTimeout(1500);
+  const old = await shot(page, '#stage'); await page.mouse.move(250, 250); await page.mouse.down(); await page.mouse.move(450, 240, {steps: 5}); await page.mouse.up(); await step(page, 6);
   assert.ok(await changed(old, await shot(page, '#stage')) > .05, 'drag');
   assert.deepEqual(faults, []); await close();
 });

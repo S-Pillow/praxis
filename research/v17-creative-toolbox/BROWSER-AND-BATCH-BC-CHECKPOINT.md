@@ -34,7 +34,7 @@ Frozen probes against the previous commit: CTP04 "Let visitors drag to see insid
 
 ## Not established
 
-Real graphics cards and frame rate, Firefox, Safari, physical phones, screen readers, and independent review. The new browser job has run locally, not yet in GitHub CI.
+Real graphics cards and frame rate, Firefox, Safari, physical phones, screen readers, and independent review. The browser job's first GitHub run (52653585363) failed: the landscape page redraws non-stop, timed out without a graphics card, and was left running, which starved the later tests. The test now draws that page frame by frame and always closes pages. It passes locally, including under heavy load; GitHub confirmation is pending. Regression and retrieval jobs passed in the same run.
 
 ## Next
 
