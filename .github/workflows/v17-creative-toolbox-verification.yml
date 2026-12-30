@@ -52,7 +52,7 @@ jobs:
           PLAYWRIGHT_DIR: ${{ runner.temp }}/browser
           PRAXIS_REQUIRE_BROWSER: '1'
           PRAXIS_SHOTS: ${{ runner.temp }}/shots
-        run: node --test tests/creative-toolbox/browser.test.mjs tests/creative-toolbox/components.test.mjs
+        run: node --test --test-concurrency=1 tests/creative-toolbox/browser.test.mjs tests/creative-toolbox/components.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

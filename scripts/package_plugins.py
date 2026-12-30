@@ -496,7 +496,7 @@ def source_identity(files, commit, tree, version, state):
             'components-working-parts/README.md': 'd13221470283b00f6d3e29cb839ed43d647efbf9',
             'components-working-parts/index.html': 'ac92968c8cb9e3a2bfc07d2da0ed76b3a8c739d0',
             'components-working-parts/parts.css': '102640ac8bb7176685e9507e4fbd77e35e8a56b2',
-            'components-working-parts/parts.js': '607743efd860ebdb45f4b22b9a755b24904103a4',
+            'components-working-parts/parts.js': '896aadaaaa40a836da0e8f1e37a40a969e57467a',
         }),
     ):
         entry_path = 'catalog/entries/' + name + '.json'
@@ -506,7 +506,7 @@ def source_identity(files, commit, tree, version, state):
         shipped = {path for path in files if path.startswith(tuple('catalog/examples/' + folder + '/' for folder in folders.values()))}
         if (len(rows) != len(folders) or {row['catalog_id'] for row in rows} != set(folders)
                 or any(row['source_repo'] != 'S-Pillow/praxis'
-                       or row['source_ref'] != '073103dec22cd3f3a130d92543135537e25c5a08'
+                       or row['source_ref'] != 'f40d331dccf97ce0e0259bfb4be0d5781960cf31'
                        or row['source_path_or_key'] != 'catalog/examples/' + folders[row['catalog_id']] + '/index.html'
                        or row['preview_reference'] != row['source_path_or_key']
                        or row['entry_type'] != kind
