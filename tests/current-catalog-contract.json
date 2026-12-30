@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_catalog_tree": "0078d3edfe7d7a36011a46a98bc6a210816cd75b",
   "baseline_records": 5518,
-  "current_records": 5529,
+  "current_records": 5532,
   "datasets": {
     "mengto-landscape-examples.json": 1,
     "praxis-cutaway-examples.json": 1,
@@ -58,7 +58,10 @@
     "praxis-portal-examples.json": 1,
     "praxis-glass-examples.json": 1,
     "praxis-procedural-object-examples.json": 1,
-    "praxis-reference-object-examples.json": 1
+    "praxis-reference-object-examples.json": 1,
+    "praxis-soundscape-examples.json": 1,
+    "praxis-interface-sound-examples.json": 1,
+    "praxis-audio-reactive-examples.json": 1
   },
   "approved_bundle_ids": [
     "mengto:examples:threejs-landscape",
@@ -70,8 +73,11 @@
     "praxis:examples:doorway-portal",
     "praxis:examples:glasswork-refraction",
     "praxis:examples:filament-procedural-lamp",
-    "praxis:examples:trace-reference-object"
+    "praxis:examples:trace-reference-object",
+    "praxis:examples:tidebell-generative-soundscape",
+    "praxis:examples:detent-interface-sounds",
+    "praxis:examples:pressing-audio-print"
   ],
-  "technology_records": 64,
-  "practical_role_records": 58
+  "technology_records": 67,
+  "practical_role_records": 61
 }

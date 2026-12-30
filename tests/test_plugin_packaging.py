@@ -107,6 +107,25 @@ def assert_catalog_extension(test, root, commit):
         'examples/trace-reference-object/index.html',
         'examples/trace-reference-object/scene.mjs',
         'examples/trace-reference-object/trace.mjs',
+        'entries/praxis-soundscape-examples.json',
+        'examples/tidebell-generative-soundscape/LICENSE-TONE.txt',
+        'examples/tidebell-generative-soundscape/README.md',
+        'examples/tidebell-generative-soundscape/index.html',
+        'examples/tidebell-generative-soundscape/lib/Tone.js',
+        'examples/tidebell-generative-soundscape/scene.mjs',
+        'examples/tidebell-generative-soundscape/score.mjs',
+        'examples/tidebell-generative-soundscape/shore.mjs',
+        'entries/praxis-interface-sound-examples.json',
+        'examples/detent-interface-sounds/README.md',
+        'examples/detent-interface-sounds/index.html',
+        'examples/detent-interface-sounds/timer.mjs',
+        'examples/detent-interface-sounds/ui-sound.mjs',
+        'entries/praxis-audio-reactive-examples.json',
+        'examples/pressing-audio-print/README.md',
+        'examples/pressing-audio-print/index.html',
+        'examples/pressing-audio-print/listen.mjs',
+        'examples/pressing-audio-print/press.mjs',
+        'examples/pressing-audio-print/print.mjs',
     )}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
@@ -148,6 +167,15 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
     test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d','webgl2'])
+    item = after['records'].pop('praxis:examples:tidebell-generative-soundscape')
+    test.assertEqual(item['inspected_source_blob'], 'c32e1ae52f0e7eb30311a335136c4f85e1d14dcc')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:detent-interface-sounds')
+    test.assertEqual(item['inspected_source_blob'], '78bd09df1bfcc1b51b41d7e7beb2fe342b90db2c')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d'])
+    item = after['records'].pop('praxis:examples:pressing-audio-print')
+    test.assertEqual(item['inspected_source_blob'], '1181588e034d8eee0cc56f5a007324a4d5f8db57')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d'])
     test.assertEqual(after, before)
     before = json.loads(p.git(root, 'show', baseline + ':relations/practical-roles.json'))
     after = json.loads(p.git(root, 'show', commit + ':catalog/relations/practical-roles.json'))
@@ -183,6 +211,15 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:wake-particle-trails')
     test.assertEqual(item['inspected_source_blob'], 'c1376ce5ce60188169f8beabc830a07124c5ec82')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:tidebell-generative-soundscape')
+    test.assertEqual(item['inspected_source_blob'], 'c32e1ae52f0e7eb30311a335136c4f85e1d14dcc')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:detent-interface-sounds')
+    test.assertEqual(item['inspected_source_blob'], '78bd09df1bfcc1b51b41d7e7beb2fe342b90db2c')
+    test.assertEqual(item['role'], 'interaction_study')
+    item = after['records'].pop('praxis:examples:pressing-audio-print')
+    test.assertEqual(item['inspected_source_blob'], '1181588e034d8eee0cc56f5a007324a4d5f8db57')
     test.assertEqual(item['role'], 'graphics_study')
     test.assertEqual(after, before)
 

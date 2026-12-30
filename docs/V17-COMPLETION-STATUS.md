@@ -117,3 +117,8 @@ Catalog 5,527. Rights, limits and findings: [record](../research/v17-creative-to
 ## 3D object samples added
 
 Catalog 5,529 once combined with the doorway and glass samples. Sources, limits and findings: [record](../research/v17-creative-toolbox/PROCEDURAL-AND-REFERENCE-OBJECTS.md). v1.7 is not ready to release.
+
+
+## Audio samples added
+
+Catalog 5,532 combined. Rights, limits and findings: [record](../research/v17-creative-toolbox/AUDIO-REACTIVE.md). Sound has been measured but not listened to. v1.7 is not ready to release.

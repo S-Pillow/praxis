@@ -223,3 +223,8 @@ DOORWAY, GLASSWORK and a one-command sample starter; catalog 5,527. See [record]
 ## 3D object samples added — 30 December 2026
 
 FILAMENT (an object built from numbers) and TRACE (one picture to an editable object); catalog 5,529 once combined with the doorway and glass samples. See [record](../research/v17-creative-toolbox/PROCEDURAL-AND-REFERENCE-OBJECTS.md).
+
+
+## Audio samples added — 30 December 2026
+
+TIDEBELL (generated music and landscape), DETENT (interface sounds) and PRESSING (reacts to a song or microphone), catalog 5,532 combined. See [record](../research/v17-creative-toolbox/AUDIO-REACTIVE.md).

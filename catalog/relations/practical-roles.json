@@ -537,6 +537,33 @@
       "inspected_source_blob": "edb7ee2e9fc7db6ca990764d3e4d289974f0241b",
       "role": "graphics_study",
       "observed": "Focused picture-to-object study limited to spun and flat shapes; not photogrammetry, a machine-learning reconstruction or a complete website."
+    },
+    "praxis:examples:tidebell-generative-soundscape": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "5a23f2542d9d5c79734578f7233ca01531d989c8",
+      "catalog_source_path": "catalog/examples/tidebell-generative-soundscape/score.mjs",
+      "inspected_source_path": "catalog/examples/tidebell-generative-soundscape/score.mjs",
+      "inspected_source_blob": "c32e1ae52f0e7eb30311a335136c4f85e1d14dcc",
+      "role": "graphics_study",
+      "observed": "Focused study joining a Tone.js instrument to a Three.js scene; not a complete website, music tool or game."
+    },
+    "praxis:examples:detent-interface-sounds": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "5a23f2542d9d5c79734578f7233ca01531d989c8",
+      "catalog_source_path": "catalog/examples/detent-interface-sounds/ui-sound.mjs",
+      "inspected_source_path": "catalog/examples/detent-interface-sounds/ui-sound.mjs",
+      "inspected_source_blob": "78bd09df1bfcc1b51b41d7e7beb2fe342b90db2c",
+      "role": "interaction_study",
+      "observed": "Working timer that demonstrates a reusable interface sound module; not a complete app and not an accessibility certification."
+    },
+    "praxis:examples:pressing-audio-print": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "5a23f2542d9d5c79734578f7233ca01531d989c8",
+      "catalog_source_path": "catalog/examples/pressing-audio-print/listen.mjs",
+      "inspected_source_path": "catalog/examples/pressing-audio-print/listen.mjs",
+      "inspected_source_blob": "1181588e034d8eee0cc56f5a007324a4d5f8db57",
+      "role": "graphics_study",
+      "observed": "Focused audio analysis and drawing study with working file and microphone input; not a music player, editor or beat tracker."
     }
   }
 }

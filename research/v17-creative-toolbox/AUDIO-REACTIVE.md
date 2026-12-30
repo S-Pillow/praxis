@@ -1,0 +1,42 @@
+# Audio and reactive experiences: rights and result
+
+2026-12-30. Roadmap phase 8, acquisition queue batch F. Branch `claude/project-thread-edoby7`, from `dev/v17-creative-toolbox` at 173b5e9.
+
+## The gap
+
+The catalog had no sample that makes, plays or listens to sound. Before this work "visualizer that reacts to music" and "landscape changes with music" returned a music app's color tokens, and "button click sounds with mute" returned a cursor style.
+
+## Samples
+
+| Sample | What it shows | Libraries |
+|---|---|---|
+| TIDEBELL | Generated music drives a landscape: scheduled notes, measured loudness, sound placed in space | Tone.js, Three.js r182 |
+| DETENT | Interface sounds for a working timer, three voices, one mute | None |
+| PRESSING | Analysis of a song or microphone: bands, hits, a flash-safe pulse, a savable print | None |
+
+All three stay silent until a person acts, keep mute or stop in view, show on screen what the sound says, and ship no recordings.
+
+## Rights
+
+| Part | Origin | Decision |
+|---|---|---|
+| `Tone.js` build | npm `tone@15.5.115`, MIT | Included unmodified. The registry records commit 1c08fdaf778c36cdacca45cbabd145a36750bc72, the queue pin |
+| standardized-audio-context 25.3.77, automation-events 7.1.10, @babel/runtime 7.27.1 | MIT | Inside that build; notices kept |
+| tslib 2.8.1 | 0BSD | Inside that build; notice kept |
+| Tone.js example recordings and instruments | Hosted by the Tone.js project | Not used and not reviewed |
+| Music, sounds, groove | Original, generated in code | Praxis, Apache-2.0 |
+
+The four inner packages were identified from the build's source map; their versions come from the lock file at the pinned commit. 15.5.115 is a development release (`next`); the stable release was 15.1.22 on this date. Decide whether to move to a stable release before v1.7 ships.
+
+## Upstream techniques read
+
+`animationSync.html` (drawing on the frame a note is heard), `spatialPanner.html`, `mic.html` and `analysis.html` in the Tone.js examples were used as technique leads. No example code was copied.
+
+## Found while testing
+
+- Two notes on one bell at the same instant raise an error in Tone.js. The instrument spaces them.
+- Work started before audio is confirmed can fail unnoticed. PRESSING now starts it afterwards.
+
+## Not established
+
+Nobody has listened to these samples: levels, direction, clipping and silence were measured from rendered audio. Also open: real speakers and headphones, delay between sound and picture on real devices, Bluetooth, Firefox, Safari, phones, phone silent switches, screen readers, and speed on a real graphics card. PRESSING detects hits, not beats or tempo. Dropping a file onto the sheet uses the same path as the file button but has no test of its own.
