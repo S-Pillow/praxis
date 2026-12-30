@@ -3,14 +3,20 @@
   const $ = id => document.getElementById(id), root = document.documentElement, NS = 'http://www.w3.org/2000/svg';
   document.body.classList.add('js'); $('reading').hidden = $('year-label').hidden = false;
 
-  const links = [...document.querySelectorAll('.contents a')], parts = links.map(a => document.querySelector(a.hash).querySelector('h2')), story = $('story');
-  let queued = false;
+  const links = [...document.querySelectorAll('.contents a')], parts = links.map(a => document.querySelector(a.hash)), story = $('story');
+  let queued = false, aimed = -1;
   function read() {
     queued = false; const box = story.getBoundingClientRect();
     root.style.setProperty('--read', Math.min(1, Math.max(0, (innerHeight * .5 - box.top) / box.height)));
-    let at = 0; parts.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * .4) at = i; });
+    // A fixed line near the top, so a short section is not skipped on a tall window. At the very end, the last section counts.
+    let at = 0; parts.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) at = i; });
+    if (innerHeight + scrollY >= root.scrollHeight - 2) at = parts.length - 1;
+    if (aimed >= 0) at = aimed;
     links.forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   }
+  // A chosen link stays marked until the reader moves on, even where the page is too short to bring its heading to the top.
+  links.forEach((a, i) => a.addEventListener('click', () => { aimed = i; ask(); }));
+  for (const type of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(type, () => { aimed = -1; }, {passive: true});
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(read); } };
   addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask);
 

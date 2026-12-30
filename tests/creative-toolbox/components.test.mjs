@@ -55,8 +55,10 @@ for (const name of PAGES) test(`${name}: clean load, readable text, phone layout
   const wide = await open(name); assert.deepEqual(await lowContrast(wide.page), []);
   const unnamed = await wide.page.evaluate(() => [...document.querySelectorAll('button,input,select,a')].filter(e => e.checkVisibility() && !(e.ariaLabel || e.textContent.trim() || e.labels?.[0]?.textContent.trim())).map(e => e.outerHTML)); assert.deepEqual(unnamed, []);
   assert.equal(await wide.page.evaluate(() => { const ids = [...document.querySelectorAll('[id]')].map(e => e.id); return ids.length - new Set(ids).size; }), 0, 'ids are unique');
+  const dead = () => [...document.querySelectorAll('a[href^="#"]')].filter(a => a.checkVisibility() && a.hash && a.hash !== '#top' && !document.querySelector(a.hash)?.getClientRects().length).map(a => a.hash);
+  assert.deepEqual(await wide.page.evaluate(dead), [], 'in-page links have somewhere to land');
   assert.deepEqual(wide.faults, []);
-  const small = await open(name, phone);
+  const small = await open(name, phone); assert.deepEqual(await small.page.evaluate(dead), []);
   assert.ok(await small.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no sideways scroll'); assert.deepEqual(await lowContrast(small.page), []); assert.deepEqual(small.faults, []);
   const plain = await open(name, {javaScriptEnabled: false}); assert.ok((await plain.text('body')).length > 200);
 });
@@ -70,8 +72,8 @@ test('Tactile: every control works by keyboard, tip closes, stillness is honoure
   await page.click('.tc-key >> nth=2'); assert.equal(await text('#key-out'), 'Enter pressed');
   await page.getByLabel('Zine title').fill('Moth'); assert.equal(await text('#title-out'), 'Moth');
   await page.focus('#save'); await page.keyboard.press('Space'); assert.equal(await text('#save-out'), 'In your list');
-  const tip = page.locator('#tip'); assert.ok(!await tip.isVisible()); await page.focus('.tc-tip button'); await page.waitForTimeout(400); assert.ok(await tip.isVisible()); await page.keyboard.press('Escape'); await page.waitForTimeout(400); assert.ok(!await tip.isVisible(), 'Escape closes');
-  await page.focus('#still'); await page.hover('.tc-tip'); await page.waitForTimeout(400); assert.ok(await tip.isVisible(), 'hover opens');
+  const tip = page.locator('#tip'); assert.ok(!await tip.isVisible()); await page.focus('.tc-tip button'); await tip.waitFor({timeout: 5000}); await page.keyboard.press('Escape'); await tip.waitFor({state: 'hidden', timeout: 5000});
+  await page.focus('#still'); await page.hover('.tc-tip'); await tip.waitFor({timeout: 5000});
   await page.keyboard.press('Space'); assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.dial')).transitionDuration), '0s');
   assert.deepEqual(faults, []);
   const calm = await open(TACTILE, {reducedMotion: 'reduce'}); assert.ok(await calm.page.isChecked('#still'));
@@ -136,11 +138,13 @@ test('Loudfield: day tabs, plan, clashes, saving, and blocked storage', {skip}, 
 });
 
 test('Margin: figure matches its table, notes, text size and contents', {skip}, async () => {
-  const {page, text, attr, faults} = await open(MARGIN), year = async v => { await page.locator('#year').fill(String(v)); return text('#fig-text'); };
+  const {page, text, attr, faults} = await open(MARGIN, {reducedMotion: 'reduce'}), year = async v => { await page.locator('#year').fill(String(v)); return text('#fig-text'); };
   assert.match(await year(1930), /61 metres/); assert.match(await year(1935), /42 metres left.*then stood 180/); assert.match(await year(2005), /28 metres left.*230/); assert.match(await year(2025), /118 metres/);
   assert.equal(await page.locator('#ghosts path').count(), 3); assert.ok(await page.locator('#n1 b').isVisible()); assert.equal(await page.locator('.ref').first().getAttribute('tabindex'), '-1');
-  await page.locator('#h-ledger').evaluate(e => e.scrollIntoView({behavior: 'instant'})); await page.waitForTimeout(150); assert.equal(await text('.contents [aria-current]'), 'The keeper’s ledger');
-  const top = () => page.locator('#h-ledger').evaluate(e => e.getBoundingClientRect().top), old = await top(); await page.evaluate(() => document.querySelector('[value=l]').click()); assert.ok(Math.abs(await top() - old) < 3, 'reading place is kept'); assert.equal(await attr('html', 'data-size'), 'l'); assert.deepEqual(faults, []);
+  await page.locator('#ledger').evaluate(e => e.scrollIntoView({behavior: 'instant'})); await page.waitForFunction(() => document.querySelector('.contents [aria-current]').textContent === 'The keeper’s ledger', null, {timeout: 5000});
+  const top = () => page.locator('#ledger').evaluate(e => e.getBoundingClientRect().top), old = await top(); await page.evaluate(() => document.querySelector('[value=l]').click()); assert.ok(Math.abs(await top() - old) < 3, 'reading place is kept'); assert.equal(await attr('html', 'data-size'), 'l'); assert.deepEqual(faults, []);
+  const tall = await open(MARGIN, {viewport: {width: 1280, height: 1200}, reducedMotion: 'reduce'});
+  for (const link of await tall.page.locator('.contents a').all()) { await link.click(); await tall.page.waitForFunction(want => document.querySelector('.contents [aria-current]').textContent === want, await link.textContent(), {timeout: 5000}); }
   const small = await open(MARGIN, phone), note = small.page.locator('#n1'); assert.ok(!await note.isVisible()); await small.page.locator('.ref').first().tap(); assert.ok(await note.isVisible());
   const dark = await open(MARGIN, {colorScheme: 'dark'}); assert.deepEqual(await lowContrast(dark.page), []);
 });
