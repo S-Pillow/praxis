@@ -33,6 +33,9 @@
     "ascent-atmosphere/lib/build.mjs": "5d2e51894082244f45495930c695cd6f87932a1c",
     "ascent-atmosphere/LICENSE-TAKRAM.txt": "90e987ab9a4a06db5891d74f048c41e946d8d7c8",
     "ascent-atmosphere/LICENSE-BRUNETON.txt": "ceac418bdb6742cf12d102c070863a3964ec37f5",
-    "ascent-atmosphere/LICENSE-TINY-INVARIANT.txt": "f3dcb580722abf344fe352e2ac43c5c7ac0a37cf"
+    "ascent-atmosphere/LICENSE-TINY-INVARIANT.txt": "f3dcb580722abf344fe352e2ac43c5c7ac0a37cf",
+    "shared-drei-vanilla/drei-subset.module.js": "8f68440bc1f807b2d00b88722d170e4c9152793d",
+    "shared-drei-vanilla/build.mjs": "643e7dc9a2970331e3756ea6923f1a73f03557e1",
+    "shared-drei-vanilla/LICENSE-DREI-VANILLA.txt": "bfcf643396d66ac2e4ab93781eb6b8ad44463340"
   }
 }

@@ -2,9 +2,9 @@
 
 A single view that climbs from 300 metres to 20,000 kilometres. Blue sky, sunset, haze, twilight and the glowing edge of the planet all come from the same light-scattering calculation, not from painted gradients. The planet, clouds and stars are generated in code. There are no image or data files.
 
-**Run:** from the repository root, `python -m http.server 8000`, then open `/catalog/examples/ascent-atmosphere/index.html`. Opening the file directly will not work. Keep the sibling `shared-three-r182` folder.
+**Run:** `python catalog/examples/start.py ascent` from the repository root. Opening the file directly will not work. Keep the sibling `shared-three-r182` folder.
 
-**Start-up:** scattering tables are computed on the graphics card when the page opens and when the air changes. Expect a pause; about a minute in software rendering, and not yet timed on a real graphics card. Add `?bounces=2` to the address for a faster start with slightly darker skies. Changing height, sun or clouds needs no recalculation.
+**Start-up:** scattering tables are computed on the graphics card when the page opens and when the air changes. About 3 seconds on one Windows PC (AMD RX 9070 XT, Firefox) as reported by the owner, who also found the climb smooth; about a minute in software rendering. Slower cards and phones have not been tried. Add `?bounces=2` to the address for a faster start with slightly darker skies. Changing height, sun or clouds needs no recalculation.
 
 **Reuse:** `atmosphere.mjs` has no page code. `createPlanet(renderer)` gives you `mesh`, `set({altitude, sunHeight, sunTurn, clouds})`, `prepare(kind, bounces)` and `dispose()`. Wait for `prepare` before rendering. Add your own air to `AIR`. The background fills the screen without writing depth, so other objects can be drawn in front, but they do not receive its haze.
 

@@ -90,7 +90,9 @@ jobs:
           node --check catalog/examples/ascent-atmosphere/scene.mjs
           node --check catalog/examples/filament-procedural-lamp/scene.mjs
           node --check catalog/examples/trace-reference-object/scene.mjs
-          node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs tests/creative-toolbox/ascent.test.mjs tests/creative-toolbox/objects.test.mjs
+          node --check catalog/examples/doorway-portal/scene.mjs
+          node --check catalog/examples/glasswork-refraction/scene.mjs
+          node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs tests/creative-toolbox/ascent.test.mjs tests/creative-toolbox/glass-and-doorway.test.mjs tests/creative-toolbox/objects.test.mjs
       - name: Python regressions
         run: python -m unittest discover -s tests -v
       - name: Cursor regression

@@ -1,0 +1,62 @@
+[
+  {
+    "catalog_id": "praxis:examples:doorway-portal",
+    "entry_type": "example",
+    "original_name": "DOORWAY",
+    "normalized_name": "DOORWAY walk-through portal between two 3D worlds",
+    "description": "A freestanding door in a snowy wood opens onto a meadow, a desert or a night wood. The view through it shifts correctly as the camera moves, and you can walk through, arrive in the other world and look back. Reusable doorway.mjs joins any two Three.js scenes that share coordinates. All four worlds are generated in code.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/b6291a500fccdc7aee4774b10d3a78db5141b454/catalog/examples/doorway-portal/doorway.mjs",
+    "source_path_or_key": "catalog/examples/doorway-portal/doorway.mjs",
+    "source_ref": "b6291a500fccdc7aee4774b10d3a78db5141b454",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; bundled Drei Vanilla subset and Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/b6291a500fccdc7aee4774b10d3a78db5141b454/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep shared-drei-vanilla/LICENSE-DREI-VANILLA.txt and the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "pmndrs/drei-vanilla at 28978f680f9071e4f4794611781c19f46de48e35, MeshPortalMaterial subset (MIT)",
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/doorway-portal/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-three-r182 and shared-drei-vanilla folders",
+      "Needs WebGL2; a still diagram is shown without it",
+      "One flat doorway at the origin; the camera must pass through the opening, and walking around the frame is not handled",
+      "Draws both worlds every frame; light and shadows do not cross between them; no doorway within a doorway",
+      "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "portal",
+      "portal between two scenes",
+      "doorway into another world",
+      "walk through a door",
+      "look through a doorway",
+      "magic door",
+      "gateway",
+      "transition between places",
+      "two 3D worlds",
+      "stencil portal alternative",
+      "MeshPortalMaterial",
+      "soft edge portal",
+      "first person walk",
+      "snowy wood",
+      "flower meadow",
+      "desert dunes",
+      "night forest"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:landscape-motion-optional",
+      "praxis:examples:ascent-atmosphere"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering: changing the world beyond alters no pixel outside the doorway, no color jump on crossing, look back, every control, keyboard, drag, opt-in walk with pause and end, live reduced-motion change, repeated unmount and mount, lost context, no-WebGL diagram and phone layout.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

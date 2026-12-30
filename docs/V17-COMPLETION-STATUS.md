@@ -109,6 +109,11 @@ Catalog 5,524. Details and limits: [record](../research/v17-creative-toolbox/LAN
 Catalog 5,525. Rights, limits and findings: [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). CT-03 is still in progress and v1.7 is not ready to release.
 
 
+## Doorway and glass samples added
+
+Catalog 5,527. Rights, limits and findings: [record](../research/v17-creative-toolbox/DREI-DOORWAY-GLASSWORK.md). CT-03 is still in progress and v1.7 is not ready to release.
+
+
 ## 3D object samples added
 
-Catalog 5,527 on this branch. Sources, limits and findings: [record](../research/v17-creative-toolbox/PROCEDURAL-AND-REFERENCE-OBJECTS.md). v1.7 is not ready to release.
+Catalog 5,529 on this branch. Sources, limits and findings: [record](../research/v17-creative-toolbox/PROCEDURAL-AND-REFERENCE-OBJECTS.md). v1.7 is not ready to release.

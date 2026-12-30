@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GLASSWORK / Glass that bends light</title>
+<style>
+:root{color-scheme:light;--ink:#1f2b33;--mark:#0f6b70;background:#e9e4d8;color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 310px}
+.stage{position:relative;min-height:100vh;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}
+.still{position:absolute;inset:0;width:100%;height:100%}
+#status:not(:empty){position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:min(44ch,calc(100% - 32px));padding:18px 22px;background:#fff;margin:0}
+fieldset{border:0;margin:0;padding:36px 28px;display:flex;flex-direction:column;gap:22px;min-width:0}
+.slide{display:grid;gap:2px}input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--mark)}output{float:right;font-variant-numeric:tabular-nums}
+.pick{display:flex;gap:6px;flex-wrap:wrap}.pick label{position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span,button{display:block;padding:9px 14px;border:1px solid var(--ink);border-radius:4px;font:inherit;color:inherit;background:none}button{cursor:pointer;align-self:start}
+.pick input:checked+span{background:var(--ink);color:#fff}
+.pick input:focus-visible+span,button:focus-visible,input[type=range]:focus-visible,canvas:focus-visible{outline:3px solid var(--mark);outline-offset:3px}canvas:focus-visible{outline-offset:-4px}
+@media(max-width:820px){body{grid-template-columns:1fr}.stage{min-height:56vh}fieldset{padding:22px 18px}}
+</style>
+<script type="importmap">{"imports":{"three":"../shared-three-r182/three.module.min.js"}}</script>
+</head><body>
+<main class="stage">
+<svg id="still" class="still" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Diagram of a glass sphere on a table with a bright patch of focused light beside it"><path fill="#d9cfbb" d="M0 0h800v600H0z"/><path fill="#1f5f66" d="M120 90h70v260h-70zM610 60h70v290h-70z"/><path fill="#c2502e" d="M480 120h70v230h-70z"/><path fill="#efe6d3" d="M0 350h800v250H0z"/><ellipse cx="300" cy="470" rx="150" ry="34" fill="#b9ad95"/><ellipse cx="270" cy="474" rx="54" ry="12" fill="#fffbe8"/><circle cx="410" cy="350" r="120" fill="#a9cfd0" stroke="#1f2b33" stroke-width="3"/></svg>
+<canvas id="view" tabindex="0" hidden role="img" aria-label="A glass object on a table, bending the colored shapes behind it. Drag or use arrow keys to move around it."></canvas>
+<p id="status" role="status">Loading. This study needs WebGL2 and must be opened through a local web server.</p>
+</main>
+<fieldset id="controls" disabled>
+<div class="pick" role="radiogroup" aria-label="Form"><label><input type="radio" name="form" value="sphere" checked><span>Ball</span></label><label><input type="radio" name="form" value="gem"><span>Cut gem</span></label><label><input type="radio" name="form" value="bottle"><span>Ribbed bottle</span></label></div>
+<div class="pick" role="radiogroup" aria-label="Color"><label><input type="radio" name="color" value="clear" checked><span>Clear</span></label><label><input type="radio" name="color" value="amber"><span>Amber</span></label><label><input type="radio" name="color" value="sea"><span>Sea green</span></label></div>
+<label class="slide"><span>Bending <output id="bendOut"></output></span><input id="bend" type="range" min="100" max="233" value="150"></label>
+<label class="slide"><span>Frosting <output id="frostOut"></output></span><input id="frost" type="range" min="0" max="100" value="0"></label>
+<label class="slide"><span>Color splitting <output id="rainbowOut"></output></span><input id="rainbow" type="range" min="0" max="100" value="15"></label>
+<label class="slide"><span>Light direction <output id="sunOut"></output></span><input id="sun" type="range" min="-180" max="180" value="32"></label>
+<button id="reset" type="button">Start over</button>
+</fieldset>
+<script type="module" src="./scene.mjs"></script></body></html>
