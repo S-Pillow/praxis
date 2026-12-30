@@ -43,4 +43,4 @@ The four inner packages were identified from the build's source map; their versi
 
 ## Not established
 
-Steven has heard DETENT and PRESSING and was happy with both; TIDEBELL has not been judged by ear. Levels, direction, clipping and silence were otherwise measured from rendered audio. Also open: real speakers and headphones, delay between sound and picture on real devices, Bluetooth, the full test list in Firefox, Safari, phones, phone silent switches, screen readers, and speed on a real graphics card. PRESSING detects hits, not beats or tempo. Dropping a file onto the sheet uses the same path as the file button but has no test of its own.
+Steven listened to all three on 30 December 2026 and approved them. Levels, direction, clipping and silence were otherwise measured from rendered audio. Also open: real speakers and headphones, delay between sound and picture on real devices, Bluetooth, the full test list in Firefox, Safari, phones, phone silent switches, screen readers, and speed on a real graphics card. PRESSING detects hits, not beats or tempo. Dropping a file onto the sheet uses the same path as the file button but has no test of its own.
