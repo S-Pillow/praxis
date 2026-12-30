@@ -1089,6 +1089,50 @@
         "webgl2"
       ],
       "observation": "ES modules with bundled WebAssembly mesh code. The module and command line need no page, canvas or WebGL. The page uses a module worker, resizes pictures with Canvas 2D and compares both versions with the Three.js r182 WebGLRenderer, which requires WebGL2."
+    },
+    "praxis:examples:heft-rigid-bodies": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "6366ca6696ed86d61cbdfd06cf78525f13e8c122",
+      "catalog_source_path": "catalog/examples/heft-rigid-bodies/bodies.mjs",
+      "inspected_source_path": "catalog/examples/heft-rigid-bodies/bodies.mjs",
+      "inspected_source_blob": "a45ea5048fab2c7309b8f5fdea2d742f7d3ca3a3",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "Rapier rigid bodies in WebAssembly drawn by the Three.js r182 WebGLRenderer; the wood texture is a 2D canvas. An SVG drawing is the fallback, not an equivalent."
+    },
+    "praxis:examples:tether-balanced-mobile": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "6366ca6696ed86d61cbdfd06cf78525f13e8c122",
+      "catalog_source_path": "catalog/examples/tether-balanced-mobile/mobile.mjs",
+      "inspected_source_path": "catalog/examples/tether-balanced-mobile/mobile.mjs",
+      "inspected_source_blob": "0188122fa46f3a63d83e6fb1501cb84c4fc263f7",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "Rapier bodies and rope joints in WebAssembly drawn by the Three.js r182 WebGLRenderer. An SVG drawing is the fallback, not an equivalent."
+    },
+    "praxis:examples:atrium-walkable-gallery": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "6366ca6696ed86d61cbdfd06cf78525f13e8c122",
+      "catalog_source_path": "catalog/examples/atrium-walkable-gallery/walk.mjs",
+      "inspected_source_path": "catalog/examples/atrium-walkable-gallery/walk.mjs",
+      "inspected_source_blob": "5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "Rapier character controller and Recast navigation in WebAssembly drawn by the Three.js r182 WebGLRenderer; paintings are 2D canvases. An SVG floor plan is the fallback, not an equivalent."
     }
   }
 }

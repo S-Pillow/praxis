@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_catalog_tree": "0078d3edfe7d7a36011a46a98bc6a210816cd75b",
   "baseline_records": 5518,
-  "current_records": 5544,
+  "current_records": 5547,
   "datasets": {
     "mengto-landscape-examples.json": 1,
     "praxis-cutaway-examples.json": 1,
@@ -65,7 +65,10 @@
     "praxis-typography-examples.json": 5,
     "praxis-complete-templates.json": 4,
     "praxis-component-kit-examples.json": 2,
-    "praxis-asset-optimization-examples.json": 1
+    "praxis-asset-optimization-examples.json": 1,
+    "praxis-rigid-body-examples.json": 1,
+    "praxis-constraint-examples.json": 1,
+    "praxis-walkable-examples.json": 1
   },
   "approved_bundle_ids": [
     "mengto:examples:threejs-landscape",
@@ -92,8 +95,11 @@
     "praxis:templates:margin-longread",
     "praxis:examples:tactile-controls",
     "praxis:examples:working-parts",
-    "praxis:examples:tare-model-weight"
+    "praxis:examples:tare-model-weight",
+    "praxis:examples:heft-rigid-bodies",
+    "praxis:examples:tether-balanced-mobile",
+    "praxis:examples:atrium-walkable-gallery"
   ],
-  "technology_records": 79,
-  "practical_role_records": 73
+  "technology_records": 82,
+  "practical_role_records": 76
 }

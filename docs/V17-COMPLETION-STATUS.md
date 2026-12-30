@@ -137,3 +137,8 @@ Catalog 5,543 combined. Sources, findings and limits: [record](../research/v17-c
 ## Asset optimization sample added
 
 Catalog 5,544 combined. Sources, measurements and limits: [record](../research/v17-creative-toolbox/ASSET-OPTIMIZATION.md). v1.7 is not ready to release.
+
+
+## Physics and interactive environments added
+
+Catalog 5,547 combined. Sources, checks and limits: [record](../research/v17-creative-toolbox/PHYSICS-AND-ENVIRONMENTS.md). v1.7 is not ready to release.

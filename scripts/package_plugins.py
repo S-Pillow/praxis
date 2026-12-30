@@ -397,7 +397,7 @@ def source_identity(files, commit, tree, version, state):
                 or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
             raise ValueError('Underwater resource, dependency or license identity mismatch')
         expected_count += 1
-    # Original Praxis samples that bundle pinned MIT libraries. Every shipped file is identified.
+    # Original Praxis samples that bundle pinned, permissively licensed libraries. Every shipped file is identified.
     shared_r182 = {
         'catalog/examples/start.py': 'cb9a04893b40786bc0f9be319660ec6e4015dc15',
         'catalog/examples/shared-three-r182/three.module.min.js': '261543eb54d196334b22c22e446734d253e9eb86',
@@ -415,12 +415,22 @@ def source_identity(files, commit, tree, version, state):
         'praxis-interface-sound-examples': '5a23f2542d9d5c79734578f7233ca01531d989c8',
         'praxis-audio-reactive-examples': '5a23f2542d9d5c79734578f7233ca01531d989c8',
         'praxis-asset-optimization-examples': '3ff6704855c6595dedd9738049da8c71c21616c8',
+        'praxis-rigid-body-examples': '6366ca6696ed86d61cbdfd06cf78525f13e8c122',
+        'praxis-constraint-examples': '6366ca6696ed86d61cbdfd06cf78525f13e8c122',
+        'praxis-walkable-examples': '6366ca6696ed86d61cbdfd06cf78525f13e8c122',
     }
     # Original geometry helpers shared by the two object samples.
     object_kit = {
         'shared-object-kit/README.md': 'a211b4efea19678a6cefff9748e14e726fa41878',
         'shared-object-kit/glb.mjs': '6c7517ba4a3f19a3247e8722422f69c4758f675c',
         'shared-object-kit/shapes.mjs': '7d79e465621b5d4ae0dc9add4c77ca9e5e0e8e93',
+    }
+    shared_rapier = {
+        'shared-rapier-0-21/LICENSE-RAPIER.txt': 'e579674df63f86fde1903c3295a7125d15d83826',
+        'shared-rapier-0-21/LICENSE-RUST-CRATES.txt': 'dbd8220ef56b4048faa410204feacfd638067d22',
+        'shared-rapier-0-21/README.md': 'd26014d250c7d8ad2057099e7262e4901101c14d',
+        'shared-rapier-0-21/rapier.mjs': 'd5f311bcc987cd451b6e8ced77532a2fb0166ef7',
+        'shared-rapier-0-21/stage.mjs': '74a915d0abcf54e7c75154c0ed9cb5a1144bc659',
     }
     for name, catalog_id, source, blobs in (
         ('praxis-boolean-examples', 'praxis:examples:carve-boolean-solid', 'carve-boolean-solid/solid.mjs', {
@@ -521,6 +531,32 @@ def source_identity(files, commit, tree, version, state):
             'tare-model-weight/tare-cli.mjs': 'e467cf28ee64551212e5a96761d00699c4b67cf8',
             'tare-model-weight/tare.mjs': '57507b50b0ee7aa9991c1ed319b63e10c4a42fe7',
             'tare-model-weight/worker.mjs': '383e2827c2f987bf0f7c06c551759ea502f72181',
+        }),
+        ('praxis-rigid-body-examples', 'praxis:examples:heft-rigid-bodies', 'heft-rigid-bodies/bodies.mjs', {
+            **shared_rapier,
+            'heft-rigid-bodies/README.md': 'c2d6f528632332393d9ba6dd6e6c1c9cc79504af',
+            'heft-rigid-bodies/bodies.mjs': 'a45ea5048fab2c7309b8f5fdea2d742f7d3ca3a3',
+            'heft-rigid-bodies/index.html': 'c1e3551733ad1244faefe6b36935ecf1ab2133f7',
+            'heft-rigid-bodies/scene.mjs': 'b2e84d36f0ff0303c16880cb822329007643d629',
+        }),
+        ('praxis-constraint-examples', 'praxis:examples:tether-balanced-mobile', 'tether-balanced-mobile/mobile.mjs', {
+            **shared_rapier,
+            'tether-balanced-mobile/README.md': '48032e39a1adc062dac067faded8e2e25cd55b4c',
+            'tether-balanced-mobile/index.html': 'ae245f53776c653c6972cbb96c082fade768323d',
+            'tether-balanced-mobile/mobile.mjs': '0188122fa46f3a63d83e6fb1501cb84c4fc263f7',
+            'tether-balanced-mobile/scene.mjs': 'd4ae5aa406ac4b635b5fd158b43c0d1c8e296340',
+        }),
+        ('praxis-walkable-examples', 'praxis:examples:atrium-walkable-gallery', 'atrium-walkable-gallery/walk.mjs', {
+            **shared_rapier,
+            'atrium-walkable-gallery/LICENSE-RECAST.txt': '1e4493a19e906c7866f689379a4a0827c800aee4',
+            'atrium-walkable-gallery/README.md': '40560a718a7e6524f62c85cd9d42dc70d4590f3d',
+            'atrium-walkable-gallery/gallery.mjs': '3c104f1359ce3e0e9c9e817d291be2e622bcf41c',
+            'atrium-walkable-gallery/index.html': '9b1bab2d6ea841b5e5443f92ad460c206e0b3833',
+            'atrium-walkable-gallery/lib/recast-core.mjs': '61ddb4c17d5c32cb30721c95e40d113a76bb6a70',
+            'atrium-walkable-gallery/lib/recast-generators.mjs': 'a002e08c445e28bd71cf3fbad603688891aa076e',
+            'atrium-walkable-gallery/lib/recast-wasm.mjs': '178a17c9474066742e944399c8695053310e71e0',
+            'atrium-walkable-gallery/scene.mjs': '9c98ddabe3d0a174cc86290307521a40ec55c785',
+            'atrium-walkable-gallery/walk.mjs': '5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2',
         }),
     ):
         entry_path = 'catalog/entries/' + name + '.json'

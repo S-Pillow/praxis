@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TETHER / A mobile that balances</title>
+<style>
+:root{color-scheme:light;--ink:#1d2430;--soft:#4b5868;--line:#9fb0ba;--key:#b3261a;background:#c5d3da;color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:58vh}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}canvas.holding{cursor:grabbing}
+header{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(18px,3.4vw,40px);max-width:30ch;pointer-events:none;z-index:1}h1{font-size:clamp(30px,4.2vw,54px);font-weight:600;letter-spacing:-.03em;line-height:1;margin:0 0 10px}p{margin:0;color:var(--soft)}header p{color:#34404e}
+footer{border-top:1px solid var(--line);padding:18px clamp(20px,4vw,56px);background:#e6edf0}fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+button,select{display:block;padding:10px 18px;border:1px solid var(--soft);border-radius:99px;font:inherit;color:inherit;background:none;cursor:pointer}select{padding-right:12px}button:disabled{opacity:.5;cursor:default}#motion{min-width:6em}
+button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid var(--key);outline-offset:3px}canvas:focus-visible{outline-offset:-4px}
+label{display:flex;gap:12px;align-items:center}input[type=range]{accent-color:var(--key);width:140px;height:28px}output{min-width:4.4em;font-variant-numeric:tabular-nums}#status{flex-basis:100%;min-height:1.5em;color:var(--ink)}
+#still{position:absolute;inset:0;display:grid;place-items:center;padding:20px}#still svg{width:min(700px,92%);max-height:100%}[hidden]{display:none!important}
+</style>
+<script type="importmap">{"imports":{"three":"../shared-three-r182/three.module.min.js"}}</script>
+</head><body>
+<main class="stage"><header><h1>Held in balance</h1><p>Every rod hangs from the one point where its two sides pull equally. Change a weight and watch it lean.</p></header>
+<div id="still"><svg viewBox="0 0 700 420" role="img" aria-label="A hanging mobile: four rods, a large red leaf on the left and smaller black, blue, red and yellow shapes on the right."><g fill="none" stroke="#1d2430" stroke-width="3"><path d="M280 0v50M75 75Q280 25 545 75M75 75v30M440 58v55M270 140Q440 88 610 140M610 140v26M350 122v50M230 200Q350 145 475 200M230 200v24M410 176v52M340 250Q410 205 480 250M340 250v24M480 250v34"/></g><path fill="#c8321f" d="M75 105c60 40 60 110 10 150-50-30-65-100-10-150z"/><circle fill="#e9b41f" cx="610" cy="198" r="32"/><path fill="#1d2430" d="M230 224c36 24 36 66 6 90-30-18-39-60-6-90z"/><circle fill="#2a5da8" cx="340" cy="296" r="22"/><path fill="#c8321f" d="M480 284c26 18 26 50 4 68-22-14-28-46-4-68z"/></svg></div>
+<canvas id="view" tabindex="0" role="img" aria-label="A hanging mobile of colored leaves and discs. Arrow keys push the chosen shape." hidden></canvas></main>
+<footer><fieldset id="controls" disabled>
+<label>Shape <select id="shape"></select></label>
+<label>Weight <input id="weight" type="range" min="60" max="150" value="100"><output id="grams" for="weight"></output></label>
+<button id="balance" type="button">Move the hooks to balance</button><button id="cut" type="button">Cut its cord</button>
+<label>Breeze <input id="wind" type="range" min="0" max="100" value="25"></label>
+<button id="reset" type="button">Hang it again</button><button id="motion" type="button">Pause</button>
+<p id="status" role="status">Loading. This study needs WebGL2 and must be opened through a local web server.</p></fieldset></footer>
+<script type="module" src="./scene.mjs"></script></body></html>

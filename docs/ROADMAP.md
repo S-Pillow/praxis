@@ -243,3 +243,8 @@ Four runnable templates (QUAY, TIDEHOUSE, LOUDFIELD, MARGIN) and two component k
 ## Asset optimization sample added — 30 December 2026
 
 TARE makes 3D files lighter for the size they are shown at, as a page, a module and a command line; catalog 5,544 combined. TRELLIS.2 and UniRig are written records only. See [record](../research/v17-creative-toolbox/ASSET-OPTIMIZATION.md).
+
+
+## Physics and interactive environments added — 30 December 2026
+
+HEFT, TETHER and ATRIUM; catalog 5,547 combined. See [record](../research/v17-creative-toolbox/PHYSICS-AND-ENVIRONMENTS.md).

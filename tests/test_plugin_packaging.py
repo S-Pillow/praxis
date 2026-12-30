@@ -210,6 +210,31 @@ def assert_catalog_extension(test, root, commit):
         'examples/tare-model-weight/tare-cli.mjs',
         'examples/tare-model-weight/tare.mjs',
         'examples/tare-model-weight/worker.mjs',
+        'entries/praxis-rigid-body-examples.json',
+        'entries/praxis-constraint-examples.json',
+        'entries/praxis-walkable-examples.json',
+        'examples/shared-rapier-0-21/LICENSE-RAPIER.txt',
+        'examples/shared-rapier-0-21/LICENSE-RUST-CRATES.txt',
+        'examples/shared-rapier-0-21/README.md',
+        'examples/shared-rapier-0-21/rapier.mjs',
+        'examples/shared-rapier-0-21/stage.mjs',
+        'examples/heft-rigid-bodies/README.md',
+        'examples/heft-rigid-bodies/bodies.mjs',
+        'examples/heft-rigid-bodies/index.html',
+        'examples/heft-rigid-bodies/scene.mjs',
+        'examples/tether-balanced-mobile/README.md',
+        'examples/tether-balanced-mobile/index.html',
+        'examples/tether-balanced-mobile/mobile.mjs',
+        'examples/tether-balanced-mobile/scene.mjs',
+        'examples/atrium-walkable-gallery/LICENSE-RECAST.txt',
+        'examples/atrium-walkable-gallery/README.md',
+        'examples/atrium-walkable-gallery/gallery.mjs',
+        'examples/atrium-walkable-gallery/index.html',
+        'examples/atrium-walkable-gallery/lib/recast-core.mjs',
+        'examples/atrium-walkable-gallery/lib/recast-generators.mjs',
+        'examples/atrium-walkable-gallery/lib/recast-wasm.mjs',
+        'examples/atrium-walkable-gallery/scene.mjs',
+        'examples/atrium-walkable-gallery/walk.mjs',
     )}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
@@ -285,6 +310,15 @@ def assert_catalog_extension(test, root, commit):
         item = after['records'].pop(cid)
         test.assertEqual(item['inspected_source_blob'], blob)
         test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript'])
+    item = after['records'].pop('praxis:examples:heft-rigid-bodies')
+    test.assertEqual(item['inspected_source_blob'], 'a45ea5048fab2c7309b8f5fdea2d742f7d3ca3a3')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
+    item = after['records'].pop('praxis:examples:tether-balanced-mobile')
+    test.assertEqual(item['inspected_source_blob'], '0188122fa46f3a63d83e6fb1501cb84c4fc263f7')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
+    item = after['records'].pop('praxis:examples:atrium-walkable-gallery')
+    test.assertEqual(item['inspected_source_blob'], '5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
     test.assertEqual(after, before)
     before = json.loads(p.git(root, 'show', baseline + ':relations/practical-roles.json'))
     after = json.loads(p.git(root, 'show', commit + ':catalog/relations/practical-roles.json'))
@@ -347,6 +381,15 @@ def assert_catalog_extension(test, root, commit):
         item = after['records'].pop(cid)
         test.assertEqual(item['inspected_source_blob'], blob)
         test.assertEqual(item['role'], 'complete_composition' if ':templates:' in cid else 'interaction_study')
+    item = after['records'].pop('praxis:examples:heft-rigid-bodies')
+    test.assertEqual(item['inspected_source_blob'], 'a45ea5048fab2c7309b8f5fdea2d742f7d3ca3a3')
+    test.assertEqual(item['role'], 'interaction_study')
+    item = after['records'].pop('praxis:examples:tether-balanced-mobile')
+    test.assertEqual(item['inspected_source_blob'], '0188122fa46f3a63d83e6fb1501cb84c4fc263f7')
+    test.assertEqual(item['role'], 'interaction_study')
+    item = after['records'].pop('praxis:examples:atrium-walkable-gallery')
+    test.assertEqual(item['inspected_source_blob'], '5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2')
+    test.assertEqual(item['role'], 'complete_composition')
     test.assertEqual(after, before)
 
 

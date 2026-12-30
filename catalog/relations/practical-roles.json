@@ -672,6 +672,33 @@
       "inspected_source_blob": "57507b50b0ee7aa9991c1ed319b63e10c4a42fe7",
       "role": "technique_study",
       "observed": "Reusable 3D file lightening module with a comparison page and command line; not a modeling program, asset pipeline service or complete website."
+    },
+    "praxis:examples:heft-rigid-bodies": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "6366ca6696ed86d61cbdfd06cf78525f13e8c122",
+      "catalog_source_path": "catalog/examples/heft-rigid-bodies/bodies.mjs",
+      "inspected_source_path": "catalog/examples/heft-rigid-bodies/bodies.mjs",
+      "inspected_source_blob": "a45ea5048fab2c7309b8f5fdea2d742f7d3ca3a3",
+      "role": "interaction_study",
+      "observed": "Working physics toy with a reusable module; not a complete website or an engineering tool."
+    },
+    "praxis:examples:tether-balanced-mobile": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "6366ca6696ed86d61cbdfd06cf78525f13e8c122",
+      "catalog_source_path": "catalog/examples/tether-balanced-mobile/mobile.mjs",
+      "inspected_source_path": "catalog/examples/tether-balanced-mobile/mobile.mjs",
+      "inspected_source_blob": "0188122fa46f3a63d83e6fb1501cb84c4fc263f7",
+      "role": "interaction_study",
+      "observed": "Working balance and cord study with a reusable builder; not a complete website."
+    },
+    "praxis:examples:atrium-walkable-gallery": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "6366ca6696ed86d61cbdfd06cf78525f13e8c122",
+      "catalog_source_path": "catalog/examples/atrium-walkable-gallery/walk.mjs",
+      "inspected_source_path": "catalog/examples/atrium-walkable-gallery/walk.mjs",
+      "inspected_source_blob": "5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2",
+      "role": "complete_composition",
+      "observed": "Walkable gallery with working navigation, captions, visitors and doors; invented artworks, not a museum website."
     }
   }
 }

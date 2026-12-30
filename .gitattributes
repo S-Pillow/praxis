@@ -54,3 +54,7 @@ catalog/examples/template-margin-longread/** -text
 catalog/examples/components-tactile-controls/** -text
 catalog/examples/components-working-parts/** -text
 catalog/examples/tare-model-weight/** -text
+catalog/examples/shared-rapier-0-21/** -text
+catalog/examples/heft-rigid-bodies/** -text
+catalog/examples/tether-balanced-mobile/** -text
+catalog/examples/atrium-walkable-gallery/** -text
