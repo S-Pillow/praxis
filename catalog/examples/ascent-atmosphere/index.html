@@ -3,7 +3,7 @@
 <style>
 :root{color-scheme:dark;--ink:#f4f1ea;--mark:#ffb25c;background:#0a0d14;color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;grid-template-rows:minmax(0,1fr) auto}
-.stage{position:relative;min-height:60vh;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}
+.stage{position:relative;min-height:60vh;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pinch-zoom}canvas:active{cursor:grabbing}
 .where{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,32px);padding:14px 20px 16px;background:rgba(10,13,20,.72);max-width:min(30ch,calc(100% - 32px));pointer-events:none}
 .where b{display:block;font-size:clamp(34px,5vw,58px);font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}.where span{display:block;margin-top:8px}
 .still{position:absolute;inset:0;width:100%;height:100%}

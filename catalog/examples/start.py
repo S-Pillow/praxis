@@ -1,7 +1,7 @@
 """Opens a Praxis example in your browser. Works from any folder.
 
     python start.py                 list the examples
-    python start.py ascent          open the first one whose name contains "ascent"
+    python start.py ascent          open the one called "ascent", or the first whose name contains it
 
 Only this computer can reach it. Press Ctrl+C to stop.
 """
@@ -22,6 +22,12 @@ def pages():
     return found
 
 
+def find(text, choices):
+    """An exact name wins. Otherwise the first name containing the text, with a sample's main page before its extra pages."""
+    text = text.lower()
+    return min((name for name in choices if text in name.lower()), key=lambda name: (name.lower() != text, "/" in name), default=None)
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     # Set here because some Windows PCs label .js files as plain text, which browsers refuse to run.
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, ".js": "text/javascript", ".mjs": "text/javascript"}
@@ -36,7 +42,7 @@ def make_server(port=0):
 
 def main(words):
     choices = pages()
-    match = next((name for name in choices if words and words[0].lower() in name.lower()), None)
+    match = find(words[0], choices) if words else None
     if not match:
         if words:
             print(f'Nothing matches "{words[0]}".')

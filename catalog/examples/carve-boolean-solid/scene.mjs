@@ -9,20 +9,16 @@ const LOOK = {casing: [0x3f5b5f, .35, .42], sleeve: [0xc08a35, .75, .34], core: 
 const picked = name => document.querySelector(`input[name=${name}]:checked`).value;
 
 let renderer, frame = 0, dirtyCut = true, lost = false;
-try {
-  renderer = new T.WebGLRenderer({canvas, antialias: true, alpha: true});
-} catch (error) {
-  status.textContent = 'This browser could not start WebGL2, so the diagram is shown instead.';
-}
 let active = null;
 export function unmount() { active?.(); active = null; }
 export function mount() {
   unmount();
-  if (!renderer) renderer = new T.WebGLRenderer({canvas, antialias: true, alpha: true});
+  try { renderer = new T.WebGLRenderer({canvas, antialias: true, alpha: true}); }
+  catch (error) { status.textContent = 'This browser could not start WebGL2, so the diagram is shown instead.'; return unmount; }
   active = start();
   return unmount;
 }
-if (renderer) mount();
+mount();
 
 function start() {
   const lifetime = new AbortController();
@@ -100,9 +96,12 @@ function start() {
     Object.assign(view, START); redraw(true);
   });
   const turn = (dx, dy) => { view.yaw -= dx; view.pitch = Math.max(-.05, Math.min(1.35, view.pitch + dy)); redraw(); };
-  on(canvas, 'pointerdown', e => canvas.setPointerCapture(e.pointerId));
-  on(canvas, 'pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) turn(e.movementX * .008, e.movementY * .006); });
+  // Firefox reports no movementX for a finger, so the distance comes from the position. A second finger is left to pinch-zoom.
+  let grip = null;
+  on(canvas, 'pointerdown', e => { if (!e.isPrimary) return; canvas.setPointerCapture(e.pointerId); grip = [e.clientX, e.clientY]; });
+  on(canvas, 'pointermove', e => { if (e.isPrimary && canvas.hasPointerCapture(e.pointerId)) { const dx = e.clientX - grip[0], dy = e.clientY - grip[1]; grip = [e.clientX, e.clientY]; turn(dx * .008, dy * .006); } });
   on(canvas, 'keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; // leave browser shortcuts alone
     const step = {ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1]}[e.key];
     if (step) { e.preventDefault(); turn(...step); }
   });
@@ -115,7 +114,7 @@ function start() {
     camera.fov = camera.aspect < 1 ? 30 / Math.max(.55, camera.aspect) : 30; // keep the part in frame when narrow
     camera.updateProjectionMatrix(); redraw();
   };
-  canvas.hidden = false; $('still').hidden = true; $('controls').disabled = false; status.textContent = '';
+  canvas.hidden = false; $('still').style.display = 'none'; $('controls').disabled = false; status.textContent = '';
   const observer = new ResizeObserver(resize); observer.observe(canvas.parentElement);
   resize();
 
@@ -131,7 +130,7 @@ function start() {
     for (const m of materials) m.dispose();
     key.shadow.dispose(); environment.dispose(); scene.clear();
     renderer.dispose(); renderer = null;
-    $('controls').disabled = true; canvas.hidden = true; $('still').hidden = false;
+    $('controls').disabled = true; canvas.hidden = true; $('still').style.display = '';
   };
   on(window, 'pagehide', e => { if (!e.persisted) unmount(); });
   return dispose;

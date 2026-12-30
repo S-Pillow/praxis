@@ -77,8 +77,10 @@ function start() {
   on($('motion'), 'click', () => fly(!flying));
   on($('reset'), 'click', () => { fly(false); along = wind = 0; for (const [id, v] of Object.entries(DEFAULTS)) $(id).value = v; Object.assign(look, {yaw: 0, pitch: 0}); redraw(); });
   const turn = (x, y) => { look.yaw += x; look.pitch = T.MathUtils.clamp(look.pitch + y, -1.2, 1.2); redraw(); };
-  on(canvas, 'pointerdown', e => canvas.setPointerCapture(e.pointerId));
-  on(canvas, 'pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) turn(e.movementX * .003, e.movementY * .003); });
+  // Firefox reports no movementX for a finger, so the distance comes from the position. A second finger is left to pinch-zoom.
+  let grip = null;
+  on(canvas, 'pointerdown', e => { if (!e.isPrimary) return; canvas.setPointerCapture(e.pointerId); grip = [e.clientX, e.clientY]; });
+  on(canvas, 'pointermove', e => { if (e.isPrimary && canvas.hasPointerCapture(e.pointerId)) { const dx = e.clientX - grip[0], dy = e.clientY - grip[1]; grip = [e.clientX, e.clientY]; turn(dx * .003, dy * .003); } });
   on(canvas, 'keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return; // leave browser shortcuts alone
     const step = {ArrowLeft: [.1, 0], ArrowRight: [-.1, 0], ArrowUp: [0, .07], ArrowDown: [0, -.07]}[e.key];

@@ -18,6 +18,18 @@ class SampleStarterTests(unittest.TestCase):
             self.assertTrue((starter.HERE / pages[name]).is_file(), name)
         self.assertEqual(starter.main(["no-such-example"]), 1)
 
+    def test_a_name_opens_its_own_page_before_an_extra_page_of_the_same_sample(self):
+        pages = starter.pages()
+        for name in pages:
+            self.assertEqual(starter.find(name, pages), name)
+            self.assertEqual(starter.find(name.upper(), pages), name)
+        for text in ("mengto-landscape", "landscape"):
+            self.assertEqual(pages[starter.find(text, pages)], "mengto-landscape/index.html")
+        self.assertEqual(pages[starter.find("accessible", pages)], "mengto-landscape/accessible.html")
+        for text in ("carve", "wake", "underwater", "ascent", "doorway", "glasswork"):
+            self.assertIn(text, starter.find(text, pages))
+        self.assertIsNone(starter.find("no-such-example", pages))
+
     def test_serves_only_the_examples_to_this_computer_with_runnable_types(self):
         server = starter.make_server()
         self.assertEqual(server.server_address[0], "127.0.0.1")

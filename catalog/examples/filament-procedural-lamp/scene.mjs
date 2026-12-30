@@ -95,8 +95,10 @@ function start() {
     setTimeout(() => URL.revokeObjectURL(link.href), 1000); redraw();
   });
   const turn = (dx, dy) => { view.yaw = Math.max(-1.35, Math.min(1.35, view.yaw - dx)); view.pitch = Math.max(-.04, Math.min(1.3, view.pitch + dy)); redraw(); };
-  on(canvas, 'pointerdown', e => canvas.setPointerCapture(e.pointerId));
-  on(canvas, 'pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) turn(e.movementX * .008, e.movementY * .006); else if (e.pointerType === 'mouse') point(e); });
+  // Firefox reports no movementX for a finger, so the distance comes from the position. A second finger is left to pinch-zoom.
+  let grip = null;
+  on(canvas, 'pointerdown', e => { if (!e.isPrimary) return; canvas.setPointerCapture(e.pointerId); grip = [e.clientX, e.clientY]; });
+  on(canvas, 'pointermove', e => { if (e.isPrimary && canvas.hasPointerCapture(e.pointerId)) { const dx = e.clientX - grip[0], dy = e.clientY - grip[1]; grip = [e.clientX, e.clientY]; turn(dx * .008, dy * .006); } else if (e.pointerType === 'mouse') point(e); });
   on(canvas, 'pointerup', e => { if (e.pointerType !== 'mouse') point(e); });
   on(canvas, 'pointerleave', () => { if (picked) { mark(null); redraw(); } });
   on(canvas, 'keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey) return; const step = {ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1]}[e.key]; if (step) { e.preventDefault(); turn(...step); } });

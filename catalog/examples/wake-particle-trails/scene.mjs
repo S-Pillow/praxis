@@ -8,17 +8,16 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const TINT = {sparks: 0xff8a3c, mist: 0x7fd6cf, ribbons: 0xe07ab4};
 const picked = () => document.querySelector('input[name=trail]:checked').value;
 let renderer;
-try { renderer = new T.WebGLRenderer({canvas, antialias: true}); }
-catch (error) { canvas.hidden = true; status.textContent = 'This browser could not start WebGL2, so the trail cannot be shown.'; }
 let active = null;
 export function unmount() { active?.(); active = null; }
 export function mount() {
   unmount();
-  if (!renderer) renderer = new T.WebGLRenderer({canvas, antialias: true});
+  try { renderer = new T.WebGLRenderer({canvas, antialias: true}); }
+  catch (error) { canvas.hidden = true; status.textContent = 'This browser could not start WebGL2, so the trail cannot be shown.'; return unmount; }
   active = start();
   return unmount;
 }
-if (renderer) mount();
+mount();
 
 function start() {
   const lifetime = new AbortController();
@@ -89,6 +88,7 @@ function start() {
     if (ray.ray.intersectPlane(plane, goal)) { limit(); drift(false); settle(.35); }
   });
   on(canvas, 'keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return; // leave browser shortcuts alone
     const d = {ArrowLeft: [-.55, 0], ArrowRight: [.55, 0], ArrowUp: [0, .35], ArrowDown: [0, -.35]}[e.key];
     if (!d) return;
     e.preventDefault(); drift(false); goal.x += d[0]; goal.y += d[1]; limit(); settle(.35);
