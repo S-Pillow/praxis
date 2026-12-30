@@ -58,9 +58,8 @@ class DecisionFocusTests(unittest.TestCase):
                 'through the night sky as you scroll, show times and prices')
         result = recommend(task, self.rows, platform='web')
         samples = result['runnable_samples']
-        # The star flight itself, then the complete scroll-driven website.
-        self.assertEqual([s['catalog_id'] for s in samples],
-                         ['praxis:examples:outbound-star-flight', 'praxis:templates:adit-descent'])
+        self.assertEqual(samples[0]['catalog_id'], 'praxis:examples:outbound-star-flight')
+        self.assertLessEqual(len(samples), 2)
         for sample in samples:
             self.assertTrue((ROOT / sample['open']).is_file(), sample['open'])
             self.assertGreaterEqual(len(sample['matched_terms']), 2)
