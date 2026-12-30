@@ -6,12 +6,12 @@
     "normalized_name": "DOORWAY walk-through portal between two 3D worlds",
     "description": "A freestanding door in a snowy wood opens onto a meadow, a desert or a night wood. The view through it shifts correctly as the camera moves, and you can walk through, arrive in the other world and look back. Reusable doorway.mjs joins any two Three.js scenes that share coordinates. All four worlds are generated in code.",
     "source_repo": "S-Pillow/praxis",
-    "source_url": "https://github.com/S-Pillow/praxis/blob/e11f14a639a3613e5cbe752002e1e56b679ec8c4/catalog/examples/doorway-portal/doorway.mjs",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/c3e2aa7fb0fce688765250c8efb7c32d168c84ef/catalog/examples/doorway-portal/doorway.mjs",
     "source_path_or_key": "catalog/examples/doorway-portal/doorway.mjs",
-    "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+    "source_ref": "c3e2aa7fb0fce688765250c8efb7c32d168c84ef",
     "verified_at": "2026-12-30",
     "source_license": "Apache-2.0 original Praxis code; bundled Drei Vanilla subset and Three.js under MIT",
-    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/e11f14a639a3613e5cbe752002e1e56b679ec8c4/LICENSE",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/c3e2aa7fb0fce688765250c8efb7c32d168c84ef/LICENSE",
     "asset_license_status": "not_applicable",
     "redistribution_status": "approved_for_bundle",
     "attribution_requirements": "Keep shared-drei-vanilla/LICENSE-DREI-VANILLA.txt and the shared-three-r182 notice.",
@@ -22,10 +22,10 @@
     "design_tokens": null,
     "preview_reference": "catalog/examples/doorway-portal/index.html",
     "compatibility_restrictions": [
-      "Serve over HTTP and keep the sibling shared-three-r182 and shared-drei-vanilla folders",
+      "Serve over HTTP and keep the sibling shared-three-r182, shared-drei-vanilla and shared-nature-kit folders",
       "Needs WebGL2; a still diagram is shown without it",
       "One flat doorway at the origin; the camera must pass through the opening, and walking around the frame is not handled",
-      "Draws both worlds every frame; light and shadows do not cross between them; no doorway within a doorway",
+      "Draws both worlds while the opening is on screen; light and shadows do not cross between them; no doorway within a doorway",
       "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim"
     ],
     "platforms": [

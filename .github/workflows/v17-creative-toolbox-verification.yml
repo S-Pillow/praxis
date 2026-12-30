@@ -1,7 +1,7 @@
 name: Creative Toolbox development verification
 on:
   push:
-    branches: [dev/v17-creative-toolbox, claude/project-thread-ccfl8x, claude/project-thread-l449ol]
+    branches: [dev/v17-creative-toolbox, claude/project-thread-ccfl8x, claude/project-thread-l449ol, claude/project-thread-gwjq1o]
 permissions:
   contents: read
 # A newer push replaces the run of an older one on the same branch.
@@ -111,6 +111,11 @@ jobs:
           node --check catalog/examples/tare-model-weight/scene.mjs
           node --check catalog/examples/glasswork-refraction/scene.mjs
           node --check catalog/examples/filament-procedural-lamp/scene.mjs
+          node --check catalog/examples/filament-procedural-lamp/room.mjs
+          node --check catalog/examples/shared-nature-kit/nature.mjs
+          node --check catalog/examples/doorway-portal/worlds.mjs
+          node --check catalog/examples/seachange-environment-transition/places.mjs
+          node --check catalog/examples/overture-timeline-scene/pavilion.mjs
           node --check catalog/examples/trace-reference-object/scene.mjs
           node --check catalog/examples/detent-interface-sounds/timer.mjs
           node --check catalog/examples/detent-interface-sounds/ui-sound.mjs

@@ -88,6 +88,8 @@ def assert_catalog_extension(test, root, commit):
         'entries/praxis-light-shaft-examples.json',
         'entries/praxis-distance-field-examples.json',
         'entries/praxis-environment-transition-examples.json',
+        'examples/shared-nature-kit/README.md',
+        'examples/shared-nature-kit/nature.mjs',
         'examples/shared-volume-pass/README.md',
         'examples/shared-volume-pass/volume.mjs',
         'examples/cumulus-volumetric-clouds/README.md',
@@ -126,6 +128,7 @@ def assert_catalog_extension(test, root, commit):
         'examples/filament-procedural-lamp/README.md',
         'examples/filament-procedural-lamp/index.html',
         'examples/filament-procedural-lamp/lamp.mjs',
+        'examples/filament-procedural-lamp/room.mjs',
         'examples/filament-procedural-lamp/scene.mjs',
         'examples/trace-reference-object/README.md',
         'examples/trace-reference-object/index.html',
@@ -334,7 +337,7 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['inspected_source_blob'], '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl'])
     item = after['records'].pop('praxis:examples:cumulus-volumetric-clouds')
-    test.assertEqual(item['inspected_source_blob'], '93bb39445145e47213ed07b3a87f3a8aa912e6d2')
+    test.assertEqual(item['inspected_source_blob'], '66f5d3aafa0bbe826cf8982130087e677e58ad9d')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
     item = after['records'].pop('praxis:examples:nave-light-shafts')
     test.assertEqual(item['inspected_source_blob'], '7b2101fce61ecc8e5b8ce3a2daa2a43269a9bfc1')
@@ -346,7 +349,7 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['inspected_source_blob'], '1f372716cf51e5b5793b8267bc226f7470058d64')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl2'])
     item = after['records'].pop('praxis:examples:doorway-portal')
-    test.assertEqual(item['inspected_source_blob'], '4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63')
+    test.assertEqual(item['inspected_source_blob'], '92a1a07639958480370aa850b1126b38f4a109ae')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
     item = after['records'].pop('praxis:examples:glasswork-refraction')
     test.assertEqual(item['inspected_source_blob'], 'f344d9a8dd5f5476f530b083bf9d7df5a30a07a8')
@@ -432,7 +435,7 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['inspected_source_blob'], '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc')
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:cumulus-volumetric-clouds')
-    test.assertEqual(item['inspected_source_blob'], '93bb39445145e47213ed07b3a87f3a8aa912e6d2')
+    test.assertEqual(item['inspected_source_blob'], '66f5d3aafa0bbe826cf8982130087e677e58ad9d')
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:nave-light-shafts')
     test.assertEqual(item['inspected_source_blob'], '7b2101fce61ecc8e5b8ce3a2daa2a43269a9bfc1')
@@ -444,7 +447,7 @@ def assert_catalog_extension(test, root, commit):
     test.assertEqual(item['inspected_source_blob'], '1f372716cf51e5b5793b8267bc226f7470058d64')
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:doorway-portal')
-    test.assertEqual(item['inspected_source_blob'], '4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63')
+    test.assertEqual(item['inspected_source_blob'], '92a1a07639958480370aa850b1126b38f4a109ae')
     test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:examples:glasswork-refraction')
     test.assertEqual(item['inspected_source_blob'], 'f344d9a8dd5f5476f530b083bf9d7df5a30a07a8')
