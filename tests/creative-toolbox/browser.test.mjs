@@ -288,8 +288,14 @@ test('CARVE and WAKE: browser shortcuts are left alone, and a refused restart sa
 test('ASCENT: sky colors follow the physics from ground to space, and every control works', {skip}, async () => {
   const wide = {init: FRAME_BY_FRAME, viewport: {width: 640, height: 480}}, sample = 'ascent-atmosphere/index.html';
   const settled = page => page.waitForFunction(() => document.getElementById('status').textContent === '' && !document.getElementById('controls').disabled, null, {timeout: 600000, polling: 200});
-  const {page, faults, close} = await open(sample + '?bounces=1', wide), waiting = () => page.evaluate(() => window.framesWaiting());
-  assert.ok(await page.locator('#still').isVisible(), 'diagram while loading');
+  // Noted by the page at the moment it says it is working, so a fast machine cannot finish before anyone looks.
+  const watch = () => new MutationObserver(() => {
+    const status = document.getElementById('status'), still = document.getElementById('still'), view = document.getElementById('view');
+    if (!window.whileLoading && status?.textContent.startsWith('Working out')) window.whileLoading = {diagram: still.checkVisibility(), sky: view.checkVisibility()};
+  }).observe(document, {subtree: true, childList: true, characterData: true});
+  const {page, faults, close} = await open(sample + '?bounces=1', {...wide, init: {content: `(${FRAME_BY_FRAME})(); (${watch})();`}}), waiting = () => page.evaluate(() => window.framesWaiting());
+  await page.waitForFunction(() => window.whileLoading, null, {timeout: 60000, polling: 100});
+  assert.deepEqual(await page.evaluate(() => window.whileLoading), {diagram: true, sky: false}, 'diagram while loading');
   await settled(page); await step(page, 2); assert.equal(await waiting(), 0, 'no frames while still');
   const set = async (climb, sun, cloud = 0) => { for (const [id, v] of [['climb', climb], ['sun', sun], ['cloud', cloud]]) await page.locator('#' + id).fill(String(v)); await step(page, 2); };
   const picture = name => shot(page, '#view', name);
