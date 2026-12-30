@@ -1258,6 +1258,20 @@
         "webgl2"
       ],
       "observation": "ES modules using the Three.js r182 WebGLRenderer, which requires WebGL2. The complete text stays readable without WebGL2 or JavaScript."
+    },
+    "praxis:examples:outbound-star-flight": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "41bf22e638917e96590b37109bd252f624380046",
+      "catalog_source_path": "catalog/examples/outbound-star-flight/index.html",
+      "inspected_source_path": "catalog/examples/outbound-star-flight/index.html",
+      "inspected_source_blob": "29114f10ab44cf4d00ee8231531a7089b734b2b1",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules using the Three.js r182 WebGLRenderer, which requires WebGL2, with GLSL points and lines. The text stays readable without WebGL2 or JavaScript."
     }
   }
 }

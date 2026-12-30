@@ -763,6 +763,32 @@ def source_identity(files, commit, tree, version, state):
                 or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
             raise ValueError('ADIT inventory, source, library, font or license identity mismatch')
         expected_count += 1
+    star_flight_path = 'catalog/entries/praxis-star-flight-examples.json'
+    if star_flight_path in files:
+        # OUTBOUND needs the shared Three.js build, timeline and typefaces beside it.
+        rows = json.loads(files[star_flight_path])
+        folder = 'catalog/examples/outbound-star-flight/'
+        expected_blobs = {**shared_r182, **{'catalog/examples/' + path: sha for path, sha in {
+            'outbound-star-flight/LICENSE-HOSHI-STARS.txt': '4e437e376251f43361be6c158c905bcfb6990feb',
+            'outbound-star-flight/README.md': '7c42673a378a3dfbfe12db5857ab2770a82387f6',
+            'outbound-star-flight/flight.mjs': '2f54c6e8f57227b5c65c14c50306a6d401d02269',
+            'outbound-star-flight/index.html': '29114f10ab44cf4d00ee8231531a7089b734b2b1',
+            'outbound-star-flight/scene.mjs': '52cb58dc5e068f099abf53c9ad93d5cd4fba2ea2',
+            'outbound-star-flight/stars.mjs': '742809d35d4381b3f5db358403eb7c4f942d2ec3',
+            'shared-motion/timeline.mjs': '2d62c663669824e86318da0c3db82c04b66a132d',
+        }.items()}}
+        shared_type = ('fonts.css', 'anybody.woff2', 'literata.woff2', 'LICENSE-ANYBODY.txt', 'LICENSE-LITERATA.txt')
+        if (len(rows) != 1 or rows[0]['catalog_id'] != 'praxis:examples:outbound-star-flight'
+                or rows[0]['source_repo'] != 'S-Pillow/praxis'
+                or rows[0]['source_ref'] != '41bf22e638917e96590b37109bd252f624380046'
+                or rows[0]['source_path_or_key'] != folder + 'index.html'
+                or rows[0]['preview_reference'] != folder + 'index.html'
+                or rows[0]['entry_type'] != 'example'
+                or rows[0]['redistribution_status'] != 'approved_for_bundle'
+                or any('catalog/examples/shared-type/' + name not in files for name in shared_type)
+                or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
+            raise ValueError('OUTBOUND inventory, source, star data, library, font or license identity mismatch')
+        expected_count += 1
     motion_path = 'catalog/entries/praxis-motion-examples.json'
     if motion_path in files:
         # Four samples and the modules they share are one unit: all present, or none.

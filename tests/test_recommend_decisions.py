@@ -58,7 +58,7 @@ class DecisionFocusTests(unittest.TestCase):
                 'through the night sky as you scroll, show times and prices')
         result = recommend(task, self.rows, platform='web')
         samples = result['runnable_samples']
-        self.assertEqual(samples[0]['catalog_id'], 'praxis:templates:adit-descent')
+        self.assertEqual(samples[0]['catalog_id'], 'praxis:examples:outbound-star-flight')
         self.assertLessEqual(len(samples), 2)
         for sample in samples:
             self.assertTrue((ROOT / sample['open']).is_file(), sample['open'])
@@ -69,6 +69,20 @@ class DecisionFocusTests(unittest.TestCase):
         context = retrieve(resolve('ui-build', [14]), task, 'web')
         lookup = next(s['lookup'] for s in context['specialists'] if s.get('lookup'))
         self.assertEqual(lookup['runnable_samples'], samples)
+
+    def test_plain_words_for_space_find_the_star_flight(self):
+        def ids(task):
+            return [s['catalog_id'] for s in recommend(task, self.rows, platform='web').get('runnable_samples', [])]
+        for task in ('Build a website with a star field background', 'Build a page that takes people on a space journey',
+                     'Build a site where you fly through the stars to the galaxy as you scroll',
+                     'Add a night sky with constellations to the landing page',
+                     'Make an outer space hero for an astronomy club website'):
+            with self.subTest(task=task):
+                self.assertEqual(ids(task)[:1], ['praxis:examples:outbound-star-flight'])
+        for task in ('Build a five star hotel website', 'Build a review widget with star ratings',
+                     'Build a landing page for a coworking space', 'Build a website for a Samsung Galaxy repair shop'):
+            with self.subTest(task=task):
+                self.assertNotIn('praxis:examples:outbound-star-flight', ids(task))
 
     def picks(self, task):
         return {r['role']: r['original_name'] for r in recommend(task, self.rows, platform='web')['references']}
