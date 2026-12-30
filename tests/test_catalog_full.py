@@ -96,6 +96,9 @@ class PopulatedCatalogTests(unittest.TestCase):
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:templates:adit-descent':
                 expected = '93445ebf7a91b551a1906c1dd0cda0c8ad889519'
+            if x["catalog_id"] == 'praxis:examples:outbound-star-flight':
+                expected = '41bf22e638917e96590b37109bd252f624380046'
+                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in {'praxis:examples:heft-rigid-bodies', 'praxis:examples:tether-balanced-mobile', 'praxis:examples:atrium-walkable-gallery'}:
                 expected = '5a2a3620bfa6805f19f2dd19e7479ff1a6c11a6c' if x["catalog_id"] == 'praxis:examples:atrium-walkable-gallery' else '6366ca6696ed86d61cbdfd06cf78525f13e8c122'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")

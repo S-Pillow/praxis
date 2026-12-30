@@ -190,6 +190,13 @@ def assert_catalog_extension(test, root, commit):
         'examples/slipstream-text-flow/lib/pretext.module.js',
         'examples/slipstream-text-flow/page.mjs',
         'entries/praxis-complete-templates.json',
+        'entries/praxis-star-flight-examples.json',
+        'examples/outbound-star-flight/LICENSE-HOSHI-STARS.txt',
+        'examples/outbound-star-flight/README.md',
+        'examples/outbound-star-flight/flight.mjs',
+        'examples/outbound-star-flight/index.html',
+        'examples/outbound-star-flight/scene.mjs',
+        'examples/outbound-star-flight/stars.mjs',
         'entries/praxis-immersive-template.json',
         'examples/template-adit-descent/README.md',
         'examples/template-adit-descent/index.html',
@@ -389,6 +396,9 @@ def assert_catalog_extension(test, root, commit):
         item = after['records'].pop(cid)
         test.assertEqual(item['inspected_source_blob'], blob)
         test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript'])
+    item = after['records'].pop('praxis:examples:outbound-star-flight')
+    test.assertEqual(item['inspected_source_blob'], '29114f10ab44cf4d00ee8231531a7089b734b2b1')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
     item = after['records'].pop('praxis:templates:adit-descent')
     test.assertEqual(item['inspected_source_blob'], '2db565d557eb8fff27522c96ab485e172732af11')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'webgl2'])
@@ -493,6 +503,9 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:atrium-walkable-gallery')
     test.assertEqual(item['inspected_source_blob'], '5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2')
     test.assertEqual(item['role'], 'complete_composition')
+    item = after['records'].pop('praxis:examples:outbound-star-flight')
+    test.assertEqual(item['inspected_source_blob'], '29114f10ab44cf4d00ee8231531a7089b734b2b1')
+    test.assertEqual(item['role'], 'graphics_study')
     item = after['records'].pop('praxis:templates:adit-descent')
     test.assertEqual(item['inspected_source_blob'], '2db565d557eb8fff27522c96ab485e172732af11')
     test.assertEqual(item['role'], 'complete_composition')

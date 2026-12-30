@@ -155,3 +155,7 @@ Catalog 5,555 combined. Rights, limits and findings: [record](../research/v17-cr
 ## Immersive website template added
 
 Catalog 5,556 combined. Limits: [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md). Owner review pending; v1.7 is not ready to release.
+
+## Star flight sample added
+
+Catalog 5,557 combined. Star data terms and limits: [record](../research/v17-creative-toolbox/OUTBOUND.md). Owner review pending; v1.7 is not ready to release.

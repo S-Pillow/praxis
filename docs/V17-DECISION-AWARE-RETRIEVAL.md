@@ -60,3 +60,7 @@ The planetarium test also got a palette for remote work and an Android font, bec
 Checked on 2026-12-30 with 32 requests used while writing the rule, 28 more seen before the vocabulary was finished, and 24 written after the rule was fixed. The planetarium now gets the space direction Rim, the Space Tech palette and a technical font. Among the last 24, no pick became less fitting, and most changes removed a construction direction or a directory palette that had matched the word "site".
 
 Known limits: subjects outside the list still depend on shared words. A furniture maker still gets a meme maker palette, and a page with a quote form gets the form builder palette. Add a subject to the list for such cases, never a rule for one request.
+
+Words with several everyday meanings, such as "space", "star" and "galaxy", name a subject only inside a phrase (`SUBJECT_PHRASES`): "outer space" is astronomy, while a coworking space, a star rating and a Galaxy phone are not. The first version got these wrong; the star flight thread found it.
+
+`runnable_samples` now keeps its second place for a complete template when one matches, so a single effect does not hide a whole page that fits. Everyday words no longer count towards the two matching words.

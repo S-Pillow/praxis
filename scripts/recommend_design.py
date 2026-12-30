@@ -691,20 +691,20 @@ def rank_word_forms(query, entries, limit, fields):
 SUBJECT_WORDS = {subject: tuple(filed.split()) for subjects, filed in (
     ('accountant accounting accountancy bookkeeper tax', 'accounting banking financial'),
     ('architect architecture', 'architecture architect'),
-    ('artist gallery exhibition painter sculptor', 'gallery exhibition artistic'),
-    ('astronomy galaxy observatory planet planetarium rocket space spacecraft star telescope universe cosmos', 'space aerospace orbit sci'),
+    ('artist exhibition painter sculptor', 'gallery exhibition artistic'),
+    ('astronomy astronomer astronaut constellation cosmos observatory planet planetarium rocket spacecraft spaceship stargazing telescope', 'space aerospace orbit sci'),
     ('bakery baker cake pastry', 'bakery cafe culinary artisan'),
-    ('team colleague coworker', 'collaboration workflow'),
+    ('colleague coworker', 'collaboration workflow'),
     ('band concert gig musician', 'music gigs entertainment'),
-    ('bank banking loan mortgage', 'banking financial'),
+    ('banking loan mortgage', 'banking financial'),
     ('brewery beer pub winery wine vineyard', 'brewery winery wine craft'),
     ('budget spending expense', 'finance financial'),
-    ('builder construction roofer contractor', 'construction contractor'),
+    ('construction roofer', 'construction contractor'),
     ('charity donation fundraising nonprofit', 'charity'),
     ('child children kid toddler', 'kids playful childcare'),
     ('church mosque synagogue temple parish', 'church religious'),
     ('cinema film movie', 'cinema film cinematic'),
-    ('clinic doctor hospital patient surgery', 'medical clinic patients'),
+    ('clinic doctor hospital', 'medical clinic patients'),
     ('coffee cafe barista roaster roastery', 'coffee roastery cafe culinary'),
     ('course lesson tutor tuition', 'course learning education'),
     ('dentist dental orthodontist', 'dental clinic medical'),
@@ -720,25 +720,33 @@ SUBJECT_WORDS = {subject: tuple(filed.split()) for subjects, filed in (
     ('hotel hostel guesthouse', 'hotel hospitality'),
     ('jewelry jewellery jeweller boutique', 'luxury fashion'),
     ('law lawyer legal solicitor attorney', 'legal authority'),
-    ('library librarian', 'library'),
     ('museum heritage', 'museum gallery'),
     ('news newspaper journalist journalism', 'news journalism'),
-    ('note notebook', 'notes writing'),
+    ('notebook', 'notes writing'),
     ('nursery childminder daycare preschool kindergarten', 'childcare daycare kids'),
     ('photographer photography', 'photography photographer portfolio'),
-    ('realtor estate property landlord', 'estate property'),
+    ('realtor estate landlord', 'estate property'),
     ('recipe cooking cook chef', 'recipe cooking culinary food'),
-    ('restaurant bistro diner menu', 'restaurant culinary food'),
+    ('restaurant bistro diner', 'restaurant culinary food'),
     ('school teacher pupil classroom', 'school educational education'),
-    ('solar wind renewable climate', 'sustainable climate'),
-    ('spanish french german vocabulary', 'language learning'),
+    ('solar renewable', 'sustainable climate'),
+    ('vocabulary', 'language learning'),
     ('therapist therapy counselling counselor', 'mental calm wellness'),
-    ('travel tourism tour trip', 'travel tourism'),
+    ('travel tourism', 'travel tourism'),
     ('vet veterinary veterinarian', 'veterinary clinic'),
     ('wedding bride groom', 'wedding romance'),
     ('yoga pilates', 'yoga wellness'),
     ('zoo wildlife safari aquarium', 'nature organic'),
 ) for subject in subjects.split()}
+# Words with several everyday meanings name a subject only inside a phrase: "outer space"
+# is astronomy, while a coworking space, a star rating and a Galaxy phone are not.
+SUBJECT_PHRASES = tuple((re.compile(pattern), subject) for pattern, subject in (
+    (r'\b(?:night sky|outer space|solar system|milky way|(?:the|distant|spiral) (?:stars|galaxy|galaxies|universe)|star ?(?:flight|field|map|chart)s?'
+     r'|space (?:travel|flight|exploration|journey|mission|station|museum|agency|telescope)s?)\b', 'astronomy'),
+    (r'\b(?:learn(?:ing)?|teach(?:es|ing)?|practi[cs](?:e|ing)) (?:english|spanish|french|german|italian|japanese|chinese|a language|languages)\b', 'vocabulary'),
+    (r'\bnote[- ]taking\b', 'notebook'),
+    (r'\bteam (?:plan|work|project)s?\b', 'coworker'),
+))
 # Verbs, pronouns and page parts that happen to occur in record names. They say
 # what a page does, not what it is about, so they do not choose its look.
 INCIDENTAL_WORDS = frozenset('''you your yours people person someone anyone everyone site sites work works
@@ -754,10 +762,15 @@ def named_subject(task, words):
     That is the first one named, and the last word of a run: the subject of
     "a children's hospital charity with games" is the charity.
     """
+    text = re.sub(r"['\u2019]s\b", '', str(task).lower())
+    named = {subject for pattern, subject in SUBJECT_PHRASES
+             for match in pattern.finditer(text) if set(terms(match.group())) & set(words)}
+    for pattern, subject in SUBJECT_PHRASES:
+        text = pattern.sub(f' {subject} ' if subject in named else r'\g<0>', text)
     subject = None
-    for token in re.findall(r"[a-z0-9]+|[^\sa-z0-9]", re.sub(r"['’]s\b", '', str(task).lower())):
+    for token in re.findall(r"[a-z0-9]+|[^\sa-z0-9]", text):
         key = next((k for k in (token, word_form(token)) if k in SUBJECT_WORDS), None)
-        if key and (token in words or key in words):
+        if key and (token in words or key in words or key in named):
             subject = key
         elif subject:
             break
@@ -766,7 +779,10 @@ def named_subject(task, words):
 
 def identity_evidence(entry):
     """What a direction, palette or font record says it is for: name and keywords, not prose."""
-    return set(terms(entry['original_name'])) | {t for k in entry.get('keywords', []) for t in terms(k)}
+    name = entry['original_name']
+    if entry.get('entry_type') == 'font_pairing':
+        name = re.sub(r'\([^)]*\)', ' ', name)  # typeface names, as in "Space Grotesk"
+    return set(terms(name)) | {t for k in entry.get('keywords', []) for t in terms(k)}
 
 
 def rank_identity(task, words, pool, fields, named):
@@ -1095,19 +1111,26 @@ def runnable_samples(task, entries, mode, platform, signals, words, limit=2):
     Without this list the agent would not learn that a sample exists. Samples
     stay separate, so they never displace or reorder a reference.
     """
-    pool = [e for e in entries
-            if e.get('entry_type') in ('template', 'example')
-            and e.get('redistribution_status') == 'approved_for_bundle'
-            and str(e.get('preview_reference') or '').startswith('catalog/examples/')
-            and str(e.get('preview_reference')).endswith('.html')]
-    # Advisory links belong to focused lookups, so an ordinary lookup does not read them.
-    found = decision_references('graphics', pool, mode, platform, signals, words, 5, task=task, advisory_links={})
-    # One shared word is usually incidental, as in "event" for a festival page and an event log.
-    found = [item for item in found if len({word_form(w) for w in item['matched_terms']}) >= 2]
+    def matching(kinds):
+        pool = [e for e in entries
+                if e.get('entry_type') in kinds
+                and e.get('redistribution_status') == 'approved_for_bundle'
+                and str(e.get('preview_reference') or '').startswith('catalog/examples/')
+                and str(e.get('preview_reference')).endswith('.html')]
+        # Advisory links belong to focused lookups, so an ordinary lookup does not read them.
+        found = decision_references('graphics', pool, mode, platform, signals, words, 5, task=task, advisory_links={})
+        # One shared word is usually incidental, as in "event" for a festival page and an event log.
+        return [item for item in found
+                if len({word_form(w) for w in item['matched_terms'] if w not in INCIDENTAL_WORDS}) >= 2]
+
+    found = matching(('template', 'example'))[:limit]
+    if limit > 1 and not any(item['entry_type'] == 'template' for item in found):
+        # A complete page beside a single effect says more than a second effect.
+        found = found[:limit - 1] + matching(('template',))[:1]
     return [{**{key: item[key] for key in ('catalog_id', 'entry_type', 'original_name', 'description')},
              'open': item['preview_reference'], 'matched_terms': item['matched_terms'],
              **({'practical_role': item['practical_role']} if 'practical_role' in item else {})}
-            for item in found[:limit]]
+            for item in found]
 
 
 def preservation_only_style_mentions(task, signals):

@@ -261,3 +261,7 @@ CUMULUS (clouds), NAVE (light shafts), MELD (shapes that melt together) and SEAC
 ## Immersive website template added — 30 December 2026
 
 ADIT, a complete website that scrolls down through one 3D place; catalog 5,556 combined. See [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md).
+
+## Star flight sample added — 30 December 2026
+
+OUTBOUND, a scroll-driven flight from the night sky through 5,080 real stars to the galaxy; catalog 5,557 combined. See [record](../research/v17-creative-toolbox/OUTBOUND.md).
