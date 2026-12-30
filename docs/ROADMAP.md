@@ -213,3 +213,8 @@ The motion-optional landscape is registered, packaged and browser-checked beside
 ## Atmosphere sample added — 30 December 2026
 
 ASCENT, a ground-to-space atmosphere with no data files; catalog 5,525. See [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). Next: Drei Vanilla, Emil motion.
+
+
+## Doorway and glass samples added — 30 December 2026
+
+DOORWAY, GLASSWORK and a one-command sample starter; catalog 5,527. See [record](../research/v17-creative-toolbox/DREI-DOORWAY-GLASSWORK.md). Next: Emil motion.

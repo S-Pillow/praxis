@@ -22,8 +22,12 @@ Upstream waits for the browser idle signal between steps. On a page that draws n
 
 ## Not established
 
-Start-up time and compatibility on a real graphics card, Firefox, Safari, phones, screen readers, or accuracy against measured skies. In software rendering the default start takes about a minute. GitHub CI had not run when this was written.
+Speed on slower graphics cards, Safari, phones, screen readers, or accuracy against measured skies. In software rendering the default start takes about a minute.
+
+## Results since
+
+All four GitHub jobs passed on the first attempt at 173b5e93 (run 52703004351). On 30 December 2026 the owner ran it in Firefox on a Windows PC with an AMD RX 9070 XT: about 3 seconds to work out the light at full quality, and a smooth climb. That is one person's report on one PC, not a measured frame rate.
 
 ## Next
 
-Drei Vanilla and Emil motion work, as already queued. The upstream volumetric clouds package needs its own rights and data review.
+Drei Vanilla is [done](DREI-DOORWAY-GLASSWORK.md); Emil motion work is next. The upstream volumetric clouds package needs its own rights and data review.
