@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MONOLITH / Letters that cast shadows</title>
+<link rel="stylesheet" href="../shared-type/fonts.css">
+<style>
+:root{--ink:#2b1524;--sand:#f3d9c0;background:var(--sand);color:var(--ink);font:550 16px/1.45 Anybody,"Arial Narrow",sans-serif;font-stretch:90%}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+main{position:relative;flex:1;min-height:62vh;overflow:hidden;background:linear-gradient(#e9b48f,#f6d9b4 58%,#c98a6b 58%,#b87456)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}
+#still{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0 5vw;font:900 clamp(46px,15vw,220px)/1 Anybody,sans-serif;font-stretch:118%;color:#fff3e2;text-transform:uppercase;text-shadow:1px 1px #a13c2e,2px 2px #a13c2e,3px 3px #a13c2e,4px 4px #a13c2e,5px 5px #a13c2e,6px 6px #a13c2e,7px 7px #a13c2e,8px 8px #a13c2e;overflow-wrap:anywhere;text-align:center}#still[hidden]{display:none}
+footer{padding:20px clamp(18px,4vw,56px) 24px}fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end}label{display:grid;gap:4px}
+input{font:inherit;color:inherit}input[type=text]{width:11em;font-size:20px;font-weight:800;text-transform:uppercase;border:0;border-bottom:3px solid;background:none;padding:6px 0;border-radius:0}input[type=range]{width:180px;height:32px;margin:0;accent-color:#a13c2e}
+button{font:inherit;font-weight:800;padding:12px 20px;border:0;background:var(--ink);color:var(--sand);cursor:pointer;min-width:7.5em}
+:focus-visible{outline:3px solid #a13c2e;outline-offset:3px}canvas:focus-visible{outline-offset:-5px}#status{margin:12px 0 0;min-height:1.45em}
+@media(max-width:600px){fieldset{gap:12px 20px}input[type=range]{width:150px}}
+@media(forced-colors:active){button{border:1px solid ButtonText}}
+</style>
+<script type="importmap">{"imports":{"three":"../shared-three-r182/three.module.min.js"}}</script>
+</head><body>
+<main><h1 id="still">Stand up</h1><canvas id="view" tabindex="0" role="img" aria-label="The words Stand up as huge solid letters on open ground, with long shadows." hidden></canvas></main>
+<footer><fieldset id="controls" disabled><label>Your words<input id="text" type="text" maxlength="14" value="Stand up" autocomplete="off" spellcheck="false"></label>
+<label>Sun height<input id="sun" type="range" min="5" max="70" value="8"></label><label>Sun direction<input id="turn" type="range" min="-180" max="180" value="150"></label><label>Step back<input id="far" type="range" min="0" max="100" value="0"></label>
+<button id="motion" type="button">Sink</button></fieldset><p id="status" role="status">Loading. Open this page through a local web server.</p></footer>
+<script type="module" src="./scene.mjs"></script></body></html>

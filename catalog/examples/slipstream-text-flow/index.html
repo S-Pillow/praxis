@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SLIPSTREAM / Text that makes way</title>
+<link rel="stylesheet" href="../shared-type/fonts.css">
+<style>
+:root{--paper:#cfe4ee;--ink:#0d2340;--hot:#d3301a;--pad:clamp(20px,5vw,80px);background:var(--paper);color:var(--ink);font:400 18px/27px Literata,Georgia,serif}
+*{box-sizing:border-box}body{margin:0;padding:clamp(28px,5vh,56px) var(--pad) 80px;max-width:1500px;margin-inline:auto;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between;margin-bottom:36px}
+h1{font:560 clamp(38px,5.6vw,84px)/1 Literata,Georgia,serif;letter-spacing:-.03em;margin:0;max-width:11em;text-wrap:balance}
+#controls{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;font-size:16px}
+.pick{display:flex;gap:4px}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.pick span,button{display:block;padding:8px 14px;border:1.5px solid var(--ink);background:none;color:inherit;font:inherit}
+.pick input:checked+span,button[aria-pressed=true]{background:var(--ink);color:var(--paper)}button{cursor:pointer}
+:focus-visible,.pick input:focus-visible+span{outline:3px solid var(--hot);outline-offset:3px}
+.field{position:relative}#story p{margin:0;max-width:40em}#story p+p{text-indent:1.4em}
+#shape{position:absolute;left:0;top:0;border:0;padding:0;background:none;cursor:grab;touch-action:none;color:var(--hot);display:block;z-index:1}#shape:active{cursor:grabbing}#shape canvas{display:block;width:100%;height:100%;pointer-events:none}
+#shape[hidden]{display:none}#status{margin:28px 0 0;font-size:16px;font-variant-numeric:tabular-nums}
+@media(forced-colors:active){.pick input:checked+span,button[aria-pressed=true]{outline:3px solid Highlight}}
+</style></head><body>
+<header><h1>The letter that lost its place</h1>
+<fieldset id="controls" disabled><legend style="position:absolute;clip-path:inset(50%)">Shape in the text</legend>
+<div class="pick" role="radiogroup" aria-label="Shape"><label><input type="radio" name="kind" value="&amp;" checked><span>&amp;</span></label><label><input type="radio" name="kind" value="S"><span>S</span></label><label><input type="radio" name="kind" value="disc"><span>Disc</span></label></div>
+<div class="pick" role="radiogroup" aria-label="Text runs"><label><input type="radio" name="sides" value="both" checked><span>Both sides</span></label><label><input type="radio" name="sides" value="one"><span>One side</span></label></div>
+<button id="drift" type="button" aria-pressed="false">Drift</button></fieldset></header>
+<main><div class="field" id="field"><article id="story">
+<p>For a good part of the nineteenth century, children who recited the alphabet did not stop at Z. There was one more to say, and it was not a sound at all but a whole word. It sat at the end of the row in school primers, round and slightly smug, and it was called “and”.</p>
+<p>Saying it aloud caused trouble. A letter that was also a word, such as A or I, was announced with the Latin phrase “per se”, meaning by itself, so that nobody would mistake it for part of the next thing. The last item in the list therefore came out as “and, per se and”. Say that quickly at the end of twenty-six letters, several hundred times, in a room full of eight-year-olds who would like to go outside. What survives is “ampersand”.</p>
+<p>The shape is far older than the name. It is the Latin word “et”, written fast. An example was scratched on a wall in Pompeii before the volcano sealed the town in the year 79, with the E and the T already leaning on each other. Scribes went on joining them for centuries, each saving a stroke here and a lift of the pen there, until the two letters had become one knot. In many italic typefaces you can still pull the knot apart by eye and find the E, then the T with its crossbar flung out to the right.</p>
+<p>There was a rival. Tiro, who took dictation for Cicero, is credited with a system of shorthand whose sign for “and” looked rather like a 7. It did well for a thousand years and still turns up on signs in Ireland. But the knot had the better figure, and printers liked it. It could fill a short line, close up a long one and give a dull title page something to look at.</p>
+<p>That is still its job. An ampersand is the one character in most typefaces where the designer is allowed to show off, because nobody has to read very many of them in a row. It holds a partnership together on a shop front. It stands in the middle of things and lets the words on either side arrange themselves around it, which is what these are doing now.</p>
+</article><button id="shape" type="button" hidden aria-label="Shape in the text. Drag it, or move it with the arrow keys."><canvas></canvas></button></div>
+<p id="status">Drag the red shape, or select it and use the arrow keys.</p></main>
+<script type="module" src="./page.mjs"></script></body></html>
