@@ -165,3 +165,23 @@ test('WAKE: each trail runs, pauses, steers by keyboard and pointer, and respect
   const none = await open('wake-particle-trails/index.html', {init: NO_WEBGL}); assert.match(await none.page.textContent('#status'), /could not start WebGL2/); await none.close();
   const small = await open('wake-particle-trails/index.html', phone); assert.ok(await noOverflow(small.page)); await shot(small.page, 'body', 'wake-phone'); await small.close();
 });
+
+
+test('CARVE and WAKE: explicit teardown and remount', {skip}, async () => {
+ for (const sample of ['carve-boolean-solid','wake-particle-trails']) {
+  const {page,faults,close}=await open(sample+'/index.html',still);
+  await page.evaluate(async()=>{const mod=await import('./scene.mjs'); mod.unmount(); mod.unmount();});
+  assert.ok(await page.locator('#controls').isDisabled());
+  for(let i=0;i<2;i++) {
+   await page.evaluate(async()=>{const mod=await import('./scene.mjs');mod.mount();});
+   await page.waitForTimeout(500);
+   assert.ok(await page.locator('#controls').isEnabled());
+   const first=await shot(page,'#view');
+   await page.focus('#view');await page.keyboard.press('ArrowRight');await page.waitForTimeout(500);
+   assert.ok(await changed(first,await shot(page,'#view'))>.001,sample+' responds after remount');
+   await page.evaluate(async()=>{const mod=await import('./scene.mjs');mod.unmount();});
+   assert.ok(await page.locator('#controls').isDisabled());
+  }
+  assert.deepEqual(faults,[]);await close();
+ }
+});

@@ -10,9 +10,20 @@ const picked = () => document.querySelector('input[name=trail]:checked').value;
 let renderer;
 try { renderer = new T.WebGLRenderer({canvas, antialias: true}); }
 catch (error) { canvas.hidden = true; status.textContent = 'This browser could not start WebGL2, so the trail cannot be shown.'; }
-if (renderer) start();
+let active = null;
+export function unmount() { active?.(); active = null; }
+export function mount() {
+  unmount();
+  if (!renderer) renderer = new T.WebGLRenderer({canvas, antialias: true});
+  active = start();
+  return unmount;
+}
+if (renderer) mount();
 
 function start() {
+  const lifetime = new AbortController();
+  const on = (target, type, handler) => target.addEventListener(type, handler, {signal: lifetime.signal});
+  let disposed = false;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.toneMapping = T.ACESFilmicToneMapping;
   const scene = new T.Scene(); scene.background = new T.Color(0x15101a); scene.fog = new T.Fog(0x15101a, 8, 17);
@@ -52,10 +63,10 @@ function start() {
     particles.update(dt);
   }
   const advance = seconds => { for (let t = 0; t < seconds; t += 1 / 60) step(1 / 60); };
-  const draw = () => { if (!lost) renderer.render(scene, camera); };
+  const draw = () => { if (!lost && !disposed) renderer.render(scene, camera); };
   function tick(now) {
     raf = 0;
-    if (!playing || lost) return;
+    if (!playing || lost || disposed) return;
     const dt = Math.min(last ? (now - last) / 1000 : 1 / 60, .05) * Number($('speed').value) / 100;
     last = now; step(dt); draw(); raf = requestAnimationFrame(tick);
   }
@@ -70,24 +81,24 @@ function start() {
 
   const ray = new T.Raycaster(), plane = new T.Plane(new T.Vector3(0, 0, 1), 0), point = new T.Vector2();
   const limit = () => goal.set(T.MathUtils.clamp(goal.x, -4.2, 4.2), T.MathUtils.clamp(goal.y, FLOOR + .3, 2), 0);
-  canvas.addEventListener('pointermove', e => {
+  on(canvas, 'pointermove', e => {
     if (e.pointerType !== 'mouse' && !e.isPrimary) return;
     const b = canvas.getBoundingClientRect();
     point.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2);
     ray.setFromCamera(point, camera);
     if (ray.ray.intersectPlane(plane, goal)) { limit(); drift(false); settle(.35); }
   });
-  canvas.addEventListener('keydown', e => {
+  on(canvas, 'keydown', e => {
     const d = {ArrowLeft: [-.55, 0], ArrowRight: [.55, 0], ArrowUp: [0, .35], ArrowDown: [0, -.35]}[e.key];
     if (!d) return;
     e.preventDefault(); drift(false); goal.x += d[0]; goal.y += d[1]; limit(); settle(.35);
   });
-  for (const input of document.querySelectorAll('input[name=trail]')) input.addEventListener('change', () => { choose(picked()); settle(2.4); });
-  $('motion').addEventListener('click', () => play(!playing));
-  $('auto').addEventListener('click', () => { drift(!auto); settle(.6); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (playing && !raf) { last = 0; raf = requestAnimationFrame(tick); } });
-  reduced.addEventListener('change', e => { if (e.matches) play(false); });
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; play(false); $('controls').disabled = true; status.textContent = 'The graphics context was lost. Reload the page to continue.'; });
+  for (const input of document.querySelectorAll('input[name=trail]')) on(input, 'change', () => { choose(picked()); settle(2.4); });
+  on($('motion'), 'click', () => play(!playing));
+  on($('auto'), 'click', () => { drift(!auto); settle(.6); });
+  on(document, 'visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (playing && !raf) { last = 0; raf = requestAnimationFrame(tick); } });
+  on(reduced, 'change', e => { if (e.matches) play(false); });
+  on(canvas, 'webglcontextlost', e => { e.preventDefault(); lost = true; play(false); $('controls').disabled = true; status.textContent = 'The graphics context was lost. Reload the page to continue.'; });
 
   const resize = () => {
     const box = canvas.parentElement.getBoundingClientRect();
@@ -98,9 +109,23 @@ function start() {
   };
   pathAt(0, lead.position); goal.copy(lead.position);
   choose(picked()); advance(3.2); // open with a formed trail, not an empty scene
-  new ResizeObserver(resize).observe(canvas.parentElement); resize();
-  $('controls').disabled = false; drift(true);
+  const observer = new ResizeObserver(resize); observer.observe(canvas.parentElement); resize();
+  canvas.hidden = false; $('controls').disabled = false; drift(true);
   status.textContent = reduced.matches ? 'Your system asks for reduced motion, so this starts paused. Press Play to run it.' : '';
   play(!reduced.matches);
-
+  const dispose = () => {
+    if (disposed) return;
+    disposed = true; playing = false; lifetime.abort(); observer.disconnect(); cancelAnimationFrame(raf); raf = 0;
+    const geometries = new Set(), materials = new Set(), textures = new Set();
+    const collect = o => { if(o.geometry) geometries.add(o.geometry); if(o.material) for(const m of [o.material].flat()) { materials.add(m); if(m.map) textures.add(m.map); } };
+    scene.traverse(collect);
+    for (const system of Object.values(sets).flat()) { collect({material:system.getRendererSettings().material}); system.stop(); system.dispose(); }
+    for (const batch of particles.batches) { batch.removeFromParent(); }
+    particles.batches.length = 0; particles.systemToBatchIndex.clear();
+    for(const g of geometries) g.dispose(); for(const m of materials) m.dispose(); for(const t of textures) t.dispose();
+    scene.clear(); renderer.dispose(); renderer = null;
+    $('controls').disabled = true; canvas.hidden = true;
+  };
+  on(window, 'pagehide', e => { if (!e.persisted) unmount(); });
+  return dispose;
 }

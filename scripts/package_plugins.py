@@ -397,7 +397,7 @@ def source_identity(files, commit, tree, version, state):
             'carve-boolean-solid/index.html': 'db20fb5137b8c000ea994900dad25cb5d10dad10',
             'carve-boolean-solid/lib/three-bvh-csg.module.js': 'f3a1d2a2b142374fc959a576e8d7674b46ea1db6',
             'carve-boolean-solid/lib/three-mesh-bvh.module.js': '3476fbcdbc8de0d5e20822f01f5ae68de711a921',
-            'carve-boolean-solid/scene.mjs': 'a7d4021c4df609574396353dc20e4aaaf4084d8f',
+            'carve-boolean-solid/scene.mjs': '287b439c0424cd07619897df655f9d5abcb38dfa',
             'carve-boolean-solid/solid.mjs': '63265a5ba7a450d79d7d0b9a542554c2618e0050',
         }),
         ('praxis-particle-trail-examples', 'praxis:examples:wake-particle-trails', 'wake-particle-trails/effects.mjs', {
@@ -407,7 +407,7 @@ def source_identity(files, commit, tree, version, state):
             'wake-particle-trails/index.html': 'ad59dd758564c87c056f13c98020255b3e9bbb73',
             'wake-particle-trails/lib/quarks.core.module.js': '31e3598eed6a217920cfc29c419b43ddfbae0b3f',
             'wake-particle-trails/lib/three.quarks.module.js': '8c1927ee8e05909d194a7d56ddf89a2c8cb3f822',
-            'wake-particle-trails/scene.mjs': '90e45cdb51670ff8239f2ccd011219f9e51ffde4',
+            'wake-particle-trails/scene.mjs': 'd8ebddb72863944d23855b82b8d9f12a3c100461',
         }),
     ):
         entry_path = 'catalog/entries/' + name + '.json'

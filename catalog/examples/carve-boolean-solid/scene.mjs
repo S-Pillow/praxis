@@ -14,15 +14,27 @@ try {
 } catch (error) {
   status.textContent = 'This browser could not start WebGL2, so the diagram is shown instead.';
 }
-if (renderer) start();
+let active = null;
+export function unmount() { active?.(); active = null; }
+export function mount() {
+  unmount();
+  if (!renderer) renderer = new T.WebGLRenderer({canvas, antialias: true, alpha: true});
+  active = start();
+  return unmount;
+}
+if (renderer) mount();
 
 function start() {
+  const lifetime = new AbortController();
+  const on = (target, type, handler) => target.addEventListener(type, handler, {signal: lifetime.signal});
+  let disposed = false;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, .1, 60);
+  lost = false; dirtyCut = true; frame = 0;
   const environment = studio();
   scene.environment = environment.texture;
   scene.environmentIntensity = .55;
@@ -67,7 +79,7 @@ function start() {
 
   function draw() {
     frame = 0;
-    if (lost) return;
+    if (lost || disposed) return;
     if (dirtyCut) { recut(); dirtyCut = false; }
     const apart = Number($('apart').value) / 100;
     $('apartOut').textContent = $('apart').value + '%';
@@ -77,24 +89,24 @@ function start() {
     camera.lookAt(0, middle, 0);
     renderer.render(scene, camera);
   }
-  const redraw = (geometry = false) => { dirtyCut ||= geometry; frame ||= requestAnimationFrame(draw); };
+  const redraw = (geometry = false) => { if (disposed || lost) return; dirtyCut ||= geometry; frame ||= requestAnimationFrame(draw); };
 
-  for (const id of ['depth', 'angle']) $(id).addEventListener('input', () => redraw(true));
-  $('apart').addEventListener('input', () => redraw());
-  for (const input of document.querySelectorAll('.pick input')) input.addEventListener('change', () => redraw(true));
-  $('reset').addEventListener('click', () => {
+  for (const id of ['depth', 'angle']) on($(id), 'input', () => redraw(true));
+  on($('apart'), 'input', () => redraw());
+  for (const input of document.querySelectorAll('.pick input')) on(input, 'change', () => redraw(true));
+  on($('reset'), 'click', () => {
     for (const name of ['shape', 'mode']) document.querySelector(`input[name=${name}][value=${DEFAULTS[name]}]`).checked = true;
     for (const id of ['depth', 'angle', 'apart']) $(id).value = DEFAULTS[id];
     Object.assign(view, START); redraw(true);
   });
   const turn = (dx, dy) => { view.yaw -= dx; view.pitch = Math.max(-.05, Math.min(1.35, view.pitch + dy)); redraw(); };
-  canvas.addEventListener('pointerdown', e => canvas.setPointerCapture(e.pointerId));
-  canvas.addEventListener('pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) turn(e.movementX * .008, e.movementY * .006); });
-  canvas.addEventListener('keydown', e => {
+  on(canvas, 'pointerdown', e => canvas.setPointerCapture(e.pointerId));
+  on(canvas, 'pointermove', e => { if (canvas.hasPointerCapture(e.pointerId)) turn(e.movementX * .008, e.movementY * .006); });
+  on(canvas, 'keydown', e => {
     const step = {ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1]}[e.key];
     if (step) { e.preventDefault(); turn(...step); }
   });
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; $('controls').disabled = true; status.textContent = 'The graphics context was lost. Reload the page to continue.'; });
+  on(canvas, 'webglcontextlost', e => { e.preventDefault(); lost = true; $('controls').disabled = true; status.textContent = 'The graphics context was lost. Reload the page to continue.'; });
 
   const resize = () => {
     const box = canvas.parentElement.getBoundingClientRect();
@@ -103,9 +115,26 @@ function start() {
     camera.fov = camera.aspect < 1 ? 30 / Math.max(.55, camera.aspect) : 30; // keep the part in frame when narrow
     camera.updateProjectionMatrix(); redraw();
   };
-  canvas.hidden = false; $('still').remove(); $('controls').disabled = false; status.textContent = '';
-  new ResizeObserver(resize).observe(canvas.parentElement);
+  canvas.hidden = false; $('still').hidden = true; $('controls').disabled = false; status.textContent = '';
+  const observer = new ResizeObserver(resize); observer.observe(canvas.parentElement);
   resize();
+
+  const dispose = () => {
+    if (disposed) return;
+    disposed = true; lifetime.abort(); observer.disconnect(); cancelAnimationFrame(frame); frame = 0;
+    const geometries = new Set(), materials = new Set();
+    const collect = o => { if (o.geometry) geometries.add(o.geometry); if (o.material) for (const m of [o.material].flat()) materials.add(m); };
+    scene.traverse(collect);
+    for (const part of parts) collect(part.solid);
+    if (cutter) collect(cutter);
+    for (const g of geometries) g.dispose();
+    for (const m of materials) m.dispose();
+    key.shadow.dispose(); environment.dispose(); scene.clear();
+    renderer.dispose(); renderer = null;
+    $('controls').disabled = true; canvas.hidden = true; $('still').hidden = false;
+  };
+  on(window, 'pagehide', e => { if (!e.persisted) unmount(); });
+  return dispose;
 
   // Soft boxes for the metal to reflect, rendered once. No image files.
   function studio() {
