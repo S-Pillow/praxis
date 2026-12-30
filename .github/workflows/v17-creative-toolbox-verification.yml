@@ -29,6 +29,36 @@ jobs:
           name: ct-retrieval-${{ github.sha }}
           path: ct-retrieval.json
           if-no-files-found: error
+  browser:
+    # Software rendering in Chromium: proves the samples run and respond, not GPU speed.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned browser tooling outside the source tree
+        run: |
+          mkdir -p "$RUNNER_TEMP/browser" && cd "$RUNNER_TEMP/browser"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Run the samples in a real browser
+        env:
+          PLAYWRIGHT_DIR: ${{ runner.temp }}/browser
+          PRAXIS_REQUIRE_BROWSER: '1'
+          PRAXIS_SHOTS: ${{ runner.temp }}/shots
+        run: node --test tests/creative-toolbox/browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct-browser-${{ github.sha }}
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: warn
   regression:
     strategy:
       fail-fast: false
@@ -52,10 +82,12 @@ jobs:
         run: |
           git rev-parse HEAD
           git rev-parse 'HEAD^{tree}'
-      - name: Underwater source and lifecycle checks
+      - name: Sample source, lifecycle and solid-geometry checks
         run: |
           node --check catalog/examples/mengto-underwater/host.mjs
-          node --test tests/creative-toolbox/underwater.test.mjs
+          node --check catalog/examples/carve-boolean-solid/scene.mjs
+          node --check catalog/examples/wake-particle-trails/scene.mjs
+          node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs
       - name: Python regressions
         run: python -m unittest discover -s tests -v
       - name: Cursor regression

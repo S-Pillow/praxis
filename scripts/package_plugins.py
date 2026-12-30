@@ -345,7 +345,7 @@ def source_identity(files, commit, tree, version, state):
             'catalog/examples/mengto-landscape/assets/three.min.js': '4494cf4e8d37049896b6051da6edfe44a83355af',
             'catalog/examples/mengto-landscape/LICENSE-MENGTO.txt': 'b3a5f823a69b4b010f92930ac09e8a776daf65c6',
             'catalog/examples/mengto-landscape/LICENSE-THREE.txt': 'd07e209686512b9ac93d7df5481a4a6f622093e7',
-            'catalog/examples/mengto-landscape/README.md': '4d5e800c1a663229a24e25f5d18ca111beda1212',
+            'catalog/examples/mengto-landscape/README.md': 'e4cedc56fb74eac34ecc651b7439c2864e13efbd',
         }
         if (section_path not in files or len(rows) != 1
                 or rows[0]['catalog_id'] != 'mengto:examples:threejs-landscape'
@@ -364,7 +364,7 @@ def source_identity(files, commit, tree, version, state):
         expected_blobs = {
             'catalog/examples/mengto-underwater/underwater-light.mjs': '21296c0b26daa8a277db01ca80eceb874114e0a5',
             'catalog/examples/mengto-underwater/LICENSE-MENGTO.txt': 'b3a5f823a69b4b010f92930ac09e8a776daf65c6',
-            'catalog/examples/mengto-underwater/README.md': '08562411aef5a5db4357ddb399a75ed2acdc7c3a',
+            'catalog/examples/mengto-underwater/README.md': '06b141e037a782e6b2ac4e013a41966768778f72',
             'catalog/examples/mengto-underwater/host.mjs': '6ced991b31d984806af39d680f5832573e508438',
             'catalog/examples/mengto-underwater/index.html': 'f546b5b02eba7c09384f3c7d5e3cc3f805fd5587',
             'catalog/examples/mengto-landscape/assets/three.min.js': '4494cf4e8d37049896b6051da6edfe44a83355af',
@@ -380,6 +380,50 @@ def source_identity(files, commit, tree, version, state):
                 or rows[0]['redistribution_status'] != 'approved_for_bundle'
                 or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
             raise ValueError('Underwater resource, dependency or license identity mismatch')
+        expected_count += 1
+    # Original Praxis samples that bundle pinned MIT libraries. Every shipped file is identified.
+    shared_r182 = {
+        'catalog/examples/shared-three-r182/three.module.min.js': '261543eb54d196334b22c22e446734d253e9eb86',
+        'catalog/examples/shared-three-r182/three.core.min.js': 'db045ec27f549562a59fa5b4697ad9f04f04f782',
+        'catalog/examples/shared-three-r182/LICENSE-THREE.txt': 'cf781430404b0ae0ba7d8dea3457a3515dd7c9b9',
+        'catalog/examples/shared-three-r182/README.md': 'e6ee0c99f33f2059f16f2d440ce9152f44da916b',
+    }
+    for name, catalog_id, source, blobs in (
+        ('praxis-boolean-examples', 'praxis:examples:carve-boolean-solid', 'carve-boolean-solid/solid.mjs', {
+            'carve-boolean-solid/LICENSE-BVH-CSG.txt': '8a8c70c7a41d7e1e9c6fa5b7bdcb16fa6872dba3',
+            'carve-boolean-solid/LICENSE-CDT2D-FAMILY.txt': 'f9820d7a853cd21aca95b31fbb5fbac3eef25e9c',
+            'carve-boolean-solid/LICENSE-MESH-BVH.txt': '1ef1648d29324453fcd04a27bb8c6e385f6807c8',
+            'carve-boolean-solid/README.md': '890922b68693fd7f2cc8348c400670718f022b1a',
+            'carve-boolean-solid/index.html': 'bbb181f69e39d9d2e737d891aae1995137c9a0a4',
+            'carve-boolean-solid/lib/three-bvh-csg.module.js': 'f3a1d2a2b142374fc959a576e8d7674b46ea1db6',
+            'carve-boolean-solid/lib/three-mesh-bvh.module.js': '3476fbcdbc8de0d5e20822f01f5ae68de711a921',
+            'carve-boolean-solid/scene.mjs': 'a7d4021c4df609574396353dc20e4aaaf4084d8f',
+            'carve-boolean-solid/solid.mjs': 'd94414b24cc697b6eaf226cbbe25dfebba276b04',
+        }),
+        ('praxis-particle-trail-examples', 'praxis:examples:wake-particle-trails', 'wake-particle-trails/effects.mjs', {
+            'wake-particle-trails/LICENSE-QUARKS.txt': '890b3cad25fc3b6aeeb50c7a1c5d2a21646744f5',
+            'wake-particle-trails/README.md': 'ef5e1bbc3526adb603012f0a5504071919afa896',
+            'wake-particle-trails/effects.mjs': 'ca95f37e6c98483cb72a328f9b838a3dcbab08ba',
+            'wake-particle-trails/index.html': 'ad59dd758564c87c056f13c98020255b3e9bbb73',
+            'wake-particle-trails/lib/quarks.core.module.js': '31e3598eed6a217920cfc29c419b43ddfbae0b3f',
+            'wake-particle-trails/lib/three.quarks.module.js': '8c1927ee8e05909d194a7d56ddf89a2c8cb3f822',
+            'wake-particle-trails/scene.mjs': '8c462d5dc326760679ad2ebcbe002e0e3d907a9b',
+        }),
+    ):
+        entry_path = 'catalog/entries/' + name + '.json'
+        if entry_path not in files:
+            continue
+        rows = json.loads(files[entry_path])
+        expected_blobs = {**shared_r182, **{'catalog/examples/' + path: sha for path, sha in blobs.items()}}
+        if (len(rows) != 1 or rows[0]['catalog_id'] != catalog_id
+                or rows[0]['source_repo'] != 'S-Pillow/praxis'
+                or rows[0]['source_ref'] != '4d293a28f4af0e3ecfcc69d7076241a2d26fa861'
+                or rows[0]['source_path_or_key'] != 'catalog/examples/' + source
+                or rows[0]['preview_reference'] != 'catalog/examples/' + source.split('/')[0] + '/index.html'
+                or rows[0]['entry_type'] != 'example'
+                or rows[0]['redistribution_status'] != 'approved_for_bundle'
+                or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
+            raise ValueError(catalog_id + ' inventory, source, library or license identity mismatch')
         expected_count += 1
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.12', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')

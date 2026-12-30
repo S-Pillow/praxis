@@ -22,7 +22,7 @@
     "preview_reference": "catalog/examples/mengto-underwater/index.html",
     "compatibility_restrictions": [
       "Serve repository root over HTTP; keep sibling landscape dependency and notices intact",
-      "Host requires WebGL2 and EXT_color_buffer_float; actual GPU compatibility and shader compilation pending",
+      "Host requires WebGL2 and EXT_color_buffer_float; compiled in Chromium software rendering, real GPU compatibility untested",
       "Artistic scattering approximation; no original fish models or textures"
     ],
     "platforms": [
@@ -50,7 +50,7 @@
       "mengto:examples:threejs-landscape",
       "open-design:examples:webgl-caustic-pool"
     ],
-    "review_notes": "Exact acquired module blob and MIT notice, original host commit aeb5a720. No upstream demo assets. Browser behavior pending; do not infer full physical accuracy or compatibility.",
+    "review_notes": "Exact acquired module blob and MIT notice, original host commit aeb5a720. No upstream demo assets. Rendered and exercised in Chromium 159 with software rendering on 2026-12-29; real GPU, other browsers and assistive technology untested. Still do not infer full physical accuracy or compatibility.",
     "evidence_status": "source_inspected",
     "specialist_use": "build",
     "optional_diagnostic": false

@@ -771,7 +771,36 @@
         "javascript",
         "webgl2"
       ],
-      "observation": "Local host explicitly requires WebGL2 and EXT_color_buffer_float, uses HTML, CSS, JavaScript and the pinned Three.js r149 library. Shader compilation and actual rendering pending."
+      "observation": "Local host explicitly requires WebGL2 and EXT_color_buffer_float, uses HTML, CSS, JavaScript and the pinned Three.js r149 library. Shaders compiled and rendered in Chromium 159 software rendering."
+    },
+    "praxis:examples:carve-boolean-solid": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "4d293a28f4af0e3ecfcc69d7076241a2d26fa861",
+      "catalog_source_path": "catalog/examples/carve-boolean-solid/solid.mjs",
+      "inspected_source_path": "catalog/examples/carve-boolean-solid/solid.mjs",
+      "inspected_source_blob": "d94414b24cc697b6eaf226cbbe25dfebba276b04",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "webgl2"
+      ],
+      "observation": "ES modules using three-bvh-csg, three-mesh-bvh and the Three.js r182 WebGLRenderer, which requires WebGL2. An SVG diagram is the no-WebGL fallback, not an equivalent."
+    },
+    "praxis:examples:wake-particle-trails": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "4d293a28f4af0e3ecfcc69d7076241a2d26fa861",
+      "catalog_source_path": "catalog/examples/wake-particle-trails/effects.mjs",
+      "inspected_source_path": "catalog/examples/wake-particle-trails/effects.mjs",
+      "inspected_source_blob": "ca95f37e6c98483cb72a328f9b838a3dcbab08ba",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl2"
+      ],
+      "observation": "ES modules using three.quarks and the Three.js r182 WebGLRenderer, which requires WebGL2. Canvas 2D only draws the soft dot texture at run time."
     }
   }
 }

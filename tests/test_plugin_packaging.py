@@ -43,6 +43,30 @@ def assert_catalog_extension(test, root, commit):
     additions = {b'entries/praxis-cutaway-examples.json', b'examples/section-geometric-cutaway.html'}
     additions |= {b'entries/mengto-landscape-examples.json', b'examples/mengto-landscape/index.html', b'examples/mengto-landscape/assets/three.min.js', b'examples/mengto-landscape/LICENSE-MENGTO.txt', b'examples/mengto-landscape/LICENSE-THREE.txt', b'examples/mengto-landscape/README.md'}
     additions |= {b'entries/mengto-underwater-examples.json', b'examples/mengto-underwater/underwater-light.mjs', b'examples/mengto-underwater/LICENSE-MENGTO.txt', b'examples/mengto-underwater/README.md', b'examples/mengto-underwater/host.mjs', b'examples/mengto-underwater/index.html'}
+    additions |= {path.encode() for path in (
+        'entries/praxis-boolean-examples.json',
+        'entries/praxis-particle-trail-examples.json',
+        'examples/shared-three-r182/three.module.min.js',
+        'examples/shared-three-r182/three.core.min.js',
+        'examples/shared-three-r182/LICENSE-THREE.txt',
+        'examples/shared-three-r182/README.md',
+        'examples/carve-boolean-solid/LICENSE-BVH-CSG.txt',
+        'examples/carve-boolean-solid/LICENSE-CDT2D-FAMILY.txt',
+        'examples/carve-boolean-solid/LICENSE-MESH-BVH.txt',
+        'examples/carve-boolean-solid/README.md',
+        'examples/carve-boolean-solid/index.html',
+        'examples/carve-boolean-solid/lib/three-bvh-csg.module.js',
+        'examples/carve-boolean-solid/lib/three-mesh-bvh.module.js',
+        'examples/carve-boolean-solid/scene.mjs',
+        'examples/carve-boolean-solid/solid.mjs',
+        'examples/wake-particle-trails/LICENSE-QUARKS.txt',
+        'examples/wake-particle-trails/README.md',
+        'examples/wake-particle-trails/effects.mjs',
+        'examples/wake-particle-trails/index.html',
+        'examples/wake-particle-trails/lib/quarks.core.module.js',
+        'examples/wake-particle-trails/lib/three.quarks.module.js',
+        'examples/wake-particle-trails/scene.mjs',
+    )}
     test.assertEqual(set(new) - set(old), additions)
     test.assertEqual(set(old) - set(new), set())
     relations = {b'relations/technology-requirements.json', b'relations/practical-roles.json'}
@@ -59,6 +83,12 @@ def assert_catalog_extension(test, root, commit):
     underwater = after['records'].pop('mengto:examples:underwater-lighting')
     test.assertEqual(underwater['inspected_source_blob'], '21296c0b26daa8a277db01ca80eceb874114e0a5')
     test.assertEqual(underwater['technologies_present'], ['html','css','javascript','webgl2'])
+    item = after['records'].pop('praxis:examples:carve-boolean-solid')
+    test.assertEqual(item['inspected_source_blob'], 'd94414b24cc697b6eaf226cbbe25dfebba276b04')
+    test.assertEqual(item['technologies_present'], ['html','css','javascript','webgl2'])
+    item = after['records'].pop('praxis:examples:wake-particle-trails')
+    test.assertEqual(item['inspected_source_blob'], 'ca95f37e6c98483cb72a328f9b838a3dcbab08ba')
+    test.assertEqual(item['technologies_present'], ['html','css','javascript','canvas2d','webgl2'])
     test.assertEqual(after, before)
     before = json.loads(p.git(root, 'show', baseline + ':relations/practical-roles.json'))
     after = json.loads(p.git(root, 'show', commit + ':catalog/relations/practical-roles.json'))
@@ -71,6 +101,12 @@ def assert_catalog_extension(test, root, commit):
     underwater = after['records'].pop('mengto:examples:underwater-lighting')
     test.assertEqual(underwater['inspected_source_blob'], '21296c0b26daa8a277db01ca80eceb874114e0a5')
     test.assertEqual(underwater['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:carve-boolean-solid')
+    test.assertEqual(item['inspected_source_blob'], 'd94414b24cc697b6eaf226cbbe25dfebba276b04')
+    test.assertEqual(item['role'], 'graphics_study')
+    item = after['records'].pop('praxis:examples:wake-particle-trails')
+    test.assertEqual(item['inspected_source_blob'], 'ca95f37e6c98483cb72a328f9b838a3dcbab08ba')
+    test.assertEqual(item['role'], 'graphics_study')
     test.assertEqual(after, before)
 
 

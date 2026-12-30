@@ -193,3 +193,8 @@ See [checkpoint](../research/v17-creative-toolbox/CT-01-02-CHECKPOINT.md) and [f
 ## CT expanded acquisition queue — 29 December 2026
 
 Owner approved expanded graphics, physics, geospatial, modeling, particle, audio and asset-workflow sources. [Pinned acquisition queue](../research/v17-creative-toolbox/EXPANDED-ACQUISITION-QUEUE.md) records 16 new/refreshed pins and preserves Three.js/Drei prior pins. SECTION and landscape catalog integrated; underwater host acquired but registration and browser/CI qualification outstanding. CT gates, earlier motion/experience queue and VESPER rights boundary unchanged. No release.
+
+
+## CT browser evidence and first B/C samples — 29 December 2026
+
+SECTION, landscape and underwater now have real browser evidence. CARVE (true solid cutting) and WAKE (particle trails) added; catalog 5,523. See [checkpoint](../research/v17-creative-toolbox/BROWSER-AND-BATCH-BC-CHECKPOINT.md). Next: three-geospatial atmosphere, after a rights check. No release, version or canonical AIPF change.

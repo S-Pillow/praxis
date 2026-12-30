@@ -87,3 +87,8 @@ See [checkpoint](../research/v17-creative-toolbox/CT-01-02-CHECKPOINT.md) and [f
 ## CT acquisition expansion and implementation checkpoint
 
 [Expanded queue](../research/v17-creative-toolbox/EXPANDED-ACQUISITION-QUEUE.md) owner approved. At aeb5a720, 5,520 registered records; SECTION/landscape integrated, underwater module and host present but not catalog integrated. Run 52643011587 retrieval success; both platform regressions failed, reconciliation pending. No browser acceptance, full package qualification or release readiness claimed. VESPER private rights boundary and PV06–10 hold retained. CT-03 in progress, CT-04–09 not closed.
+
+
+## CT browser evidence and first B/C samples
+
+This supersedes the earlier "5,520 records, regressions failing, no browser acceptance" checkpoint. Run 52648682262 passed at bd8bf5bb. Five toolbox samples have now been exercised in software-rendered Chromium; real GPU, other browsers, phones and screen readers remain untested. Details: [checkpoint](../research/v17-creative-toolbox/BROWSER-AND-BATCH-BC-CHECKPOINT.md). CT-03 is still in progress, CT-04–09 are open, and v1.7 is not ready to release.

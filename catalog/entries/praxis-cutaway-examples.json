@@ -42,7 +42,7 @@
     "related_entry_ids": [
       "praxis:examples:forma-geometry-of-light"
     ],
-    "review_notes": "Original source committed; conceptual reference Three.js webgl_clipping.html at 6b5476eac1df93b549aa3667671dbf80b0da71e1; no upstream code copied. Browser verification pending.",
+    "review_notes": "Original source committed; conceptual reference Three.js webgl_clipping.html at 6b5476eac1df93b549aa3667671dbf80b0da71e1; no upstream code copied. Rendered and exercised in Chromium 159 with software rendering on 2026-12-29; real GPU, other browsers and assistive technology untested.",
     "evidence_status": "source_inspected",
     "specialist_use": "build",
     "optional_diagnostic": false
