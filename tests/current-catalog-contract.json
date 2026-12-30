@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_catalog_tree": "0078d3edfe7d7a36011a46a98bc6a210816cd75b",
   "baseline_records": 5518,
-  "current_records": 5537,
+  "current_records": 5543,
   "datasets": {
     "mengto-landscape-examples.json": 1,
     "praxis-cutaway-examples.json": 1,
@@ -62,7 +62,9 @@
     "praxis-soundscape-examples.json": 1,
     "praxis-interface-sound-examples.json": 1,
     "praxis-audio-reactive-examples.json": 1,
-    "praxis-typography-examples.json": 5
+    "praxis-typography-examples.json": 5,
+    "praxis-complete-templates.json": 4,
+    "praxis-component-kit-examples.json": 2
   },
   "approved_bundle_ids": [
     "mengto:examples:threejs-landscape",
@@ -82,8 +84,14 @@
     "praxis:examples:elastic-variable-type",
     "praxis:examples:slipstream-text-flow",
     "praxis:examples:monolith-lettering",
-    "praxis:examples:folio-editorial"
+    "praxis:examples:folio-editorial",
+    "praxis:templates:quay-operations",
+    "praxis:templates:tidehouse-restaurant",
+    "praxis:templates:loudfield-festival",
+    "praxis:templates:margin-longread",
+    "praxis:examples:tactile-controls",
+    "praxis:examples:working-parts"
   ],
-  "technology_records": 72,
-  "practical_role_records": 66
+  "technology_records": 78,
+  "practical_role_records": 72
 }

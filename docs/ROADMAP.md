@@ -233,3 +233,8 @@ TIDEBELL (generated music and landscape), DETENT (interface sounds) and PRESSING
 ## Typography and text animation samples — 30 December 2026
 
 Phase 3: CADENCE, ELASTIC, SLIPSTREAM, MONOLITH and FOLIO; catalog 5,537 combined. See [record](../research/v17-creative-toolbox/TYPOGRAPHY-SAMPLES.md).
+
+
+## Components and complete templates added — 30 December 2026
+
+Four runnable templates (QUAY, TIDEHOUSE, LOUDFIELD, MARGIN) and two component kits (TACTILE, WORKING PARTS); catalog 5,543 combined. See [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md).

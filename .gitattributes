@@ -47,3 +47,9 @@ catalog/examples/elastic-variable-type/** -text
 catalog/examples/folio-editorial/** -text
 catalog/examples/monolith-lettering/** -text
 catalog/examples/slipstream-text-flow/** -text
+catalog/examples/template-quay-operations/** -text
+catalog/examples/template-tidehouse-restaurant/** -text
+catalog/examples/template-loudfield-festival/** -text
+catalog/examples/template-margin-longread/** -text
+catalog/examples/components-tactile-controls/** -text
+catalog/examples/components-working-parts/** -text

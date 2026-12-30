@@ -1,3 +1,7 @@
 # CT benchmark identity reconciliation
 
 Run 52631301372: retrieval job passed; both platforms ran 462 tests with one failure and one skip. Frozen historical-catalog reproduction differed only at environment.retrieval_scripts_sha256.recommend. The local preview output extension changed the reviewed script identity. Replacement SHA-256 71fd449a3308c78e3afcec9a7634ec52a18539ff6d91cb7eb122177ad5261126 computed from exact committed bytes (Git blob cc994b46b7156ce50cd91d0a94f778905ac5f3ed). Preserve original frozen expected hash assertion, fixtures, historical catalog, raw stdout comparisons and all other differences. New CI pending.
+
+## Runnable template labels, 30 December 2026
+
+A template that points to an HTML file is now described as HTML source. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 80274aa961b6ba84c67e61371baec39e09deb108f4464321fa85101fab94c2fe. The original expected hash, fixtures, historical catalog and raw output comparisons are unchanged. Any other branch that edits this script needs a new value at merge time.

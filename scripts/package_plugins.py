@@ -581,6 +581,69 @@ def source_identity(files, commit, tree, version, state):
                 or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
             raise ValueError('Typography samples inventory, source, font or license identity mismatch')
         expected_count += len(rows)
+    # Complete templates and component kits. Every shipped file is identified.
+    for name, kind, folders, blobs in (
+        ('praxis-complete-templates', 'template', {
+            'praxis:templates:quay-operations': 'template-quay-operations',
+            'praxis:templates:tidehouse-restaurant': 'template-tidehouse-restaurant',
+            'praxis:templates:loudfield-festival': 'template-loudfield-festival',
+            'praxis:templates:margin-longread': 'template-margin-longread',
+        }, {
+            'template-quay-operations/README.md': 'fc3a19a2ffc48793997ec171dddc68f0c444ea64',
+            'template-quay-operations/app.js': '4d855141df374bc9c32f247f2f7e77e0fef21646',
+            'template-quay-operations/index.html': '5fa60eeae6ee7dfaca5f29d8c851bb097e6f36f6',
+            'template-quay-operations/styles.css': '33fb10b3f11454dc10008b86e6a9711591d66379',
+            'template-tidehouse-restaurant/README.md': 'fa5f5ba14329baeaa59b00239ac63bbdf1e3a85d',
+            'template-tidehouse-restaurant/app.js': 'e7dbf2d2776b704c37001422676a47fd14926071',
+            'template-tidehouse-restaurant/fonts/LICENSE-YOUNG-SERIF.txt': 'b2a30e42dcbdcb4c70cd83e7dd70e472fef04b7a',
+            'template-tidehouse-restaurant/fonts/young-serif-latin-400-normal.woff2': 'b0b5b2a2f30926a822383ae0050d3897d6fec07a',
+            'template-tidehouse-restaurant/index.html': 'cc57aea4e652c5bcbaa4d9d7ffdce9df4a50fe4a',
+            'template-tidehouse-restaurant/styles.css': '92d4195ceecb507f1cbbbb5e8fcdac9c8f7eb221',
+            'template-loudfield-festival/README.md': 'fc7f56ca3f99fa0ca12a036d46a5e4f89eaedba4',
+            'template-loudfield-festival/app.js': '5861d7de861123382e5ba7e8e0a6867adc2e0b89',
+            'template-loudfield-festival/fonts/LICENSE-BIG-SHOULDERS.txt': 'b5a4e0dff07361d6a5da5d7bb403796d3e08a8be',
+            'template-loudfield-festival/fonts/big-shoulders-display-latin-wght-normal.woff2': 'eb851a53be61576a270672538035977183d36802',
+            'template-loudfield-festival/index.html': 'f67f08d46f81f086f24ef43030acc2e90f19b7cb',
+            'template-loudfield-festival/styles.css': 'dcc5e5eadc60d8acfb62fde4f3ebce422b5187fb',
+            'template-margin-longread/README.md': '98375bf087d2c7270367ae525907323f7e98683d',
+            'template-margin-longread/app.js': 'a676acb0d0e9903008f9cd7897b4786c04bb1eed',
+            'template-margin-longread/fonts/LICENSE-LITERATA.txt': '9d3b4e3b1e9068fbda799f57833ff831d05cc271',
+            'template-margin-longread/fonts/literata-latin-wght-italic.woff2': '25dac6410c91c656a1268252b381c40bd845cdf2',
+            'template-margin-longread/fonts/literata-latin-wght-normal.woff2': '3ef7fe2cf5f06980cb2f4efdf539b5a6c6fd1ca3',
+            'template-margin-longread/index.html': '5bb51aff184c2a6b92ab56dd040f083e9b95c4c6',
+            'template-margin-longread/styles.css': 'aacb6b00c33a5d8f35a767337b447fb02ea5fdaf',
+        }),
+        ('praxis-component-kit-examples', 'example', {
+            'praxis:examples:tactile-controls': 'components-tactile-controls',
+            'praxis:examples:working-parts': 'components-working-parts',
+        }, {
+            'components-tactile-controls/LICENSE-UIVERSE.txt': 'f6c794ca60b0f6f02588f6ed8138972f2215b35a',
+            'components-tactile-controls/README.md': 'a5182f28e2081157d7732d0503276d75039761fd',
+            'components-tactile-controls/controls.css': '62f943b6db76295ec26e306fb95275bd46a2a0b6',
+            'components-tactile-controls/controls.js': '440bc7893411cd3164fc8a067d82bebdd5981c00',
+            'components-tactile-controls/index.html': '26c3afada506ffc091af53480050841230175bd6',
+            'components-working-parts/README.md': 'd13221470283b00f6d3e29cb839ed43d647efbf9',
+            'components-working-parts/index.html': 'ac92968c8cb9e3a2bfc07d2da0ed76b3a8c739d0',
+            'components-working-parts/parts.css': '102640ac8bb7176685e9507e4fbd77e35e8a56b2',
+            'components-working-parts/parts.js': '607743efd860ebdb45f4b22b9a755b24904103a4',
+        }),
+    ):
+        entry_path = 'catalog/entries/' + name + '.json'
+        if entry_path not in files:
+            continue
+        rows = json.loads(files[entry_path])
+        shipped = {path for path in files if path.startswith(tuple('catalog/examples/' + folder + '/' for folder in folders.values()))}
+        if (len(rows) != len(folders) or {row['catalog_id'] for row in rows} != set(folders)
+                or any(row['source_repo'] != 'S-Pillow/praxis'
+                       or row['source_ref'] != '073103dec22cd3f3a130d92543135537e25c5a08'
+                       or row['source_path_or_key'] != 'catalog/examples/' + folders[row['catalog_id']] + '/index.html'
+                       or row['preview_reference'] != row['source_path_or_key']
+                       or row['entry_type'] != kind
+                       or row['redistribution_status'] != 'approved_for_bundle' for row in rows)
+                or shipped != {'catalog/examples/' + path for path in blobs}
+                or any(blob_sha(files['catalog/examples/' + path]) != sha for path, sha in blobs.items())):
+            raise ValueError(name + ' inventory, source, font or license identity mismatch')
+        expected_count += len(rows)
     if (framework['framework_version'], len(registry), len(catalog), len(starter)) != ('8.12', 5, expected_count, 9):
         raise ValueError('Update distribution adapters for changed framework or inventory')
     return {

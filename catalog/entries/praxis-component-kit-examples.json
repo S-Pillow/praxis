@@ -1,0 +1,112 @@
+[
+  {
+    "catalog_id": "praxis:examples:tactile-controls",
+    "entry_type": "example",
+    "original_name": "TACTILE",
+    "normalized_name": "TACTILE physical-feeling controls",
+    "description": "Eight reusable controls that feel like physical objects: lever switch, rotary knob selector, guarded stop button with a cover, key cap, offset text field, save ribbon, framed tooltip and a switch that stills motion. Each is a native HTML control underneath, so keyboard, touch and forms work. HTML and CSS, with a small script for two of them.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/073103dec22cd3f3a130d92543135537e25c5a08/catalog/examples/components-tactile-controls/index.html",
+    "source_path_or_key": "catalog/examples/components-tactile-controls/index.html",
+    "source_ref": "073103dec22cd3f3a130d92543135537e25c5a08",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis changes; adapted Uiverse Galaxy elements under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/073103dec22cd3f3a130d92543135537e25c5a08/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep LICENSE-UIVERSE.txt and the author list in README.md.",
+    "upstream_dependencies": [
+      "uiverse-io/galaxy at adbd2adde0a299a3956ea288fb444ec01891ca41, eight adapted elements (MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/components-tactile-controls/index.html",
+    "compatibility_restrictions": [
+      "The guarded stop only guards against slips; a real destructive action still needs a server check and, where possible, undo",
+      "Checked only in desktop Chromium, including a phone-sized window and touch emulation; no Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "tactile controls",
+      "physical controls",
+      "lever switch",
+      "toggle switch",
+      "rotary knob",
+      "rotary selector",
+      "dial",
+      "guarded button",
+      "emergency stop button",
+      "destructive action",
+      "key cap button",
+      "3D button",
+      "text field",
+      "bookmark ribbon",
+      "tooltip",
+      "skeuomorphic controls",
+      "component kit"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:working-parts",
+      "praxis:examples:magnetic-control"
+    ],
+    "review_notes": "Observed 2026-12-30: keyboard and pointer use of all eight, form values, guarded stop, reduced motion and 390 px layout; forced colours viewed once. Adapted from Uiverse Galaxy at adbd2adde0a299a3956ea288fb444ec01891ca41; authors listed in README.md.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  },
+  {
+    "catalog_id": "praxis:examples:working-parts",
+    "entry_type": "example",
+    "original_name": "WORKING PARTS",
+    "normalized_name": "WORKING PARTS behaviour kit",
+    "description": "Six reusable behaviours for real products: before and after image comparison slider, press and hold to confirm a destructive action, notices with undo, drag to reorder a list with buttons and keys as well, a command palette to search actions, and a monthly or yearly price switch. No framework; every part has a tidy-up call and works by keyboard and touch.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/073103dec22cd3f3a130d92543135537e25c5a08/catalog/examples/components-working-parts/index.html",
+    "source_path_or_key": "catalog/examples/components-working-parts/index.html",
+    "source_ref": "073103dec22cd3f3a130d92543135537e25c5a08",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; no third-party code, fonts or images",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/073103dec22cd3f3a130d92543135537e25c5a08/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the repository licence notice.",
+    "upstream_dependencies": [],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/components-working-parts/index.html",
+    "compatibility_restrictions": [
+      "Hold to confirm prevents slips, not misuse; keep the permission check on the server",
+      "Checked only in desktop Chromium, including a phone-sized window and touch emulation; no Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "component kit",
+      "before and after slider",
+      "image comparison slider",
+      "press and hold to confirm",
+      "hold to delete",
+      "accidental deletion",
+      "undo notice",
+      "toast notification",
+      "drag to reorder",
+      "sortable list",
+      "reorder with keyboard",
+      "command palette",
+      "command menu",
+      "quick search actions",
+      "pricing toggle",
+      "monthly yearly pricing",
+      "vanilla javascript components"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:tactile-controls",
+      "praxis:examples:expanding-gallery"
+    ],
+    "review_notes": "Observed 2026-12-30: pointer, keyboard and touch use of all six, early release of the hold, undo, focus return from the palette, 390 px layout and the page without JavaScript.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

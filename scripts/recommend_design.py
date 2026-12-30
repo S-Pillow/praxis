@@ -862,6 +862,8 @@ def resource_form(entry):
     if kind == 'template':
         if path.endswith('.md'):
             return 'template', 'written template recipe; no standalone implementation verified'
+        if path.endswith('.html'):
+            return 'template', 'HTML source at the pinned source path'
         return 'template', 'structural pattern row; no implementation'
     if kind in ART_DIRECTION_TYPES:
         return 'art-direction', 'declared visual direction type'

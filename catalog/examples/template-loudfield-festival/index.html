@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loudfield · Three days in a quarry</title>
+<meta name="description" content="Line-up, timetable and a personal plan for a three-day music festival.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-day="fri">
+<a class="skip" href="#times">Skip to the timetable</a>
+<header class="top"><a class="mark" href="#top">Loudfield</a><nav aria-label="Main"><a href="#times">Times</a><a href="#go">Getting here</a><a href="#tickets">Tickets</a></nav></header>
+<main id="top">
+<section class="hero" aria-labelledby="name">
+  <!-- Rings are drawn in CSS. Colours follow the chosen day. -->
+  <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <h1 id="name"><span>Loud</span><span>field</span></h1>
+  <p class="when">12 to 14 June<br>Hollin Quarry</p>
+</section>
+<section class="bill" aria-label="Headline acts"><p><b>Night Ferry</b> <b>The Long Weekend</b> <b>Big Quiet</b></p><p>Marguerite Oslo, Bellwether, Hana Vale, Soft Machinery, Ada Moss, Everyone Sings and 15 more</p></section>
+
+<section id="times" aria-labelledby="times-title">
+  <div class="head"><h2 id="times-title">Who’s on when</h2><p id="hint" hidden>Pick the acts you want. We’ll tell you when two of them clash.</p>
+  <div id="tabs" class="tabs" role="tablist" aria-label="Day" hidden></div></div>
+  <!-- data-from and data-to are minutes after midnight. They place each act on the timetable. -->
+  <div id="days">
+    <section class="day" id="fri" data-day="fri" aria-labelledby="fri-title">
+      <h3 id="fri-title">Friday <small>12 June</small></h3>
+      <div class="grid">
+        <section class="stage" aria-label="Quarry, Friday"><h4>Quarry</h4><ol>
+          <li data-from="1080" data-to="1140"><b>Kiln</b> <span><time>18:00</time> to <time>19:00</time></span></li>
+          <li data-from="1170" data-to="1230"><b>Ada Moss</b> <span><time>19:30</time> to <time>20:30</time></span></li>
+          <li data-from="1260" data-to="1350"><b>Night Ferry</b> <span><time>21:00</time> to <time>22:30</time></span></li>
+        </ol></section>
+        <section class="stage" aria-label="Orchard, Friday"><h4>Orchard</h4><ol>
+          <li data-from="1110" data-to="1155"><b>Postcards</b> <span><time>18:30</time> to <time>19:15</time></span></li>
+          <li data-from="1185" data-to="1245"><b>Tin Parade</b> <span><time>19:45</time> to <time>20:45</time></span></li>
+          <li data-from="1290" data-to="1350"><b>Lowlight Choir</b> <span><time>21:30</time> to <time>22:30</time></span></li>
+        </ol></section>
+        <section class="stage" aria-label="Shed, Friday"><h4>Shed</h4><ol>
+          <li data-from="1140" data-to="1260"><b>DJ Hallway</b> <span><time>19:00</time> to <time>21:00</time></span></li>
+          <li data-from="1275" data-to="1380"><b>Soft Machinery</b> <span><time>21:15</time> to <time>23:00</time></span></li>
+        </ol></section>
+      </div>
+    </section>
+    <section class="day" id="sat" data-day="sat" aria-labelledby="sat-title">
+      <h3 id="sat-title">Saturday <small>13 June</small></h3>
+      <div class="grid">
+        <section class="stage" aria-label="Quarry, Saturday"><h4>Quarry</h4><ol>
+          <li data-from="1020" data-to="1080"><b>Paper Lions</b> <span><time>17:00</time> to <time>18:00</time></span></li>
+          <li data-from="1110" data-to="1185"><b>Marguerite Oslo</b> <span><time>18:30</time> to <time>19:45</time></span></li>
+          <li data-from="1230" data-to="1350"><b>The Long Weekend</b> <span><time>20:30</time> to <time>22:30</time></span></li>
+        </ol></section>
+        <section class="stage" aria-label="Orchard, Saturday"><h4>Orchard</h4><ol>
+          <li data-from="1050" data-to="1095"><b>Field Recordings</b> <span><time>17:30</time> to <time>18:15</time></span></li>
+          <li data-from="1125" data-to="1185"><b>June &amp; the Wires</b> <span><time>18:45</time> to <time>19:45</time></span></li>
+          <li data-from="1215" data-to="1275"><b>Bellwether</b> <span><time>20:15</time> to <time>21:15</time></span></li>
+        </ol></section>
+        <section class="stage" aria-label="Shed, Saturday"><h4>Shed</h4><ol>
+          <li data-from="1080" data-to="1170"><b>Cassette Club</b> <span><time>18:00</time> to <time>19:30</time></span></li>
+          <li data-from="1200" data-to="1350"><b>Double Yolk</b> <span><time>20:00</time> to <time>22:30</time></span></li>
+        </ol></section>
+      </div>
+    </section>
+    <section class="day" id="sun" data-day="sun" aria-labelledby="sun-title">
+      <h3 id="sun-title">Sunday <small>14 June</small></h3>
+      <div class="grid">
+        <section class="stage" aria-label="Quarry, Sunday"><h4>Quarry</h4><ol>
+          <li data-from="960" data-to="1020"><b>Slow Bicycle</b> <span><time>16:00</time> to <time>17:00</time></span></li>
+          <li data-from="1050" data-to="1110"><b>Hana Vale</b> <span><time>17:30</time> to <time>18:30</time></span></li>
+          <li data-from="1140" data-to="1230"><b>Big Quiet</b> <span><time>19:00</time> to <time>20:30</time></span></li>
+        </ol></section>
+        <section class="stage" aria-label="Orchard, Sunday"><h4>Orchard</h4><ol>
+          <li data-from="990" data-to="1050"><b>Small Hours Trio</b> <span><time>16:30</time> to <time>17:30</time></span></li>
+          <li data-from="1080" data-to="1140"><b>Copper Street</b> <span><time>18:00</time> to <time>19:00</time></span></li>
+          <li data-from="1170" data-to="1215"><b>Everyone Sings</b> <span><time>19:30</time> to <time>20:15</time></span></li>
+        </ol></section>
+        <section class="stage" aria-label="Shed, Sunday"><h4>Shed</h4><ol>
+          <li data-from="975" data-to="1065"><b>Tape Loop Picnic</b> <span><time>16:15</time> to <time>17:45</time></span></li>
+          <li data-from="1095" data-to="1200"><b>Last Bus Home</b> <span><time>18:15</time> to <time>20:00</time></span></li>
+        </ol></section>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section id="plan" aria-labelledby="plan-title" hidden>
+  <div><h2 id="plan-title">Your plan</h2><p id="plan-status" role="status"></p></div>
+  <div><ol id="picks"></ol><p class="actions"><button type="button" id="copy">Copy as text</button><button type="button" id="clear">Clear plan</button></p></div>
+</section>
+
+<section id="go" aria-labelledby="go-title"><h2 id="go-title">Getting here</h2>
+  <dl><div><dt>Train</dt><dd>Hollin Halt is a 15 minute walk. The last train leaves at 23:52 each night.</dd></div><div><dt>Bike</dt><dd>Free, guarded racks by the north gate. Bring your own lock.</dd></div><div><dt>Access</dt><dd>Step-free paths to all three stages, raised viewing at Quarry and Orchard, and a quiet tent beside the Shed.</dd></div></dl></section>
+
+<section id="tickets" aria-labelledby="tickets-title"><h2 id="tickets-title">Tickets</h2>
+  <ul><li><b>One day</b><span>48</span></li><li><b>All three days</b><span>115</span></li><li><b>Under 12</b><span>Free</span></li></ul>
+  <p>Loudfield is an invented festival. These tickets are samples and cannot be bought.</p></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

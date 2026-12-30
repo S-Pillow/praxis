@@ -52,7 +52,7 @@ jobs:
           PLAYWRIGHT_DIR: ${{ runner.temp }}/browser
           PRAXIS_REQUIRE_BROWSER: '1'
           PRAXIS_SHOTS: ${{ runner.temp }}/shots
-        run: node --test tests/creative-toolbox/browser.test.mjs tests/creative-toolbox/objects-browser.test.mjs tests/creative-toolbox/audio-browser.test.mjs tests/creative-toolbox/typography.test.mjs
+        run: node --test tests/creative-toolbox/browser.test.mjs tests/creative-toolbox/objects-browser.test.mjs tests/creative-toolbox/audio-browser.test.mjs tests/creative-toolbox/typography.test.mjs tests/creative-toolbox/components.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -100,6 +100,12 @@ jobs:
           node --check catalog/examples/tidebell-generative-soundscape/scene.mjs
           node --check catalog/examples/tidebell-generative-soundscape/score.mjs
           node --check catalog/examples/tidebell-generative-soundscape/shore.mjs
+          node --check catalog/examples/template-quay-operations/app.js
+          node --check catalog/examples/template-tidehouse-restaurant/app.js
+          node --check catalog/examples/template-loudfield-festival/app.js
+          node --check catalog/examples/template-margin-longread/app.js
+          node --check catalog/examples/components-tactile-controls/controls.js
+          node --check catalog/examples/components-working-parts/parts.js
           node --test tests/creative-toolbox/underwater.test.mjs tests/creative-toolbox/solid.test.mjs tests/creative-toolbox/ascent.test.mjs tests/creative-toolbox/glass-and-doorway.test.mjs tests/creative-toolbox/objects.test.mjs tests/creative-toolbox/audio.test.mjs
       - name: Python regressions
         run: python -m unittest discover -s tests -v

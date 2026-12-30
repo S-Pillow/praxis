@@ -71,6 +71,7 @@ class ResourceFormTests(unittest.TestCase):
         self.assertIn('manifest', manifest[1])
         self.assertIn('HTML source', resource_form(self.index['praxis:examples:expanding-gallery'])[1])
         self.assertIn('no standalone implementation', resource_form(self.index['open-design:templates:pricing-page'])[1])
+        self.assertEqual(resource_form(self.index['praxis:templates:quay-operations']), ('template', 'HTML source at the pinned source path'))
 
     def test_no_substitution_or_incidental_match(self):
         self.assertEqual(ids(recommend('Folding gallery reveal', self.kinds[1:], form='guide')), [])

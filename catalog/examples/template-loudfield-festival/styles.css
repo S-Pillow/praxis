@@ -1,0 +1,46 @@
+@font-face{font-family:"Big Shoulders";src:url(fonts/big-shoulders-display-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* LOUDFIELD: each day owns three flat colours. Changing the day repaints the whole page. */
+:root{--big:"Big Shoulders",Impact,"Arial Narrow",sans-serif;--text:"Helvetica Neue",Arial,system-ui,sans-serif;--pad:clamp(16px,4vw,60px)}
+[data-day=fri]{--a:#ff9ccb;--b:#07472d;--c:#ff5a1f}
+[data-day=sat]{--a:#ffc21a;--b:#26207a;--c:#ff7fb0}
+[data-day=sun]{--a:#9fdcff;--b:#7a1230;--c:#ffd84a}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--a);color:var(--b);font:500 18px/1.45 var(--text);transition:background-color .35s,color .35s}
+a{color:inherit}:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;padding:8px 14px}
+h1,h2,h3,h4,.mark,.bill b,.tabs button{font-family:var(--big);font-weight:900;text-transform:uppercase;margin:0;line-height:.84}
+h2{font-size:clamp(56px,10vw,150px);letter-spacing:-.01em}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px var(--pad)}.mark{font-size:28px;text-decoration:none}.top nav{display:flex;gap:6px 22px}.top nav a{padding:10px 0;font-weight:700;text-underline-offset:.25em}
+.hero{position:relative;overflow:hidden;padding:0 var(--pad) 36px;isolation:isolate}
+h1{font-size:clamp(150px,41vw,720px);line-height:.765;letter-spacing:-.025em;padding:.06em 0 .1em}h1 span{display:block}h1 span+span{text-align:right}
+.rings{position:absolute;z-index:-1;left:50%;top:52%;width:min(64vw,900px);aspect-ratio:1;translate:-50% -50%}
+.rings i{position:absolute;inset:calc(var(--n)*10%);border-radius:50%;background:var(--c);transition:background-color .35s}.rings i:nth-child(even){background:var(--a)}
+.rings i:nth-child(1){--n:0}.rings i:nth-child(2){--n:1}.rings i:nth-child(3){--n:2}.rings i:nth-child(4){--n:3}.rings i:nth-child(5){--n:4}
+.when{font:900 clamp(30px,4.4vw,68px)/.95 var(--big);text-transform:uppercase;margin:0}
+.bill{background:var(--b);color:var(--a);padding:34px var(--pad) 40px;transition:inherit}.bill p{margin:0}.bill p+p{margin-top:18px;max-width:48em}.bill b{display:inline-block;font-size:clamp(48px,8.6vw,136px);margin-right:.22em}.bill b:nth-child(2){color:var(--c)}
+#times{padding:clamp(48px,7vw,100px) var(--pad)}.head{display:grid;grid-template-columns:1fr auto;gap:12px 32px;align-items:end;margin-bottom:28px}.head h2{grid-column:1/-1}.head p{margin:0;font-size:20px;max-width:28em}
+.tabs{display:flex;border:4px solid var(--b)}.tabs button{border:0;background:none;color:inherit;font-size:28px;padding:12px 20px 10px;cursor:pointer}.tabs button+button{border-left:4px solid var(--b)}.tabs button:hover{background:var(--c);color:var(--b)}.tabs [aria-selected=true],.tabs [aria-selected=true]:hover{background:var(--b);color:var(--a)}
+.day+.day{margin-top:56px}.day h3{font-size:60px;margin-bottom:20px}.day h3 small{font-weight:700;font-size:.6em}
+.stage ol{list-style:none;margin:0;padding:0}.stage li{padding:10px 0;border-top:3px solid var(--b)}.stage h4{font-size:32px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+/* With JavaScript the three lists share one clock. --m is pixels per minute. */
+.js .day h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.js .day+.day{margin:0}
+.js .grid{--m:2.15px;position:relative;grid-template-columns:52px repeat(3,minmax(0,1fr));gap:0 10px}
+.js .clock,.js .stage ol{position:relative;height:calc(var(--span)*var(--m))}.js .clock{margin-top:44px;font-variant-numeric:tabular-nums;font-size:15px;font-weight:700}.js .clock span{position:absolute;top:calc(var(--at)*var(--m));translate:0 -50%}.js .clock span::after{content:"";position:absolute;left:52px;top:50%;width:calc(100vw - 2*var(--pad) - 52px);max-width:none;border-top:2px solid color-mix(in srgb,var(--b) 28%,transparent);pointer-events:none}
+.js .stage h4{height:34px}.js .stage li{position:absolute;z-index:1;inset-inline:0;top:calc(var(--at)*var(--m));height:calc(var(--long)*var(--m) - 4px);padding:0;border:0}
+.act{position:relative;display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;padding:11px 44px 8px 14px;text-align:left;border:4px solid var(--b);background:var(--a);color:var(--b);font:inherit;cursor:pointer;overflow:hidden;transition:background-color .12s,color .12s}
+.act b{display:block;font:900 clamp(20px,2.5vw,38px)/.92 var(--big);text-transform:uppercase;margin-bottom:3px}.act span{font-size:15px;font-variant-numeric:tabular-nums}
+.act::after{content:"";position:absolute;right:10px;top:10px;width:26px;height:26px;border:3px solid currentColor;border-radius:50%}
+.act:hover{background:var(--c)}.act[aria-pressed=true]{background:var(--b);color:var(--a)}.act[aria-pressed=true]::after{background:var(--c);box-shadow:inset 0 0 0 4px var(--b)}
+#plan{background:var(--c);display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;padding:clamp(40px,6vw,90px) var(--pad);transition:background-color .35s}#plan-status{font-size:20px;max-width:26em;font-weight:700;white-space:pre-line}
+#picks{list-style:none;margin:0;padding:0}#picks li{display:grid;grid-template-columns:5.6em 1fr auto;gap:4px 16px;align-items:center;border-top:4px solid var(--b);padding:10px 0;font-variant-numeric:tabular-nums}#picks b{font:900 32px/.95 var(--big);text-transform:uppercase}#picks em{display:block;font-style:normal;font-weight:700}#picks small{font-size:15px;display:block}
+.actions{display:flex;flex-wrap:wrap;gap:12px}#plan button{font:700 17px var(--text);color:var(--b);min-height:46px;padding:0 18px;border:3px solid var(--b);background:none;cursor:pointer}#plan button:hover{background:var(--b);color:var(--c)}
+#go{padding:clamp(48px,7vw,100px) var(--pad)}#go dl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:30px 0 0}dt{font:900 40px/1 var(--big);text-transform:uppercase}dd{margin:8px 0 0}
+#tickets{background:var(--b);color:var(--a);padding:clamp(48px,7vw,100px) var(--pad)}#tickets :focus-visible{outline-color:var(--a)}#tickets ul{list-style:none;margin:30px 0;padding:0}#tickets li{display:flex;justify-content:space-between;border-top:4px solid;padding:14px 0 8px;font:900 clamp(34px,5vw,72px)/1 var(--big);text-transform:uppercase}#tickets p{margin:0}
+@media(max-width:760px){.top nav{gap:12px;font-size:16px}.top{gap:14px}.mark{font-size:22px}.head{grid-template-columns:1fr}.tabs button{flex:1;padding:12px 8px 10px;font-size:23px}#plan,#go dl{grid-template-columns:1fr}.rings{width:96vw}
+  .js .grid{--m:1.95px;grid-template-columns:44px repeat(3,minmax(0,1fr));gap:0 5px}.js .clock{font-size:13px}.js .clock span::after{left:44px;width:calc(100vw - 2*var(--pad) - 44px)}.js .stage h4{font-size:24px}.act{padding:7px 5px;border-width:3px}.act b{font-size:17px}.act span{font-size:13px;line-height:1.2;display:block}.act::after{top:auto;bottom:6px;right:6px;width:18px;height:18px}
+  .grid:not(.js *){grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(forced-colors:active){.act[aria-pressed=true]{outline:4px solid Highlight;outline-offset:-8px}.rings{display:none}h1,.bill *{forced-color-adjust:none;color:CanvasText!important}[role=tab][aria-selected=true]{outline:4px solid Highlight;outline-offset:-4px}}
+/* Prints the personal plan. With nothing picked, prints the line-up and the open day instead. */
+@media print{body,body *{color:#000!important;background-color:#fff!important}.top,.actions,[role=tablist],body:not(:has(#picks li)) #plan,body:has(#picks li) :is(.hero,.bill,#times,#go,#tickets){display:none!important}}

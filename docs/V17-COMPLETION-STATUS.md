@@ -127,3 +127,8 @@ Catalog 5,532 combined. Rights, limits and findings: [record](../research/v17-cr
 ## Typography samples added
 
 Five records, catalog 5,537 combined. Rights, limits and the typography lookup gap: [record](../research/v17-creative-toolbox/TYPOGRAPHY-SAMPLES.md). Owner review pending; v1.7 is not ready to release.
+
+
+## Components and complete templates added
+
+Catalog 5,543 combined. Sources, findings and limits: [record](../research/v17-creative-toolbox/COMPONENTS-AND-TEMPLATES.md). An immersive 3D website template is still missing and v1.7 is not ready to release.

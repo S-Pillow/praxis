@@ -1,0 +1,77 @@
+/* TACTILE: eight controls adapted from Uiverse Galaxy (MIT, see LICENSE-UIVERSE.txt and README.md).
+   Every class is prefixed, every control is a real form element, and each block can be copied by itself
+   together with this first group. */
+.tc-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tc-lever,.tc-knob,.tc-key,.tc-stop,.tc-field,.tc-save,.tc-tip,.tc-still{--tc-focus:#0a58ff;--tc-ease:cubic-bezier(.65,1.35,.5,1);box-sizing:border-box}
+:is(.tc-lever,.tc-knob,.tc-key,.tc-stop,.tc-field,.tc-save,.tc-tip,.tc-still) :is(*,::before,::after){box-sizing:border-box}
+
+/* 1. Lever switch. After njesenberger, brave-firefox-90. The whole lever is now the hit area. */
+.tc-lever{--on:#438c3c;--ball:#d63534;position:relative;display:inline-block;width:88px;height:84px;font-size:16px;cursor:pointer}
+.tc-lever input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:3;cursor:inherit}
+.tc-lever .slot{position:absolute;left:10px;right:10px;bottom:8px;height:24px;border-radius:40px;padding:4px;background:linear-gradient(#fff,#cfcfcf);box-shadow:0 2px 6px #0005}
+.tc-lever .slot::before{content:"";display:block;height:100%;border-radius:inherit;background:linear-gradient(#8d8d8d,#6b6b6b);transition:background-color .2s}
+.tc-lever input:checked~.slot::before{background:var(--on)}
+.tc-lever .arm{position:absolute;left:50%;bottom:20px;width:8px;height:44px;margin-left:-4px;transform-origin:50% 100%;transform:rotate(-32deg);transition:transform .24s var(--tc-ease);background:linear-gradient(90deg,#777,#a4a4a4,#fff 50%,#a4a4a4,#777);z-index:1;border-radius:4px}
+.tc-lever .arm::before{content:"";position:absolute;left:50%;top:-14px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:radial-gradient(circle at 68% 28%,#fff8 5%,#0000 18%),radial-gradient(circle at 50% 40%,var(--ball) 45%,color-mix(in srgb,var(--ball),#000 45%))}
+.tc-lever input:checked~.arm{transform:rotate(32deg)}
+.tc-lever input:focus-visible~.slot{outline:3px solid var(--tc-focus);outline-offset:4px}.tc-lever input:disabled{cursor:not-allowed}.tc-lever input:disabled~*{opacity:.5}
+
+/* 2. Rotary selector. After Subaashbala, silly-sheep-7. A radio group, so arrow keys turn it. Set --turn on each option. */
+.tc-knob{--face:#d6d0c4;position:relative;width:210px;height:178px;border:0;margin:0;padding:0;font-weight:700}
+.tc-knob legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.tc-knob label{position:absolute;left:50%;top:104px;width:44px;height:44px;margin:-22px;display:grid;place-items:center;border-radius:50%;cursor:pointer;transform:rotate(var(--turn)) translateY(-82px) rotate(calc(var(--turn)*-1))}
+.tc-knob input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tc-knob label:hover{background:#0001}.tc-knob label:has(:checked){background:#1b1b1b;color:#fff}.tc-knob label:has(:focus-visible){outline:3px solid var(--tc-focus);outline-offset:2px}
+.tc-knob .dial{position:absolute;left:50%;top:104px;width:112px;height:112px;margin:-56px;border-radius:50%;border:3px solid #161616;outline:3px solid #8a8a8a;background:linear-gradient(90deg,#0000 38%,#fff8 41%,#fff3 50%,#0003 59%,#0000 62%),linear-gradient(90deg,#0004,#0000 30% 70%,#0004),var(--face);transform:rotate(var(--turn,-60deg));transition:transform .35s cubic-bezier(.175,.885,.32,1.275)}
+.tc-knob .dial::after{content:"";position:absolute;left:50%;top:5px;width:4px;height:26px;margin-left:-2px;border-radius:2px;background:#161616}
+.tc-knob:has([data-step="1"]:checked) .dial{--turn:-60deg}.tc-knob:has([data-step="2"]:checked) .dial{--turn:-30deg}.tc-knob:has([data-step="3"]:checked) .dial{--turn:0deg}.tc-knob:has([data-step="4"]:checked) .dial{--turn:30deg}.tc-knob:has([data-step="5"]:checked) .dial{--turn:60deg}
+
+/* 3. Key cap. After dylanharriscameron, good-dingo-46. Shows a shortcut and works as a button. */
+.tc-key{--cap:#23252a;--cap-ink:#fff;position:relative;min-width:64px;height:64px;padding:9px 14px 18px;border:0;border-radius:12px;background:color-mix(in srgb,var(--cap),#000 45%);color:var(--cap-ink);font:600 15px/1.1 system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:0 3px 5px #0006;isolation:isolate}
+.tc-key::before{content:"";position:absolute;z-index:-1;inset:2px 5px 11px;border-radius:8px;background:linear-gradient(90deg,#fff2,#0000 22% 78%,#fff1),var(--cap);box-shadow:inset 0 1px #fff5;transition:transform .08s}
+.tc-key>span{display:block;transition:transform .08s}.tc-key:active::before,.tc-key[aria-pressed=true]::before,.tc-key:active>span,.tc-key[aria-pressed=true]>span{transform:translateY(6px)}
+.tc-key:focus-visible{outline:3px solid var(--tc-focus);outline-offset:3px}
+
+/* 4. Guarded stop. After NguyenHaiNam24082000, nervous-insect-23. For demos, games and exhibits; not real safety equipment. */
+.tc-stop{--cap:#d02a1e;display:inline-block;padding:18px;background:repeating-linear-gradient(45deg,#2a1a0c 0 14px,#ffa400 14px 28px);border:2px solid #000;border-radius:6px}
+.tc-stop>span{display:grid;place-items:center;width:132px;height:126px;background:#a9bcc6;border:2px solid #000;border-radius:4px}
+.tc-stop button{width:98px;height:98px;margin-top:-16px;border:2px solid #000;border-radius:50%;background:radial-gradient(circle at 50% 32%,#fff3,#0000 60%),var(--cap);color:#fff;font:800 19px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 14px color-mix(in srgb,var(--cap),#000 42%),0 16px 0 2px #000;transition:transform .14s,box-shadow .14s}
+.tc-stop button:hover{--cap:#e0372a}.tc-stop button:active,.tc-stop button[aria-pressed=true]{transform:translateY(11px);box-shadow:0 3px color-mix(in srgb,var(--cap),#000 42%),0 5px 0 2px #000}
+.tc-stop button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+
+/* 5. Offset field. After 0xnihilism, calm-baboon-55. The endless shake on focus is gone. */
+.tc-field{--pop:#4a90e2;display:grid;justify-items:start;width:min(100%,280px)}
+.tc-field label{position:relative;z-index:1;margin:0 0 -6px 10px;padding:5px 10px;background:#000;color:#fff;font:700 15px/1.2 ui-monospace,Menlo,Consolas,monospace;transform:rotate(-2deg);transform-origin:0 100%;transition:transform .2s var(--tc-ease),background-color .2s}
+.tc-field input{width:100%;height:58px;padding:0 14px;border:4px solid #000;border-radius:0;background:#fff;color:#000;font:700 18px ui-monospace,Menlo,Consolas,monospace;box-shadow:5px 5px #000,10px 10px var(--pop);transition:box-shadow .2s,translate .2s}
+.tc-field:focus-within label{transform:none;background:#0b4f9e}.tc-field input:focus{outline:3px solid var(--tc-focus);outline-offset:2px;translate:3px 3px;box-shadow:2px 2px #000,4px 4px var(--pop)}
+.tc-field input:user-invalid{border-color:#b3141b}
+
+/* 6. Save ribbon. After Galahhad, mighty-warthog-42. The checkbox was removed from the page; now it takes focus. */
+.tc-save{--mark:#b06a00;--burst:#f0b100;position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 6px;font:600 17px system-ui,sans-serif;cursor:pointer}
+.tc-save input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tc-save svg{width:36px;height:36px;padding:5px;overflow:visible}.tc-save path{fill:#0000;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;transform-origin:50% 0}
+.tc-save circle{fill:none;stroke:var(--burst);stroke-width:3;stroke-dasharray:2 9.7;stroke-linecap:round;opacity:0;transform-origin:16px 16px}
+.tc-save input:checked~svg path{fill:var(--mark);stroke:var(--mark);animation:tc-dip .3s}.tc-save input:checked~svg circle{animation:tc-burst .5s .18s}
+.tc-save .on,.tc-save input:checked~.off{display:none}.tc-save input:checked~.on{display:inline}.tc-save:has(:focus-visible){outline:3px solid var(--tc-focus);border-radius:6px}
+@keyframes tc-dip{50%{transform:scaleY(.6)}}@keyframes tc-burst{0%{opacity:1;transform:scale(.4)}60%{opacity:1}100%{opacity:0;transform:scale(1.35)}}
+
+/* 7. Framed tip. After SelfMadeSystem, neat-emu-37. Opens on hover, focus and tap; Escape closes it (controls.js). */
+.tc-tip{--fill:#fefbff;--frame:#8880d5;--edge:#34217d;position:relative;display:inline-block;font:600 17px/1.35 system-ui,sans-serif;color:#24135f}
+.tc-tip>button{font:inherit;color:inherit;min-height:48px;padding:0 24px;border:2px solid var(--edge);border-radius:7px;background:var(--fill);box-shadow:inset 0 0 9px #9faef9,0 0 0 5px var(--frame),0 5px 0 6px var(--edge);cursor:pointer}
+.tc-tip>button:focus-visible{outline:3px solid var(--tc-focus);outline-offset:9px}
+.tc-tip>[role=tooltip]{position:absolute;z-index:2;left:50%;bottom:calc(100% + 20px);width:max-content;max-width:min(240px,80vw);padding:12px 16px;border:2px solid var(--edge);border-radius:11px;background:var(--fill);box-shadow:inset 0 0 9px #9faef9,0 0 0 5px var(--frame),0 5px 0 6px var(--edge);font-weight:500;font-size:16px;visibility:hidden;opacity:0;transform:translate(-50%,12px);transition:transform .2s var(--tc-ease),opacity .15s,visibility .15s}
+.tc-tip>[role=tooltip]::after{content:"";position:absolute;inset:100% 0 auto;height:26px}
+.tc-tip:is(:hover,:focus-within,.open):not(.shut)>[role=tooltip]{visibility:visible;opacity:1;transform:translate(-50%,0)}
+
+/* 8. Stillness switch. After Type-Delta, smart-fox-47. Its picture shows what it does: trails while motion is on, none when off. */
+.tc-still{display:inline-flex;align-items:center;gap:14px;min-height:48px;position:relative;font:600 17px system-ui,sans-serif;cursor:pointer}
+.tc-still input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tc-still svg{width:74px;height:40px;fill:none;stroke:currentColor;stroke-width:1.6;overflow:visible}.tc-still .ball{fill:currentColor}
+.tc-still g{transition:transform .35s var(--tc-ease)}.tc-still .trail{transition:opacity .2s}.tc-still .trail:nth-child(1){opacity:.25}.tc-still .trail:nth-child(2){opacity:.45}.tc-still .trail:nth-child(3){opacity:.7}
+.tc-still .bar{stroke-dasharray:46;stroke-dashoffset:46;stroke-width:3;transition:stroke-dashoffset .25s;stroke:#b3141b}
+.tc-still input:checked~svg g{transform:translateX(-17px)}.tc-still input:checked~svg .trail{opacity:0}.tc-still input:checked~svg .bar{stroke-dashoffset:0}.tc-still:has(:focus-visible){outline:3px solid var(--tc-focus);outline-offset:4px;border-radius:6px}
+
+@media(prefers-reduced-motion:reduce){:is([class^=tc-],[class*=" tc-"]),:is([class^=tc-],[class*=" tc-"]) :is(*,::before,::after),[class^=tc-]::before{transition:none!important;animation:none!important}}
+/* The same rule, switched on by the page's own setting. */
+.tc-calm :is([class^=tc-],[class^=tc-] *),.tc-calm :is([class^=tc-],[class^=tc-] *)::before{transition:none!important;animation:none!important}
+@media(forced-colors:active){.tc-lever .arm,.tc-lever .slot::before,.tc-knob .dial{forced-color-adjust:none}.tc-key{border:2px solid ButtonText}.tc-key[aria-pressed=true]{border-color:Highlight}.tc-knob label:has(:checked){outline:3px solid Highlight}.tc-lever :checked~.slot{outline:2px solid Highlight}}
