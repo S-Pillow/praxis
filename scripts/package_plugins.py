@@ -473,7 +473,7 @@ def source_identity(files, commit, tree, version, state):
             'relay-shared-continuity/index.html': 'a5093dcba6c35cf5a5b8e86c84f0bf156e950508',
             'relay-shared-continuity/moths.mjs': '08971c08722a30456ef76a3fd1d53ed0a747090b',
             'overture-timeline-scene/README.md': '354aac421c64b361c1592843f35039980b05422b',
-            'overture-timeline-scene/app.mjs': 'c253c4d2734a690e611332d54eb0f568e95b1ec1',
+            'overture-timeline-scene/app.mjs': '8911ecb331ac2bc0fbb82db49c91dc7e604ef170',
             'overture-timeline-scene/index.html': 'f860edde66b1c9d7092cd415e2d9e6e10f6a1d48',
             'overture-timeline-scene/pavilion.mjs': '8b483f6135305bc5d7a49109ec487dd75e7da74c',
             'overture-timeline-scene/score.mjs': '9982748c2eaef4b5875ccc6bc972a5296021bf56',
@@ -488,7 +488,7 @@ def source_identity(files, commit, tree, version, state):
             'praxis:examples:reversal-interruption-bench': 'catalog/examples/reversal-interruption-bench/app.mjs',
         }
         if (list(rows) != list(sources) or len(json.loads(files[motion_path])) != len(sources)
-                or any(row['source_repo'] != 'S-Pillow/praxis' or row['source_ref'] != 'd632b9101edd3605d2fc75a97981676733d97787'
+                or any(row['source_repo'] != 'S-Pillow/praxis' or row['source_ref'] != '3a9cd863e37245d971ca10322b5f0ca46bcbaea5'
                        or row['source_path_or_key'] != sources[cid]
                        or row['preview_reference'] != sources[cid].rsplit('/', 1)[0] + '/index.html'
                        or row['entry_type'] != 'example' or row['redistribution_status'] != 'approved_for_bundle'
