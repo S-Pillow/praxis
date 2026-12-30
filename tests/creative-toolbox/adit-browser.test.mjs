@@ -33,12 +33,17 @@ before(async () => {
 after(async () => { await browser?.close(); server?.close(); });
 afterEach(async () => { const all = opened; opened = []; await Promise.all(all.map(c => c.close().catch(() => {}))); });
 
-// Half the pixels each way, unless someone wants the pictures: software drawing takes seconds per frame on GitHub.
+// Half the pixels each way: software drawing takes seconds per frame on GitHub.
 async function open({init, ...options} = {}) {
-  const context = await browser.newContext({viewport: {width: 900, height: 600}, deviceScaleFactor: process.env.PRAXIS_SHOTS ? 1 : .5, ...options}), page = await context.newPage(), faults = [];
+  const context = await browser.newContext({viewport: {width: 900, height: 600}, deviceScaleFactor: .5, ...options}), page = await context.newPage(), faults = [];
   opened.push(context); context.setDefaultTimeout(60000);
   // Counts drawn frames, and lets a test wait until drawing has stopped.
-  await page.addInitScript(() => { const real = requestAnimationFrame; window.frames_ = 0; window.waiting_ = 0; window.requestAnimationFrame = f => { waiting_++; return real(t => { waiting_--; frames_++; f(t); }); }; }); if (init) await page.addInitScript(init);
+  await page.addInitScript(() => {
+    const real = requestAnimationFrame, get = HTMLCanvasElement.prototype.getContext, seen = new Set(), pixel = new Uint8Array(4); window.frames_ = 0; window.waiting_ = 0;
+    HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { const found = get.call(this, kind, ...rest); if (found && /webgl/.test(kind)) seen.add(found); return found; };
+    // Reading a pixel waits until the frame is drawn. Otherwise slow software drawing piles up, and the next picture waits behind it.
+    window.requestAnimationFrame = f => { waiting_++; return real(t => { waiting_--; frames_++; f(t); for (const gl of seen) if (!gl.isContextLost()) gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); }); };
+  }); if (init) await page.addInitScript(init);
   page.on('pageerror', e => faults.push('error: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') faults.push('console: ' + m.text()); });
   page.on('response', r => { if (r.status() >= 400) faults.push(r.status() + ' ' + r.url()); });

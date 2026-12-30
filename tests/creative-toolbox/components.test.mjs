@@ -27,7 +27,7 @@ async function open(name, {clock, init, shot, ...options} = {}) {
   page.on('request', r => { if (!/^(file|data|blob):/.test(r.url())) faults.push('outside request: ' + r.url()); }); page.on('requestfailed', r => faults.push('failed: ' + r.url()));
   if (clock) await page.clock.install({time: clock}); if (init) await page.addInitScript(init);
   await page.goto(pathToFileURL(path.join(ROOT, 'catalog/examples', name, 'index.html')).href);
-  await page.evaluate(() => document.fonts.ready);
+  if (options.javaScriptEnabled !== false) await page.evaluate(() => document.fonts.ready); // without scripts, Playwright's Firefox never settles a promise
   // One picture per page and size, taken in the load checks. The behaviour checks reopen pages many times and need none.
   if (shot && process.env.PRAXIS_SHOTS) { fs.mkdirSync(process.env.PRAXIS_SHOTS, {recursive: true}); const picture = {path: path.join(process.env.PRAXIS_SHOTS, `${name}-${options.viewport?.width || 1280}.png`), fullPage: true};
     // GitHub's Chromium now and then refuses its first capture. The picture is a record, not a check, so ask once more.

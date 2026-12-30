@@ -64,13 +64,14 @@ jobs:
           sudo apt-get install -y -qq pulseaudio xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libgl1
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink
+      # The time limit names a test that hangs. Without it the job is only cancelled, with no result.
       - name: Run the samples in a real browser
         env:
           PLAYWRIGHT_DIR: ${{ runner.temp }}/browser
           PRAXIS_REQUIRE_BROWSER: '1'
           PRAXIS_SHOTS: ${{ runner.temp }}/shots
           NODE_OPTIONS: ${{ matrix.engine == 'firefox' && format('--require {0}/tests/creative-toolbox/firefox.cjs', github.workspace) || '' }}
-        run: ${{ matrix.engine == 'firefox' && 'xvfb-run -a -s "-screen 0 1600x1200x24"' || '' }} node --test tests/creative-toolbox/${{ matrix.suite }}.test.mjs
+        run: ${{ matrix.engine == 'firefox' && 'xvfb-run -a -s "-screen 0 1600x1200x24"' || '' }} node --test --test-timeout=900000 tests/creative-toolbox/${{ matrix.suite }}.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
