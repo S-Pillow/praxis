@@ -55,3 +55,8 @@ Complete when priority gaps have credible usable sample coverage or explicit rea
 ## 9. Handoff — immediate next action
 
 Start from dev/v17-creative-toolbox; verify branch head and compare with frozen 1b05e7df9e67d7b134be2cc95d3077dc13f48ed6; read this plan, source register, ROADMAP and completion status. First CT-01/02 batch: inspect actual loader/entry files, measure baseline; deep second-pass Three, Drei Vanilla, Immersive Section and Dream Loop (plus Jatraa/Emil motion inventory); identify exact runnable paths, rights and vocabulary links. Freeze natural-language probes before changes. Then deliver first small graphics slice with actual sample implementations (not more advice), preferably terrain/lighting/clipping/text and camera sequence where genuinely differentiated. Document item-level decisions and tests, update progress after every commit. Continue remaining sources by priority; preserve all prior observations and source pins. No need to ask owner to repeat direction. No claim of completed research or adoption until evidence exists.
+
+
+## 10. Owner-approved expanded source queue
+
+See [pinned expanded acquisition queue](../research/v17-creative-toolbox/EXPANDED-ACQUISITION-QUEUE.md). Execute concurrently with existing CT graphics/motion/complete-experience work and current integration verification. No mandatory renderer, physics or sound stack. Keep exact original assets and rights separately scoped; audio opt-in, large model workflows optional. All original verification and owner release gates remain in force.

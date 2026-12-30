@@ -59,3 +59,8 @@ First batch: actual catalog baseline and loader location, full relevant tree inv
 ## E. Second-pass checkpoint
 
 See [CT-01/02 evidence](CT-01-02-CHECKPOINT.md) and [frozen probe inputs](CT-PROBES.json). Original pins and earlier observations remain unchanged.
+
+
+## F. Owner-approved expanded queue
+
+See [expanded acquisition queue](EXPANDED-ACQUISITION-QUEUE.md) for all fifteen reviewed sources and companion repositories, sixteen new/refreshed commit/tree pins, priorities and concurrent vocabulary targets. Earlier register observations are historical; current actual acquisitions include SECTION, MengTo landscape and underwater module/host. No blanket rights or behavior qualification.

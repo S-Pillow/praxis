@@ -188,3 +188,8 @@ Owner accepts schedule impact; working sample acquisition and vocabulary enrichm
 ## CT-01/02 research checkpoint
 
 See [checkpoint](../research/v17-creative-toolbox/CT-01-02-CHECKPOINT.md) and [frozen probe inputs](../research/v17-creative-toolbox/CT-PROBES.json). Exact 5,518 production records parsed; 44 files, within-file unique. New source-level shadow/caustics/portal and motion evidence; existing MengTo implementation leads. Cross-file uniqueness, live baseline, rights clearance and sample integration pending. No runtime/release change.
+
+
+## CT expanded acquisition queue — 29 December 2026
+
+Owner approved expanded graphics, physics, geospatial, modeling, particle, audio and asset-workflow sources. [Pinned acquisition queue](../research/v17-creative-toolbox/EXPANDED-ACQUISITION-QUEUE.md) records 16 new/refreshed pins and preserves Three.js/Drei prior pins. SECTION and landscape catalog integrated; underwater host acquired but registration and browser/CI qualification outstanding. CT gates, earlier motion/experience queue and VESPER rights boundary unchanged. No release.
