@@ -399,7 +399,7 @@ def source_identity(files, commit, tree, version, state):
         expected_count += 1
     # Original Praxis samples that bundle pinned, permissively licensed libraries. Every shipped file is identified.
     shared_r182 = {
-        'catalog/examples/start.py': 'bf6777c4ae91cf436de8b790a2b27e7a708ee9f2',
+        'catalog/examples/start.py': 'fcbb82b655d2bad00a6bfa4844eb488ca94f32da',
         'catalog/examples/shared-three-r182/three.module.min.js': '261543eb54d196334b22c22e446734d253e9eb86',
         'catalog/examples/shared-three-r182/three.core.min.js': 'db045ec27f549562a59fa5b4697ad9f04f04f782',
         'catalog/examples/shared-three-r182/LICENSE-THREE.txt': 'cf781430404b0ae0ba7d8dea3457a3515dd7c9b9',
@@ -473,7 +473,7 @@ def source_identity(files, commit, tree, version, state):
             'ascent-atmosphere/index.html': '9d7740da38937c7f2f6a60904f1376b57d53d88e',
             'ascent-atmosphere/lib/bruneton-atmosphere.module.js': '70ab45ccaf6724190e37f3b740704f9d422f4915',
             'ascent-atmosphere/lib/build.mjs': '5d2e51894082244f45495930c695cd6f87932a1c',
-            'ascent-atmosphere/scene.mjs': '6fa6b4e8e8427507197b3d7ddce5e48f98c6c9c5',
+            'ascent-atmosphere/scene.mjs': 'e6c61bc6303a8c39c6e6ae4354ec6f1faf7bcf41',
         }),
         ('praxis-portal-examples', 'praxis:examples:doorway-portal', 'doorway-portal/doorway.mjs', {
             'doorway-portal/README.md': '5951fecd1eb09a5e3f15dc66536abeb639c5a880',

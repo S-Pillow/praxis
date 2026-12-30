@@ -429,3 +429,16 @@ test('GLASSWORK: light is moved, not invented, and every control works', {skip},
   await w.answers('drag', async () => { await page.mouse.move(300, 200); await page.mouse.down(); await page.mouse.move(380, 190, {steps: 4}); await page.mouse.up(); });
   await teardown(page, w, faults); await close(); await edges(sample, 'glasswork-phone');
 });
+
+
+test('CARVE and WAKE preserve browser keyboard shortcuts', {skip}, async () => {
+ for (const sample of ['carve-boolean-solid','wake-particle-trails']) {
+  const {page,faults,close}=await open(sample+'/index.html',still);
+  const results=await page.evaluate(()=>['ctrlKey','metaKey','altKey'].map(key=>{
+    const event=new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true,cancelable:true,[key]:true});
+    document.getElementById('view').dispatchEvent(event);return event.defaultPrevented;
+  }));
+  assert.deepEqual(results,[false,false,false],sample+' must leave browser shortcuts alone');
+  assert.deepEqual(faults,[]);await close();
+ }
+});
