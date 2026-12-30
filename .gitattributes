@@ -32,3 +32,7 @@ catalog/examples/shared-three-r182/** -text
 catalog/examples/carve-boolean-solid/** -text
 catalog/examples/wake-particle-trails/** -text
 catalog/examples/ascent-atmosphere/** -text
+catalog/examples/shared-rapier-0-21/** -text
+catalog/examples/heft-rigid-bodies/** -text
+catalog/examples/tether-balanced-mobile/** -text
+catalog/examples/atrium-walkable-gallery/** -text

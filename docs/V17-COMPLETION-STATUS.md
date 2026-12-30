@@ -107,3 +107,8 @@ Catalog 5,524. Details and limits: [record](../research/v17-creative-toolbox/LAN
 ## Atmosphere sample added
 
 Catalog 5,525. Rights, limits and findings: [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). CT-03 is still in progress and v1.7 is not ready to release.
+
+
+## Physics and interactive environments added
+
+Catalog 5,528 on branch `claude/project-thread-1zmg5w`, not yet combined with the other phase branches. Sources, checks and limits: [record](../research/v17-creative-toolbox/PHYSICS-AND-ENVIRONMENTS.md). v1.7 is not ready to release.

@@ -213,3 +213,8 @@ The motion-optional landscape is registered, packaged and browser-checked beside
 ## Atmosphere sample added — 30 December 2026
 
 ASCENT, a ground-to-space atmosphere with no data files; catalog 5,525. See [record](../research/v17-creative-toolbox/ASCENT-ATMOSPHERE.md). Next: Drei Vanilla, Emil motion.
+
+
+## Physics and interactive environments added — 30 December 2026
+
+HEFT, TETHER and ATRIUM on branch `claude/project-thread-1zmg5w`; catalog 5,528 on that branch. See [record](../research/v17-creative-toolbox/PHYSICS-AND-ENVIRONMENTS.md).
