@@ -99,11 +99,13 @@ test('RELAY: turns round half way without a jump, and never blocks the page', {s
   await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.querySelector('.view'), null, {timeout: 5000}); assert.match(await page.evaluate(() => document.activeElement.textContent), /Quarry Tiger/, 'returns to the moth it ended on'); assert.equal(await page.locator('.art[style*=hidden]').count(), 0);
   assert.deepEqual(faults, []);
 });
+// A busy machine can go half a second without a frame, and a fade needs frames. So wait for the drawer to finish, not for a time.
+const drawerRests = page => page.waitForFunction(() => [...document.querySelectorAll('#drawer li')].every(l => (l.hidden || !l.classList.contains('out')) && !l.style.translate && !l.getAnimations().length), null, {timeout: 15000});
 test('RELAY drawer: a tile sent away before it was ever seen still goes', {skip}, async () => {
   const {page, faults} = await open('relay-shared-continuity');
   // Everything, one family, everything, another family: with no frame in between, nothing has begun to fade.
   await page.evaluate(async () => { const b = [...document.querySelectorAll('#tabs button')]; b[1].click(); await new Promise(r => setTimeout(r, 600)); b[0].click(); b[3].click(); });
-  await page.waitForTimeout(900); assert.deepEqual(await page.locator('#drawer li:not([hidden]) .label').evaluateAll(l => l.map(x => x.firstChild.data)), ['Sexton', 'Brazier', 'Quarry Tiger']);
+  await drawerRests(page); assert.deepEqual(await page.locator('#drawer li:not([hidden]) .label').evaluateAll(l => l.map(x => x.firstChild.data)), ['Sexton', 'Brazier', 'Quarry Tiger']);
   // Opening a tile that is on its way out does nothing.
   await page.evaluate(() => { const b = document.querySelectorAll('#tabs button'); b[0].click(); b[1].click(); document.querySelector('#drawer li.out .open').click(); });
   await page.waitForTimeout(300); assert.equal(await page.locator('.view').count(), 0); assert.deepEqual(faults, []);
@@ -113,11 +115,11 @@ test('RELAY drawer: a tile sent away before it was ever seen still goes', {skip}
 });
 test('RELAY drawer: filter, sort and rearrange', {skip}, async () => {
   const {page, faults} = await open('relay-shared-continuity'), names = () => page.locator('#drawer li:not([hidden]) .label').evaluateAll(l => l.map(x => x.firstChild.data)), first = await names();
-  await page.evaluate(async () => { const b = [...document.querySelectorAll('#tabs button')]; for (const i of [2, 0, 3, 1, 3]) { b[i].click(); await new Promise(r => setTimeout(r, 50)); } }); await page.waitForTimeout(900);
+  await page.evaluate(async () => { const b = [...document.querySelectorAll('#tabs button')]; for (const i of [2, 0, 3, 1, 3]) { b[i].click(); await new Promise(r => setTimeout(r, 50)); } }); await drawerRests(page);
   assert.deepEqual(await names(), ['Sexton', 'Brazier', 'Quarry Tiger']); assert.equal(await page.locator('#tabs [aria-pressed=true]').textContent(), 'Tigers');
   const places = await page.locator('#drawer li:not([hidden])').evaluateAll(l => l.map(x => x.offsetLeft + ',' + x.offsetTop)); assert.equal(new Set(places).size, 3);
-  await page.locator('#tabs button').first().click(); await page.waitForTimeout(700); assert.deepEqual(await names(), first, 'order survives');
-  const grip = page.locator('.grip').first(), from = await middle(grip), to = await middle(page.locator('.grip').nth(2)); await drag(page, from, {x: to.x - from.x, y: 6}, {steps: 14, rest: 60}); await page.waitForTimeout(700);
+  await page.locator('#tabs button').first().click(); await drawerRests(page); assert.deepEqual(await names(), first, 'order survives');
+  const grip = page.locator('.grip').first(), from = await middle(grip), to = await middle(page.locator('.grip').nth(2)); await drag(page, from, {x: to.x - from.x, y: 6}, {steps: 14, rest: 60}); await drawerRests(page);
   assert.deepEqual((await names()).slice(0, 3), [first[1], first[2], first[0]]); assert.equal(await page.locator('.view').count(), 0, 'dragging does not open'); assert.deepEqual([...new Set(await page.locator('#drawer li').evaluateAll(l => l.map(x => x.style.translate)))], ['']);
   await page.locator('.grip').nth(2).focus(); await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft'); assert.deepEqual((await names()).slice(0, 3), first.slice(0, 3)); assert.match(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), /Lantern Emperor/, 'focus stays in hand'); assert.match(await page.textContent('#say'), /number 1 of 9/);
   await page.click('[data-sort=span]'); assert.equal((await names())[0], 'Paper Comet'); await page.click('[data-sort=own]'); assert.deepEqual(await names(), first); assert.deepEqual(faults, []);
@@ -146,10 +148,12 @@ test('OVERTURE: stills with reduced motion, a plan without WebGL', {skip}, async
 test('measure: pairs each picture with its own frame, however uneven the frames', {skip}, async () => {
   const {page} = await open('reversal-interruption-bench');
   const off = await page.evaluate(async () => {
-    const [{record}, {animate}] = await Promise.all([import('../shared-motion/measure.mjs'), import('../shared-motion/loop.mjs')]); let value = 0, begin, frames = 0;
+    const [{record}, {animate}] = await Promise.all([import('../shared-motion/measure.mjs'), import('../shared-motion/loop.mjs')]); let value = 0, frames = 0;
     const seen = record(() => value, {quiet: 100}); await new Promise(r => setTimeout(r, 60)); // the recorder is there first
-    animate(now => { begin ??= now; value = (now - begin) / 2; const busy = performance.now() + (frames++ % 3 ? 0 : 40); while (performance.now() < busy); return frames < 30; });
-    const moving = (await seen.done).samples.filter((s, i, all) => i && s.value > all[i - 1].value), gap = s => s.value - s.t / 2; return moving.map(s => Math.abs(gap(s) - gap(moving[0])));
+    const wait = ms => { const end = performance.now() + ms; while (performance.now() < end); }, start = performance.now();
+    animate(now => { value = Math.max(0, now - start) / 2; wait(frames++ % 3 ? 0 : 40); return frames < 30; }); wait(35); // and the first frame comes late
+    const {samples} = await seen.done, end = samples.findIndex(s => s.value === samples.at(-1).value), gap = samples[end].value - samples[end].t / 2;
+    return samples.slice(0, end).map(s => Math.abs(s.value - Math.max(0, s.t / 2 + gap)));
   });
   assert.ok(off.length > 15); assert.ok(Math.max(...off) < .5, 'worst mismatch ' + Math.max(...off));
 });
@@ -157,7 +161,7 @@ test('REVERSAL: finds the known fault in each way of building it', {skip}, async
   const {page, faults} = await open('reversal-interruption-bench'), seen = {};
   // A busy machine can miss the frames that matter; the bench then declines to judge, so ask that one again.
   for (let i = 0; i < 10; i++) { await page.evaluate(() => bench.run([0, 120])); for (const [kind, verdict] of await page.evaluate(() => bench.lanes.map(l => [l.kind, l.verdict]))) if (!seen[kind] || /No verdict/.test(seen[kind])) seen[kind] = verdict; if (!Object.values(seen).some(v => /No verdict/.test(v))) break; }
-  await shot(page, 'reversal'); assert.match(seen.keyframes, /Jumped/); assert.match(seen.locked, /Ignored a click/); assert.match(seen.transition, /^No jump/); assert.match(seen.spring, /^No jump/); assert.deepEqual(faults, []);
+  await shot(page, 'reversal'); assert.match(seen.keyframes, /Jumped/); assert.match(seen.locked, /Ignored a click/); assert.match(seen.transition, /^No jump/); assert.match(seen.spring, /^No jump/, await page.evaluate(() => JSON.stringify(bench.lanes.find(l => l.kind === 'spring').take))); assert.deepEqual(faults, []);
 });
 test('all four on a phone and with reduced motion', {skip}, async () => {
   for (const name of ['hawser-gesture-sheet', 'relay-shared-continuity', 'overture-timeline-scene', 'reversal-interruption-bench']) { const {page, faults} = await open(name, phone); assert.ok(await noOverflow(page), name); await shot(page, name + '-phone'); assert.deepEqual(faults, []); await page.context().close(); }

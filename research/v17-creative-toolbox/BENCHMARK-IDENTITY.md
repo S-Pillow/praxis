@@ -9,3 +9,11 @@ A template that points to an HTML file is now described as HTML source. The froz
 ## Typography examples, 30 December 2026
 
 The typography focus now searches examples, unless the request picks a font. Before this, it never returned the phase 3 samples. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 8b04f8861798a1e414afed5d3ae7e080bc9604eebd63853acfaf14e5aea95b78.
+
+## Working samples beside an ordinary build lookup
+
+An ordinary build lookup now adds a separate `runnable_samples` list. The references and their order are unchanged. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 08adfc4a68e86ff40275f08610b5656c046d0c10d0374d8ec64bfa641d92406e.
+
+## Directions, palettes and fonts chosen by subject
+
+An ordinary build lookup now chooses its direction, palette and font by the subject of the request. All frozen historical results stayed the same, including scores. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 be94ffac92698894a4f1206144eaa15c05e0cd54839092c2e1f462a11a68b641.

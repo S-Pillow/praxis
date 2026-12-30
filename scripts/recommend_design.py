@@ -684,6 +684,121 @@ def rank_word_forms(query, entries, limit, fields):
     return ranked[:max(0, limit)]
 
 
+# Ordinary subjects a request may name, and the words this catalog files them under.
+# Used only to choose a direction, palette and typeface in an ordinary build lookup.
+# Every word on the right must be a name or keyword of a direction, palette or font
+# record; tests check that. Add a subject here, never a rule for one request.
+SUBJECT_WORDS = {subject: tuple(filed.split()) for subjects, filed in (
+    ('accountant accounting accountancy bookkeeper tax', 'accounting banking financial'),
+    ('architect architecture', 'architecture architect'),
+    ('artist gallery exhibition painter sculptor', 'gallery exhibition artistic'),
+    ('astronomy galaxy observatory planet planetarium rocket space spacecraft star telescope universe cosmos', 'space aerospace orbit sci'),
+    ('bakery baker cake pastry', 'bakery cafe culinary artisan'),
+    ('team colleague coworker', 'collaboration workflow'),
+    ('band concert gig musician', 'music gigs entertainment'),
+    ('bank banking loan mortgage', 'banking financial'),
+    ('brewery beer pub winery wine vineyard', 'brewery winery wine craft'),
+    ('budget spending expense', 'finance financial'),
+    ('builder construction roofer contractor', 'construction contractor'),
+    ('charity donation fundraising nonprofit', 'charity'),
+    ('child children kid toddler', 'kids playful childcare'),
+    ('church mosque synagogue temple parish', 'church religious'),
+    ('cinema film movie', 'cinema film cinematic'),
+    ('clinic doctor hospital patient surgery', 'medical clinic patients'),
+    ('coffee cafe barista roaster roastery', 'coffee roastery cafe culinary'),
+    ('course lesson tutor tuition', 'course learning education'),
+    ('dentist dental orthodontist', 'dental clinic medical'),
+    ('dog cat pet puppy', 'pet'),
+    ('electrician plumber plumbing handyman', 'plumber contractor'),
+    ('farm farmer crop livestock', 'farm agriculture'),
+    ('fitness gym workout', 'gym fitness'),
+    ('florist flower bouquet', 'florist botanical organic'),
+    ('football rugby cricket basketball hockey league', 'sports team club'),
+    ('game gaming leaderboard', 'game gaming arcade'),
+    ('garage mechanic car vehicle', 'automotive car'),
+    ('hair hairdresser salon barber beauty', 'beauty spa wellness'),
+    ('hotel hostel guesthouse', 'hotel hospitality'),
+    ('jewelry jewellery jeweller boutique', 'luxury fashion'),
+    ('law lawyer legal solicitor attorney', 'legal authority'),
+    ('library librarian', 'library'),
+    ('museum heritage', 'museum gallery'),
+    ('news newspaper journalist journalism', 'news journalism'),
+    ('note notebook', 'notes writing'),
+    ('nursery childminder daycare preschool kindergarten', 'childcare daycare kids'),
+    ('photographer photography', 'photography photographer portfolio'),
+    ('realtor estate property landlord', 'estate property'),
+    ('recipe cooking cook chef', 'recipe cooking culinary food'),
+    ('restaurant bistro diner menu', 'restaurant culinary food'),
+    ('school teacher pupil classroom', 'school educational education'),
+    ('solar wind renewable climate', 'sustainable climate'),
+    ('spanish french german vocabulary', 'language learning'),
+    ('therapist therapy counselling counselor', 'mental calm wellness'),
+    ('travel tourism tour trip', 'travel tourism'),
+    ('vet veterinary veterinarian', 'veterinary clinic'),
+    ('wedding bride groom', 'wedding romance'),
+    ('yoga pilates', 'yoga wellness'),
+    ('zoo wildlife safari aquarium', 'nature organic'),
+) for subject in subjects.split()}
+# Verbs, pronouns and page parts that happen to occur in record names. They say
+# what a page does, not what it is about, so they do not choose its look.
+INCIDENTAL_WORDS = frozenset('''you your yours people person someone anyone everyone site sites work works
+working get gets getting let lets able open opens opening through together ask asks give gives take takes
+taking put one two few big small large long short easy fast about times time hours price prices pay
+progress system plan button buttons call online download show shows know enough line big'''.split())
+VERB_OR_THING = re.compile(r"\b(?:to|can|could|and|they|you|we)\s+(book|read|form|watch|note|map)\b")
+
+
+def named_subject(task, words):
+    """Return the main subject a request names, or None.
+
+    That is the first one named, and the last word of a run: the subject of
+    "a children's hospital charity with games" is the charity.
+    """
+    subject = None
+    for token in re.findall(r"[a-z0-9]+|[^\sa-z0-9]", re.sub(r"['’]s\b", '', str(task).lower())):
+        key = next((k for k in (token, word_form(token)) if k in SUBJECT_WORDS), None)
+        if key and (token in words or key in words):
+            subject = key
+        elif subject:
+            break
+    return subject
+
+
+def identity_evidence(entry):
+    """What a direction, palette or font record says it is for: name and keywords, not prose."""
+    return set(terms(entry['original_name'])) | {t for k in entry.get('keywords', []) for t in terms(k)}
+
+
+def rank_identity(task, words, pool, fields, named):
+    """Choose a look by the subject of the request, then by its features.
+
+    A record filed under the subject comes first. Otherwise the ordinary winner
+    stays, unless only a stray word chose it. A font also needs its evidence in
+    its name or keywords, or on a subject (named=True), because font descriptions praise features
+    of any page. No reference is better than one chosen by a stray word.
+    """
+    ordinary = rank_entries(' '.join(words), pool, limit=1, fields=fields)
+    verbs = set(VERB_OR_THING.findall(str(task).lower()))
+    topical = [w for w in words if w not in INCIDENTAL_WORDS and w not in verbs]
+    subject = named_subject(task, topical)
+    if subject:
+        filed = SUBJECT_WORDS[subject]
+        wanted = {subject, *filed}
+        query = ' '.join(dict.fromkeys([*topical, *filed]))
+        for score, entry in rank_entries(query, pool, limit=len(pool), fields=fields):
+            if wanted & identity_evidence(entry):
+                same = ordinary and ordinary[0][1]['catalog_id'] == entry['catalog_id']
+                return ordinary if same else [(score, entry)]
+
+    def supported(entry):
+        found = set(topical) & set(fields(entry))
+        return bool(found & (identity_evidence(entry) | set(SUBJECT_WORDS)) if named else found)
+
+    if not ordinary or supported(ordinary[0][1]):
+        return ordinary
+    return rank_entries(' '.join(topical), [e for e in pool if supported(e)], limit=1, fields=fields)
+
+
 COMPLEMENTARY_DECISIONS = frozenset({"composition", "graphics", "motion", "interaction"})
 
 
@@ -873,7 +988,8 @@ def resource_form(entry):
     return None
 
 
-def decision_references(decision, entries, mode, platform, signals, words, limit, task=None, form=None):
+def decision_references(decision, entries, mode, platform, signals, words, limit, task=None, form=None,
+                        advisory_links=None):
     """Rank within one agent-selected decision and/or resource form using existing BM25.
 
     An explicit form replaces the decision's type scope: it states what kind of
@@ -942,7 +1058,7 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
                if score >= FILL_MIN_SHARE * ranked[0][0]]
     matches = complementary_matches(ranked, primary, clauses, pool, fields, words, limit)
     selected = []
-    advisory_links = load_advisory_links()
+    advisory_links = load_advisory_links() if advisory_links is None else advisory_links
     roles = load_practical_roles()
     for score, entry in matches:
         item = reference((decision or 'requested') + '_reference', entry, score)
@@ -970,6 +1086,28 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
             item['advisory_context'] = advisory
         selected.append(item)
     return selected
+
+
+def runnable_samples(task, entries, mode, platform, signals, words, limit=2):
+    """Name bundled working samples beside an unfocused build shortlist.
+
+    An unfocused lookup spends its references on direction, palette and type.
+    Without this list the agent would not learn that a sample exists. Samples
+    stay separate, so they never displace or reorder a reference.
+    """
+    pool = [e for e in entries
+            if e.get('entry_type') in ('template', 'example')
+            and e.get('redistribution_status') == 'approved_for_bundle'
+            and str(e.get('preview_reference') or '').startswith('catalog/examples/')
+            and str(e.get('preview_reference')).endswith('.html')]
+    # Advisory links belong to focused lookups, so an ordinary lookup does not read them.
+    found = decision_references('graphics', pool, mode, platform, signals, words, 5, task=task, advisory_links={})
+    # One shared word is usually incidental, as in "event" for a festival page and an event log.
+    found = [item for item in found if len({word_form(w) for w in item['matched_terms']}) >= 2]
+    return [{**{key: item[key] for key in ('catalog_id', 'entry_type', 'original_name', 'description')},
+             'open': item['preview_reference'], 'matched_terms': item['matched_terms'],
+             **({'practical_role': item['practical_role']} if 'practical_role' in item else {})}
+            for item in found[:limit]]
 
 
 def preservation_only_style_mentions(task, signals):
@@ -1091,7 +1229,10 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
                     and compatible(e, platform, signals['priority'], signals['frameworks'])
                     and not needs_unknown_framework(e, signals['frameworks'])
                     and not conflicts_with_task(e, signals, technology_requirements=requirements)]
-            ranked = rank_entries(' '.join(words), pool, limit=limit if fill else 1, fields=fields)
+            if mode == 'build' and role in IDENTITY_GROUPS:
+                ranked = rank_identity(task, words, pool, fields, named=role == 'typography')
+            else:
+                ranked = rank_entries(' '.join(words), pool, limit=limit if fill else 1, fields=fields)
             if role == 'design_reference':
                 # A visual reference needs more than one incidental word in common with the task.
                 ranked = [(s, e) for s, e in ranked if len(set(words) & set(fields(e))) >= 2]
@@ -1102,6 +1243,8 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
                         selected.append(reference(role, entry, score))
             if len(selected) >= limit:
                 break
+    samples = (runnable_samples(task, entries, mode, platform, signals, words)
+               if mode == 'build' and scope == 'normal' and words and not preserved else [])
     return {
         **({'decision': decision} if decision is not None else {}),
         # "applied" is false when a nonvisual task or focused repair takes precedence.
@@ -1122,6 +1265,7 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
             'not_sole_reliance': [' '.join(item) for item in signals['reliance']],
         },
         'references': selected,
+        **({'runnable_samples': samples} if samples else {}),
         'selection_method': 'heuristic text matching; not design or legal approval',
         'use_boundary': (
             'Suggestions are optional and unapproved. Existing project identity, '

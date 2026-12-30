@@ -47,7 +47,8 @@ async function open({init, ...options} = {}) {
 }
 const rest = page => page.waitForFunction(async () => { const wait = ms => new Promise(r => setTimeout(r, ms)); if (waiting_) return false; const n = frames_; await wait(400); return !waiting_ && n === frames_; }, null, {polling: 200});
 const go = (page, id) => page.evaluate(id => document.getElementById(id).scrollIntoView({block: 'center'}), id);
-const shot = async (page, name) => { const png = await page.screenshot({timeout: 60000}); if (process.env.PRAXIS_SHOTS) { fs.mkdirSync(process.env.PRAXIS_SHOTS, {recursive: true}); fs.writeFileSync(path.join(process.env.PRAXIS_SHOTS, name + '.png'), png); } return png.toString('base64'); };
+// A software-rendered browser sometimes stalls while taking a picture. One more try; what the picture must show stays the same.
+const shot = async (page, name) => { const png = await page.screenshot({timeout: 30000}).catch(() => page.screenshot({timeout: 60000})); if (process.env.PRAXIS_SHOTS) { fs.mkdirSync(process.env.PRAXIS_SHOTS, {recursive: true}); fs.writeFileSync(path.join(process.env.PRAXIS_SHOTS, name + '.png'), png); } return png.toString('base64'); };
 // How much of the picture differs between two views, leaving out the words on the left and the gauge.
 const changed = (a, b) => judge.evaluate(async ([a, b]) => {
   const read = async s => { const i = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), c = new OffscreenCanvas(i.width, i.height), g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(i.width * .6, i.height * .15, i.width * .18, i.height * .8).data; };

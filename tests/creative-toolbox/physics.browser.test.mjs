@@ -31,7 +31,15 @@ after(async () => { await browser?.close(); server?.close(); });
 afterEach(async () => { const all = opened; opened = []; await Promise.all(all.map(c => c.close().catch(() => {}))); });
 
 // Frames run only when a test asks, so results do not depend on how fast the machine draws.
-const BY_FRAME = () => { let queue = [], id = 0; window.requestAnimationFrame = f => { queue.push([++id, f]); return id; }; window.cancelAnimationFrame = i => { queue = queue.filter(q => q[0] !== i); }; window.framesWaiting = () => queue.length; window.stepFrames = (n, start) => { for (let i = 0; i < n && queue.length; i++) { const run = queue; queue = []; for (const [, f] of run) f(start + i * 50); } }; };
+// Of several frames asked for at once only the last is drawn (the page's own last one, if it
+// stops asking early), and the step ends when that
+// picture is finished. Otherwise frames are issued far faster than software can draw them,
+// and the pile left by one page holds up the next page, which shares the same drawing process.
+const BY_FRAME = () => {
+  let skip = false; for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'clear', 'generateMipmap']) { const real = WebGL2RenderingContext.prototype[name]; WebGL2RenderingContext.prototype[name] = function (...a) { if (!skip) real.apply(this, a); }; }
+  const finish = () => { const g = document.getElementById('view').getContext('webgl2'); if (g && !g.isContextLost()) g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); };
+  let queue = [], id = 0; window.requestAnimationFrame = f => { queue.push([++id, f]); return id; }; window.cancelAnimationFrame = i => { queue = queue.filter(q => q[0] !== i); }; window.framesWaiting = () => queue.length; window.stepFrames = (n, start) => { for (let i = 0; i < n && queue.length; i++) { const run = queue; queue = []; skip = i < n - 1; for (const [, f] of run) f(start + i * 50); if (skip && !queue.length) { skip = false; for (const [, f] of run) f(start + i * 50); break; } } skip = false; finish(); };
+};
 const NO_WEBGL = () => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : real.call(this, kind, ...rest); }; };
 const NO_WASM = () => { WebAssembly.instantiate = () => Promise.reject(new Error('blocked')); };
 const phone = {viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true}, still = {reducedMotion: 'reduce'};
@@ -110,6 +118,14 @@ test('TETHER: weigh, rebalance, cut, push and drag', {skip}, async () => {
 
 test('ATRIUM: be led, tap, walk by key, look round and close doors', {skip}, async () => {
   const t = await open('atrium-walkable-gallery'), {page} = t; await t.seconds(1); assert.ok(await t.colors() > 25, 'a real picture'); await t.shot('atrium');
+  // The bounced light: even under an open white sky, dark under a lid, tinted beside a red wall.
+  const lit = await page.evaluate(async () => {
+    const T = await import('three'), {bakeRoom} = await import('./light.mjs'), sun = {toward: new T.Vector3(0, 1, .01), color: [0, 0, 0]}, size = {min: [-1, 0, -1], max: [1, 2, 1]}, big = {x: 0, z: 0, w: 60, d: 60};
+    const read = boxes => { const r = bakeRoom({boxes, sun, sky: () => [1, 1, 1], size, bounce: [1, 1, 1]}), {data, width: w, height: h} = r.uniforms.roomLight.value.image, ny = h / 6, at = f => [0, 1, 2].map(c => T.DataUtils.fromHalfFloat(data[(Math.floor(w / 2) + w * (Math.floor(ny / 2) + f * ny + h * 2)) * 4 + c])); r.dispose(); return [0, 1, 2, 3, 4, 5].map(at); };
+    return {open: read([]), lid: read([{...big, from: 3, to: 4, albedo: [0, 0, 0]}]), red: read([{x: 2, z: 0, w: 1, d: 60, from: -30, to: 30, albedo: [.8, .05, .05]}])};
+  });
+  for (const side of lit.open) for (const v of side) assert.ok(Math.abs(v - Math.PI) < .12, 'open sky: ' + v);
+  assert.ok(lit.lid[2][0] < .5 && lit.lid[3][0] > 3, 'a lid shades what faces up only'); assert.ok(lit.red[0][0] > lit.red[0][1] * 3 && Math.abs(lit.red[1][0] - lit.red[1][1]) < .3, 'a red wall tints what faces it');
   const arrive = async (limit = 40) => { for (let i = 0; i < limit; i++) { await t.seconds(1); if (!(await t.peek()).walking) return; } assert.fail('never arrived'); };
   const go = name => page.click(`#works button:text-is("${name}")`);
   await go('Almost a door'); assert.match(await t.status(), /Walking to/); await t.step(1); assert.ok((await t.peek()).trail > 5, 'route shown'); await arrive(); await t.seconds(2); let now = await t.peek(); assert.ok(Math.abs(now.you.y - .6) < .05, 'up on the terrace'); assert.equal(await page.textContent('#title'), 'Almost a door'); await t.shot('atrium-arrived');
