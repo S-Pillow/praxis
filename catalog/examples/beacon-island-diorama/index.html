@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beacon Island · Portside</title>
+<style>
+* { box-sizing:border-box }
+body {
+  --ink:#112e42; --text:#435c69; --paper:#f5f7f5; --accent:#ff582e;
+  --line:#c9d3d4; --surface:#fff;
+  margin:0; color:var(--ink); background:var(--paper);
+  font-family:Arial, Helvetica, sans-serif;
+}
+body[data-light="1"] {
+  --paper:#ffebd6; --text:#624f49; --ink:#3b2630; --line:#d5b59f; --surface:#fff6e9;
+}
+body[data-light="2"] {
+  --paper:#102235; --text:#c2d3e0; --ink:#f1f7ff; --line:#506377; --surface:#21384e;
+}
+button,canvas { touch-action:manipulation }
+button {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  color:inherit; background:none; font:inherit; font-size:15px; font-weight:600;
+  cursor:pointer; border:0; padding:0; min-height:44px;
+}
+button:focus-visible,canvas:focus-visible { outline:3px solid #128497; outline-offset:5px }
+svg { display:block; width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round }
+.page {
+  width:min(100%,1800px); min-height:100svh; margin:auto; padding:0 5.6%;
+  display:grid; grid-template-rows:auto 1fr auto;
+}
+header,footer,.brand,.coordinates,.switcher,.hint { display:flex; align-items:center }
+header,footer { justify-content:space-between; min-height:clamp(86px,12vh,120px) }
+.brand { font-size:27px; letter-spacing:-1.45px; font-weight:750; gap:11px }
+.brand svg { width:40px; height:40px; fill:var(--ink); stroke:none }
+.about { gap:9px; padding:0 4px }
+.about svg { width:19px }
+.about:hover { text-decoration:underline; text-underline-offset:5px }
+main { display:grid; grid-template-columns:37% 63%; align-items:center; position:relative }
+.copy { padding-left:3%; z-index:1; position:relative; pointer-events:none }
+.copy button { pointer-events:auto }
+.eyebrow,.coordinates {
+  font:600 clamp(12px,1vw,15px)/1.4 'Courier New',monospace; letter-spacing:.1em;
+}
+.eyebrow { display:flex; align-items:center; gap:14px; margin-bottom:1.6vw }
+.eyebrow::before { content:""; background:var(--accent); width:38px; height:3px }
+h1 { font-size:min(9.1vw,16vh,158px); line-height:.91; letter-spacing:-.059em; margin:0 0 0 -.055em }
+h1 span { color:var(--accent) }
+p { font-size:clamp(17px,1.38vw,23px); line-height:1.55; color:var(--text); margin:1.7em 0; max-width:18.7em; letter-spacing:-.018em }
+.primary { color:var(--paper); background:var(--ink); border-radius:40px; padding:0 27px; height:57px; gap:24px; font-size:16px }
+.primary:hover { background:#22607a; color:white }
+.primary svg { width:18px }
+.scene { position:absolute; width:68%; right:-4.5%; height:100%; display:grid; place-items:center }
+canvas { width:100%; height:100%; display:block; cursor:grab; touch-action:pan-y; position:absolute }
+canvas:active { cursor:grabbing }
+.hint { position:absolute; bottom:3%; gap:9px; color:var(--text); font-size:14px; pointer-events:none }
+.hint svg { width:25px; height:25px }
+@media(min-width:761px) {
+  body:not(.viewer) canvas { top:0; height:calc(100% - 46px) }
+  body:not(.viewer) .scene { max-height:52vw }
+}
+footer { border-top:1px solid var(--line); min-height:clamp(100px,14vh,135px) }
+.coordinates { gap:13px; color:var(--text); font-weight:500; letter-spacing:.055em }
+.switcher { gap:5px }
+.switcher button { border-radius:40px; min-width:46px; min-height:46px; padding:0 13px }
+.switcher button:hover { background:var(--line) }
+.switcher button[aria-pressed=true] { background:var(--ink); color:var(--paper); padding:0 20px }
+.switcher button[aria-pressed=false] span { display:none }
+dialog { color:var(--ink); background:var(--paper); border:0; padding:36px; border-radius:24px; width:min(420px,90%); }
+dialog::backdrop { background:#001b3080 }
+dialog h2 { margin:0; letter-spacing:-.04em; font-size:32px }
+dialog p { font-size:17px; margin:18px 0 }
+dialog button { text-decoration:underline }
+.viewer .copy,.viewer .about,.viewer .coordinates { display:none }
+.viewer .scene { inset:0; width:100%; height:100% }
+.viewer footer { justify-content:center }
+.viewer .hint { display:none }
+.viewer canvas { touch-action:none }
+.tools { display:flex; gap:10px }
+.tools button { width:46px; border:1px solid var(--line); border-radius:50% }
+.tools button:hover { background:var(--line) }
+[hidden] { display:none!important }
+@media(max-width:760px) {
+  .page { padding:0 6%; grid-template-rows:auto 1fr auto }
+  header { min-height:76px }
+  .brand { font-size:23px; gap:8px }
+  .brand svg { width:34px }
+  main { display:flex; flex-direction:column; justify-content:center }
+  .copy { padding:20px 0 0; text-align:center }
+  .eyebrow { justify-content:center; margin-bottom:14px; font-size:11px }
+  .eyebrow::before { width:26px }
+  h1 { font-size:clamp(48px,12.6vw,84px) }
+  h1 br { display:none }
+  p { margin:16px auto; max-width:21em; font-size:16px }
+  .primary { height:48px; font-size:15px; padding:0 21px; gap:16px }
+  .scene { position:relative; right:auto; width:112%; height:97vw; min-height:305px; margin:6px 0 12px }
+  .hint { font-size:13px; bottom:0 }
+  footer { min-height:82px; justify-content:center }
+  .coordinates { display:none }
+  .viewer .scene { position:absolute; margin:0; width:113%; left:-6.5%; min-height:0 }
+  .viewer .brand { font-size:0; gap:0 }
+  .tools { gap:5px }
+  .tools button { width:44px }
+}
+@media(max-width:480px) {
+  h1 { font-size:12vw }
+  .copy { padding-top:10px }
+}
+</style>
+</head>
+<body data-light="0">
+<div class="page">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M20 1 3 28l17-4zM24 6v18l17 4zM1 31l19-4 22 4-5 6-17-3-14 3zM9 40l11-3 14 3-5 3H14z"/></svg>
+      Portside
+    </div>
+    <button class="about" aria-haspopup="dialog">About <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+    <div class="tools" hidden>
+      <button aria-label="Zoom out">−</button>
+      <button aria-label="Zoom in">+</button>
+      <button aria-label="Reset view">↺</button>
+      <button aria-label="Exit 3D view">✕</button>
+    </div>
+  </header>
+  <main>
+    <div class="copy">
+      <div class="eyebrow">NORTH ATLANTIC</div>
+      <h1>Beacon<br> Island<span>.</span></h1>
+      <p>Explore a tiny world of rocky shores, salty air, and a lighthouse that never sleeps.</p>
+      <button class="primary">Explore in 3D <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+    </div>
+    <div class="scene">
+      <canvas tabindex="0" role="img" aria-label="3D model of Beacon Island. Drag or press the left and right arrow keys to rotate.">A red and white lighthouse and cottage stand on a rocky island beside a tugboat.</canvas>
+      <div class="hint"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M12 18C-2 17-2 8 15 8s21 8 5 10m4-4-5 4 5 3M16 3v10"/></svg>Drag to rotate</div>
+    </div>
+  </main>
+  <footer>
+    <div class="switcher" role="group" aria-label="Lighting">
+      <button aria-label="Day" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2 20 4"/></svg><span>Day</span></button>
+      <button aria-label="Sunset" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 3v4M8 4l4 4 4-4M2 9l2 2M22 9l-2 2"/></svg><span>Sunset</span></button>
+      <button aria-label="Night" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z"/></svg><span>Night</span></button>
+    </div>
+    <div class="coordinates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1"/></svg>44° 38′ N &nbsp; 63° 34′ W</div>
+  </footer>
+</div>
+<dialog aria-labelledby="about-title">
+  <h2 id="about-title">Beacon Island</h2>
+  <p>Portside is a miniature seascape inspired by the coast of Nova Scotia. Beacon Island is fictional.</p>
+  <p>Drag the island or use the left and right arrow keys to turn it. Choose a time of day to change the light. In the expanded view, use + and − to zoom and Esc to return.</p>
+  <button autofocus>Close</button>
+</dialog><noscript><style>.scene,.primary,.about,.switcher { display:none!important }</style></noscript>
+<script src="diorama.js"></script>
+<script src="island.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
