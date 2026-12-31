@@ -1,4 +1,4 @@
-# Praxis for ChatGPT and Codex
+# Praxis for ChatGPT
 
 Praxis v@VERSION@ with AIPF v8.12. It helps your assistant stay inside what you asked for, consult the right expertise, and report what was really checked.
 
@@ -17,7 +17,7 @@ It is one skill. It loads the framework, five specialists, shared guidance and t
 
 ## Limits
 
-This is a skills-only package from GitHub. It is not a hosted app, a public listing or an MCP server, and it does not guarantee access to a repository or shell. It adds no server, permission, credential or automatic execution.
+This ZIP can't be installed directly in Codex CLI. Use the universal Agent Skill package there. This is a skills-only package from GitHub. It is not a hosted app, a public listing or an MCP server, and it does not guarantee access to a repository or shell. It adds no server, permission, credential or automatic execution.
 
 The design lookup and the samples need a place to run Python. Where files can only be read, the assistant should say that no lookup ran and continue only if approved context is enough. If required framework text can't be read, governed work stops. See `skills/praxis/references/release/docs/FRAMEWORK-DELIVERY.md`. A separate builder follows the brief it was authorized to use; finding this skill does not activate it.
 

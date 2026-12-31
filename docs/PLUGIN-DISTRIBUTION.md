@@ -19,7 +19,7 @@ Install **one** package per app. Two copies make `/praxis` appear twice, and you
 | Claude Desktop (Code) and Cowork | [Claude plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Claude_v1.6.0.plugin) | Customize > Plugins, then import the file |
 | Claude Code in a terminal | This repository | Clone it at the tag `v1.6.0`, then `/plugin marketplace add <full-path-to-the-clone>` and `/plugin install praxis@praxis` |
 | ChatGPT | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_OpenAI_Plugin_v1.6.0.zip) | Import it where custom plugins are allowed, then select Praxis |
-| Codex | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_OpenAI_Plugin_v1.6.0.zip) or [universal skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Agent_Skill_v1.6.0.zip) | Import the plugin if your version supports it. Otherwise extract the skill into `.agents/skills/` in your project |
+| Codex | [Universal skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Agent_Skill_v1.6.0.zip) | Extract the `praxis/` folder into `.agents/skills/` in your project. Codex CLI can't install the OpenAI plugin ZIP as it is |
 | VS Code | [Extension](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_ForgeForward_v1.6.0.vsix) | Extensions > Install from VSIX. [Guide](VSCODE-MARKETPLACE.md) |
 | GitHub Copilot | [Plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Plugin_v1.6.0.zip) or [skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Skill_v1.6.0.zip) | [Guide](AGENT-SKILLS.md) |
 | Cursor | [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) | Extract everything into the local plugin folder. [Guide](PLUGIN-CURSOR.md) |
@@ -73,6 +73,7 @@ These are separate observations. None of them means "works everywhere".
 
 - **Published 1.6.0:** all seven packages and their checksums were verified during the release. The final files were not reinstalled in every app. See the [release record](releases/1.6.0.md).
 - **1.7 development packages:** all seven build on Linux and Windows and serve their 38 bundled samples. They were installed in clean Linux containers with no account signed in: VS Code 1.151.1 (six of six in-app checks), Copilot CLI 1.0.129 (plugin and both skills) and Claude Code 2.1.358. No AI conversation was run in any of them. In Cursor 3.37.9 on Windows, the owner confirmed `/praxis`, which reported AIPF 8.12, and the design lookup.
+- **Codex:** Codex CLI 0.180.0 installs plugins from a marketplace folder, which the OpenAI ZIP does not contain. With one added for the test, it installed the plugin and listed the skill. The universal skill has not been confirmed in this Codex version.
 - **Known change ahead:** Copilot CLI warns that installing a plugin from a local folder is deprecated.
 - **Size:** 1.7 packages are about 30 MB, twice the size of 1.6.0, because the samples and their libraries are included.
 - **Earlier versions:** the shared plugin was used in Claude Desktop Code and Cowork, and Codex ran a synchronized OpenAI plugin. Those results belong to the builds in the [1.5.0 record](releases/1.5.0.md).
