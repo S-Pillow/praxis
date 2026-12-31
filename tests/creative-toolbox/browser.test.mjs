@@ -239,7 +239,7 @@ test('phones: a finger on the picture drives it in every direction, and there is
     const found = await page.evaluate(() => {
       const view = document.getElementById('view'), still = document.getElementById('still'), end = document.documentElement.scrollHeight - innerHeight;
       view.hidden = false; if (still) still.style.display = 'none';
-      window.seen = {}; for (const type of ['pointermove', 'pointercancel', 'pointerup']) view.addEventListener(type, () => { seen[type] = (seen[type] || 0) + 1; });
+      window.seen = {}; for (const type of ['pointermove', 'pointercancel', 'pointerup']) view.addEventListener(type, e => { (seen[type] ||= []).push(Math.round(e.clientY)); });
       const scrolls = e => { for (; e; e = e.parentElement) if (!/auto|pan-y|manipulation/.test(getComputedStyle(e).touchAction)) return false; return true; };
       let room = 1;
       for (let top = 0; top <= end; top += 40) {
@@ -256,7 +256,9 @@ test('phones: a finger on the picture drives it in every direction, and there is
     assert.equal(found.touch, 'pinch-zoom', name); assert.ok(found.end === 0 || found.room > .2, `${name}: ${found.room} left to scroll with`); assert.ok(found.at, name);
     if (chromiumOnly) {
       await swipe(page, found.at, [0, -6]);
-      assert.deepEqual(await page.evaluate(() => ({...seen, scrolled: scrollY - top0})), {pointermove: 10, pointerup: 1, scrolled: 0}, name);
+      // Every place the finger went must reach the picture. The browser may report one more in between, so the places count, not the number of reports.
+      const {pointermove = [], pointerup = [], pointercancel = [], scrolled} = await page.evaluate(() => ({...seen, scrolled: scrollY - top0})), path = Array.from({length: 10}, (_, i) => found.at[1] - 6 * (i + 1));
+      assert.deepEqual({missed: path.filter(y => !pointermove.includes(y)), last: pointermove.at(-1), lifted: pointerup.length, cancelled: pointercancel.length, scrolled}, {missed: [], last: path[9], lifted: 1, cancelled: 0, scrolled: 0}, `${name}: ${pointermove}`);
     }
     await context.close();
   }
