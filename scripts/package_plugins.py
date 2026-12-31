@@ -130,7 +130,7 @@ def source_identity(files, commit, tree, version, state):
     framework = json.loads(files['framework/projection-manifest.json'])
     if digest(files['framework/projection-manifest.json']) != '7635696e0dadd3379e513dbbd0f8fd8366c628bac89f044d87b28bfccfb6466f':
         raise ValueError('Framework distribution manifest identity mismatch')
-    if digest(files['framework/references/canonical.md']) != 'ed01643faeb850a519e0ec043887417d118b39100af0f47c2f2c4b62b055cb56' or digest(files['framework/references/manifest.json']) != 'cadb99f8ad1e5ee0726696d89bf4c8f9096e697a0d81b193877b467a8072cbe9':
+    if digest(files['framework/references/canonical.md']) != 'ed01643faeb850a519e0ec043887417d118b39100af0f47c2f2c4b62b055cb56' or digest(files['framework/references/manifest.json']) != '645de270f1b3e36761ae761b580c40fe4028f67fb142271deb9251748fbfc60b':
         raise ValueError('Framework canonical or selective-index identity mismatch')
     full = hashlib.sha256()
     for part in framework['files']:

@@ -31,7 +31,7 @@ The VS Code runtime test needs a staged extension. See the [VS Code guide](VSCOD
 
 ## Where 1.7 stands
 
-- **Automated:** at `e22aeaf`, the complete development candidate before this documentation update, every GitHub check passed, on Linux and Windows for the regression suite and in Chromium and Firefox for the samples.
+- **Automated:** every GitHub check passed before release, on Linux and Windows for the regression suite and in Chromium and Firefox for the samples.
 - **Packages:** see [what has been tested](PLUGIN-DISTRIBUTION.md#what-has-been-tested).
 - **Practical:** five fresh agents each completed a real task, and none read the rules in the prescribed order. Each case ran once, with no comparison run without Praxis. [Results](V17-PRACTICAL-RESULTS.md).
 - **Not tested:** Safari, and most real graphics cards and phones.

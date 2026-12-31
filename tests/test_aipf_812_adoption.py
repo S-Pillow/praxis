@@ -29,7 +29,7 @@ class AdoptionTests(unittest.TestCase):
         self.assertEqual(result["framework_version"],"8.12")
         self.assertEqual(result["source_sha256"],"ab0254a51dac238adc9c0fb567e21828afd0be8e20f0b76d1af334b9ae4567bf")
         self.assertEqual(result["projection_sha256"],"ed01643faeb850a519e0ec043887417d118b39100af0f47c2f2c4b62b055cb56")
-        self.assertEqual(result["index_sha256"],"cadb99f8ad1e5ee0726696d89bf4c8f9096e697a0d81b193877b467a8072cbe9")
+        self.assertEqual(result["index_sha256"],"645de270f1b3e36761ae761b580c40fe4028f67fb142271deb9251748fbfc60b")
         self.assertEqual(result["distribution_manifest_sha256"],"7635696e0dadd3379e513dbbd0f8fd8366c628bac89f044d87b28bfccfb6466f")
         self.assertEqual((result["partitions"],result["views"],result["line_count"]),(22,109,1455))
         self.assertFalse(result["docx_verified_here"])

@@ -1,13 +1,13 @@
 # Praxis in Cursor
 
 <!-- release-status -->
-**Version:** the downloads below are the published [Praxis 1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) with AIPF v8.11. Praxis 1.7 with AIPF v8.12 is not released yet.
+**Version:** the downloads below are [Praxis 1.7.0](https://github.com/S-Pillow/praxis/releases/tag/v1.7.0) with AIPF v8.12.
 
 The plugin adds one skill and two commands. It has no server, hook, token or dependency to install, and does nothing until you select it.
 
 ## Install
 
-1. Download the [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) and compare it with the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/SHA256SUMS.txt).
+1. Download the [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Cursor_Plugin_v1.7.0.zip) and compare it with the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/SHA256SUMS.txt).
 2. If you already have Praxis in Cursor, move the old copy outside the `plugins` folder as a backup. Turn off any other Praxis plugin.
 3. Extract the ZIP, then put **everything** from it into a new folder named `praxis`:
    - macOS and Linux: `~/.cursor/plugins/local/praxis/`
@@ -38,7 +38,7 @@ The plugin adds one skill and two commands. It has no server, hook, token or dep
 On Windows, PowerShell can do step 3 for you. Change the first path to where you saved the ZIP:
 
 ```powershell
-Expand-Archive "$HOME\Downloads\Praxis_Cursor_Plugin_v1.6.0.zip" "$HOME\.cursor\plugins\local\praxis"
+Expand-Archive "$HOME\Downloads\Praxis_Cursor_Plugin_v1.7.0.zip" "$HOME\.cursor\plugins\local\praxis"
 ```
 
 Use a real folder there, not a link to a checkout somewhere else. Your organization's policy may restrict local plugins.

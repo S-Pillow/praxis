@@ -8,7 +8,7 @@ Three choices explain most of the design:
 2. **Nothing has to be running.** There is no server, queue or agent swarm. Any assistant that can read files can use Praxis, and there is little to break.
 3. **Load only what the decision needs.** The full text is large, so rules arrive in stages, specialists open by question, and the design lookup is limited to one search and one follow-up.
 
-This describes the 1.7 development candidate with AIPF v8.12. The logical architecture was approved by the owner on 2026-11-24 and still holds. The workflow in section 3 describes responsibilities. It is not permission to look at a target before the v8.12 [Operational entry](../framework/references/operational-entry.md) prerequisites.
+This describes Praxis 1.7 with AIPF v8.12. The logical architecture was approved by the owner on 2026-11-24 and still holds. The workflow in section 3 describes responsibilities. It is not permission to look at a target before the v8.12 [Operational entry](../framework/references/operational-entry.md) prerequisites.
 
 ## 1. Logical architecture
 

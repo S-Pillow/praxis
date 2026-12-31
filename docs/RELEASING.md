@@ -21,10 +21,9 @@ The owner needs authenticated GitHub CLI with repository contents write access; 
 
 Do this in the release candidate, before the tag, so that the tagged source describes itself correctly. The download links will not work until publication, so merge and publish in one sitting, or expect a short gap.
 
-1. `README.md`: update the two marked blocks, `release-status` and `release-downloads`, and remove the "try before release" section and the "not released" wording.
+1. `README.md`: update the two marked blocks, `release-status` and `release-downloads`, and change the tag in the clone command.
 2. `docs/PLUGIN-DISTRIBUTION.md`, `docs/AGENT-SKILLS.md`, `docs/PLUGIN-CURSOR.md`, `docs/VSCODE-MARKETPLACE.md`: update the `release-status` line, every download link and the framework version. Find leftovers with `grep -rn "1\.6\.0" README.md PRAXIS.md docs/*.md`.
-   For 1.7.0, also change the Codex row in the README and installation guide from the repository to the OpenAI plugin, and drop Codex from the sentence above the README table.
-3. `docs/releases/VERSION.md`: replace the draft banner. The release guard stops if this file is missing.
+3. `docs/releases/VERSION.md`: replace the draft banner. The release guard stops if this file is missing. The workflow copies this file onto the GitHub release page, so its links must be absolute.
 4. `CHANGELOG.md`, `docs/README.md`, `docs/ROADMAP.md`, `PRAXIS.md`, `CONTRIBUTING.md`: replace "not released" and branch names.
 5. After publication, add the verified release ID, digests and links to the release record.
 

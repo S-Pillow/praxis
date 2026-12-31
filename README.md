@@ -13,8 +13,8 @@
   <a href="docs/README.md">All documentation</a>
 </p>
 
-<!-- release-status: change this block when 1.7.0 is published. See docs/RELEASING.md. -->
-> **Which version is this?** The published release is [Praxis 1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0), and the download links below install it. This page describes **Praxis 1.7**, which is built but not released yet. To try 1.7 now, use the [repository route](#try-17-before-release).
+<!-- release-status: change this block for each release. See docs/RELEASING.md. -->
+> **Which version is this?** This page describes [Praxis 1.7.0](https://github.com/S-Pillow/praxis/releases/tag/v1.7.0) with AIPF 8.12, and the download links below install it. The previous release, [1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0), stays available.
 <!-- /release-status -->
 
 ---
@@ -63,40 +63,37 @@ The point is the range. A pharmacist at 9 a.m. does not need a star field.
 - **Your approval to publish.** For this repository, a version tag no longer publishes by itself. The owner approves the exact build first.
 - **AIPF 8.12.**
 
-Full list: [changelog](CHANGELOG.md) and [draft 1.7.0 release notes](docs/releases/1.7.0.md).
+Full list: [changelog](CHANGELOG.md) and [1.7.0 release notes](docs/releases/1.7.0.md).
 
 ## Quick start
 
 ### 1. Install it
 
-Pick **one** row. Each package contains everything, so you do not need to clone this repository as well, except for Codex and Claude Code in a terminal.
+Pick **one** row. Each package contains everything, so you do not need to clone this repository as well, except for Claude Code in a terminal.
 
-<!-- release-downloads: change this table when 1.7.0 is published. See docs/RELEASING.md. -->
-| You use | Download (1.6.0) | Then |
+<!-- release-downloads: change this table for each release. See docs/RELEASING.md. -->
+| You use | Download (1.7.0) | Then |
 | --- | --- | --- |
-| Claude Desktop (Code) or Cowork | [Claude plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Claude_v1.6.0.plugin) | Import it under Customize → Plugins |
-| Claude Code in a terminal | This repository, at tag `v1.6.0` | Add it with `/plugin`. [Steps](docs/PLUGIN-DISTRIBUTION.md#choose-one-installation-path) |
-| ChatGPT | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_OpenAI_Plugin_v1.6.0.zip) | Import it where custom plugins are allowed |
-| Codex | This repository, at tag `v1.6.0` | Give it access and ask it to read `skills/praxis/SKILL.md`. [Why](docs/PLUGIN-DISTRIBUTION.md#codex) |
-| VS Code | [Extension (VSIX)](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_ForgeForward_v1.6.0.vsix) | Extensions → Install from VSIX. [Details](docs/VSCODE-MARKETPLACE.md) |
-| GitHub Copilot | [Plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Plugin_v1.6.0.zip) or [skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Skill_v1.6.0.zip) | Extract, then follow the [Copilot guide](docs/AGENT-SKILLS.md) |
-| Cursor | [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) | Extract everything into the local plugin folder. [Details](docs/PLUGIN-CURSOR.md) |
-| Another assistant that supports Agent Skills | [Universal skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Agent_Skill_v1.6.0.zip) | Extract the `praxis/` folder into its skills directory |
+| Claude Desktop (Code) or Cowork | [Claude plugin](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Claude_v1.7.0.plugin) | Import it under Customize → Plugins |
+| Claude Code in a terminal | This repository, at tag `v1.7.0` | Add it with `/plugin`. [Steps](docs/PLUGIN-DISTRIBUTION.md#choose-one-installation-path) |
+| ChatGPT | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_OpenAI_Plugin_v1.7.0.zip) | Import it where custom plugins are allowed |
+| Codex | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_OpenAI_Plugin_v1.7.0.zip) | Extract it, then run two commands. [Steps](docs/PLUGIN-DISTRIBUTION.md#codex) |
+| VS Code | [Extension (VSIX)](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_ForgeForward_v1.7.0.vsix) | Extensions → Install from VSIX. [Details](docs/VSCODE-MARKETPLACE.md) |
+| GitHub Copilot | [Plugin](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Copilot_Plugin_v1.7.0.zip) or [skill](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Copilot_Skill_v1.7.0.zip) | Extract, then follow the [Copilot guide](docs/AGENT-SKILLS.md) |
+| Cursor | [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Cursor_Plugin_v1.7.0.zip) | Extract everything into the local plugin folder. [Details](docs/PLUGIN-CURSOR.md) |
+| Another assistant that supports Agent Skills | [Universal skill](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Agent_Skill_v1.7.0.zip) | Extract the `praxis/` folder into its skills directory |
 <!-- /release-downloads -->
 
-Check your download against the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/SHA256SUMS.txt). On Windows, extract to a short path such as `C:\PX`. Whether custom plugins can be imported depends on your app version, account and organization. The [installation guide](docs/PLUGIN-DISTRIBUTION.md) covers updating, removing and troubleshooting.
+Check your download against the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/SHA256SUMS.txt). On Windows, extract to a short path such as `C:\PX`. Whether custom plugins can be imported depends on your app version, account and organization. The [installation guide](docs/PLUGIN-DISTRIBUTION.md) covers updating, removing and troubleshooting.
 
-<a id="try-17-before-release"></a>
 <details>
-<summary><strong>Try 1.7 before release, or use any assistant that can read a folder</strong></summary>
+<summary><strong>Use any assistant that can read a folder</strong></summary>
 
 ```bash
-git clone --branch dev/v17-creative-toolbox https://github.com/S-Pillow/praxis.git
+git clone --branch v1.7.0 https://github.com/S-Pillow/praxis.git
 ```
 
 Give your assistant access to the folder and say: *"Read `skills/praxis/SKILL.md` in the praxis folder and use it for this task."*
-
-This is a development branch and can change. Its manifests still say 1.6.0, because the number only changes at release. For something fixed, use `git checkout v1.6.0`.
 
 </details>
 

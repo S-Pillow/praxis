@@ -35,7 +35,7 @@ This folder holds two different things: guides that describe Praxis now, and rec
 
 ## Release records
 
-[1.7.0 (draft, not released)](releases/1.7.0.md) · [1.6.0](releases/1.6.0.md) · [1.5.0](releases/1.5.0.md) · [1.4.1](releases/1.4.1.md) (not released separately) · [1.4.0](releases/1.4.0.md) · [1.3.0](releases/1.3.0.md) · [1.2.0](releases/1.2.0.md) · [1.1.0](releases/1.1.0.md) · [1.0.0](releases/1.0.0.md) · [Changelog](../CHANGELOG.md)
+[1.7.0](releases/1.7.0.md) · [1.6.0](releases/1.6.0.md) · [1.5.0](releases/1.5.0.md) · [1.4.1](releases/1.4.1.md) (not released separately) · [1.4.0](releases/1.4.0.md) · [1.3.0](releases/1.3.0.md) · [1.2.0](releases/1.2.0.md) · [1.1.0](releases/1.1.0.md) · [1.0.0](releases/1.0.0.md) · [Changelog](../CHANGELOG.md)
 
 ## Development records
 

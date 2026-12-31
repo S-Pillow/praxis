@@ -1,7 +1,7 @@
 # Install Praxis
 
 <!-- release-status -->
-**Version:** the downloads below are the published [Praxis 1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0), released on December 23, 2026 with AIPF v8.11. Praxis 1.7 with AIPF v8.12 is not released yet. Praxis is distributed on GitHub only and is not listed in any marketplace.
+**Version:** the downloads below are [Praxis 1.7.0](https://github.com/S-Pillow/praxis/releases/tag/v1.7.0) with AIPF v8.12. The previous release is [1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) with AIPF v8.11. Praxis is distributed on GitHub only and is not listed in any marketplace.
 
 - [Choose your package](#choose-one-installation-path)
 - [Check that it works](#activate-and-check-your-installation)
@@ -16,23 +16,21 @@ Install **one** package per app. Two copies make `/praxis` appear twice, and you
 
 | App | Package | How |
 | --- | --- | --- |
-| Claude Desktop (Code) and Cowork | [Claude plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Claude_v1.6.0.plugin) | Customize > Plugins, then import the file |
-| Claude Code in a terminal | This repository | Clone it at the tag `v1.6.0`, then `/plugin marketplace add <full-path-to-the-clone>` and `/plugin install praxis@praxis` |
-| ChatGPT | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_OpenAI_Plugin_v1.6.0.zip) | Import it where custom plugins are allowed, then select Praxis |
-| Codex | This repository, at tag `v1.6.0` | Give it access and ask it to read `skills/praxis/SKILL.md`. [Why not a package](#codex) |
-| VS Code | [Extension](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_ForgeForward_v1.6.0.vsix) | Extensions > Install from VSIX. [Guide](VSCODE-MARKETPLACE.md) |
-| GitHub Copilot | [Plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Plugin_v1.6.0.zip) or [skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Skill_v1.6.0.zip) | [Guide](AGENT-SKILLS.md) |
-| Cursor | [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) | Extract everything into the local plugin folder. [Guide](PLUGIN-CURSOR.md) |
-| Anything else that supports Agent Skills | [Universal skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Agent_Skill_v1.6.0.zip) | Extract the `praxis/` folder into the app's skills directory |
+| Claude Desktop (Code) and Cowork | [Claude plugin](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Claude_v1.7.0.plugin) | Customize > Plugins, then import the file |
+| Claude Code in a terminal | This repository | Clone it at the tag `v1.7.0`, then `/plugin marketplace add <full-path-to-the-clone>` and `/plugin install praxis@praxis` |
+| ChatGPT | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_OpenAI_Plugin_v1.7.0.zip) | Import it where custom plugins are allowed, then select Praxis |
+| Codex | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_OpenAI_Plugin_v1.7.0.zip) | Extract it, then run two commands. [Steps](#codex) |
+| VS Code | [Extension](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_ForgeForward_v1.7.0.vsix) | Extensions > Install from VSIX. [Guide](VSCODE-MARKETPLACE.md) |
+| GitHub Copilot | [Plugin](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Copilot_Plugin_v1.7.0.zip) or [skill](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Copilot_Skill_v1.7.0.zip) | [Guide](AGENT-SKILLS.md) |
+| Cursor | [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Cursor_Plugin_v1.7.0.zip) | Extract everything into the local plugin folder. [Guide](PLUGIN-CURSOR.md) |
+| Anything else that supports Agent Skills | [Universal skill](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Agent_Skill_v1.7.0.zip) | Extract the `praxis/` folder into the app's skills directory |
 | Any assistant that can read a folder | This repository | Give it access and ask it to read `skills/praxis/SKILL.md` |
 
-Before installing, compare the file with the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/SHA256SUMS.txt): `sha256sum <file>` on Linux, `shasum -a 256 <file>` on a Mac, or `Get-FileHash <file>` in PowerShell. The [distribution identity](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/DISTRIBUTION-IDENTITY.json) ties each package to its exact source.
+Before installing, compare the file with the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/SHA256SUMS.txt): `sha256sum <file>` on Linux, `shasum -a 256 <file>` on a Mac, or `Get-FileHash <file>` in PowerShell. The [distribution identity](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/DISTRIBUTION-IDENTITY.json) ties each package to its exact source.
 
 ### Codex
 
-**With 1.6.0,** use the repository. The OpenAI plugin ZIP can't be installed in Codex CLI. The universal skill is found, but Codex also lists six bundled copies of the skills inside it, which may start in work where you never selected Praxis.
-
-**From 1.7,** both are fixed, and the OpenAI plugin ZIP is the route to use:
+Use the OpenAI plugin ZIP:
 
 1. Extract the whole ZIP somewhere it can stay. Codex remembers the path, so don't move or delete the folder.
 2. Run these two commands, with the full path to the extracted `praxis` folder:
@@ -44,7 +42,7 @@ Before installing, compare the file with the [published checksums](https://githu
 
 3. Start a new chat, type `@` and pick Praxis.
 
-1.7 is not released, so there is no 1.7 download yet.
+This needs 1.7.0 or later. The 1.6.0 ZIP can't be installed in Codex CLI, and the 1.6.0 universal skill lists six bundled copies that may start in work where you never selected Praxis.
 
 **What you need.** Reading the guides needs nothing extra. The ranked design lookup and the bundled samples need Python 3 on the machine where the assistant runs commands. Whether your app accepts custom plugins depends on its version, your account and your organization's policy.
 
@@ -54,7 +52,7 @@ Praxis does nothing until you select it. Open a new chat in a scratch folder and
 
 > Use Praxis. Tell me which framework version, source commit and specialists you actually loaded. Change nothing.
 
-A 1.6.0 installation should name AIPF v8.11 and five specialists. Then try the design lookup:
+A 1.7.0 installation should name AIPF v8.12 and five specialists. Then try the design lookup:
 
 > Use Praxis. Run one design lookup for a financial dashboard and show me the command and the results.
 
@@ -68,7 +66,7 @@ Look at what the assistant ran, not only what it says it did. Finally, ask somet
 
 **Remove.** Use the same plugin or extension screen you installed from. For a folder you copied by hand, delete only that folder. Claude Desktop Code and Cowork share one installation, so check both.
 
-**Go back.** Reinstall the file you kept. The [1.5.0 release](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0) with AIPF v8.10.1 also remains available. Going back this way has not been rehearsed in every app. Don't use a moving branch as your fallback.
+**Go back.** Reinstall the file you kept. [1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) with AIPF v8.11 and [1.5.0](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0) with AIPF v8.10.1 also remain available. Going back this way has not been rehearsed in every app. Don't use a moving branch as your fallback.
 
 If an app updates private plugins by copying over the old files, check that no old files are left behind.
 
@@ -118,21 +116,21 @@ Build the official VSIX separately with the pinned VSCE tool and verify its comp
 
 ### Tag-bound release assembly
 
-The automated tag-triggered workflow is the normal route. Use [Releasing Praxis](RELEASING.md). The commands below illustrate manual tag-bound assembly for v1.6.0; do not recreate a tag or existing release.
+The automated tag-triggered workflow is the normal route. Use [Releasing Praxis](RELEASING.md). The commands below illustrate manual tag-bound assembly for v1.7.0; do not recreate a tag or existing release.
 
-After separate tag authorization, from the accepted checkout with the exact matching `v1.6.0` tag already present:
+After separate tag authorization, from the accepted checkout with the exact matching `v1.7.0` tag already present:
 
 ```bash
-python scripts/package_distributions.py --ref v1.6.0 --release --out ../praxis-release-stage
+python scripts/package_distributions.py --ref v1.7.0 --release --out ../praxis-release-stage
 cd ../praxis-release-stage/vscode-stage
-npx --yes @vscode/vsce@4.1.1 package --no-dependencies --no-rewrite-relative-links --out ../../Praxis_ForgeForward_v1.6.0.vsix
+npx --yes @vscode/vsce@4.1.1 package --no-dependencies --no-rewrite-relative-links --out ../../Praxis_ForgeForward_v1.7.0.vsix
 ```
 
 Return to the source checkout:
 
 ```bash
-python scripts/package_vscode.py --ref v1.6.0 --release --verify-vsix ../Praxis_ForgeForward_v1.6.0.vsix
-python scripts/package_distributions.py --ref v1.6.0 --release --vsix ../Praxis_ForgeForward_v1.6.0.vsix --out ../praxis-release-assets
+python scripts/package_vscode.py --ref v1.7.0 --release --verify-vsix ../Praxis_ForgeForward_v1.7.0.vsix
+python scripts/package_distributions.py --ref v1.7.0 --release --vsix ../Praxis_ForgeForward_v1.7.0.vsix --out ../praxis-release-assets
 ```
 
 The final asset directory contains six archives, the supplied verified VSIX, identity and checksum index (no staging files). Verify every checksum. Release mode does not create tags or establish publication. Retain official VSCE build provenance separately; byte verification does not prove tool origin or publisher signature. Claude and Cursor preserve the raw source-root layout, bound to the external identity and checksums. Do not rename candidate assets or substitute an unsigned trial VSIX.

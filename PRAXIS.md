@@ -2,7 +2,7 @@
 
 This page explains how the parts of Praxis fit together for the assistant that runs it. If you are a person looking for prompts and examples, read [Working with Praxis](docs/USING-PRAXIS.md) instead.
 
-**Versions.** This source is the Praxis 1.7 development candidate and incorporates AIPF v8.12. The published Praxis 1.6.0 incorporates v8.11, and 1.5.0 (v8.10.1) remains available for recovery. Do not mix rule text from different versions.
+**Versions.** This is Praxis 1.7.0, which incorporates AIPF v8.12. The earlier releases 1.6.0 (v8.11) and 1.5.0 (v8.10.1) remain available for recovery. Do not mix rule text from different versions.
 
 ## Entry and routing
 
@@ -100,7 +100,7 @@ These are four different things. Do not label one as another.
 |---|---|
 | Canonical source, `Neutral_AIPF_v8_12_final.docx` (not distributed here) | `ab0254a51dac238adc9c0fb567e21828afd0be8e20f0b76d1af334b9ae4567bf` |
 | Full text, `framework/references/canonical.md` | `ed01643faeb850a519e0ec043887417d118b39100af0f47c2f2c4b62b055cb56` |
-| Navigation index, `framework/references/manifest.json` | `cadb99f8ad1e5ee0726696d89bf4c8f9096e697a0d81b193877b467a8072cbe9` |
+| Navigation index, `framework/references/manifest.json` | `645de270f1b3e36761ae761b580c40fe4028f67fb142271deb9251748fbfc60b` |
 | Distribution manifest, `framework/projection-manifest.json` | `7635696e0dadd3379e513dbbd0f8fd8366c628bac89f044d87b28bfccfb6466f` |
 
 The 22 contiguous partitions preserve the exact canonical text with no normative change. Identities of earlier versions are in their [release records](docs/README.md#release-records).

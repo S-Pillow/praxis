@@ -4,16 +4,9 @@
 
 | Horizon | State |
 | --- | --- |
+| **1.7.0** | Current release. [Notes and record](releases/1.7.0.md) |
 | **1.6.0** | Published 23 December 2026. [Record](releases/1.6.0.md) |
-| **1.7** | Built and merged on `dev/v17-creative-toolbox`. **Not released.** [Draft notes](releases/1.7.0.md) |
 | **After 1.7** | Simplify how the rules are read. More below |
-
-### Left before 1.7 can be released
-
-1. The one-time GitHub `release` environment, set up by the owner. [Steps](RELEASING.md#owner-approval-from-v17).
-2. The owner's approval to release. Then the version number, documentation switch, merge to `main` and tag, as in [Releasing](RELEASING.md).
-
-The approval step has never run against live GitHub. The first real release is its first real use.
 
 ### After 1.7
 

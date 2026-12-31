@@ -1,17 +1,17 @@
 # Praxis for GitHub Copilot and Agent Skills
 
 <!-- release-status -->
-**Version:** the downloads below are the published [Praxis 1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) with AIPF v8.11. Praxis 1.7 with AIPF v8.12 is not released yet.
+**Version:** the downloads below are [Praxis 1.7.0](https://github.com/S-Pillow/praxis/releases/tag/v1.7.0) with AIPF v8.12.
 
 Each package is self-contained. There is no server, API key or automatic activation. Install **one**:
 
 | Package | Choose it for |
 | --- | --- |
-| [Copilot plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Plugin_v1.6.0.zip) | Copilot in VS Code, managed from the plugin screen |
-| [Copilot skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Skill_v1.6.0.zip) | Copilot, as a folder in your project or home directory |
-| [Universal Agent Skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Agent_Skill_v1.6.0.zip) | Any other assistant that supports [Agent Skills](https://agentskills.io/specification) |
+| [Copilot plugin](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Copilot_Plugin_v1.7.0.zip) | Copilot in VS Code, managed from the plugin screen |
+| [Copilot skill](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Copilot_Skill_v1.7.0.zip) | Copilot, as a folder in your project or home directory |
+| [Universal Agent Skill](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Agent_Skill_v1.7.0.zip) | Any other assistant that supports [Agent Skills](https://agentskills.io/specification) |
 
-Compare your download with the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/SHA256SUMS.txt). On Windows, extract to a short path such as `C:\PX`, and don't skip files if extraction reports an error.
+Compare your download with the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/SHA256SUMS.txt). On Windows, extract to a short path such as `C:\PX`, and don't skip files if extraction reports an error.
 
 ## Install the Copilot plugin
 

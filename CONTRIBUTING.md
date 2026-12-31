@@ -12,7 +12,7 @@ Contributions should make Praxis more useful in practice, without weakening the 
 
 ## Make a change
 
-1. Branch from the branch your work belongs to. Published work is on `main`; 1.7 is on `dev/v17-creative-toolbox` until it is released.
+1. Branch from `main`, which holds the released version, unless your work belongs to an open development branch.
 2. Keep the change small enough to review. Implementation, verification and release are separate steps.
 3. Run the tests from the full repository root. Commit first, because the packaging tests read the last commit.
 

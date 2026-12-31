@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased — v1.7 Intelligent Autonomy
+## v1.7.0 — 2026-12-31
 
-Built, not released. See the [draft release notes](docs/releases/1.7.0.md) and the [work log](docs/V17-WORK-LOG.md).
+See the [release notes](docs/releases/1.7.0.md) and the [work log](docs/V17-WORK-LOG.md).
 
 - Publishing now waits for the owner to approve the exact release candidate. A tag alone no longer publishes.
 - Rules are read in stages, and text still in context is not sent again.

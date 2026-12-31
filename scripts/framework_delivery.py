@@ -16,7 +16,7 @@ from dataclasses import dataclass
 VERSION = '8.12'
 SOURCE_SHA = 'ab0254a51dac238adc9c0fb567e21828afd0be8e20f0b76d1af334b9ae4567bf'
 CANONICAL_SHA = 'ed01643faeb850a519e0ec043887417d118b39100af0f47c2f2c4b62b055cb56'
-MANIFEST_SHA = 'cadb99f8ad1e5ee0726696d89bf4c8f9096e697a0d81b193877b467a8072cbe9'
+MANIFEST_SHA = '645de270f1b3e36761ae761b580c40fe4028f67fb142271deb9251748fbfc60b'
 # Locator ranges for the pinned canonical bytes, usable without the selective index.
 ENTRY = (11, 42)
 CORE = (59, 589)

@@ -10,7 +10,7 @@ In five practical tests of 1.7, no agent followed the prescribed reading order; 
 
 The optional startup stage is a project-local preparation, not a new plugin or a requirement for every host.
 
-The v8.12 Operational entry is authoritative for the current development candidate. Delivery, activation, consultation, permission and preflight are distinct. The independent Builder receives only its payload. The helper does not inspect target state, decide a path, install anything, or grant authority. Published Praxis v1.6.0 incorporates v8.11; v1.5.0 remains the v8.10.1 recovery anchor.
+The v8.12 Operational entry is authoritative for Praxis 1.7.0. Delivery, activation, consultation, permission and preflight are distinct. The independent Builder receives only its payload. The helper does not inspect target state, decide a path, install anything, or grant authority. Praxis v1.6.0 incorporates v8.11 and v1.5.0 incorporates v8.10.1; both remain available for recovery.
 
 ## Explicit Codex startup preparation
 

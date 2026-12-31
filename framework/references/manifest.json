@@ -1,5 +1,5 @@
 {
-  "status": "integration-candidate-not-release-qualified",
+  "status": "included-in-praxis-1.7.0",
   "framework_version": "8.12",
   "canonical_docx_sha256": "ab0254a51dac238adc9c0fb567e21828afd0be8e20f0b76d1af334b9ae4567bf",
   "projection_sha256": "ed01643faeb850a519e0ec043887417d118b39100af0f47c2f2c4b62b055cb56",

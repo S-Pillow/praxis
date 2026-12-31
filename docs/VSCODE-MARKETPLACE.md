@@ -1,13 +1,13 @@
 # Praxis for VS Code
 
 <!-- release-status -->
-**Version:** the download below is the published [Praxis 1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) with AIPF v8.11. Praxis 1.7 with AIPF v8.12 is not released yet. Praxis is not listed on the VS Code Marketplace, so install it from the file.
+**Version:** the download below is [Praxis 1.7.0](https://github.com/S-Pillow/praxis/releases/tag/v1.7.0) with AIPF v8.12. Praxis is not listed on the VS Code Marketplace, so install it from the file.
 
 The extension adds the Praxis skill for Copilot chat and four commands that work offline. It runs no server, changes nothing in your workspace and never activates by itself.
 
 ## Install
 
-1. Download the [extension file](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_ForgeForward_v1.6.0.vsix) and compare it with the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/SHA256SUMS.txt).
+1. Download the [extension file](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_ForgeForward_v1.7.0.vsix) and compare it with the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/SHA256SUMS.txt).
 2. In VS Code (1.109 or later), open **Extensions**, then the `…` menu, then **Install from VSIX**. Or run `code --install-extension <path-to-vsix>`.
 3. Run **Praxis: Verify Installation** from the Command Palette.
 
