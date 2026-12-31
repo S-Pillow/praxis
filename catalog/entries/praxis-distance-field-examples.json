@@ -1,0 +1,62 @@
+[
+  {
+    "catalog_id": "praxis:examples:meld-distance-sculpture",
+    "entry_type": "example",
+    "original_name": "MELD",
+    "normalized_name": "MELD draggable shapes that melt into one sculpture",
+    "description": "Five simple pieces run together into one smooth sculpture. Drag, resize or carve with any piece and the seams reshape, from sharp to melted, in porcelain, translucent wax or bronze. Drawn by raymarching a signed distance field with soft shadows and dark creases. Reusable sculpt.mjs adds it to any Three.js scene with true depth and picking.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/ec63faa366748165f50cc5856e2db386fda73d6d/catalog/examples/meld-distance-sculpture/sculpt.mjs",
+    "source_path_or_key": "catalog/examples/meld-distance-sculpture/sculpt.mjs",
+    "source_ref": "ec63faa366748165f50cc5856e2db386fda73d6d",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/ec63faa366748165f50cc5856e2db386fda73d6d/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/meld-distance-sculpture/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-three-r182 folder",
+      "Needs WebGL2; a still drawing is shown without it",
+      "Up to eight pieces of four kinds inside a fixed box; no mesh to export",
+      "Built-in studio light ignores other scene lights; shadow falls only on its own floor",
+      "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "signed distance field",
+      "SDF",
+      "raymarching",
+      "raymarched sculpture",
+      "smooth union",
+      "metaballs",
+      "blobs that merge",
+      "shapes that melt together",
+      "melting shapes",
+      "soft organic shapes",
+      "smooth blending shapes",
+      "carve a shape",
+      "drag shapes together",
+      "translucent wax",
+      "subsurface scattering",
+      "porcelain",
+      "bronze",
+      "abstract sculpture",
+      "procedural solid"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:carve-boolean-solid"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering: picking in JavaScript agrees with the drawn outline on all but at most 5 of 7,200 sampled lines, reported distances never exceed true ones in 12,000 samples, every control, piece drag, keyboard, opt-in drift, live reduced-motion change, repeated unmount and mount, lost context, no-WebGL drawing and phone layout.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

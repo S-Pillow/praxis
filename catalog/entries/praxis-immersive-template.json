@@ -1,0 +1,60 @@
+[
+  {
+    "catalog_id": "praxis:templates:adit-descent",
+    "entry_type": "template",
+    "original_name": "ADIT",
+    "normalized_name": "ADIT immersive 3D scroll website",
+    "description": "Complete immersive 3D website: scrolling moves the camera down through one continuous place, from a hill into a mine, a concert hall and an underground lake, while ordinary text sections, a depth gauge and a plain visitor information page stay readable and linkable. Each section owns one camera stop, and the scene module can be replaced with any Three.js scene. Reusable light.mjs lights a round interior with bounced lamp and sky light, and looks.mjs draws slate, turf, timber, steel, water and seated people in code. Adaptable to a museum, venue, building, trail, product or guided story.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/d30d214ed29668d95f1394cf04fba5b88fa6234a/catalog/examples/template-adit-descent/index.html",
+    "source_path_or_key": "catalog/examples/template-adit-descent/index.html",
+    "source_ref": "d30d214ed29668d95f1394cf04fba5b88fa6234a",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; Three.js r182 under MIT; Anybody and Literata fonts under SIL OFL 1.1",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/d30d214ed29668d95f1394cf04fba5b88fa6234a/LICENSE",
+    "asset_license_status": "clear",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the sibling shared-three-r182 folder with LICENSE-THREE.txt, and shared-type with its OFL license files.",
+    "upstream_dependencies": [
+      "Three.js r182 (MIT), from the sibling shared-three-r182 folder",
+      "Anybody and Literata variable fonts (SIL OFL 1.1), from the sibling shared-type folder"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/template-adit-descent/index.html",
+    "compatibility_restrictions": [
+      "Needs a local or real web server; opened as a file it shows a drawn background",
+      "WebGL2 for the 3D view; without it, or without JavaScript, the full text stays readable over a drawing",
+      "Checked with software rendering in desktop Chromium and Firefox, including a phone-sized window; no physical phone, graphics card, Safari or screen reader claim",
+      "Booking is an email link to an example address"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "immersive website",
+      "immersive 3d website",
+      "3d website template",
+      "scroll driven 3d",
+      "scroll storytelling",
+      "scrollytelling",
+      "camera path",
+      "camera journey",
+      "three.js website",
+      "webgl landing page",
+      "museum website",
+      "venue website",
+      "attraction",
+      "guided story",
+      "complete runnable template"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:seachange-environment-transition",
+      "praxis:examples:nave-light-shafts",
+      "praxis:templates:tidehouse-restaurant"
+    ],
+    "review_notes": "Observed 2026-12-30: four distinct stops, gauge agreement, drawing stops when still or covered, pointer look, keyboard links, reduced motion, teardown and restart, lost graphics, no WebGL, no JavaScript and a 390 px layout.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

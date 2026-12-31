@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TRACE / From one picture to a 3D object</title>
+<style>
+:root{color-scheme:light;--ink:#17233a;--soft:#526079;--rule:#b9c3d4;--mark:#c92a55;--page:#e9edf3;background:var(--page);color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;padding:26px clamp(16px,3vw,40px) 18px}h1{font-size:46px;font-weight:600;line-height:.9;letter-spacing:-.04em;margin:0}header p{margin:0;color:var(--soft);max-width:52ch;flex:1 1 280px}
+.pair{display:grid;grid-template-columns:1fr 1fr;min-height:440px;border-block:1px solid var(--rule)}.pane{position:relative;overflow:hidden;min-width:0}.pane+.pane{border-left:1px solid var(--rule)}
+.pane h2{position:absolute;z-index:1;left:clamp(16px,3vw,40px);top:14px;margin:0;font-size:16px;font-weight:600}
+.sheet{position:absolute;inset:50px 16px 16px}.sheet svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.line{fill:none;stroke:var(--mark);stroke-width:2;vector-effect:non-scaling-stroke}.axis{stroke:var(--ink);stroke-width:1;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
+.dot{fill:#fff;stroke:var(--mark);stroke-width:2;vector-effect:non-scaling-stroke;cursor:move;touch-action:none}.dot:focus{outline:none;fill:var(--mark);stroke:var(--ink);stroke-width:3}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pinch-zoom}#view:active{cursor:grabbing}#view:focus-visible{outline:3px solid var(--mark);outline-offset:-4px}
+#status{position:absolute;left:16px;right:16px;bottom:16px;margin:0;padding:14px 18px;background:#fff;z-index:2}#status:empty{display:none}
+.under{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:24px 44px;padding:22px clamp(16px,3vw,40px) 30px}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:end}.pick{display:flex;flex-wrap:wrap;gap:6px}.pick label{position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span,button,.file span{display:block;padding:9px 14px;border:1px solid var(--ink);border-radius:4px;font:inherit;color:inherit;background:none;cursor:pointer}.pick input:checked+span{background:var(--ink);color:#fff}.file{position:relative}.file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.slide{display:grid;grid-template-columns:1fr auto;flex:1 1 190px}.slide output{color:var(--soft);font-variant-numeric:tabular-nums}.slide input{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var(--mark)}.full{flex-basis:100%}
+.pick input:focus-visible+span,.file input:focus-visible+span,button:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+.score b{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--mark);font-variant-numeric:tabular-nums}.score p{margin:4px 0 14px}.score ul{margin:4px 0 0;padding-left:1.1em;color:var(--soft)}
+@media(max-width:820px){.pair{grid-template-columns:1fr;grid-template-rows:380px 380px}.pane+.pane{border-left:0;border-top:1px solid var(--rule)}.under{grid-template-columns:minmax(0,1fr)}h1{font-size:40px}}
+</style>
+<script type="importmap">{"imports":{"three":"../shared-three-r182/three.module.min.js"}}</script>
+</head><body>
+<header><h1>Trace</h1><p>Start with one picture of an object on a plain backdrop. Its outline becomes a 3D object you can keep editing.</p></header>
+<main class="pair">
+<section class="pane"><h2>Picture</h2><div class="sheet"><svg id="sheet" role="group" aria-label="Traced outline over the picture. Drag a point, or focus it and use the arrow keys."></svg></div></section>
+<section class="pane"><h2>Object</h2><canvas id="view" tabindex="0" hidden role="img" aria-label="The 3D object made from the picture. Drag or use arrow keys to turn it."></canvas><p id="status" role="status">Loading. This study must be opened through a local web server.</p></section>
+</main>
+<div class="under"><fieldset id="controls" disabled>
+<div class="pick full" role="radiogroup" aria-label="Picture"><label><input type="radio" name="sample" value="vase" checked><span>Vase</span></label><label><input type="radio" name="sample" value="pawn"><span>Chess pawn</span></label><label><input type="radio" name="sample" value="key"><span>Key</span></label><label class="file"><input id="file" type="file" accept="image/png,image/jpeg,image/webp"><span>Use my own picture</span></label></div>
+<div class="pick" role="radiogroup" aria-label="How to build it"><label><input type="radio" name="kind" value="turned"><span>Spin it round</span></label><label><input type="radio" name="kind" value="flat"><span>Cut from a sheet</span></label></div>
+<label class="slide"><span>Detail</span><output id="detailOut"></output><input id="detail" type="range" min="0" max="100" value="70"></label>
+<label class="slide"><span>Backdrop sensitivity</span><output id="cutOut"></output><input id="cut" type="range" min="0" max="100" value="60"></label>
+<label class="slide" id="thickBox"><span>Thickness (a guess)</span><output id="thickOut"></output><input id="thick" type="range" min="2" max="60" value="8"></label>
+<label class="slide"><span>Real height</span><output id="tallOut"></output><input id="tall" type="range" min="2" max="200" value="30"></label>
+<div class="pick full"><button id="reset" type="button">Undo my edits</button><button id="glb" type="button">Save as 3D file (.glb)</button><button id="json" type="button">Save the numbers (.json)</button></div>
+</fieldset>
+<div class="score"><b id="score">&ndash;</b><p id="scoreNote"></p><strong>Not in the picture, so assumed</strong><ul id="assumed"></ul></div></div>
+<script type="module" src="./scene.mjs"></script></body></html>

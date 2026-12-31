@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "parent": "90f69f3fae546bd0657d1190ffcf1cba5e45efe5",
+  "source_commit": "2dedab045709bd68cb465f3bfc9df6f9ac81f332",
+  "source_path": "catalog/examples/expressive-interactions.html",
+  "source_blob_sha1": "946aaa83dc5a5241505574b7752101a6bc3e6a51",
+  "scope": "Original native reference studies, no upstream code imported; three differentiated patterns, not production acceptance.",
+  "new_ids": [
+    "praxis:examples:text-scramble",
+    "praxis:examples:directional-reveal",
+    "praxis:examples:expanding-gallery"
+  ],
+  "overlap_review": [
+    {
+      "existing": "open-design:skills:gsap-plugins",
+      "difference": "Concrete native deterministic scramble rather than library guidance."
+    },
+    {
+      "existing": "praxis:examples:caption-reveal",
+      "difference": "Decorative pointer-origin color reveal rather than hidden supplemental content."
+    },
+    {
+      "existing": "open-design:examples:webgl-pixel-reveal-gallery",
+      "difference": "Dependency-free native modal with measured opening geometry and explicit focus restoration rather than WebGL/GSAP gallery."
+    }
+  ],
+  "browser_check": {
+    "engine": "Local Chromium via Playwright set_content",
+    "result": "PASS",
+    "checks": [
+      "scramble visual layer and original restoration",
+      "pointer-origin positioning, hover leave, Space and Escape",
+      "modal title, measured opening animation, Escape and focus return",
+      "live reduced-motion cancellation and no modal animation",
+      "390px emulated touch, no horizontal overflow",
+      "no desktop page errors"
+    ],
+    "limitations": "No assistive technology, multiple browser, real device or visual acceptance; gallery and accent controls require JavaScript, static explanatory text remains visible. Geometry animates opening only."
+  },
+  "copy_revision": {
+    "source_commit": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
+    "source_blob_sha1": "01d7ba4727ad8fffc02bb805e2fec9802d057ccc",
+    "original_source_commit": "2dedab045709bd68cb465f3bfc9df6f9ac81f332",
+    "original_source_blob_sha1": "946aaa83dc5a5241505574b7752101a6bc3e6a51",
+    "changes": [
+      {
+        "before": "Field study explores green tones. Color study explores warm violet tones.",
+        "after": "Field study explores forest and sage greens. Color study explores smoky plum and dusty rose tones."
+      },
+      {
+        "before": "An exploration of muted violet and warm rose.",
+        "after": "An exploration of smoky plum and dusty rose."
+      },
+      {
+        "before": ".art{display:grid;place-items:center;min-height:150px;background:linear-gradient(135deg,#254334,#8dad8d);color:#fff;font:500 2rem Georgia,serif}.art[data-tone=\"2\"]{background:linear-gradient(135deg,#593b4c,#b18b89)}",
+        "after": ".art{display:block;height:230px;overflow:hidden;background:linear-gradient(135deg,#254334,#8dad8d)}.art svg{display:block;width:100%;height:100%}.art[data-tone=\"2\"]{background:linear-gradient(135deg,#593b4c,#b18b89)}"
+      },
+      {
+        "before": "minmax(min(100%,200px),1fr)",
+        "after": "minmax(min(100%,280px),1fr)"
+      },
+      {
+        "before": "dialog .art{height:clamp(140px,30vh,300px)",
+        "after": "dialog .art{height:clamp(160px,44vh,350px)"
+      },
+      {
+        "before": "<span class=\"art\" aria-hidden=\"true\">01</span>",
+        "after": "<span class=\"art\" aria-hidden=\"true\"><svg viewBox=\"0 0 640 360\" preserveAspectRatio=\"xMidYMid slice\"><defs><linearGradient id=\"wood\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#12241c\"/><stop offset=\"0.5\" stop-color=\"#3d6350\"/><stop offset=\"1\" stop-color=\"#9db99a\"/></linearGradient><linearGradient id=\"woodm\" x2=\"0\" y2=\"1\"><stop stop-color=\"#b7cfae\" stop-opacity=\"0\"/><stop offset=\"1\" stop-color=\"#b7cfae\" stop-opacity=\".75\"/></linearGradient><radialGradient id=\"woodg\"><stop stop-color=\"#dcebc4\" stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#dcebc4\" stop-opacity=\"0\"/></radialGradient></defs><path fill=\"url(#wood)\" d=\"M0 0h640v360H0z\"/><circle cx=\"188\" cy=\"104\" r=\"150\" fill=\"url(#woodg)\"/><circle cx=\"188\" cy=\"104\" r=\"30\" fill=\"#eef6dc\"/><path fill=\"#5f8a70\" d=\"M0 360V161L16 162L32 162L48 163L64 163L80 162L96 161L112 161L128 160L144 159L160 159L176 159L192 160L208 160L224 160L240 159L256 159L272 158L288 157L304 156L320 156L336 157L352 159L368 164L384 170L400 177L416 186L432 196L448 206L464 214L480 221L496 226L512 227L528 227L544 223L560 218L576 212L592 205L608 200L624 195L640 192V360z\"/><path fill=\"#5f8a70\" d=\"M163 159l3 16l-6 0zM163 163l4 9l-8 0zM423 182l4 20l-8 0zM423 187l5 12l-10 0zM283 156l3 17l-6 0zM283 160l4 10l-9 0zM216 154l4 22l-8 0zM216 160l5 13l-11 0zM481 215l4 22l-8 0zM481 221l5 13l-11 0zM519 231l2 12l-4 0zM519 234l3 7l-6 0zM512 225l3 18l-7 0zM512 230l4 10l-9 0zM236 153l4 22l-8 0zM236 159l5 13l-11 0zM-2 167l2 10l-4 0zM-2 169l2 6l-5 0zM374 161l3 19l-7 0zM374 166l5 11l-10 0zM433 201l2 11l-4 0zM433 204l2 6l-5 0zM143 153l4 22l-8 0zM143 159l5 13l-11 0zM232 163l2 13l-5 0zM232 166l3 7l-7 0zM38 162l3 16l-6 0zM38 166l4 9l-8 0zM411 183l3 19l-7 0zM411 188l5 11l-10 0zM447 212l2 10l-4 0zM447 214l2 6l-5 0zM331 155l3 18l-7 0zM331 160l4 10l-9 0zM504 222l4 21l-8 0zM504 227l5 12l-11 0zM113 157l4 20l-8 0zM113 162l5 12l-10 0zM372 170l2 10l-4 0zM372 172l2 6l-5 0zM153 154l4 21l-8 0zM153 159l5 12l-11 0zM85 167l2 11l-4 0zM85 170l2 6l-5 0zM15 161l3 17l-6 0zM15 165l4 10l-9 0zM159 157l3 18l-7 0zM159 162l4 10l-9 0zM346 159l3 16l-6 0zM346 163l4 9l-8 0zM491 230l2 12l-4 0zM491 233l3 7l-6 0zM186 156l4 20l-8 0zM186 161l5 12l-10 0zM33 161l3 17l-6 0zM33 165l4 10l-9 0zM235 164l2 11l-4 0zM235 167l2 6l-5 0zM197 163l2 13l-5 0zM197 166l3 7l-7 0zM589 200l4 21l-8 0zM589 205l5 12l-11 0zM67 168l2 11l-4 0zM67 171l2 6l-5 0zM568 211l3 17l-6 0zM568 215l4 10l-9 0zM567 218l3 16l-6 0zM567 222l4 9l-8 0zM200 161l3 15l-6 0zM200 165l4 9l-8 0zM144 157l3 18l-7 0zM144 162l4 10l-9 0zM414 188l2 14l-5 0zM414 191l3 8l-7 0zM368 163l3 17l-6 0zM368 167l4 10l-9 0zM508 227l3 16l-6 0zM508 231l4 9l-8 0zM320 155l3 17l-6 0zM320 159l4 10l-9 0z\"/><rect y=\"156\" width=\"640\" height=\"116\" fill=\"url(#woodm)\"/><path fill=\"#3d6852\" d=\"M0 360V212L16 214L32 215L48 215L64 215L80 213L96 210L112 206L128 203L144 200L160 199L176 199L192 201L208 204L224 208L240 210L256 212L272 211L288 210L304 207L320 205L336 204L352 206L368 209L384 216L400 224L416 233L432 241L448 248L464 252L480 253L496 252L512 249L528 245L544 241L560 238L576 237L592 237L608 238L624 238L640 239V360z\"/><path fill=\"#3d6852\" d=\"M104 187l7 39l-15 0zM104 197l10 23l-21 0zM534 234l5 27l-10 0zM534 241l7 16l-14 0zM272 184l8 43l-17 0zM272 196l11 25l-23 0zM256 199l5 29l-11 0zM256 207l7 17l-15 0zM69 190l8 41l-16 0zM69 201l11 24l-22 0zM455 235l5 29l-11 0zM455 243l7 17l-15 0zM472 228l8 41l-16 0zM472 239l11 24l-22 0zM401 208l6 32l-12 0zM401 216l8 19l-17 0zM116 194l5 28l-11 0zM116 201l7 16l-15 0zM223 194l6 30l-12 0zM223 202l8 18l-16 0zM361 197l5 28l-11 0zM361 204l7 16l-15 0zM364 185l8 40l-16 0zM364 196l10 24l-21 0zM641 219l7 36l-14 0zM641 229l9 21l-19 0zM148 191l5 25l-10 0zM148 198l6 15l-13 0zM559 213l8 41l-16 0zM559 224l11 24l-22 0zM276 202l5 25l-10 0zM276 209l6 15l-13 0zM5 188l8 40l-16 0zM5 199l10 24l-21 0zM66 208l4 23l-9 0zM66 214l6 13l-12 0zM604 224l6 30l-12 0zM604 232l8 18l-16 0zM23 208l4 22l-8 0zM23 214l5 13l-11 0zM275 201l5 26l-10 0zM275 208l7 15l-14 0zM386 200l6 32l-12 0zM386 208l8 19l-17 0zM592 219l6 34l-13 0zM592 228l9 20l-18 0zM617 231l4 23l-9 0zM617 237l6 13l-12 0zM109 184l7 38l-15 0zM109 194l10 22l-20 0zM598 213l8 40l-16 0zM598 224l10 24l-21 0zM643 224l6 31l-12 0zM643 232l8 18l-16 0zM180 192l4 23l-9 0zM180 198l6 13l-12 0zM493 232l7 36l-14 0zM493 242l9 21l-19 0zM193 189l5 28l-11 0zM193 196l7 16l-15 0zM458 229l7 39l-15 0zM458 239l10 23l-21 0zM218 189l7 35l-14 0zM218 198l9 21l-18 0zM283 190l7 36l-14 0zM283 200l9 21l-19 0zM255 205l4 23l-9 0zM255 211l6 13l-12 0zM119 200l4 22l-8 0zM119 206l5 13l-11 0zM280 198l5 28l-11 0zM280 205l7 16l-15 0zM116 202l4 20l-8 0zM116 207l5 12l-10 0zM160 172l8 43l-17 0zM160 184l11 25l-23 0zM416 226l4 23l-9 0zM416 232l6 13l-12 0zM533 223l7 38l-15 0zM533 233l10 22l-20 0zM90 193l6 33l-13 0zM90 202l8 19l-17 0zM486 228l8 41l-16 0zM486 239l11 24l-22 0zM167 178l7 37l-14 0zM167 188l9 22l-19 0zM390 198l6 34l-13 0zM390 207l9 20l-18 0zM311 188l7 35l-14 0zM311 197l9 21l-18 0zM465 235l6 33l-13 0zM465 244l8 19l-17 0zM422 210l7 39l-15 0zM422 220l10 23l-21 0zM92 198l5 28l-11 0zM92 205l7 16l-15 0zM480 237l6 32l-12 0zM480 245l8 19l-17 0zM236 192l6 34l-13 0zM236 201l9 20l-18 0z\"/><rect y=\"202\" width=\"640\" height=\"110\" fill=\"url(#woodm)\"/><path fill=\"#234a39\" d=\"M0 360V255L16 254L32 253L48 251L64 250L80 249L96 249L112 250L128 254L144 259L160 266L176 274L192 282L208 289L224 295L240 298L256 299L272 298L288 295L304 292L320 287L336 283L352 279L368 275L384 271L400 268L416 265L432 262L448 258L464 256L480 254L496 254L512 255L528 258L544 263L560 268L576 273L592 277L608 279L624 280L640 278V360z\"/><path fill=\"#234a39\" d=\"M469 193l15 79l-31 0zM469 215l21 47l-42 0zM377 230l11 57l-22 0zM377 245l15 34l-30 0zM136 219l10 51l-20 0zM136 233l13 30l-27 0zM1 210l12 61l-24 0zM1 227l16 36l-32 0zM509 202l13 69l-27 0zM509 221l18 41l-37 0zM614 250l9 45l-18 0zM614 262l12 27l-24 0zM337 224l15 75l-30 0zM337 245l20 45l-40 0zM626 212l16 84l-33 0zM626 235l22 50l-45 0zM36 205l12 64l-25 0zM36 222l17 38l-34 0zM168 214l13 68l-27 0zM168 233l18 40l-36 0zM427 228l10 50l-20 0zM427 242l13 30l-27 0zM167 227l11 55l-22 0zM167 242l14 33l-29 0zM47 220l9 47l-18 0zM47 233l12 28l-25 0zM130 198l14 72l-28 0zM130 218l19 43l-38 0zM599 249l8 44l-17 0zM599 261l11 26l-23 0zM387 241l9 46l-18 0zM387 253l12 27l-24 0zM293 258l10 53l-21 0zM293 272l14 31l-28 0zM224 245l13 66l-26 0zM224 263l17 39l-35 0zM84 208l11 57l-22 0zM84 223l15 34l-30 0zM209 240l13 65l-26 0zM209 258l17 39l-35 0zM282 250l12 61l-24 0zM282 267l16 36l-32 0zM39 217l10 52l-20 0zM39 231l14 31l-28 0zM0 205l13 66l-26 0zM0 223l17 39l-35 0zM51 203l12 64l-25 0zM51 220l17 38l-34 0zM498 222l9 48l-19 0zM498 235l12 28l-25 0zM19 215l11 55l-22 0zM19 230l14 33l-29 0zM429 231l9 47l-18 0zM429 244l12 28l-25 0zM606 255l8 40l-16 0zM606 266l10 24l-21 0zM119 189l15 77l-30 0zM119 210l20 46l-41 0zM197 246l10 52l-20 0zM197 260l14 31l-28 0zM333 259l8 40l-16 0zM333 270l10 24l-21 0zM80 217l9 48l-19 0zM80 230l12 28l-25 0zM547 238l8 41l-16 0zM547 249l11 24l-22 0zM507 226l9 45l-18 0zM507 238l12 27l-24 0zM581 218l14 71l-28 0zM581 237l19 42l-38 0zM545 227l10 52l-20 0zM545 241l14 31l-28 0zM425 234l8 44l-17 0zM425 246l11 26l-23 0zM402 232l10 52l-20 0zM402 246l14 31l-28 0zM90 181l16 84l-33 0zM90 204l22 50l-45 0zM588 244l9 49l-19 0zM588 257l13 29l-26 0zM171 212l15 78l-31 0zM171 233l21 46l-42 0zM37 226l8 43l-17 0zM37 238l11 25l-23 0zM271 239l15 75l-30 0zM271 260l20 45l-40 0zM615 246l9 49l-19 0zM615 259l13 29l-26 0z\"/><rect y=\"242\" width=\"640\" height=\"120\" fill=\"url(#woodm)\"/><path fill=\"#0e2219\" d=\"M0 360V321L16 319L32 316L48 312L64 306L80 301L96 296L112 292L128 289L144 288L160 289L176 291L192 293L208 297L224 300L240 302L256 304L272 305L288 306L304 306L320 307L336 307L352 308L368 309L384 310L400 311L416 312L432 312L448 313L464 314L480 315L496 318L512 321L528 324L544 328L560 331L576 334L592 335L608 335L624 333L640 329V360z\"/><path fill=\"#0e2219\" d=\"M52 227l20 101l-40 0zM52 255l27 60l-54 0zM81 181l27 136l-54 0zM81 219l36 81l-73 0zM168 121l36 184l-73 0zM168 172l49 110l-99 0zM310 200l24 122l-48 0zM310 234l32 73l-65 0zM615 234l23 117l-46 0zM615 266l31 70l-63 0zM616 257l18 94l-37 0zM616 283l25 56l-50 0zM590 174l35 177l-70 0zM590 223l47 106l-95 0zM157 160l29 145l-58 0zM157 200l39 87l-78 0zM397 145l36 182l-72 0zM397 195l49 109l-98 0zM516 200l27 137l-54 0zM516 238l36 82l-73 0zM552 198l29 146l-58 0zM552 238l39 87l-78 0zM509 213l24 124l-49 0zM509 247l33 74l-66 0zM31 239l18 93l-37 0zM31 265l25 55l-50 0zM367 176l29 149l-59 0zM367 217l40 89l-80 0zM321 185l27 138l-55 0zM321 223l37 82l-74 0zM428 171l31 157l-62 0zM428 214l42 94l-84 0zM163 144l32 161l-64 0zM163 189l43 96l-86 0zM176 187l24 120l-48 0zM176 220l32 72l-64 0zM231 223l18 93l-37 0zM231 249l25 55l-50 0zM175 176l26 131l-52 0zM175 212l35 78l-70 0zM172 200l21 107l-42 0zM172 229l28 64l-57 0zM517 182l31 155l-62 0zM517 225l41 93l-83 0zM363 170l31 155l-62 0zM363 213l41 93l-83 0zM568 237l22 113l-45 0zM568 268l30 67l-61 0zM451 186l28 143l-57 0zM451 226l38 85l-77 0zM532 153l37 187l-74 0zM532 205l50 112l-100 0z\"/></svg></span>"
+      },
+      {
+        "before": "<span class=\"art\" data-tone=\"2\" aria-hidden=\"true\">02</span>",
+        "after": "<span class=\"art\" data-tone=\"2\" aria-hidden=\"true\"><svg viewBox=\"0 0 640 360\" preserveAspectRatio=\"xMidYMid slice\"><defs><linearGradient id=\"dusk\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2c1a2c\"/><stop offset=\"0.45\" stop-color=\"#7a4a5e\"/><stop offset=\"0.8\" stop-color=\"#d79a8c\"/><stop offset=\"1\" stop-color=\"#f0c6a4\"/></linearGradient><linearGradient id=\"duskm\" x2=\"0\" y2=\"1\"><stop stop-color=\"#f0b9a2\" stop-opacity=\"0\"/><stop offset=\"1\" stop-color=\"#f0b9a2\" stop-opacity=\".75\"/></linearGradient><radialGradient id=\"duskg\"><stop stop-color=\"#ffd3b4\" stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#ffd3b4\" stop-opacity=\"0\"/></radialGradient></defs><path fill=\"url(#dusk)\" d=\"M0 0h640v360H0z\"/><circle cx=\"430\" cy=\"150\" r=\"220\" fill=\"url(#duskg)\"/><circle cx=\"430\" cy=\"150\" r=\"44\" fill=\"#ffe9d2\"/><path fill=\"#a8667a\" d=\"M0 360V181L16 179L32 182L48 187L64 193L80 200L96 205L112 208L128 209L144 207L160 203L176 198L192 194L208 192L224 192L240 193L256 195L272 197L288 197L304 196L320 193L336 188L352 182L368 176L384 171L400 168L416 167L432 168L448 170L464 173L480 177L496 181L512 185L528 190L544 194L560 199L576 204L592 210L608 214L624 218L640 221V360z\"/><rect y=\"186\" width=\"640\" height=\"104\" fill=\"url(#duskm)\"/><path fill=\"#7c4660\" d=\"M0 360V277L16 281L32 282L48 281L64 279L80 274L96 268L112 262L128 255L144 249L160 244L176 241L192 239L208 240L224 242L240 245L256 249L272 253L288 256L304 258L320 259L336 259L352 257L368 253L384 249L400 244L416 239L432 235L448 232L464 231L480 230L496 231L512 233L528 236L544 238L560 240L576 241L592 240L608 238L624 235L640 230V360z\"/><rect y=\"220\" width=\"640\" height=\"110\" fill=\"url(#duskm)\"/><path fill=\"#532f49\" d=\"M0 360V273L16 271L32 269L48 267L64 266L80 264L96 262L112 261L128 259L144 258L160 256L176 256L192 256L208 257L224 259L240 263L256 268L272 273L288 279L304 284L320 289L336 292L352 292L368 291L384 288L400 284L416 279L432 274L448 270L464 269L480 269L496 272L512 276L528 282L544 288L560 293L576 298L592 300L608 301L624 299L640 297V360z\"/><rect y=\"260\" width=\"640\" height=\"112\" fill=\"url(#duskm)\"/><path fill=\"#2a1728\" d=\"M0 360V310L16 311L32 312L48 314L64 316L80 319L96 323L112 326L128 329L144 332L160 334L176 335L192 335L208 335L224 333L240 331L256 329L272 326L288 324L304 323L320 322L336 322L352 324L368 326L384 328L400 331L416 334L432 336L448 337L464 337L480 337L496 335L512 333L528 330L544 327L560 324L576 321L592 320L608 319L624 319L640 321V360z\"/></svg></span>"
+      },
+      {
+        "before": "art.textContent=id==='1'?'01':'02';",
+        "after": "art.replaceChildren(tile.querySelector('svg').cloneNode(true));"
+      },
+      {
+        "before": "circle at var(--px,50%) var(--py,50%),#547d65,#294c3d 55%,#23342d",
+        "after": "circle at var(--px,50%) var(--py,50%),#f2d9a0,#7fa07a 16%,#3c6a53 44%,#1d3a2e"
+      },
+      {
+        "before": "circle(150% at var(--px,50%) var(--py,50%))}.reveal strong{",
+        "after": "circle(150% at var(--px,50%) var(--py,50%))}.reveal strong,.reveal small{text-shadow:0 1px 10px #0d1f17cc}.reveal strong{"
+      }
+    ],
+    "local_chromium": "PASS: corrected caption and modal text, identical computed gallery gradients, artwork color and font family, Escape, focus return, no page errors. Full previous browser evidence retained at original source identity. 2026-12-31: the numbered gallery tiles became drawn landscapes over the same gradients, and the reveal layer got a warm center; opened in Chromium and Firefox 162 without errors, behavior code unchanged apart from copying the drawing into the dialog."
+  }
+}

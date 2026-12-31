@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TARE / What a 3D file really weighs</title>
+<style>
+:root{--ink:#14201f;--soft:#4d5b5a;--rule:#aab6b4;--ground:#cfd8d6;--sheet:#e6ebea;--shape:#1f5f8b;--picture:#c2502a;--rest:#5d6a68;color-scheme:light;background:var(--sheet);color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+.stage{position:relative;flex:1 1 auto;height:50vh;min-height:320px;background:var(--ground);overflow:hidden}
+canvas,.still{position:absolute;inset:0;width:100%;height:100%;display:block}canvas{cursor:grab;touch-action:pinch-zoom}canvas:active{cursor:grabbing}
+h1{position:absolute;left:28px;top:22px;margin:0;font-size:44px;font-weight:600;line-height:1;letter-spacing:-.035em;pointer-events:none}
+.side{position:absolute;bottom:16px;margin:0;pointer-events:none;color:var(--ink)}#leftName{right:calc(50% + 18px)}#rightName{left:calc(50% + 18px)}
+#split{position:absolute;top:0;bottom:0;left:50%;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none}#split::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:var(--ink)}#split::after{content:"";position:absolute;left:8px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--ink)}
+#status:not(:empty){position:absolute;right:24px;top:24px;max-width:42ch;margin:0;padding:12px 16px;background:var(--ink);color:#fff}
+main{display:block;padding:24px 28px 30px;flex:none}
+.scale{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px 16px;align-items:center}
+.bar{display:flex;align-items:center;gap:12px;min-width:0}.bar i{display:flex;height:34px;min-width:2px;flex:none}.bar i b{display:block;height:100%}.bar strong{font-size:22px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.shape{background:var(--shape)}.picture{background:var(--picture)}.rest{background:var(--rest)}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;margin:10px 0 0 calc(5.5em + 16px);padding:0;list-style:none;color:var(--soft)}.key span{display:inline-block;width:12px;height:12px;margin-right:7px}
+#facts{margin:14px 0 0 calc(5.5em + 16px);max-width:78ch;min-height:1.45em}
+fieldset{border:0;border-top:1px solid var(--rule);margin:22px 0 0;padding:20px 0 0;display:flex;flex-wrap:wrap;gap:20px 36px;align-items:end;min-width:0}
+label.field{display:grid;gap:6px}label.wide{flex:1 1 260px;max-width:420px}label.wide span{display:flex;justify-content:space-between;gap:12px}label.wide output{color:var(--soft);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:26px;margin:0;accent-color:var(--ink)}select,button,.pick{font:inherit;color:inherit;background:none;border:1px solid var(--soft);border-radius:4px;padding:9px 14px;cursor:pointer}select option{color:#14201f;background:#fff}
+.checks{display:grid;gap:4px}.checks label{display:flex;gap:9px;align-items:center;min-height:26px;cursor:pointer}.checks input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+button.main{background:var(--ink);border-color:var(--ink);color:#fff}button:disabled{opacity:.45;cursor:default}.pick{position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+:is(button,select,input,canvas,#split):focus-visible,.pick:focus-within{outline:3px solid var(--picture);outline-offset:3px}canvas:focus-visible{outline-offset:-4px}
+@media(max-width:760px){.stage{height:46vh}h1{left:18px;top:16px;font-size:36px}main{padding:20px 18px}.scale{grid-template-columns:minmax(0,1fr);gap:4px}.key,#facts{margin-left:0}#status:not(:empty){left:18px;right:18px;top:62px}label.wide{flex-basis:100%}}
+</style>
+<script type="importmap">{"imports":{"three":"../shared-three-r182/three.module.min.js"}}</script>
+</head><body>
+<div class="stage" id="stage">
+<svg id="still" class="still" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of the same jar twice, one with many lines and one with few"><path fill="#cfd8d6" d="M0 0h800v400H0z"/><g fill="#e9e2d2" stroke="#14201f" stroke-width="2"><path id="j" d="M170 330q-62-90-42-150 12-40 52-52h40q40 12 52 52 20 60-42 150z"/><path d="M570 330q-62-90-42-150 12-40 52-52h40q40 12 52 52 20 60-42 150z"/></g><g fill="none" stroke="#1f5f8b"><path d="M128 180h144M124 200h152M124 220h152M127 240h146M133 260h134M141 280h118M151 300h98M160 316h80M140 160h120M156 142h88M180 128l-30 100 32 102M200 128v202M220 128l30 100-32 102"/><path d="M528 180h144M533 260h134M600 128v202"/></g><path stroke="#14201f" stroke-width="2" d="M400 0v400"/></svg>
+<canvas id="view" tabindex="0" hidden role="img" aria-label="The same object twice: the original left of the line and the lighter version right of it. Drag or use arrow keys to look around."></canvas>
+<h1>Tare</h1><p class="side" id="leftName">Original</p><p class="side" id="rightName">Lighter</p>
+<div id="split" role="slider" tabindex="0" aria-label="Dividing line between original and lighter version" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden></div>
+<p id="status" role="status">Loading. This study needs WebGL2 and must be opened through a local web server.</p>
+</div>
+<main>
+<div class="scale"><span>Original</span><div class="bar" id="barBefore"><i></i><strong>&ndash;</strong></div><span>Lighter</span><div class="bar" id="barAfter"><i></i><strong>&ndash;</strong></div></div>
+<ul class="key"><li><span class="shape"></span>Shape</li><li><span class="picture"></span>Pictures</li><li><span class="rest"></span>Names and structure</li></ul>
+<p id="facts" aria-live="polite"></p>
+<fieldset id="controls" disabled>
+<label class="field"><span>Object</span><select id="object"><option value="jar">Painted jar</option><option value="lamp">Jointed lamp</option><option value="own" hidden>Your file</option></select></label>
+<span class="pick">Open a .glb file<input id="file" type="file" accept=".glb,model/gltf-binary" aria-label="Open a .glb file"></span>
+<label class="field wide"><span>Largest size on screen<output id="pixelsOut"></output></span><input id="pixels" type="range" min="0" max="100" value="66"></label>
+<label class="field"><span>Pictures</span><select id="texture"><option value="0">Choose for me</option><option value="256">Up to 256 px</option><option value="512">Up to 512 px</option><option value="1024">Up to 1024 px</option><option value="2048">Up to 2048 px</option></select></label>
+<div class="checks"><label><input id="pack" type="checkbox" checked>Pack the shape data</label><label><input id="lines" type="checkbox">Show triangles</label><label><input id="real" type="checkbox">Show at that size</label></div>
+<div class="row"><button id="save" class="main" type="button">Save lighter file</button><button id="reset" type="button">Start over</button></div>
+</fieldset>
+</main><script type="module" src="./scene.mjs"></script></body></html>

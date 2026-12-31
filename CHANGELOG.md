@@ -1,5 +1,25 @@
 # Changelog
 
+## v1.7.0 — 2026-12-31
+
+See the [release notes](docs/releases/1.7.0.md) and the [work log](docs/V17-WORK-LOG.md).
+
+- Publishing now waits for the owner to approve the exact release candidate. A tag alone no longer publishes.
+- Rules are read in stages, and text still in context is not sent again.
+- New worked examples for resuming work, scoped blockers and Builder access, and four executable examples of failures that corrupt state.
+- Design lookup matches singular and plural wording, keeps requirements that follow a prohibition, needs a named framework before giving framework-specific advice, and can be asked for one kind of resource.
+- A request that rules out WebGL now also excludes 18 guides that depend on it.
+- Focused design results show which words matched, what the reference is, and what a review found it does not do.
+- A creative toolbox. With the references below, 38 cataloged samples and website templates now run offline, covering 3D objects and environments, physics, motion, typography, audio, interface components and lighter 3D files. `python catalog/examples/start.py` lists and opens them.
+- An ordinary build lookup names up to two matching samples, with the command that opens each one. Directions, palettes and fonts now follow the subject of the request.
+- "3D" counts as a word in design lookups, and "no 3D" keeps 3D samples out.
+- The sample libraries and fonts are listed in the [third-party notices](THIRD_PARTY_NOTICES.md).
+- Every sample is tested in Chromium and Firefox before a release can be approved.
+- The OpenAI plugin ZIP installs in Codex CLI, and bundled specialist skills no longer offer themselves to Codex unasked.
+- Includes AIPF v8.12.
+- Documentation rewritten: README, installation and app guides, architecture and testing, plus new guides to [working with Praxis](docs/USING-PRAXIS.md) and the [creative toolbox](docs/CREATIVE-TOOLBOX.md), and a [documentation map](docs/README.md).
+- Seventeen original interactive references, recovered catalog descriptions and small additions to motion guidance.
+
 ## v1.6.0 — Published 2026-12-23
 
 - Incorporate AIPF v8.11, exact selective delivery, canonical fallback and optional explicitly selected Codex startup preparation.

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ELASTIC / Type that shares its width</title>
+<link rel="stylesheet" href="../shared-type/fonts.css">
+<style>
+:root{--field:#ff6a26;--ink:#1c0d05;--pad:clamp(16px,2.6vw,44px);background:var(--field);color:var(--ink);font:500 17px/1.5 Anybody,"Arial Narrow",sans-serif;font-stretch:88%}
+*{box-sizing:border-box}body{margin:0;overflow-x:clip}a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:4px 34px;padding:18px var(--pad);font-size:19px}nav a{text-decoration:none;padding:8px 0;transition:font-weight .22s,font-stretch .22s}
+nav a:hover,nav a:focus-visible,nav a[aria-current]{font-weight:var(--steady-weight,850);font-stretch:var(--steady-width,88%)}
+#poster{padding:8px var(--pad) 20px;margin:0;font-weight:600;touch-action:pan-y}#poster>span{display:block;line-height:.84;text-transform:none}
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:14px var(--pad) 56px}.bar label{display:flex;gap:14px;align-items:center;flex:1 1 300px}input[type=range]{flex:1;min-width:120px;height:32px;accent-color:var(--ink)}
+button{font:inherit;font-weight:750;color:var(--field);background:var(--ink);border:0;padding:12px 22px;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.own{background:var(--ink);color:var(--field);padding:clamp(48px,9vh,100px) var(--pad)}.own label{display:block;font-size:19px;margin-bottom:12px}
+.own input{width:min(100%,520px);font:inherit;font-size:22px;color:inherit;background:none;border:0;border-bottom:3px solid;padding:10px 0;border-radius:0}
+#own{display:block;line-height:1;margin-top:36px;font-weight:600;overflow:hidden}
+.note{padding:clamp(48px,9vh,100px) var(--pad);max-width:calc(62ch + 2*var(--pad))}.note h2{font-size:30px;font-weight:800;font-stretch:120%;line-height:1.1;margin:0 0 .6em}p{margin:0 0 1em}
+@media(prefers-reduced-motion:reduce){nav a{transition:none}}
+@media(forced-colors:active){button{border:1px solid ButtonText}}
+</style></head><body>
+<nav aria-label="Sections"><a href="#poster" aria-current="true">Poster</a><a href="#yours">Your line</a><a href="#menu">This menu</a></nav>
+<main><h1 id="poster"><span>Give one letter</span> <span>room and all</span> <span>the rest make do</span></h1>
+<div class="bar"><label>Where the weight sits <input id="place" type="range" min="0" max="100" value="50"></label><button id="release" type="button">Let go</button></div>
+<section class="own" id="yours"><label for="text">Type a line. It will always fill the page.</label><input id="text" maxlength="28" autocomplete="off" spellcheck="false" value="Full width, whatever"><div id="own"></div></section>
+<section class="note" id="menu"><h2>The menu that holds still</h2><p>Point at the menu at the top. The word goes heavy, yet nothing beside it moves. Bold letters are normally wider, so each one is also narrowed by the amount that cancels the difference.</p></section></main>
+<script type="module" src="./page.mjs"></script></body></html>

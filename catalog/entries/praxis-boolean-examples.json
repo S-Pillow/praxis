@@ -1,0 +1,63 @@
+[
+  {
+    "catalog_id": "praxis:examples:carve-boolean-solid",
+    "entry_type": "example",
+    "original_name": "CARVE",
+    "normalized_name": "CARVE boolean solid cutaway",
+    "description": "Interactive cutaway that performs real solid geometry operations. A block, sphere or drill is subtracted from or intersected with three nested parts, giving new triangle meshes with interior walls, light and shadow inside the cut, a pull-apart view and a measured remaining volume. Reusable solid.mjs has no page or renderer code.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/e11f14a639a3613e5cbe752002e1e56b679ec8c4/catalog/examples/carve-boolean-solid/solid.mjs",
+    "source_path_or_key": "catalog/examples/carve-boolean-solid/solid.mjs",
+    "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+    "verified_at": "2026-12-29",
+    "source_license": "Apache-2.0 original Praxis code; bundled three-bvh-csg, three-mesh-bvh, Three.js and cdt2d family under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/e11f14a639a3613e5cbe752002e1e56b679ec8c4/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep every LICENSE file in the folder and in shared-three-r182.",
+    "upstream_dependencies": [
+      "three-bvh-csg 0.0.19 (MIT)",
+      "three-mesh-bvh 0.10.1 (MIT)",
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)",
+      "cdt2d 1.0.0 and eight helper packages bundled inside three-bvh-csg (MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/carve-boolean-solid/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-three-r182 folder",
+      "Needs WebGL2; a still diagram is shown without it",
+      "Input meshes must be closed; cutting runs on the main thread",
+      "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim",
+      "Visual Boolean results are not certified watertight or manifold; signed volumes are estimates, not fabrication or CAD validation"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "constructive solid geometry",
+      "boolean subtraction",
+      "boolean intersection",
+      "carve a hole",
+      "drill through a part",
+      "cut away a section",
+      "interactive cutaway",
+      "see inside a solid object",
+      "exploded view",
+      "pull parts apart",
+      "nested parts",
+      "interior walls",
+      "measure volume",
+      "product interior",
+      "CSG",
+      "BVH"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:section-geometric-cutaway",
+      "praxis:examples:forma-geometry-of-light"
+    ],
+    "review_notes": "Observed 2026-12-29 in Chromium 159 with software rendering: all tools, keep modes, depth, direction, pull-apart, keyboard and drag turning, reset, narrow layout, no-WebGL and lost-context messages. Remaining plus removed volume equals the whole in Node tests. Distinct from SECTION, which clips drawing and creates no new solid. The topologyOf diagnostic in solid.test.mjs reports unmatched edges in all nine tool and part combinations it cuts, so cut results are not claimed to be watertight.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

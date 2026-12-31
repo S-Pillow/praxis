@@ -1,0 +1,63 @@
+[
+  {
+    "catalog_id": "praxis:examples:wake-particle-trails",
+    "entry_type": "example",
+    "original_name": "WAKE",
+    "normalized_name": "WAKE particle trails",
+    "description": "Particle trails that follow a moving object, with three adaptable presets: sparks that fall and bounce, mist drifting in a noise field, and ribbon streamers that chase the lead. Sparks and mist combine time-based and distance-based emission; ribbons emit over time. Pointer, touch and arrow-key steering, spring-damped lead, pause, and a composed still frame for reduced motion. Reusable effects.mjs.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/e11f14a639a3613e5cbe752002e1e56b679ec8c4/catalog/examples/wake-particle-trails/effects.mjs",
+    "source_path_or_key": "catalog/examples/wake-particle-trails/effects.mjs",
+    "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+    "verified_at": "2026-12-29",
+    "source_license": "Apache-2.0 original Praxis code; bundled three.quarks, quarks.core and Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/e11f14a639a3613e5cbe752002e1e56b679ec8c4/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep LICENSE-QUARKS.txt and the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "three.quarks 0.18.0 (MIT)",
+      "quarks.core 0.18.0 (MIT)",
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/wake-particle-trails/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-three-r182 folder",
+      "Needs WebGL2; a message is shown without it",
+      "Particle placement is random, so frames are not reproducible",
+      "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "particle trail",
+      "particles follow a moving object",
+      "glowing trail",
+      "sparks that bounce",
+      "embers",
+      "drifting mist",
+      "ribbon streamers",
+      "comet tail",
+      "magic wand cursor trail",
+      "particle emitter",
+      "emission over distance",
+      "lifetime curves",
+      "billboard particles",
+      "additive glow",
+      "noise field",
+      "spring follow",
+      "pointer trail",
+      "fireflies"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:nebula-order-within-chaos",
+      "praxis:examples:undertow-current-field"
+    ],
+    "review_notes": "Observed 2026-12-29 in Chromium 159 with software rendering: all three trails move, pause holds still, pointer and keyboard steering, reduced-motion start, narrow layout and no-WebGL message. No upstream textures or example presets included. Paused pointer response corrected; new browser assertion pending.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

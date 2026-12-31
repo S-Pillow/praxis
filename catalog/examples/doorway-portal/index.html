@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DOORWAY / Step into another world</title>
+<style>
+:root{color-scheme:light;--ink:#26221f;--mark:#9a3d1c;background:#ece7df;color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.stage{position:relative;min-height:60vh;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pinch-zoom}canvas:active{cursor:grabbing}
+.still{position:absolute;inset:0;width:100%;height:100%}
+#status:not(:empty){position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:min(44ch,calc(100% - 32px));padding:18px 22px;background:#fff;margin:0}
+fieldset{border:0;margin:0;padding:18px clamp(16px,3vw,40px) 22px;display:flex;flex-wrap:wrap;gap:16px 30px;align-items:end}
+.slide{display:grid;gap:2px;flex:1 1 200px}.slide.main{flex:3 1 320px}input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--mark)}output{float:right}
+.pick{display:flex;gap:6px}.pick label{position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span,button{display:block;padding:10px 15px;border:1px solid var(--ink);border-radius:4px;font:inherit;color:inherit;background:none;white-space:nowrap}button{cursor:pointer;min-width:9.5em}
+.pick input:checked+span{background:var(--ink);color:#fff}
+.pick input:focus-visible+span,button:focus-visible,input[type=range]:focus-visible,canvas:focus-visible{outline:3px solid var(--mark);outline-offset:3px}canvas:focus-visible{outline-offset:-4px}
+</style>
+<script type="importmap">{"imports":{"three":"../shared-three-r182/three.module.min.js"}}</script>
+</head><body>
+<main class="stage">
+<svg id="still" class="still" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Diagram of an arched doorway in snow with a green meadow beyond it"><path fill="#dfe6ea" d="M0 0h800v450H0z"/><path fill="#f3f6f8" d="M0 300h800v150H0z"/><path fill="#4a4038" d="M310 380V170a90 90 0 0 1 180 0v210z"/><path fill="#5fa8dc" d="M325 380V170a75 75 0 0 1 150 0v210z"/><path fill="#6d9c3a" d="M325 300q75-34 150 0v80H325z"/></svg>
+<canvas id="view" tabindex="0" hidden role="img" aria-label="A doorway between two worlds. Up and down arrows walk, left and right arrows look around."></canvas>
+<p id="status" role="status">Loading. This study needs WebGL2 and must be opened through a local web server.</p>
+</main>
+<fieldset id="controls" disabled>
+<label class="slide main"><span>Walk <output id="whereOut"></output></span><input id="walk" type="range" min="0" max="1000" value="120"></label>
+<div class="pick" role="radiogroup" aria-label="Beyond the door"><label><input type="radio" name="world" value="meadow" checked><span>Meadow</span></label><label><input type="radio" name="world" value="desert"><span>Desert</span></label><label><input type="radio" name="world" value="night"><span>Night wood</span></label></div>
+<label class="slide"><span>Soft edge</span><input id="soft" type="range" min="0" max="100" value="0"></label>
+<button id="motion" type="button">Walk through</button><button id="turn" type="button">Turn around</button>
+</fieldset>
+<script type="module" src="./scene.mjs"></script></body></html>

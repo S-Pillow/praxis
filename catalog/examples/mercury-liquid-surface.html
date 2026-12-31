@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MERCURY / Liquid surface</title>
+<style>
+:root{color-scheme:dark;--bg:#15151b;--ink:#f6f1e8;--sub:#c5c1ca;--accent:#e8b98a;--line:#514b59;--mint:#c7c4ff}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}header,main,footer{max-width:1440px;margin:auto;padding-inline:clamp(18px,5vw,76px)}header{display:flex;justify-content:space-between;align-items:center;padding-block:20px;border-bottom:1px solid var(--line);gap:12px}a{color:var(--mint)}.tag{font:600 .75rem/1.5 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}.brand{letter-spacing:.3em;font-weight:800}.hero{display:grid;grid-template-columns:1.5fr .65fr;gap:32px;align-items:end;padding:clamp(36px,6vw,88px) 0 30px}.hero h1{font:800 clamp(3.2rem,9vw,8.6rem)/.81 system-ui,sans-serif;letter-spacing:-.085em;margin:18px 0 0}.hero h1 span{display:block;color:var(--accent);font-weight:300;letter-spacing:-.075em}.hero p,.notes p{color:var(--sub);max-width:38ch;margin:0}.lab{border:1px solid var(--line);background:#201e29}.lab-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:13px 18px}.status{font-size:.8rem;color:var(--mint)}.stage{position:relative;aspect-ratio:2.18;min-height:220px;overflow:hidden;touch-action:pan-y;background:#15151b}.stage canvas,.stage svg{position:absolute;width:100%;height:100%;inset:0;display:block}.mark{position:absolute;left:18px;bottom:14px;font:600 .72rem ui-monospace,monospace;letter-spacing:.12em;text-shadow:0 1px 7px #101b22;background:#15151bcc;padding:6px 9px;pointer-events:none}.controls{display:flex;flex-wrap:wrap;gap:12px 20px;padding:18px;align-items:center}.group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}button,select,input{font:inherit}button,select{background:#2c2936;color:var(--ink);border:1px solid #817b91;min-height:44px;padding:7px 12px;border-radius:4px;font-size:.85rem;cursor:pointer}button[aria-pressed=true]{background:var(--mint);color:#171529;border-color:var(--mint)}input{accent-color:var(--accent);width:clamp(85px,11vw,140px)}label,output{font-size:.82rem}output{color:var(--accent);min-width:4ch}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.hint{padding:0 18px 18px;margin:0;color:var(--sub);font-size:.84rem}.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;padding-block:44px}.notes article{border-top:1px solid var(--line);padding-top:20px}.notes h2{font-size:1.65rem;letter-spacing:-.04em;line-height:1.1;margin:12px 0}.notes .tag{color:var(--accent)}footer{border-top:1px solid var(--line);padding-block:20px;color:var(--sub);font-size:.85rem}@media(max-width:760px){.hero,.notes{grid-template-columns:1fr;gap:24px}.stage{aspect-ratio:1.1}.hero h1{font-size:clamp(3.2rem,12vw,6rem)}.controls{gap:12px}.notes{padding-block:30px}}
+</style></head><body><header><span class="brand">MERCURY /</span><a class="tag" href="#field">Enter the material lab ↓</a></header><main><section class="hero"><div><div class="tag">Material studies / 007 · Reflective surfaces</div><h1>Metal in <span>motion.</span></h1></div><p>A study of molten-looking metal. Shape, reflected studio lights and moving highlights are calculated from a procedural surface. No imported textures or 3D models.</p></section>
+<section class="lab" id="field" aria-label="Reflective material experiment"><div class="lab-head"><span class="tag">01 / Liquid alloy</span><span class="status" id="status" role="status">Static metal illustration</span></div><div class="stage" id="stage">
+<svg id="fallback" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a curved reflective metal surface in a dark studio"><defs><linearGradient id="studio" x2="1" y2="1"><stop stop-color="#15151b"/><stop offset="1" stop-color="#312e42"/></linearGradient><linearGradient id="metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#141827"/><stop offset=".18" stop-color="#c9d1e4"/><stop offset=".3" stop-color="#575b76"/><stop offset=".46" stop-color="#f3e9da"/><stop offset=".60" stop-color="#30313f"/><stop offset=".78" stop-color="#a5a9bd"/><stop offset="1" stop-color="#292735"/></linearGradient></defs><rect width="1000" height="500" fill="url(#studio)"/><path d="M-30 230 C110 40 225 50 390 146 S720 388 1030 122 L1030 390 C790 570 650 370 453 363 S120 485 -30 330Z" fill="url(#metal)"/><path d="M-30 230 C110 40 225 50 390 146 S720 388 1030 122" stroke="#e9e2f7" stroke-width="3" fill="none" opacity=".8"/></svg><canvas id="gl" hidden aria-hidden="true"></canvas><span class="mark">MERCURY / Reflective field</span></div>
+<div class="controls" id="controls" hidden><div class="group" aria-label="Material"><button id="chrome" aria-pressed="true">01 Chrome</button><button id="bronze" aria-pressed="false">02 Bronze</button></div><div class="group"><label for="strength">Deformation</label><input id="strength" type="range" min="0" max="100" value="65"><output id="value" for="strength">65%</output></div><div class="group"><button id="pause" aria-pressed="false">Pause motion</button><button id="shift">Shift light</button><button id="reset">Reset</button></div><div class="group"><label for="quality">Render quality</label><select id="quality"><option value="0" selected>Low</option><option value="1">Balanced</option><option value="2">High</option></select></div></div><p class="hint" id="hint">Static material illustration. Interactive surface requires WebGL and JavaScript.</p></section>
+<section class="notes" aria-label="Material notes"><article><div class="tag">01 / Structure</div><h2>Shape becomes reflection.</h2><p>A moving height field defines a surface. Finite differences estimate its normal, which redirects an analytical studio-light environment into each pixel.</p></article><article><div class="tag">02 / Expression</div><h2>Alloy changes character.</h2><p>Chrome emphasizes neutral reflections and sharp highlights. Bronze absorbs more blue and adds warmth. Both materials use the same deforming surface.</p></article><article><div class="tag">03 / Interaction</div><h2>Move the light.</h2><p>Move or tap the surface to redirect the highlight, or use Shift light. Deformation changes the surface relief. Quality changes the actual pixel budget.</p></article></section></main><footer>MERCURY / Original Praxis study · Illustrative reflective height field, not a physical fluid solver or full 3D scene.</footer>
+<script id="vertex" type="x-shader/x-vertex">
+attribute vec2 a_pos;
+varying vec2 v_uv;
+void main(){v_uv=a_pos*.5+.5;gl_Position=vec4(a_pos,0.,1.);}
+</script>
+<script id="fragment" type="x-shader/x-fragment">
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 v_uv;
+uniform vec2 u_size,u_center;
+uniform float u_time,u_strength,u_mode;
+float relief(vec2 p,float t){
+  vec2 radial=p-vec2(.25,-.05);float r=sqrt(dot(radial,radial)+.0025);
+  float w=sin(p.x*4.8+p.y*2.8+t*.75+.65*sin(p.y*5.1-t*.44));
+  float v=cos(p.y*7.0-p.x*2.4-t*.54+.75*sin(p.x*4.0+t*.37));
+  return (.16*w+.10*v+.035*sin(r*21.-t*1.2))*(.3+.7*u_strength);
+}
+vec3 studio(vec3 r){
+  float h=r.y;
+  vec3 c=mix(vec3(.025,.028,.05),vec3(.28,.32,.40),smoothstep(-.5,.9,h));
+  float key=pow(max(0.,dot(r,normalize(vec3(-.55,.72,.43)))),18.);
+  float stripD=(r.y+.35*r.x-.26)*9.;float strip=exp(-stripD*stripD)*smoothstep(-.75,-.2,r.x);
+  float sideD=(r.x-.42)*12.;float side=exp(-sideD*sideD)*smoothstep(-.6,.15,r.y);
+  float darkD=(r.y+.23)*5.;float dark=exp(-darkD*darkD);
+  c*=1.-.72*dark;
+  c+=vec3(.89,.93,1.)*(key*.95+strip*.95);
+  c+=vec3(1.,.74,.48)*side*.85;
+  return c;
+}
+void main(){
+  vec2 uv=v_uv;float aspect=u_size.x/max(1.,u_size.y);vec2 p=(uv-.5)*vec2(aspect,1.);
+  float t=u_time;
+  float h=relief(p,t),e=.003;
+  vec3 n=normalize(vec3(-(relief(p+vec2(e,0.),t)-h)/e,-(relief(p+vec2(0.,e),t)-h)/e,1.));
+  vec3 view=normalize(vec3(-p*.3,1.));vec3 r=reflect(-view,n);
+  vec2 m=(u_center-.5)*vec2(aspect,1.);
+  vec3 l=normalize(vec3((m-p)*1.6,.7));
+  vec3 halfV=normalize(l+view);
+  float spec=pow(max(dot(n,halfV),0.),mix(85.,42.,u_mode));
+  float fresnel=.55+.45*pow(1.-max(dot(n,view),0.),4.);
+  vec3 alloy=mix(vec3(.83,.88,.99),vec3(1.,.66,.36),u_mode);
+  vec3 color=studio(r)*alloy*fresnel*1.45+spec*mix(vec3(1.,.97,.88),vec3(1.,.78,.44),u_mode)*1.3;
+  color+=alloy*.04;
+  float vignette=1.-.25*smoothstep(.2,1.25,length(p));
+  color=1.-exp(-color*1.7); color=pow(color,vec3(.82))*vignette;
+  gl_FragColor=vec4(clamp(color,0.,1.),1.);
+}
+</script>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id),canvas=$('gl'),stage=$('stage'),fallback=$('fallback'),controls=$('controls'),status=$('status'),hint=$('hint'),quality=$('quality'),strength=$('strength'),pause=$('pause'),reduce=matchMedia('(prefers-reduced-motion: reduce)');let gl,program,buffer,locations,frame=0,playing=!reduce.matches,visible=true,lost=false,time=0,last=null,mode=0,center=[.5,.5],shiftIndex=0;
+const qualityNames=['Low','Balanced','High'],scales=[.6,.95,1.5],caps=[200000,500000,1000000];
+function shader(type,id){const sh=gl.createShader(type);gl.shaderSource(sh,$(id).textContent);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){const m=gl.getShaderInfoLog(sh);gl.deleteShader(sh);throw Error(m||'Shader compile failed');}return sh;}
+function init(){gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:false,powerPreference:'low-power'});if(!gl)throw Error('WebGL context unavailable');const vs=shader(gl.VERTEX_SHADER,'vertex'),fs=shader(gl.FRAGMENT_SHADER,'fragment');program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program)||'Program link failed');gl.useProgram(program);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const pos=gl.getAttribLocation(program,'a_pos');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);locations={};for(const k of ['u_size','u_center','u_time','u_strength','u_mode'])locations[k]=gl.getUniformLocation(program,k);lost=false;canvas.hidden=false;fallback.hidden=true;controls.hidden=false;hint.textContent='Move or tap the surface to move the light. Shift light provides a keyboard alternative. Pause to inspect a still frame.';resize();sync();}
+function fail(message){cancelAnimationFrame(frame);frame=0;last=null;lost=true;canvas.hidden=true;fallback.hidden=false;controls.hidden=true;status.textContent=message;hint.textContent='The real-time renderer is unavailable. Showing the static metal illustration instead.';}
+function resize(){if(lost||!gl)return;const r=stage.getBoundingClientRect(),i=Number(quality.value),d=Math.min(devicePixelRatio||1,2)*scales[i],limit=Math.sqrt(caps[i]/Math.max(1,r.width*r.height)),max=gl.getParameter(gl.MAX_VIEWPORT_DIMS),f=Math.min(d,limit,max[0]/Math.max(1,r.width),max[1]/Math.max(1,r.height));canvas.width=Math.max(1,Math.floor(r.width*f));canvas.height=Math.max(1,Math.floor(r.height*f));gl.viewport(0,0,canvas.width,canvas.height);draw();status.textContent='WebGL active · '+qualityNames[i]+' · '+canvas.width+' × '+canvas.height;}
+function draw(){if(lost||!gl||gl.isContextLost())return;gl.uniform2f(locations.u_size,canvas.width,canvas.height);gl.uniform2f(locations.u_center,...center);gl.uniform1f(locations.u_time,time);gl.uniform1f(locations.u_strength,Number(strength.value)/100);gl.uniform1f(locations.u_mode,mode);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+function tick(t){frame=0;if(!playing||lost||!visible||document.hidden)return;if(last!==null)time+=Math.min((t-last)/1000,.05);last=t;draw();frame=requestAnimationFrame(tick);}
+function sync(){cancelAnimationFrame(frame);frame=0;last=null;pause.setAttribute('aria-pressed',String(!playing));pause.textContent=playing?'Pause motion':'Resume motion';if(playing&&!lost&&visible&&!document.hidden)frame=requestAnimationFrame(tick);}
+function setMode(m){mode=m;$('chrome').setAttribute('aria-pressed',String(m===0));$('bronze').setAttribute('aria-pressed',String(m===1));draw();}
+function point(e){const r=stage.getBoundingClientRect();center=[Math.max(.08,Math.min(.92,(e.clientX-r.left)/r.width)),Math.max(.08,Math.min(.92,1-(e.clientY-r.top)/r.height))];draw();}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('WebGL context lost · static fallback');});canvas.addEventListener('webglcontextrestored',()=>{try{init();}catch(e){fail('WebGL restoration failed · static fallback');}});
+$('chrome').onclick=()=>setMode(0);$('bronze').onclick=()=>setMode(1);strength.oninput=()=>{$('value').value=strength.value+'%';draw();};pause.onclick=()=>{playing=!playing;sync();};$('shift').onclick=()=>{const pts=[[.35,.56],[.65,.44],[.5,.5]];center=pts[shiftIndex++%pts.length];draw();};$('reset').onclick=()=>{center=[.5,.5];time=0;last=null;shiftIndex=0;strength.value=65;$('value').value='65%';setMode(0);};quality.onchange=resize;stage.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&playing&&!reduce.matches&&!lost)point(e);});stage.addEventListener('pointerdown',e=>{if(!lost)point(e);});reduce.addEventListener('change',()=>{if(reduce.matches)playing=false;sync();});document.addEventListener('visibilitychange',sync);new ResizeObserver(()=>{if(!lost&&gl)resize();}).observe(stage);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();}).observe(stage);
+try{init();}catch(e){fail('WebGL unavailable · static fallback');console.warn('MERCURY renderer:',e.message);}
+})();
+</script></body></html>

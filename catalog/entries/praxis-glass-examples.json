@@ -1,0 +1,63 @@
+[
+  {
+    "catalog_id": "praxis:examples:glasswork-refraction",
+    "entry_type": "example",
+    "original_name": "GLASSWORK",
+    "normalized_name": "GLASSWORK refracting glass with traced light patterns",
+    "description": "A glass ball, cut gem or ribbed bottle that bends the scenery behind it and focuses light into bright spots inside its shadow. Light on the table is traced through both surfaces and brightened by how tightly it lands. Bending, frosting, color splitting, tint and light direction are adjustable. Reusable glass.mjs adds the glass to an existing Three.js renderer.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/e11f14a639a3613e5cbe752002e1e56b679ec8c4/catalog/examples/glasswork-refraction/glass.mjs",
+    "source_path_or_key": "catalog/examples/glasswork-refraction/glass.mjs",
+    "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; Three.js under MIT",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/e11f14a639a3613e5cbe752002e1e56b679ec8c4/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the shared-three-r182 notice.",
+    "upstream_dependencies": [
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/glasswork-refraction/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-three-r182 folder",
+      "Needs WebGL2 with float render targets; a still diagram is shown without WebGL2",
+      "Light patterns land only on a flat table; solid closed shapes only; no inner reflections, hollow vessels or light landing on other objects",
+      "The view through the glass is the Three.js transmission approximation: it bends once, does not flip the image and does not show other glass",
+      "Checked only in Chromium with software rendering; no speed, real GPU, Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "glass",
+      "refraction",
+      "real glass",
+      "glass distorts the scenery behind it",
+      "caustics",
+      "light caustics through glass",
+      "light patterns on a table",
+      "focused light",
+      "glass ball",
+      "crystal ball",
+      "cut gem",
+      "ribbed glass bottle",
+      "frosted glass",
+      "tinted glass",
+      "dispersion",
+      "color splitting",
+      "rainbow through glass",
+      "index of refraction",
+      "transmission material",
+      "glass shadow"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:prism-optical-matter"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering. Measured on the table: unbent light matches the expected total within 3 percent and gathers nowhere, bent light gains nothing in total and focuses, and amber passes red over blue. Every control, keyboard, drag, reset, repeated unmount and mount, lost context, no-WebGL diagram and phone layout also checked.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

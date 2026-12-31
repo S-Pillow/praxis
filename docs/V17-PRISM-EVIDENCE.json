@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "parent": "a856d4dcd2e7b1fac69c15f205c1023a4fa83abc",
+  "source_commit": "f91f0ee5f74bc8396ada33225a16c2142e220963",
+  "source_path": "catalog/examples/prism-optical-matter.html",
+  "source_blob_sha1": "171cb1c18a5266fbf8b5eeb4f5c43ceab764abae",
+  "source_sha256": "f36b012c885ee0be02abcbbb798d2a940e0bf9d882a6196a4340e570eae51c59",
+  "new_ids": [
+    "praxis:examples:prism-optical-matter"
+  ],
+  "scope": "Original complete WebGL1 composition; exact tested draft, no code changes during adoption, no new third-party dependencies/assets or mandatory technology guidance.",
+  "overlap_review": {
+    "basis": "Retained 5500-record historical audit and prior targeted 891-row current screen (V17-UNDERTOW-EVIDENCE.json), relevant UX-M07/M09/M13–16 and CAP-G04/G05; no exhaustive new semantic audit.",
+    "existing": [
+      "praxis:examples:undertow-current-field",
+      "open-design:skills:shader-dev",
+      "open-design:examples:frame-liquid-bg-hero",
+      "mengto:knowledge:web-design:shaders-cursor-ripples"
+    ],
+    "distinct_value": "Complete first-party WebGL material study with actual generated texture displacement, channel-separated sampling, optical modes, adjustable render resolution, semantic controls and fallback; distinct from Canvas 2D geometric deformation."
+  },
+  "diagnostic": {
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "version": "OpenGL ES 3.2 Mesa 25.0.7-2",
+    "shader_compile_link": "PASS",
+    "changed_pixels_luminance_delta_at_least_5_percent": {
+      "time": 28.89,
+      "strength": 22.99,
+      "mode": 29.54,
+      "center": 40.88,
+      "same_input": 0
+    },
+    "scope": "Software GLES diagnostic with exact embedded shaders and mirrored texture; not browser or GPU hardware performance evidence. Initial angular seam corrected before exact final hash."
+  },
+  "local_browser": {
+    "context": "Unavailable in local Chromium",
+    "fallback": "PASS",
+    "mobile_fallback_no_overflow": "PASS",
+    "no_js_fallback": "PASS",
+    "page_errors": []
+  },
+  "owner_observation": {
+    "observer": "Steven Pillow, decision owner",
+    "date": "2026-12-27",
+    "statement": "Screenshot is Firefox but worked at all 3 quality settings across the different browsers",
+    "browsers": "Firefox confirmed by owner screenshot; Chrome and Edge inferred from immediately preceding three-browser desktop test context",
+    "classification": "Positive owner-reported desktop WebGL and quality-setting experience; exact builds, individual controls, tested file hash and hardware acceleration not independently observed",
+    "screenshot": {
+      "provenance": "Owner-provided conversation attachment, retained outside public repo",
+      "sha256": "03bbe5e2e1d30d96fbf588b9dda356bddbc05ac56d3c1360c22dba85f32c1ffe",
+      "visible_status": "WebGL active · High · 1724 × 841",
+      "render_pixels": 1449884,
+      "high_cap": 1450000,
+      "mode": "Refraction",
+      "distortion_percent": 94,
+      "visible_effect": "Spectral lens and displaced line texture"
+    }
+  },
+  "limits": [
+    "No measured hardware acceleration or sustained performance",
+    "Safari, physical mobile, AT and detailed control/context-loss/offscreen verification pending",
+    "Owner screenshot not a temporal recording",
+    "No new empirical agent trial or release"
+  ],
+  "candidate_ci": {
+    "commit": "b9439e4261e8b134a0b7b635eb598f14c99bff1d",
+    "run": 52193224716,
+    "linux": "success",
+    "windows": "success"
+  }
+}

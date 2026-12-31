@@ -19,7 +19,7 @@ def verify_framework(root=ROOT):
     except ImportError:
         import framework_delivery as delivery
     manifest_bytes = (root / 'framework/projection-manifest.json').read_bytes()
-    if hashlib.sha256(manifest_bytes).hexdigest() != '6625dc148f66ff558778b570b57532d89a3d302813d88e18d57a4593897b7ae7':
+    if hashlib.sha256(manifest_bytes).hexdigest() != '7635696e0dadd3379e513dbbd0f8fd8366c628bac89f044d87b28bfccfb6466f':
         raise ValueError('Framework distribution manifest identity mismatch')
     manifest = json.loads(manifest_bytes)
     projection = delivery.Projection.load(root / 'framework/references')
@@ -72,8 +72,8 @@ def resolve(task, chapters, root=ROOT):
     return dict(result, status='consult' if all(s['status']=='available' for s in result['specialists']) else 'specialist_unavailable')
 
 
-def retrieve(result, request, platform=None, root=ROOT):
-    """Run a declared legacy lookup unchanged; report absent lookup without execution."""
+def retrieve(result, request, platform=None, root=ROOT, decision=None, form=None):
+    """Run a declared lookup once; optionally focus the UI material decision."""
     if not request.strip():
         raise ValueError('A nonblank actual task is required')
     if result['status'] != 'consult':
@@ -82,9 +82,14 @@ def retrieve(result, request, platform=None, root=ROOT):
         if 'retrieval_script' not in s:
             s['lookup_status'] = 'not_applicable'
             continue
-        command = [sys.executable, str(root / s['retrieval_script']), request, '--mode', s['mode']]
+        command = [sys.executable, str(root / s['retrieval_script']), '--mode', s['mode']]
         if platform:
             command.extend(['--platform', platform])
+        if decision is not None and s['id'] == 'aipf-ui-ux':
+            command.extend(['--decision', decision])
+        if form is not None and s['id'] == 'aipf-ui-ux':
+            command.extend(['--form', form])
+        command.extend(['--', request])
         try:
             proc = subprocess.run(command, cwd=root, capture_output=True, encoding="utf-8", timeout=45,
                                   env={**os.environ, "PYTHONIOENCODING": "utf-8"})
@@ -107,11 +112,13 @@ def main():
     parser.add_argument('--chapter', type=int, action='append', required=True, choices=range(11,22))
     parser.add_argument('--request', help='Actual task; omit to resolve only. Read the selected skill before retrieval.')
     parser.add_argument('--platform', choices=['web','mobile','desktop'])
+    parser.add_argument('--decision', help='Optional agent-selected UI lookup focus')
+    parser.add_argument('--form', help='Optional kind of resource wanted from the same UI lookup')
     args = parser.parse_args()
     try:
         result = resolve(args.task, args.chapter)
         if args.request is not None:
-            result = retrieve(result, args.request, args.platform)
+            result = retrieve(result, args.request, args.platform, decision=args.decision, form=args.form)
     except (OSError, ValueError, KeyError) as exc:
         parser.exit(2, f'Praxis context unavailable: {exc}\n')
     print(json.dumps(result, indent=2, ensure_ascii=True))

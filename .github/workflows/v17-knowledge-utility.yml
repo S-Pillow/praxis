@@ -1,0 +1,32 @@
+name: V17 knowledge utility diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev/v17-intelligent-autonomy]
+    paths:
+      - 'scripts/audit_knowledge_utility.py'
+      - 'docs/V17-KNOWLEDGE-UTILITY-PROFILES.json'
+      - 'docs/V17-KNOWLEDGE-UTILITY-PROBES.json'
+      - '.github/workflows/v17-knowledge-utility.yml'
+permissions:
+  contents: read
+jobs:
+  utility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assess knowledge roles and recorded swap tradeoffs
+        run: python scripts/audit_knowledge_utility.py --out /tmp/praxis-knowledge-utility.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v17-knowledge-utility-${{ github.sha }}
+          path: /tmp/praxis-knowledge-utility.json
+          if-no-files-found: error
+      - name: Verify tracked source unchanged
+        run: git diff --exit-code -- .

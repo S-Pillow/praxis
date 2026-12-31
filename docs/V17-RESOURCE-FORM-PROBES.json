@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "baseline": "fb8917adb2d057826d001469afc829e1e97f9f8e",
+  "scope": "Author-generated cases committed before any resource-form code existed. Targets are illustrative known items, not relevance judgments. The first case was already observed as a miss and its baseline rank list inspected during diagnosis; the others were not executed first.",
+  "forms": [
+    "guide",
+    "example",
+    "template",
+    "art-direction",
+    "criteria"
+  ],
+  "cases": [
+    {
+      "id": "portfolio-guidance",
+      "query": "Explain the editorial sequencing and chapter structure of a photography studio portfolio; I need guidance, not a finished website.",
+      "form": "guide",
+      "decision": "composition",
+      "platform": "web",
+      "targets": [
+        "mengto:knowledge:web-design:editorial-portfolio-chapters"
+      ],
+      "origin": "V17-KNOWLEDGE-UTILITY-PROBES (the retained miss)"
+    },
+    {
+      "id": "scroll-method",
+      "query": "How should I choreograph a pinned product story as the reader scrolls? Point me at the method.",
+      "form": "guide",
+      "decision": "motion",
+      "platform": "web",
+      "targets": [
+        "mengto:knowledge:web-design:gsap-scrolltrigger-storytelling"
+      ]
+    },
+    {
+      "id": "word-entrance-method",
+      "query": "Explain how words can fade and rise into place as they enter the viewport.",
+      "form": "guide",
+      "decision": "motion",
+      "platform": "web",
+      "targets": [
+        "mengto:knowledge:web-design:staggered-word-reveal"
+      ]
+    },
+    {
+      "id": "shader-method",
+      "query": "Teach me fluid simulation and ray marching shader technique.",
+      "form": "guide",
+      "decision": "graphics",
+      "platform": "web",
+      "targets": [
+        "open-design:skills:shader-dev"
+      ]
+    },
+    {
+      "id": "gallery-working",
+      "query": "A working gallery where a thumbnail expands into the full image and returns focus to its tile.",
+      "form": "example",
+      "decision": "interaction",
+      "platform": "web",
+      "targets": [
+        "praxis:examples:expanding-gallery"
+      ]
+    },
+    {
+      "id": "particles-working",
+      "query": "Something I can open and inspect: particles that morph between ordered shapes and chaos.",
+      "form": "example",
+      "decision": "graphics",
+      "platform": "web",
+      "targets": [
+        "praxis:examples:nebula-order-within-chaos"
+      ]
+    },
+    {
+      "id": "metal-working",
+      "query": "An inspectable liquid metallic surface with changing reflections.",
+      "form": "example",
+      "decision": "graphics",
+      "platform": "web",
+      "targets": [
+        "praxis:examples:mercury-liquid-surface"
+      ]
+    },
+    {
+      "id": "native-heading-working",
+      "query": "A working heading with flowing gradient colors with no JavaScript.",
+      "form": "example",
+      "decision": "motion",
+      "platform": "web",
+      "targets": [
+        "praxis:examples:aurora-kinetic-typography"
+      ],
+      "required_path": "native-css"
+    },
+    {
+      "id": "article-skeleton",
+      "query": "Article skeleton with an author byline, pull quotes and related posts.",
+      "form": "template",
+      "decision": "composition",
+      "platform": "web",
+      "targets": [
+        "open-design:templates:blog-post"
+      ]
+    },
+    {
+      "id": "onboarding-skeleton",
+      "query": "Starting structure for a three-screen mobile onboarding flow with sign in choices.",
+      "form": "template",
+      "decision": "composition",
+      "platform": "mobile",
+      "targets": [
+        "open-design:templates:mobile-onboarding"
+      ]
+    },
+    {
+      "id": "pricing-skeleton",
+      "query": "Pricing page skeleton with plan comparison and a recommended tier.",
+      "form": "template",
+      "decision": "composition",
+      "platform": "web",
+      "targets": [
+        "open-design:templates:pricing-page"
+      ]
+    },
+    {
+      "id": "botanical-art",
+      "query": "Forest charcoal, warm ivory and restrained sage, botanical editorial mood.",
+      "form": "art-direction",
+      "decision": null,
+      "platform": "web",
+      "targets": [
+        "praxis:styles:atmospheric-botanical-editorial"
+      ]
+    },
+    {
+      "id": "label-art",
+      "query": "Raw brutalist mood for an underground music label.",
+      "form": "art-direction",
+      "decision": "direction",
+      "platform": "web",
+      "targets": []
+    },
+    {
+      "id": "dialog-criteria",
+      "query": "What should I check for keyboard focus and dismissal in a modal dialog?",
+      "form": "criteria",
+      "decision": "verification",
+      "platform": "web",
+      "targets": []
+    },
+    {
+      "id": "slop-criteria",
+      "query": "How do I judge whether a landing page looks like generic AI design slop?",
+      "form": "criteria",
+      "decision": "verification",
+      "platform": "web",
+      "targets": [
+        "mengto:knowledge:ui:audit-ai-design-slop"
+      ]
+    },
+    {
+      "id": "cross-scope-template",
+      "query": "A dashboard skeleton with sidebar navigation and metric cards.",
+      "form": "template",
+      "decision": "interaction",
+      "platform": "web",
+      "targets": [],
+      "note": "Template is outside the interaction decision scope; an explicit form must still be honored."
+    },
+    {
+      "id": "no-match",
+      "query": "Calibrating hydroponic nutrient pumps and peristaltic dosing.",
+      "form": "guide",
+      "decision": "composition",
+      "platform": "web",
+      "targets": [],
+      "expect": "empty"
+    },
+    {
+      "id": "nonvisual",
+      "query": "Optimize SQL migrations and database indexes in the backend.",
+      "form": "example",
+      "decision": "graphics",
+      "platform": "web",
+      "targets": [],
+      "expect": "empty"
+    },
+    {
+      "id": "focused-repair-art",
+      "query": "Correct keyboard focus without changing the typography.",
+      "form": "art-direction",
+      "decision": "verification",
+      "platform": "web",
+      "targets": [],
+      "expect": "focused_guideline",
+      "note": "A replacement look must not enter a focused accessibility repair."
+    },
+    {
+      "id": "preserved-identity-art",
+      "query": "Add a settings panel. Keep the existing theme, palette and typography.",
+      "form": "art-direction",
+      "decision": "direction",
+      "platform": "web",
+      "targets": [],
+      "expect": "no_identity_replacement"
+    },
+    {
+      "id": "excluded-technology",
+      "query": "An inspectable particle field that morphs, no WebGL.",
+      "form": "example",
+      "decision": "graphics",
+      "platform": "web",
+      "targets": [],
+      "expect": "no_webgl"
+    }
+  ],
+  "parser_cases": [
+    {
+      "text": "I need guidance, not a finished website.",
+      "prohibited": [],
+      "absent": [
+        "finished"
+      ]
+    },
+    {
+      "text": "No parallax, and I want notes, not a complete working demo.",
+      "prohibited": [
+        "parallax"
+      ],
+      "absent": [
+        "complete",
+        "working",
+        "demo"
+      ]
+    },
+    {
+      "text": "A palette study, not a template.",
+      "prohibited": [],
+      "absent": [
+        "template"
+      ]
+    },
+    {
+      "text": "Do not use a template.",
+      "prohibited": [
+        "template"
+      ],
+      "absent": [
+        "template"
+      ]
+    },
+    {
+      "text": "No templates.",
+      "prohibited": [
+        "templates"
+      ],
+      "absent": [
+        "templates"
+      ]
+    },
+    {
+      "text": "A dashboard, not a landing page.",
+      "prohibited": [
+        "landing"
+      ],
+      "absent": [
+        "landing"
+      ]
+    },
+    {
+      "text": "Editorial, not a dark page.",
+      "prohibited": [
+        "dark"
+      ],
+      "absent": [
+        "dark"
+      ]
+    },
+    {
+      "text": "Do not use dark mode or glassmorphism.",
+      "prohibited": [
+        "dark mode",
+        "glassmorphism"
+      ],
+      "absent": [
+        "dark",
+        "glassmorphism"
+      ]
+    }
+  ]
+}

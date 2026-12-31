@@ -1,0 +1,69 @@
+[
+  {
+    "catalog_id": "praxis:examples:outbound-star-flight",
+    "entry_type": "example",
+    "original_name": "OUTBOUND",
+    "normalized_name": "OUTBOUND star flight from night sky to galaxy",
+    "description": "Reusable star flight for outer space scenes: scroll to fly from the night sky out through 5,080 real stars, see a constellation come apart in depth, pull back to a whole spiral galaxy, then return home. The flight is one Three.js module driven by a single number, so scrolling, a slider or a timer can fly it, forward or backward, without the example page. Adaptable to a planetarium, space or science website, opening scene, star field background or guided space journey.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/41bf22e638917e96590b37109bd252f624380046/catalog/examples/outbound-star-flight/index.html",
+    "source_path_or_key": "catalog/examples/outbound-star-flight/index.html",
+    "source_ref": "41bf22e638917e96590b37109bd252f624380046",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; Three.js r182 under MIT; star list from hoshi-stars 1.7.0 under MIT; Anybody and Literata fonts under SIL OFL 1.1",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/41bf22e638917e96590b37109bd252f624380046/LICENSE",
+    "asset_license_status": "clear",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep LICENSE-HOSHI-STARS.txt and the credit to the Yale Bright Star Catalogue (Hoffleit and Warren 1991) served by NASA's HEASARC. Keep the sibling shared-three-r182 folder with LICENSE-THREE.txt, shared-motion, and shared-type with its OFL license files.",
+    "upstream_dependencies": [
+      "Three.js r182 (MIT), from the sibling shared-three-r182 folder",
+      "Yale Bright Star Catalogue, 5th revised edition, via @johnmorrisdotca/hoshi-stars 1.7.0 (MIT), packed in stars.mjs",
+      "Keyed timeline from the sibling shared-motion folder (original Praxis code)",
+      "Anybody and Literata variable fonts (SIL OFL 1.1), from the sibling shared-type folder; the page only"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/outbound-star-flight/index.html",
+    "compatibility_restrictions": [
+      "Needs a local or real web server and WebGL2; without WebGL2 or JavaScript the text stays readable over a still sky",
+      "Only Orion's eight named stars have published distances; all other distances are estimates and must not be shown as facts",
+      "The galaxy is a drawing, not a map",
+      "Checked with software rendering in desktop Chromium and Firefox, including phone-sized windows; no physical phone, graphics card, Safari or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "star flight",
+      "stars",
+      "star field",
+      "starfield",
+      "outer space",
+      "space journey",
+      "space travel",
+      "galaxy",
+      "milky way",
+      "night sky",
+      "constellation",
+      "orion",
+      "astronomy",
+      "planetarium",
+      "cosmos",
+      "universe",
+      "fly through",
+      "fly through stars",
+      "scroll",
+      "scroll driven 3d",
+      "camera flight",
+      "three.js",
+      "webgl"
+    ],
+    "related_entry_ids": [
+      "praxis:templates:adit-descent",
+      "praxis:examples:seachange-environment-transition"
+    ],
+    "review_notes": "Observed 2026-12-30: five stops, star positions against the catalog, no visible change while stars move to depth, a second constellation, the fly button and its interruption, drawing stops when still, reduced motion, teardown and restart, lost and returned graphics, no WebGL, no JavaScript, and 320, 390 and 844 px layouts.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

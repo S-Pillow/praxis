@@ -1,4 +1,5 @@
 """Full-catalog contract and local HTTP checks for The Design Index."""
+from tests.current_catalog_contract import CURRENT_RECORDS, APPROVED_BUNDLE_IDS
 import importlib.util
 import json
 import threading
@@ -17,9 +18,9 @@ spec.loader.exec_module(mod)
 
 class FullCatalogExplorerTests(unittest.TestCase):
     def test_real_catalog_and_no_preview_fallback(self):
-        self.assertEqual(len(mod.ROWS), 5500)
-        self.assertEqual(len(mod.INDEX), 5500)
-        self.assertEqual(sum(mod.COUNTS.values()), 5500)
+        self.assertEqual(len(mod.ROWS), CURRENT_RECORDS)
+        self.assertEqual(len(mod.INDEX), CURRENT_RECORDS)
+        self.assertEqual(sum(mod.COUNTS.values()), CURRENT_RECORDS)
         self.assertEqual(mod.search()['dataset'], 'full')
         self.assertNotIn('sample-entries.json', SERVER.read_text())
 
@@ -27,14 +28,14 @@ class FullCatalogExplorerTests(unittest.TestCase):
         ids = []
         for offset in range(0, len(mod.ROWS), 48):
             page = mod.search(limit=48, offset=offset)
-            self.assertEqual(page['total'], 5500)
-            self.assertEqual(page['matches'], 5500)
+            self.assertEqual(page['total'], CURRENT_RECORDS)
+            self.assertEqual(page['matches'], CURRENT_RECORDS)
             ids.extend(row['catalog_id'] for row in page['results'])
-            self.assertEqual(page['has_more'], offset + len(page['results']) < 5500)
-        self.assertEqual(len(ids), 5500)
-        self.assertEqual(len(set(ids)), 5500)
-        self.assertFalse(mod.search(offset=5500)['has_more'])
-        self.assertEqual(mod.search(offset=5500)['results'], [])
+            self.assertEqual(page['has_more'], offset + len(page['results']) < CURRENT_RECORDS)
+        self.assertEqual(len(ids), CURRENT_RECORDS)
+        self.assertEqual(len(set(ids)), CURRENT_RECORDS)
+        self.assertFalse(mod.search(offset=CURRENT_RECORDS)['has_more'])
+        self.assertEqual(mod.search(offset=CURRENT_RECORDS)['results'], [])
 
     def test_preferred_default_and_real_provenance(self):
         rows = mod.search(limit=12)['results']
@@ -42,7 +43,8 @@ class FullCatalogExplorerTests(unittest.TestCase):
         self.assertEqual(rows[0]['catalog_id'], 'hallmark:theme:editorial')
         for row in rows:
             self.assertIn(row['source_ref'], row['source_url'])
-            self.assertNotEqual(row['redistribution_status'], 'approved_for_bundle')
+            if row['redistribution_status'] == 'approved_for_bundle':
+                self.assertIn(row['catalog_id'], APPROVED_BUNDLE_IDS)
             self.assertIn(row['evidence_status'], ('source_inspected', 'candidate_unverified', 'reported_by_upstream'))
 
     def test_search_matches_and_category_pagination(self):

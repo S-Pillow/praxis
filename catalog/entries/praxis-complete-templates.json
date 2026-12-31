@@ -1,0 +1,218 @@
+[
+  {
+    "catalog_id": "praxis:templates:quay-operations",
+    "entry_type": "template",
+    "original_name": "QUAY",
+    "normalized_name": "QUAY operations dashboard",
+    "description": "Complete, restrained operations dashboard for a working port, and easy to turn into rooms, vehicles, clinics or production lines. A schedule timeline is drawn from the same HTML table people sort and filter, so chart and table cannot disagree. Detail panel, status shown by words and shape as well as colour, light and dark themes, phone layout, print.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/f40d331dccf97ce0e0259bfb4be0d5781960cf31/catalog/examples/template-quay-operations/index.html",
+    "source_path_or_key": "catalog/examples/template-quay-operations/index.html",
+    "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; no third-party code, fonts or images",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/f40d331dccf97ce0e0259bfb4be0d5781960cf31/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the repository licence notice.",
+    "upstream_dependencies": [],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/template-quay-operations/index.html",
+    "compatibility_restrictions": [
+      "Sample data in the page; there is no live feed, sign-in or server",
+      "Checked only in desktop Chromium, including a phone-sized window and touch emulation; no Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "operations dashboard",
+      "professional dashboard",
+      "restrained dashboard",
+      "admin panel",
+      "schedule timeline",
+      "gantt chart",
+      "resource booking",
+      "sortable table",
+      "filterable table",
+      "data table",
+      "dispatch board",
+      "logistics software",
+      "port berth schedule",
+      "dark theme",
+      "complete runnable template"
+    ],
+    "related_entry_ids": [
+      "praxis:templates:margin-longread",
+      "praxis:examples:working-parts"
+    ],
+    "review_notes": "Observed 2026-12-30: sort, filter, empty result, timeline and table agreement, detail panel, theme, keyboard use, 390 px layout and the page without JavaScript.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  },
+  {
+    "catalog_id": "praxis:templates:tidehouse-restaurant",
+    "entry_type": "template",
+    "original_name": "TIDEHOUSE",
+    "normalized_name": "TIDEHOUSE restaurant website",
+    "description": "Complete restaurant website: full menu with dietary filters, opening hours that say whether the kitchen is open now, directions and a table booking form with clear error messages. Warm printed-menu look with drawn artwork and no stock photography. Adaptable to a cafe, bakery, bar, inn or any small local business that takes bookings.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/f40d331dccf97ce0e0259bfb4be0d5781960cf31/catalog/examples/template-tidehouse-restaurant/index.html",
+    "source_path_or_key": "catalog/examples/template-tidehouse-restaurant/index.html",
+    "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; bundled Young Serif font under SIL OFL 1.1",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/f40d331dccf97ce0e0259bfb4be0d5781960cf31/LICENSE",
+    "asset_license_status": "clear",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep fonts/LICENSE-YOUNG-SERIF.txt with the font files. The OFL does not allow selling the font on its own.",
+    "upstream_dependencies": [
+      "Young Serif, from @fontsource young-serif 6.0.1 (SIL OFL 1.1), Latin subset"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/template-tidehouse-restaurant/index.html",
+    "compatibility_restrictions": [
+      "The booking form checks the entries and sends nothing; connect a real booking service before use",
+      "Checked only in desktop Chromium, including a phone-sized window and touch emulation; no Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "restaurant website",
+      "restaurant menu",
+      "menu page",
+      "dietary filter",
+      "vegetarian vegan gluten free",
+      "table booking form",
+      "reservation form",
+      "opening hours",
+      "open now",
+      "cafe website",
+      "bakery",
+      "hospitality",
+      "local business",
+      "small business website",
+      "complete runnable template"
+    ],
+    "related_entry_ids": [
+      "praxis:templates:loudfield-festival",
+      "praxis:examples:tactile-controls"
+    ],
+    "review_notes": "Observed 2026-12-30: menu filters, open and closed hours, booking errors and focus, successful check, 390 px layout and the page without JavaScript.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  },
+  {
+    "catalog_id": "praxis:templates:loudfield-festival",
+    "entry_type": "template",
+    "original_name": "LOUDFIELD",
+    "normalized_name": "LOUDFIELD festival website",
+    "description": "Complete, loud festival website: line-up, a timetable with every stage on one shared clock, and a personal schedule that warns when two chosen acts clash. Each day recolours the page. Adaptable to a conference, sports day, film programme or trade show.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/f40d331dccf97ce0e0259bfb4be0d5781960cf31/catalog/examples/template-loudfield-festival/index.html",
+    "source_path_or_key": "catalog/examples/template-loudfield-festival/index.html",
+    "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; bundled Big Shoulders Display font under SIL OFL 1.1",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/f40d331dccf97ce0e0259bfb4be0d5781960cf31/LICENSE",
+    "asset_license_status": "clear",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep fonts/LICENSE-BIG-SHOULDERS.txt with the font files. The OFL does not allow selling the font on its own.",
+    "upstream_dependencies": [
+      "Big Shoulders Display, from @fontsource big-shoulders-display 6.0.1 (SIL OFL 1.1), Latin subset"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/template-loudfield-festival/index.html",
+    "compatibility_restrictions": [
+      "The personal schedule is kept only in the visitor's own browser",
+      "Ticket links go nowhere until a real ticket service is connected",
+      "Checked only in desktop Chromium, including a phone-sized window and touch emulation; no Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "festival website",
+      "music festival",
+      "event website",
+      "conference website",
+      "conference schedule",
+      "festival timetable",
+      "line-up",
+      "personal schedule",
+      "clashing sessions",
+      "schedule conflict warning",
+      "stages and times",
+      "expressive typography",
+      "bold color blocking",
+      "poster design",
+      "complete runnable template"
+    ],
+    "related_entry_ids": [
+      "praxis:templates:tidehouse-restaurant",
+      "praxis:templates:quay-operations"
+    ],
+    "review_notes": "Observed 2026-12-30: day switch, adding and removing acts, clash warning, plan kept after reload, blocked storage, keyboard use, 390 px layout and the page without JavaScript.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  },
+  {
+    "catalog_id": "praxis:templates:margin-longread",
+    "entry_type": "template",
+    "original_name": "MARGIN",
+    "normalized_name": "MARGIN long read article",
+    "description": "Complete long-form magazine article: notes that sit in the margin on wide screens and open in place on phones, a contents list that follows the reader, adjustable text size, and an interactive figure driven by a real table. Quiet book typography. Adaptable to reports, case studies, essays, museum stories and documentation.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/f40d331dccf97ce0e0259bfb4be0d5781960cf31/catalog/examples/template-margin-longread/index.html",
+    "source_path_or_key": "catalog/examples/template-margin-longread/index.html",
+    "source_ref": "f40d331dccf97ce0e0259bfb4be0d5781960cf31",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; bundled Literata font under SIL OFL 1.1",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/f40d331dccf97ce0e0259bfb4be0d5781960cf31/LICENSE",
+    "asset_license_status": "clear",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep fonts/LICENSE-LITERATA.txt with the font files. The OFL does not allow selling the font on its own.",
+    "upstream_dependencies": [
+      "Literata, from @fontsource literata 6.0.2 (SIL OFL 1.1), Latin subset"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/template-margin-longread/index.html",
+    "compatibility_restrictions": [
+      "The story, places and figures are invented sample content; replace them",
+      "Checked only in desktop Chromium, including a phone-sized window and touch emulation; no Safari, Firefox, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "long read",
+      "long-form article",
+      "magazine article",
+      "editorial article",
+      "feature story",
+      "essay",
+      "margin notes",
+      "sidenotes",
+      "footnotes",
+      "table of contents",
+      "reading progress",
+      "text size control",
+      "data story",
+      "case study",
+      "annual report",
+      "book typography",
+      "complete runnable template"
+    ],
+    "related_entry_ids": [
+      "praxis:templates:quay-operations"
+    ],
+    "review_notes": "Observed 2026-12-30: margin notes on wide and phone layouts, contents tracking, text size, year slider and table agreement, contents links on short and tall windows, dark theme and the page without JavaScript.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

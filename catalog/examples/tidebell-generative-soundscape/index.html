@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TIDEBELL / A shore that plays itself</title>
+<style>
+:root{--ink:#1d252b;--soft:#4c585f;--bar:#f4ece4;--line:#a99f98;--hot:#b8420f;background:#f3cdb0;color:var(--ink);font:16px/1.45 Optima,Candara,"Gill Sans","Gill Sans MT","Trebuchet MS",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:52vh;background:linear-gradient(#9fb0bb,#f3cdb0 55%,#5d6a70 56%,#4e6068)}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}canvas.over{cursor:pointer}canvas.held{cursor:grabbing}
+header{position:absolute;z-index:1;left:clamp(18px,4vw,52px);top:clamp(16px,3.4vw,38px);max-width:30ch;pointer-events:none;transition:opacity .5s}.turned header{opacity:0}h1{font-weight:400;font-size:clamp(34px,5vw,62px);line-height:1;letter-spacing:.005em;margin:0 0 10px}header p{margin:0}
+.night header{color:#eef1fb}
+footer{background:var(--bar);padding:16px clamp(18px,4vw,52px) 18px}fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end}
+button,.pick span{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:9px 16px;cursor:pointer}
+#play{background:var(--ink);color:#fff;border-color:var(--ink);min-width:7.6em}#sound{min-width:8.6em}
+.pick{display:flex}.pick label{position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.pick span{display:block;border-radius:0;margin-left:-1px}.pick label:first-child span{border-radius:4px 0 0 4px}.pick label:last-child span{border-radius:0 4px 4px 0}.pick input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stones{display:flex;gap:4px;align-items:flex-end}.stones button{width:44px;height:76px;padding:0 0 3px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;border:0;border-bottom:1px solid var(--ink);border-radius:0;font-size:14px}
+.stones i{display:block;width:13px;background:var(--soft);border-radius:6px 4px 0 0;transition:background-color .5s}.stones .lit i{background:var(--hot);transition-duration:0s}.stones .lit{font-weight:700}
+.vol{display:flex;gap:10px;align-items:center;min-height:44px}input[type=range]{accent-color:var(--ink);width:120px;height:28px}
+button:focus-visible,.pick input:focus-visible+span,canvas:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--hot);outline-offset:3px;z-index:1}canvas:focus-visible{outline-offset:-5px}
+#status{flex:1 1 24ch;margin:0;color:var(--soft);min-height:1.45em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:900px){header p{max-width:21ch}}
+@media(max-width:560px){#status{flex-basis:100%}.stones{gap:0;width:100%;justify-content:space-between}fieldset{gap:12px 14px}}
+</style>
+<script type="importmap">{"imports":{"three":"../shared-three-r182/three.module.min.js"}}</script>
+</head><body>
+<main class="stage"><header><h1>Tidebell</h1><p>Each stone holds a note. Press Play to hear the shore, drag to turn your head, or ring a stone yourself.</p></header>
+<canvas id="view" tabindex="0" role="img" aria-label="Seven standing stones in still water. A stone glows and sends out rings when its note sounds. Left and right arrow keys turn the view."></canvas></main>
+<footer><fieldset id="controls" disabled>
+<button id="play" type="button">Play</button>
+<button id="sound" type="button" aria-pressed="true">Sound is on</button>
+<label class="vol">Volume <input id="volume" type="range" min="0" max="100" value="70"></label>
+<div class="pick" role="radiogroup" aria-label="Time of day"><label><input type="radio" name="mood" value="dawn" checked><span>Dawn</span></label><label><input type="radio" name="mood" value="haze"><span>Noon haze</span></label><label><input type="radio" name="mood" value="night"><span>Night</span></label></div>
+<div class="stones" id="stones" role="group" aria-label="Ring a stone, listed from left to right"></div>
+<p id="status" role="status">Loading. This study must be opened through a local web server.</p></fieldset></footer>
+<script type="module" src="./scene.mjs"></script></body></html>

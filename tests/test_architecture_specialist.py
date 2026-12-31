@@ -23,7 +23,7 @@ class ArchitectureMechanismTests(unittest.TestCase):
             p=self.root/rel; p.parent.mkdir(parents=True,exist_ok=True); p.write_text('test double')
         shutil.copy(REGISTRY,self.root/'skills/specialists.json')
         self.addCleanup(patch.stopall)
-        patch.object(ctx,'verify_framework',return_value='8.11').start()
+        patch.object(ctx,'verify_framework',return_value='8.12').start()
 
     def resolve(self,task,chapters): return ctx.resolve(task,chapters,self.root)
 
@@ -84,7 +84,9 @@ class ArchitectureMechanismTests(unittest.TestCase):
             with self.subTest(want=want,out=out),patch.object(ctx.subprocess,'run',return_value=Mock(returncode=code,stdout=out)) as run:
                 r=ctx.retrieve(self.resolve('ui-audit',[14]),'task','web',self.root)['specialists'][0]
                 self.assertEqual(r['lookup_status'],want)
-                self.assertEqual(run.call_args.args[0],[ctx.sys.executable,str(self.root/'scripts/recommend_design.py'),'task','--mode','audit','--platform','web'])
+                self.assertEqual(run.call_args.args[0],[ctx.sys.executable,str(self.root/'scripts/recommend_design.py'),'--mode','audit','--platform','web','--','task'])
+                run.assert_called_once()
+                self.assertNotIn('shell', run.call_args.kwargs)
                 self.assertEqual(run.call_args.kwargs['cwd'],self.root)
                 self.assertEqual('lookup' in r,want!='unavailable')
 
@@ -150,7 +152,7 @@ class ArchitectureIntegratedTests(unittest.TestCase):
         checker.check_links(CAP,local_only=False)
 
     def test_actual_framework_and_registered_architecture(self):
-        self.assertEqual(ctx.verify_framework(ROOT),'8.11')
+        self.assertEqual(ctx.verify_framework(ROOT),'8.12')
         for chapter in (11,12):
             r=ctx.resolve('architecture-design',[chapter],ROOT)
             self.assertEqual(r['status'],'consult')

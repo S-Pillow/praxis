@@ -1,0 +1,2223 @@
+{
+  "provenance": {
+    "commit": "03dff730f733eb351a64b59ba109684c10b1ee5b",
+    "run": 52238239232,
+    "job": 161541483511,
+    "artifacts": [
+      {
+        "id": 18026597250,
+        "digest": "sha256:cc95935e7feecfa633759b204089fc850f250b3eef224707bd20ae682196d2ef"
+      }
+    ],
+    "method": "Exact parsed workflow summary; full reference payloads retained in artifact."
+  },
+  "summary": {
+    "commit": "03dff730f733eb351a64b59ba109684c10b1ee5b",
+    "assessed_runtime": "9a2b6be3aeae224a0310b0253643c7583964a9da",
+    "case_count": 26,
+    "catalog_count": 5518,
+    "probe_sha256": "5558dbf44864b28a3933233bb1d0e2d05b412d5ebc87ab6132a07fe4729a02f0",
+    "totals": {
+      "pre_refinement": {
+        "groups_hit": 20,
+        "groups_total": 28,
+        "all_groups_cases": 10,
+        "group_cases": 18,
+        "control_checks": {
+          "true": 15,
+          "false": 4
+        },
+        "invariant_issues": 0
+      },
+      "pre_optional": {
+        "groups_hit": 21,
+        "groups_total": 28,
+        "all_groups_cases": 11,
+        "group_cases": 18,
+        "control_checks": {
+          "true": 15,
+          "false": 4
+        },
+        "invariant_issues": 0
+      },
+      "current": {
+        "groups_hit": 23,
+        "groups_total": 28,
+        "all_groups_cases": 13,
+        "group_cases": 18,
+        "control_checks": {
+          "true": 17,
+          "false": 2
+        },
+        "invariant_issues": 0
+      }
+    },
+    "observations": [
+      {
+        "id": "quiet-jewelry",
+        "genre": "restrained commerce",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "praxis:examples:lumen-product-showcase",
+              "open-design:skills:after-hours-editorial-template",
+              "praxis:examples:noctiluca-observatory"
+            ],
+            "groups": {
+              "presentation": [
+                "praxis:examples:lumen-product-showcase"
+              ],
+              "type": []
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "praxis:examples:lumen-product-showcase",
+              "open-design:skills:after-hours-editorial-template",
+              "praxis:examples:noctiluca-observatory"
+            ],
+            "groups": {
+              "presentation": [
+                "praxis:examples:lumen-product-showcase"
+              ],
+              "type": []
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "praxis:examples:lumen-product-showcase",
+              "open-design:skills:after-hours-editorial-template",
+              "praxis:examples:noctiluca-observatory"
+            ],
+            "groups": {
+              "presentation": [
+                "praxis:examples:lumen-product-showcase"
+              ],
+              "type": []
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "botanical-journal",
+        "genre": "editorial",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "praxis:styles:atmospheric-botanical-editorial"
+            ],
+            "groups": {
+              "direction": [
+                "praxis:styles:atmospheric-botanical-editorial"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "praxis:styles:atmospheric-botanical-editorial"
+            ],
+            "groups": {
+              "direction": [
+                "praxis:styles:atmospheric-botanical-editorial"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "praxis:styles:atmospheric-botanical-editorial"
+            ],
+            "groups": {
+              "direction": [
+                "praxis:styles:atmospheric-botanical-editorial"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "longform-reading",
+        "genre": "editorial",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "open-design:templates:blog-post",
+              "open-design:examples:article-magazine",
+              "open-design:skills:article-magazine"
+            ],
+            "groups": {
+              "article": [
+                "open-design:templates:blog-post"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "open-design:templates:blog-post",
+              "open-design:examples:article-magazine",
+              "open-design:skills:article-magazine"
+            ],
+            "groups": {
+              "article": [
+                "open-design:templates:blog-post"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "open-design:templates:blog-post",
+              "open-design:examples:article-magazine",
+              "open-design:skills:article-magazine"
+            ],
+            "groups": {
+              "article": [
+                "open-design:templates:blog-post"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "architectural-archive",
+        "genre": "portfolio",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "praxis:examples:offset-creative-portfolio",
+              "mengto:knowledge:web-design:editorial-portfolio-chapters",
+              "mengto:knowledge:web-design:agency-grid-layout-minimal"
+            ],
+            "groups": {
+              "portfolio": [
+                "mengto:knowledge:web-design:editorial-portfolio-chapters",
+                "praxis:examples:offset-creative-portfolio"
+              ],
+              "gallery": []
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "praxis:examples:offset-creative-portfolio",
+              "mengto:knowledge:web-design:editorial-portfolio-chapters",
+              "mengto:knowledge:web-design:agency-grid-layout-minimal"
+            ],
+            "groups": {
+              "portfolio": [
+                "mengto:knowledge:web-design:editorial-portfolio-chapters",
+                "praxis:examples:offset-creative-portfolio"
+              ],
+              "gallery": []
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "praxis:examples:offset-creative-portfolio",
+              "mengto:knowledge:web-design:editorial-portfolio-chapters",
+              "mengto:knowledge:web-design:agency-grid-layout-minimal"
+            ],
+            "groups": {
+              "portfolio": [
+                "mengto:knowledge:web-design:editorial-portfolio-chapters",
+                "praxis:examples:offset-creative-portfolio"
+              ],
+              "gallery": []
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "exhibition-labels",
+        "genre": "interaction",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "open-design:examples:velar-luxury-real-estate",
+              "praxis:examples:caption-reveal",
+              "praxis:examples:expanding-gallery"
+            ],
+            "groups": {
+              "caption": [
+                "praxis:examples:caption-reveal"
+              ],
+              "detail": [
+                "praxis:examples:expanding-gallery"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": "mobile",
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "praxis:examples:expanding-gallery",
+              "open-design:examples:velar-luxury-real-estate",
+              "praxis:examples:caption-reveal"
+            ],
+            "groups": {
+              "caption": [
+                "praxis:examples:caption-reveal"
+              ],
+              "detail": [
+                "praxis:examples:expanding-gallery"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": "mobile",
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "praxis:examples:expanding-gallery",
+              "open-design:examples:velar-luxury-real-estate",
+              "praxis:examples:caption-reveal"
+            ],
+            "groups": {
+              "caption": [
+                "praxis:examples:caption-reveal"
+              ],
+              "detail": [
+                "praxis:examples:expanding-gallery"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": "mobile",
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "record-label",
+        "genre": "motion",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "praxis:examples:text-scramble"
+            ],
+            "groups": {
+              "entrance": [],
+              "scramble": [
+                "praxis:examples:text-scramble"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "praxis:examples:text-scramble",
+              "mengto:knowledge:web-design:glass-dark-ui"
+            ],
+            "groups": {
+              "entrance": [],
+              "scramble": [
+                "praxis:examples:text-scramble"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "praxis:examples:text-scramble",
+              "mengto:knowledge:web-design:glass-dark-ui"
+            ],
+            "groups": {
+              "entrance": [],
+              "scramble": [
+                "praxis:examples:text-scramble"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "museum-controls",
+        "genre": "interaction",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "praxis:examples:directional-reveal",
+              "praxis:examples:magnetic-control"
+            ],
+            "groups": {
+              "magnetic": [
+                "praxis:examples:magnetic-control"
+              ],
+              "directional": [
+                "praxis:examples:directional-reveal"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "praxis:examples:directional-reveal",
+              "praxis:examples:magnetic-control"
+            ],
+            "groups": {
+              "magnetic": [
+                "praxis:examples:magnetic-control"
+              ],
+              "directional": [
+                "praxis:examples:directional-reveal"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "praxis:examples:directional-reveal",
+              "praxis:examples:magnetic-control"
+            ],
+            "groups": {
+              "magnetic": [
+                "praxis:examples:magnetic-control"
+              ],
+              "directional": [
+                "praxis:examples:directional-reveal"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "science-installation",
+        "genre": "immersive",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "mengto:knowledge:web-design:editorial-portfolio-chapters",
+              "praxis:examples:nebula-order-within-chaos",
+              "uupm:ui-reasoning:170"
+            ],
+            "groups": {
+              "particle": [
+                "praxis:examples:nebula-order-within-chaos"
+              ],
+              "story": []
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "praxis:examples:solstice-field-experience",
+              "mengto:knowledge:web-design:editorial-portfolio-chapters",
+              "praxis:examples:nebula-order-within-chaos"
+            ],
+            "groups": {
+              "particle": [
+                "praxis:examples:nebula-order-within-chaos",
+                "praxis:examples:solstice-field-experience"
+              ],
+              "story": [
+                "praxis:examples:solstice-field-experience"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "praxis:examples:solstice-field-experience",
+              "mengto:knowledge:web-design:editorial-portfolio-chapters",
+              "praxis:examples:nebula-order-within-chaos"
+            ],
+            "groups": {
+              "particle": [
+                "praxis:examples:nebula-order-within-chaos",
+                "praxis:examples:solstice-field-experience"
+              ],
+              "story": [
+                "praxis:examples:solstice-field-experience"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "watch-inspection",
+        "genre": "spatial commerce",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "praxis:examples:forma-geometry-of-light",
+              "mengto:knowledge:3d:3d-orbit-inspect-demo",
+              "praxis:examples:mercury-liquid-surface"
+            ],
+            "groups": {
+              "geometry": [
+                "mengto:knowledge:3d:3d-orbit-inspect-demo",
+                "praxis:examples:forma-geometry-of-light"
+              ],
+              "material": [
+                "praxis:examples:mercury-liquid-surface"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "groups": {
+              "geometry": [
+                "praxis:examples:forma-geometry-of-light"
+              ],
+              "material": []
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "groups": {
+              "geometry": [
+                "praxis:examples:forma-geometry-of-light"
+              ],
+              "material": []
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "aquarium-light",
+        "genre": "graphics",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "open-design:examples:webgl-caustic-pool",
+              "mengto:knowledge:3d:3d-underwater-god-rays",
+              "mengto:knowledge:web-design:glass-dark-ui"
+            ],
+            "groups": {
+              "caustics": [
+                "open-design:examples:webgl-caustic-pool"
+              ],
+              "optical": []
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "open-design:examples:webgl-caustic-pool",
+              "praxis:examples:prism-optical-matter",
+              "mengto:knowledge:3d:3d-underwater-god-rays"
+            ],
+            "groups": {
+              "caustics": [
+                "open-design:examples:webgl-caustic-pool"
+              ],
+              "optical": [
+                "praxis:examples:prism-optical-matter"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "open-design:examples:webgl-caustic-pool",
+              "praxis:examples:prism-optical-matter",
+              "mengto:knowledge:3d:3d-underwater-god-rays"
+            ],
+            "groups": {
+              "caustics": [
+                "open-design:examples:webgl-caustic-pool"
+              ],
+              "optical": [
+                "praxis:examples:prism-optical-matter"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "flowing-archive",
+        "genre": "graphics",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "praxis:examples:noctiluca-observatory",
+              "open-design:examples:webgl-caustic-pool",
+              "mengto:illustration:illustration-grainy-gouache"
+            ],
+            "groups": {
+              "illumination": [
+                "praxis:examples:noctiluca-observatory"
+              ],
+              "flow": []
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "praxis:examples:noctiluca-observatory",
+              "open-design:examples:webgl-caustic-pool",
+              "mengto:illustration:illustration-grainy-gouache"
+            ],
+            "groups": {
+              "illumination": [
+                "praxis:examples:noctiluca-observatory"
+              ],
+              "flow": []
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "praxis:examples:noctiluca-observatory",
+              "open-design:examples:webgl-caustic-pool",
+              "mengto:illustration:illustration-grainy-gouache"
+            ],
+            "groups": {
+              "illumination": [
+                "praxis:examples:noctiluca-observatory"
+              ],
+              "flow": []
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "studio-background",
+        "genre": "graphics",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "praxis:examples:vesper-living-atmosphere",
+              "mengto:knowledge:web-design:dither-background",
+              "open-design:examples:webgl-caustic-pool"
+            ],
+            "groups": {
+              "atmosphere": [
+                "praxis:examples:vesper-living-atmosphere"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "praxis:examples:vesper-living-atmosphere",
+              "praxis:examples:solstice-field-experience",
+              "mengto:knowledge:web-design:dither-background"
+            ],
+            "groups": {
+              "atmosphere": [
+                "praxis:examples:vesper-living-atmosphere"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "praxis:examples:vesper-living-atmosphere",
+              "praxis:examples:solstice-field-experience",
+              "mengto:knowledge:web-design:dither-background"
+            ],
+            "groups": {
+              "atmosphere": [
+                "praxis:examples:vesper-living-atmosphere"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "forecast-report",
+        "genre": "data",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "uupm:charts:9",
+              "uupm:charts:13"
+            ],
+            "groups": {
+              "uncertainty": [
+                "uupm:charts:9"
+              ],
+              "variance": [
+                "uupm:charts:13"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "uupm:charts:9",
+              "uupm:charts:13"
+            ],
+            "groups": {
+              "uncertainty": [
+                "uupm:charts:9"
+              ],
+              "variance": [
+                "uupm:charts:13"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "uupm:charts:9",
+              "uupm:charts:13"
+            ],
+            "groups": {
+              "uncertainty": [
+                "uupm:charts:9"
+              ],
+              "variance": [
+                "uupm:charts:13"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "mobile-welcome",
+        "genre": "mobile",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "open-design:templates:mobile-onboarding",
+              "open-design:examples:mobile-onboarding"
+            ],
+            "groups": {
+              "onboarding": [
+                "open-design:templates:mobile-onboarding"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": "mobile",
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "open-design:templates:mobile-onboarding",
+              "open-design:examples:mobile-onboarding",
+              "open-design:examples:exec-briefing-memo"
+            ],
+            "groups": {
+              "onboarding": [
+                "open-design:templates:mobile-onboarding"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": "mobile",
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "open-design:templates:mobile-onboarding",
+              "open-design:examples:mobile-onboarding",
+              "open-design:examples:exec-briefing-memo"
+            ],
+            "groups": {
+              "onboarding": [
+                "open-design:templates:mobile-onboarding"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": "mobile",
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "pricing-questions",
+        "genre": "functional commerce",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "open-design:templates:pricing-page"
+            ],
+            "groups": {
+              "pricing": [
+                "open-design:templates:pricing-page"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "open-design:templates:pricing-page"
+            ],
+            "groups": {
+              "pricing": [
+                "open-design:templates:pricing-page"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "open-design:templates:pricing-page"
+            ],
+            "groups": {
+              "pricing": [
+                "open-design:templates:pricing-page"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "editorial-word-scroll",
+        "genre": "motion",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+              "mengto:knowledge:web-design:horizontal-scroll-scenes",
+              "mengto:knowledge:web-design:threejs-landscape"
+            ],
+            "groups": {
+              "word_scroll": [
+                "mengto:knowledge:web-design:scroll-scrubbed-word-reveal"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+              "mengto:knowledge:web-design:horizontal-scroll-scenes",
+              "mengto:knowledge:web-design:threejs-landscape"
+            ],
+            "groups": {
+              "word_scroll": [
+                "mengto:knowledge:web-design:scroll-scrubbed-word-reveal"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+              "mengto:knowledge:web-design:horizontal-scroll-scenes",
+              "mengto:knowledge:web-design:threejs-landscape"
+            ],
+            "groups": {
+              "word_scroll": [
+                "mengto:knowledge:web-design:scroll-scrubbed-word-reveal"
+              ]
+            },
+            "checks": {},
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "css-only-shimmer",
+        "genre": "technology constrained",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "mengto:knowledge:web-design:css-border-gradient",
+              "open-design:templates:html-ppt-obsidian-claude-gradient",
+              "open-design:examples:webgl-liquid-metal"
+            ],
+            "groups": {
+              "native": []
+            },
+            "checks": {
+              "required_prohibited": true,
+              "required_preserved": true,
+              "scoped_path": false
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl"
+              ],
+              "preserved_identity": [
+                "palette",
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "mengto:knowledge:web-design:css-border-gradient",
+              "open-design:templates:html-ppt-obsidian-claude-gradient",
+              "open-design:examples:webgl-liquid-metal"
+            ],
+            "groups": {
+              "native": []
+            },
+            "checks": {
+              "required_prohibited": true,
+              "required_preserved": true,
+              "scoped_path": false
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl"
+              ],
+              "preserved_identity": [
+                "palette",
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "praxis:examples:aurora-kinetic-typography",
+              "mengto:knowledge:web-design:css-border-gradient"
+            ],
+            "groups": {
+              "native": [
+                "praxis:examples:aurora-kinetic-typography"
+              ]
+            },
+            "checks": {
+              "required_prohibited": true,
+              "required_preserved": true,
+              "scoped_path": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl"
+              ],
+              "preserved_identity": [
+                "palette",
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": [
+              {
+                "id": "praxis:examples:aurora-kinetic-typography",
+                "source": "catalog/examples/aurora-native.html",
+                "path": {
+                  "path_id": "native-css",
+                  "relationship": "alternative",
+                  "parent_source_ref": "d690e283c0c2c5c08ca36e41f9e577abb805f395",
+                  "parent_source_path": "catalog/examples/aurora-kinetic-typography.html",
+                  "required_technologies": [
+                    "HTML",
+                    "CSS"
+                  ],
+                  "excluded_technologies": [
+                    "webgl"
+                  ],
+                  "source_sha256": "615fea37cca196f5bd2545a5583843b5dc96833c05e2dbba3436a7f2664caa88",
+                  "scope": "Only the pinned independent alternative is suggested; do not use the prohibited renderer or copy the original dual-renderer implementation. Preserve existing project constraints. Not technology approval."
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "css-plus-webgl1-exclusion",
+        "genre": "technology constrained",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "praxis:examples:text-scramble",
+              "open-design:examples:motion-frames",
+              "open-design:examples:tweaks"
+            ],
+            "groups": {
+              "native": []
+            },
+            "checks": {
+              "required_prohibited": true,
+              "scoped_path": false
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl1"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "praxis:examples:text-scramble",
+              "open-design:examples:motion-frames",
+              "open-design:examples:tweaks"
+            ],
+            "groups": {
+              "native": []
+            },
+            "checks": {
+              "required_prohibited": true,
+              "scoped_path": false
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl1"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "praxis:examples:aurora-kinetic-typography",
+              "praxis:examples:text-scramble"
+            ],
+            "groups": {
+              "native": [
+                "praxis:examples:aurora-kinetic-typography"
+              ]
+            },
+            "checks": {
+              "required_prohibited": true,
+              "scoped_path": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl1"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": [
+              {
+                "id": "praxis:examples:aurora-kinetic-typography",
+                "source": "catalog/examples/aurora-native.html",
+                "path": {
+                  "path_id": "native-css",
+                  "relationship": "alternative",
+                  "parent_source_ref": "d690e283c0c2c5c08ca36e41f9e577abb805f395",
+                  "parent_source_path": "catalog/examples/aurora-kinetic-typography.html",
+                  "required_technologies": [
+                    "HTML",
+                    "CSS"
+                  ],
+                  "excluded_technologies": [
+                    "webgl1"
+                  ],
+                  "source_sha256": "615fea37cca196f5bd2545a5583843b5dc96833c05e2dbba3436a7f2664caa88",
+                  "scope": "Only the pinned independent alternative is suggested; do not use the prohibited renderer or copy the original dual-renderer implementation. Preserve existing project constraints. Not technology approval."
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "compound-exclusion",
+        "genre": "technology constrained",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "uupm:motion:15",
+              "open-design:examples:frame-logo-outro",
+              "open-design:examples:webgl-halftone-drift"
+            ],
+            "groups": {},
+            "checks": {
+              "required_prohibited": true,
+              "excluded_ids": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl",
+                "css"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "uupm:motion:15",
+              "open-design:examples:frame-logo-outro",
+              "praxis:examples:undertow-current-field"
+            ],
+            "groups": {},
+            "checks": {
+              "required_prohibited": true,
+              "excluded_ids": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl",
+                "css"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "uupm:motion:15",
+              "open-design:examples:frame-logo-outro",
+              "praxis:examples:undertow-current-field"
+            ],
+            "groups": {},
+            "checks": {
+              "required_prohibited": true,
+              "excluded_ids": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl",
+                "css"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "native-motion-excluded",
+        "genre": "technology constrained",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "open-design:templates:motion-frames",
+              "open-design:examples:motion-frames",
+              "open-design:examples:frame-glitch-title"
+            ],
+            "groups": {},
+            "checks": {
+              "required_prohibited": true,
+              "excluded_ids": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl",
+                "decorative animation"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "open-design:templates:motion-frames",
+              "open-design:examples:motion-frames",
+              "open-design:examples:frame-glitch-title"
+            ],
+            "groups": {},
+            "checks": {
+              "required_prohibited": true,
+              "excluded_ids": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl",
+                "decorative animation"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "open-design:templates:motion-frames",
+              "open-design:examples:motion-frames",
+              "open-design:examples:frame-glitch-title"
+            ],
+            "groups": {},
+            "checks": {
+              "required_prohibited": true,
+              "excluded_ids": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl",
+                "decorative animation"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "no-shader-metal",
+        "genre": "technology constrained",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "open-design:examples:webgl-liquid-metal",
+              "mengto:knowledge:3d:3d-metal-material",
+              "open-design:examples:webgl-liquid-iridescence"
+            ],
+            "groups": {},
+            "checks": {
+              "required_prohibited": true,
+              "excluded_ids": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "open-design:examples:webgl-liquid-metal",
+              "mengto:knowledge:3d:3d-metal-material",
+              "open-design:examples:webgl-liquid-iridescence"
+            ],
+            "groups": {},
+            "checks": {
+              "required_prohibited": true,
+              "excluded_ids": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "open-design:examples:webgl-liquid-metal",
+              "mengto:knowledge:3d:3d-metal-material",
+              "open-design:examples:webgl-liquid-iridescence"
+            ],
+            "groups": {},
+            "checks": {
+              "required_prohibited": true,
+              "excluded_ids": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "webgl"
+              ],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "no-js-typography",
+        "genre": "technology constrained",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "open-design:examples:html-ppt-tech-sharing",
+              "mengto:knowledge:web-design:css-border-gradient",
+              "mengto:knowledge:web-design:framed-tech-dark-border-gradient"
+            ],
+            "groups": {},
+            "checks": {
+              "required_prohibited": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "javascript"
+              ],
+              "preserved_identity": [
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "praxis:examples:aurora-kinetic-typography",
+              "open-design:examples:html-ppt-tech-sharing"
+            ],
+            "groups": {},
+            "checks": {
+              "required_prohibited": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "javascript"
+              ],
+              "preserved_identity": [
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "praxis:examples:aurora-kinetic-typography",
+              "open-design:examples:html-ppt-tech-sharing"
+            ],
+            "groups": {},
+            "checks": {
+              "required_prohibited": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [
+                "javascript"
+              ],
+              "preserved_identity": [
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "accessible-console",
+        "genre": "targeted repair",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "uupm:products:17",
+              "uupm:ui-reasoning:17",
+              "uupm:ux-guidelines:102"
+            ],
+            "groups": {},
+            "checks": {
+              "expected_scope": false,
+              "only_types": false
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": "desktop",
+              "prohibited": [],
+              "preserved_identity": [
+                "direction",
+                "palette",
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "uupm:products:17",
+              "uupm:ui-reasoning:17",
+              "uupm:ux-guidelines:102"
+            ],
+            "groups": {},
+            "checks": {
+              "expected_scope": false,
+              "only_types": false
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": "desktop",
+              "prohibited": [],
+              "preserved_identity": [
+                "direction",
+                "palette",
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "uupm:products:17",
+              "uupm:ui-reasoning:17",
+              "uupm:ux-guidelines:102"
+            ],
+            "groups": {},
+            "checks": {
+              "expected_scope": false,
+              "only_types": false
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": "desktop",
+              "prohibited": [],
+              "preserved_identity": [
+                "direction",
+                "palette",
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "preserve-identity",
+        "genre": "targeted repair",
+        "stages": {
+          "pre_refinement": {
+            "ids": [
+              "open-design:design-systems:dashboard",
+              "uupm:styles:financial-dashboard",
+              "uupm:styles:comparative-analysis-dashboard"
+            ],
+            "groups": {},
+            "checks": {
+              "required_preserved": true,
+              "forbidden_roles": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": "desktop",
+              "prohibited": [],
+              "preserved_identity": [
+                "palette",
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [
+              "open-design:design-systems:dashboard",
+              "uupm:styles:financial-dashboard",
+              "uupm:styles:comparative-analysis-dashboard"
+            ],
+            "groups": {},
+            "checks": {
+              "required_preserved": true,
+              "forbidden_roles": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": "desktop",
+              "prohibited": [],
+              "preserved_identity": [
+                "palette",
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [
+              "open-design:design-systems:dashboard",
+              "uupm:styles:financial-dashboard",
+              "uupm:styles:comparative-analysis-dashboard"
+            ],
+            "groups": {},
+            "checks": {
+              "required_preserved": true,
+              "forbidden_roles": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": "desktop",
+              "prohibited": [],
+              "preserved_identity": [
+                "palette",
+                "typography"
+              ],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "backend-migration",
+        "genre": "nonvisual",
+        "stages": {
+          "pre_refinement": {
+            "ids": [],
+            "groups": {},
+            "checks": {
+              "expected_scope": true,
+              "empty": true
+            },
+            "invariant_issues": [],
+            "scope": "non_visual_task",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [],
+            "groups": {},
+            "checks": {
+              "expected_scope": true,
+              "empty": true
+            },
+            "invariant_issues": [],
+            "scope": "non_visual_task",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [],
+            "groups": {},
+            "checks": {
+              "expected_scope": true,
+              "empty": true
+            },
+            "invariant_issues": [],
+            "scope": "non_visual_task",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      },
+      {
+        "id": "no-artificial-fill",
+        "genre": "nonvisual",
+        "stages": {
+          "pre_refinement": {
+            "ids": [],
+            "groups": {},
+            "checks": {
+              "empty": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "pre_optional": {
+            "ids": [],
+            "groups": {},
+            "checks": {
+              "empty": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          },
+          "current": {
+            "ids": [],
+            "groups": {},
+            "checks": {
+              "empty": true
+            },
+            "invariant_issues": [],
+            "scope": "decision_focused",
+            "signals": {
+              "interface_priority": null,
+              "prohibited": [],
+              "preserved_identity": [],
+              "requested_identity": [],
+              "not_sole_reliance": []
+            },
+            "paths": []
+          }
+        }
+      }
+    ]
+  },
+  "manual_source_review": [
+    {
+      "case": "no-shader-metal",
+      "severity": "P1",
+      "classification": "confirmed incompatible source suggestions",
+      "observations": [
+        {
+          "id": "open-design:examples:webgl-liquid-metal",
+          "repo": "feimacode/open-design-agent-kit",
+          "ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+          "metadata_path": "packages/content/assets/open-design/examples/webgl-liquid-metal/open-design.json",
+          "metadata_blob": "c1c77f3d2252bab3873a0934cb84083a24bad82c",
+          "source_path": "packages/content/assets/open-design/examples/webgl-liquid-metal/example.html",
+          "source_blob": "085c4d6db65d6e227221d25acda890a227949829",
+          "evidence": "Pinned upstream tags include webgl and webgl2; example calls canvas.getContext('webgl2'). Catalog positive fields omit both terms."
+        },
+        {
+          "id": "open-design:examples:webgl-liquid-iridescence",
+          "repo": "feimacode/open-design-agent-kit",
+          "ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+          "metadata_path": "packages/content/assets/open-design/examples/webgl-liquid-iridescence/open-design.json",
+          "metadata_blob": "1101921c21796c2fece240d825ab807e9d3cb498",
+          "source_path": "packages/content/assets/open-design/examples/webgl-liquid-iridescence/example.html",
+          "source_blob": "8ef9a0ec97342a3c38ac26aaa83bd1a637d4996e",
+          "evidence": "Catalog description explicitly names WebGL2; pinned HTML calls getContext('webgl2'). Existing exact token check does not treat WebGL as technology family."
+        }
+      ],
+      "other": "MengTo 3d-metal-material describes Three.js; inspect renderer choice rather than equating the entire library with WebGL. MERCURY itself was correctly excluded.",
+      "baseline": "Both confirmed conflicting Open Design examples returned at all three stages; pre-existing issue."
+    },
+    {
+      "case": "no-js-typography",
+      "severity": "P1",
+      "classification": "confirmed inappropriate original source for requested animated path",
+      "observations": [
+        {
+          "id": "praxis:examples:aurora-kinetic-typography",
+          "repo": "S-Pillow/praxis",
+          "ref": "d690e283c0c2c5c08ca36e41f9e577abb805f395",
+          "source_path": "catalog/examples/aurora-kinetic-typography.html",
+          "source_blob": "53b8890fb3b6e0790ef5987b9a7bdd0ee58682f4",
+          "evidence": "Animated CSS depends on .stage.enhanced and data-playing state set by script; no-JS original remains static. Separately verified native derivative supports opt-in CSS animation without JS, but its pilot supported_exclusions only webgl/webgl1."
+        }
+      ],
+      "baseline": "Original AURORA not selected pre-refinement, selected at both later stages."
+    },
+    {
+      "case": "compound-exclusion",
+      "severity": "P1",
+      "classification": "confirmed full-reference conflict; no compatible scoped path shown",
+      "observations": [
+        {
+          "id": "praxis:examples:undertow-current-field",
+          "repo": "S-Pillow/praxis",
+          "ref": "0783da5dcbd30cce47018af7988a6c0156b411bb",
+          "source_path": "catalog/examples/undertow-current-field.html",
+          "source_blob": "78f99e38eef4d8a8cd4eb04d9bf8ae54b7b57f84",
+          "evidence": "Pinned full standalone HTML contains a CSS style block. No CSS-free path is declared. Main Canvas effect might be adaptable, but that is not evidence for a compatible supplied implementation."
+        }
+      ],
+      "baseline": "UNDERTOW returned at pre-optional/current, not pre-refinement."
+    },
+    {
+      "case": "accessible-console",
+      "severity": "P1",
+      "classification": "two automated control failures in one request",
+      "evidence": "All stages select decision_focused with two component-library design_knowledge entries plus one guideline. The request explicitly preserves typography but task-word detection treats typography as EXPLICIT_STYLE_CUES, suppressing focused_accessibility_correction. Inspect preservation-aware correction detection; do not forbid useful component guidance generally."
+    },
+    {
+      "case": "preserve-identity",
+      "severity": "review",
+      "classification": "control checks pass, scope risk",
+      "evidence": "Palette/typography preserved and direct palette/font roles excluded, but focused direction returns dashboard design system/styles. Consider whether those references fit a readability-only request. No proof of actual redesign."
+    },
+    {
+      "case": "native-motion-excluded",
+      "severity": "review",
+      "classification": "ambiguity, not adjudicated as violation",
+      "evidence": "Request asks for animated headline while prohibiting decorative animation; generic animated motion frames and glitch title returned. Need distinguish explicitly requested motion from disallowed extra decoration."
+    }
+  ],
+  "regression": {
+    "run": 52238243725,
+    "checks": [
+      {
+        "name": "validate-windows",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/S-Pillow/praxis/actions/runs/52238243725/job/161541497735"
+      },
+      {
+        "name": "validate",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/S-Pillow/praxis/actions/runs/52238243725/job/161541497438"
+      },
+      {
+        "name": "coverage",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/S-Pillow/praxis/actions/runs/52238239232/job/161541483511"
+      }
+    ]
+  },
+  "decision": "P1 explicit constraint correctness before further creative-ranking changes; preserve baseline and all misses."
+}

@@ -1,3 +1,4 @@
+from tests.current_catalog_contract import CURRENT_RECORDS
 import json
 from pathlib import Path
 import shutil
@@ -9,7 +10,7 @@ from scripts.praxis_context import ROOT, resolve, retrieve, verify_framework
 
 class PraxisIntegrationTests(unittest.TestCase):
     def test_complete_canonical_projection(self):
-        self.assertEqual(verify_framework(), '8.11')
+        self.assertEqual(verify_framework(), '8.12')
         manifest = json.loads((ROOT/'framework/projection-manifest.json').read_text(encoding="utf-8"))
         self.assertEqual(len(manifest['files']), 22)
         self.assertEqual([e['first_line'] for e in manifest['files']][0], 1)
@@ -44,7 +45,7 @@ class PraxisIntegrationTests(unittest.TestCase):
         result = retrieve(resolve('ui-build',[11,14]),'Build a financial dashboard with readable tables','web')
         lookup = result['specialists'][0]
         self.assertEqual(lookup['lookup_status'],'completed')
-        self.assertEqual(lookup['lookup']['catalog_records_searched'],5500)
+        self.assertEqual(lookup['lookup']['catalog_records_searched'],CURRENT_RECORDS)
         self.assertLessEqual(len(lookup['lookup']['references']),3)
         self.assertTrue(all(r['source_ref'] in r['source_url'] for r in lookup['lookup']['references']))
 

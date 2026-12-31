@@ -10,7 +10,7 @@ Original conditional QA guidance. Examples below are illustrative, not executed 
 
 **Counterexample:** Random failures reproduce inconsistently and can affect unrelated systems; generic catch hides partial write.
 
-**Observable verification:** Force exact order/failure point; assert visible failure, no unintended mutation, cleanup and recovery. Retain raw schedule/output and limits.
+**Observable verification:** Force exact order/failure point; assert visible failure, no unintended mutation, cleanup and recovery. Retain raw schedule/output and limits. Follow the injected failure with an unrelated successful save: [worked example](../../../knowledge/engineering-examples/OPERATION-INTEGRITY.md#a-failed-change-leaks-into-a-later-save).
 
 **Sources and limits:** QA-S05, QA-S03. Reference-only observations; no upstream runtime, benchmark or blanket rights claim. See source register.
 
@@ -22,7 +22,7 @@ Original conditional QA guidance. Examples below are illustrative, not executed 
 
 **Counterexample:** Retry on timeout charges or inserts twice; UI sees one success but records doubled.
 
-**Observable verification:** Observe first effect and thrown response, retry and count/identity, conflicting key denial without state change; verify preserved other records.
+**Observable verification:** Observe first effect and thrown response, retry and count/identity, conflicting key denial without state change; verify preserved other records. Worked example, including an unknown result: [committed, then failed](../../../knowledge/engineering-examples/OPERATION-INTEGRITY.md#the-change-committed-but-the-next-step-failed).
 
 **Sources and limits:** QA-S24, QA-S03. Reference-only observations; no upstream runtime, benchmark or blanket rights claim. See source register.
 
@@ -34,7 +34,7 @@ Original conditional QA guidance. Examples below are illustrative, not executed 
 
 **Counterexample:** A longer sleep makes 9/10 tests pass but old results still overwrite the new query.
 
-**Observable verification:** Verify both completion orders and normal one-request path, expected no stale state; report fail/retry separately and actual evidence coverage.
+**Observable verification:** Verify both completion orders and normal one-request path, expected no stale state; report fail/retry separately and actual evidence coverage. Worked examples: [context changes while pending](../../../knowledge/engineering-examples/OPERATION-INTEGRITY.md#context-changes-while-an-operation-is-pending) and [two queues, one shared rule](../../../knowledge/engineering-examples/OPERATION-INTEGRITY.md#two-correct-queues-break-one-shared-rule).
 
 **Sources and limits:** QA-S05, QA-S32, QA-S27. Reference-only observations; no upstream runtime, benchmark or blanket rights claim. See source register.
 

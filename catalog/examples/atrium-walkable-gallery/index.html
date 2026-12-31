@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ATRIUM / A gallery you can walk through</title>
+<style>
+:root{color-scheme:light;--ink:#2b1a2e;--soft:#6b4f66;--line:#d9b7a8;--key:#5b2a86;background:#f4d9c6;color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:56vh;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#card{position:absolute;left:clamp(14px,3vw,40px);bottom:clamp(14px,3vw,32px);max-width:min(34ch,calc(100% - 28px));background:#fff6ee;padding:16px 20px;border-radius:4px;pointer-events:none;z-index:1}h1,h2{font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0 0 6px}p{margin:0}#card p{color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:16px clamp(14px,3vw,40px);background:#fff6ee}fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.set{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.set label{position:relative}.set input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.set label span,button{display:block;padding:8px 15px;border:1px solid var(--soft);border-radius:99px;font:inherit;color:inherit;background:none;cursor:pointer}
+.set input:checked+span,button[aria-pressed=true]{background:var(--key);border-color:var(--key);color:#fff}#motion{min-width:9.4em}
+.set input:focus-visible+span,button:focus-visible,canvas:focus-visible{outline:3px solid var(--key);outline-offset:3px}canvas:focus-visible{outline-offset:-4px}#status{flex-basis:100%;min-height:1.5em}
+#still{position:absolute;inset:0;display:grid;place-items:center;padding:20px 20px 150px}#still svg{width:min(720px,94%);max-height:100%}[hidden]{display:none!important}
+</style>
+<script type="importmap">{"imports":{"three":"../shared-three-r182/three.module.min.js","@recast-navigation/core":"./lib/recast-core.mjs","@recast-navigation/generators":"./lib/recast-generators.mjs","@recast-navigation/wasm":"./lib/recast-wasm.mjs"}}</script>
+</head><body>
+<main class="stage">
+<div id="still"><svg viewBox="0 0 520 340" role="img" aria-label="Floor plan: an entrance court with a pool on the left, joined by two doorways to a larger court on the right with a raised terrace."><path fill="#eadfd3" d="M0 0h520v340H0z"/><path fill="#7f9fd0" d="M70 156h84v52H70z"/><path fill="#fbf5ec" d="M380 6h132v120H380zM344 36h36v60h-36z"/><path fill="none" stroke="#c8447a" stroke-width="8" d="M220 0v38M220 98v132M220 282v58"/><path fill="none" stroke="#e39a2e" stroke-width="8" d="M304 236h120"/><path fill="none" stroke="#5b2a86" stroke-width="8" d="M4 4h512v332H4z"/></svg></div>
+<canvas id="view" tabindex="0" role="application" aria-label="Gallery. Arrow keys walk and turn. The buttons below walk you to each work." hidden></canvas>
+<section id="card" aria-live="polite"><h1 id="title">Walk the gallery</h1><p id="note">Choose a work and you will be led to it, or tap the floor, or use the arrow keys. Drag to look around.</p></section></main>
+<footer><fieldset id="controls" disabled>
+<div class="set" id="works" role="group" aria-label="Walk to a work"></div>
+<div class="set" role="radiogroup" aria-label="View"><label><input type="radio" name="view" value="eye" checked><span>Eye level</span></label><label><input type="radio" name="view" value="above"><span>From above</span></label></div>
+<div class="set"><button id="north" type="button" aria-pressed="false">Close north door</button><button id="south" type="button" aria-pressed="false">Close south door</button></div>
+<div class="set"><button id="floor" type="button" aria-pressed="false">Show walkable floor</button><button id="motion" type="button">Pause visitors</button></div>
+<p id="status" role="status">Loading. This study needs WebGL2 and must be opened through a local web server.</p></fieldset></footer>
+<script type="module" src="./scene.mjs"></script></body></html>

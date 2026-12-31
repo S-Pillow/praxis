@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CUMULUS / Clouds you can fly through</title>
+<style>
+:root{color-scheme:dark;--ink:#f4efe6;--deep:#1d2733;--mark:#ffb35c;background:var(--deep);color:var(--ink);font:16px/1.4 "Gill Sans","Gill Sans MT",Calibri,"Trebuchet MS",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 168px}
+.stage{position:relative;min-height:100vh;overflow:hidden}canvas,.still{position:absolute;inset:0;width:100%;height:100%;display:block}canvas{cursor:grab;touch-action:pinch-zoom}canvas:active{cursor:grabbing}
+#status:not(:empty){position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:min(42ch,calc(100% - 32px));padding:18px 22px;background:var(--deep);margin:0}
+fieldset{border:0;margin:0;padding:24px 20px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.climb{flex:1;display:grid;grid-template-rows:auto 1fr auto;gap:10px;min-height:240px}.climb output{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.climb small{font-size:15px;min-height:2.8em;display:block}
+.climb input{writing-mode:vertical-lr;direction:rtl;width:32px;height:100%;min-height:150px;margin:0}
+input[type=range]{accent-color:var(--mark)}.slide{display:grid;gap:2px}.slide input{width:100%;height:30px;margin:0}.slide output{float:right}
+button{padding:11px 14px;border:1px solid var(--ink);border-radius:2px;background:none;color:inherit;font:inherit;cursor:pointer}#motion{background:var(--mark);border-color:var(--mark);color:#1d1408}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--mark);outline-offset:3px}canvas:focus-visible{outline-offset:-4px}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:62vh auto}.stage{min-height:0}fieldset{display:grid;grid-template-columns:1fr 1fr;padding:18px;gap:14px 20px}.climb{grid-column:1/-1;display:block;min-height:0}.climb input{writing-mode:horizontal-tb;direction:ltr;width:100%;height:32px;min-height:0}.climb small{min-height:0}}
+</style>
+<script type="importmap">{"imports":{"three":"../shared-three-r182/three.module.min.js"}}</script>
+</head><body>
+<main class="stage">
+<svg id="still" class="still" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of mountain peaks standing out of a sea of cloud"><path fill="#7fa3c4" d="M0 0h800v600H0z"/><path fill="#e9c9a6" d="M0 260h800v340H0z"/><path fill="#5c5a60" d="m90 460 170-240 90 120 90-170 220 290z"/><path fill="#f3f1ee" d="m260 220-52 74 40-8 26 22 24-36zm180-50-46 88 36-14 30 26 34-24z"/><path fill="#fbf3ea" d="M0 420q60-60 130-24 60-60 140-10 70-50 140 4 70-56 140 0 60-46 130 6 60-40 120 4v200H0z"/></svg>
+<canvas id="view" tabindex="0" hidden role="img" aria-label="Mountains and a layer of cloud seen from the air. Drag or use arrow keys to look around."></canvas>
+<p id="status" role="status">Loading. This study needs WebGL2 and must be opened through a local web server.</p>
+</main>
+<fieldset id="controls" disabled>
+<label class="climb"><span>Height <output id="heightOut"></output><small id="where"></small></span><input id="height" type="range" min="40" max="420" value="285"></label>
+<label class="slide"><span>Cloud <output id="coverOut"></output></span><input id="cover" type="range" min="0" max="100" value="58"></label>
+<label class="slide"><span>Sun <output id="sunOut"></output></span><input id="sun" type="range" min="0" max="75" value="10"></label>
+<button id="motion" type="button">Fly</button><button id="reset" type="button">Start over</button>
+</fieldset>
+<script type="module" src="./scene.mjs"></script></body></html>

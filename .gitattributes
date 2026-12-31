@@ -6,3 +6,67 @@ scripts/recommend_design.py text eol=lf
 scripts/search_catalog.py text eol=lf
 framework/projection-manifest.json text eol=lf
 tests/fixtures/core05-delivery/v810-core.fixture -text
+tests/fixtures/retrieval-catalog-v16/** text eol=lf
+catalog/examples/p1-interactions.html text eol=lf
+catalog/examples/expressive-interactions.html text eol=lf
+catalog/art-direction/atmospheric-botanical-editorial.md text eol=lf
+catalog/examples/lumen-product-showcase.html text eol=lf
+catalog/examples/offset-creative-portfolio.html text eol=lf
+catalog/examples/noctiluca-observatory.html text eol=lf
+catalog/examples/undertow-current-field.html text eol=lf
+catalog/examples/prism-optical-matter.html text eol=lf
+catalog/examples/vesper-living-atmosphere.html text eol=lf
+catalog/examples/mercury-liquid-surface.html text eol=lf
+catalog/examples/aurora-kinetic-typography.html text eol=lf
+catalog/examples/forma-geometry-of-light.html text eol=lf
+catalog/examples/nebula-order-within-chaos.html text eol=lf
+catalog/examples/solstice-field-experience.html text eol=lf
+catalog/examples/aurora-native.html text eol=lf
+catalog/examples/section-geometric-cutaway.html text eol=lf
+
+# Preserve exact acquired upstream bytes, including original newline conventions.
+catalog/examples/mengto-landscape/** -text
+
+catalog/examples/mengto-underwater/** -text
+catalog/examples/shared-three-r182/** -text
+catalog/examples/carve-boolean-solid/** -text
+catalog/examples/wake-particle-trails/** -text
+catalog/examples/ascent-atmosphere/** -text
+catalog/examples/shared-drei-vanilla/** -text
+catalog/examples/doorway-portal/** -text
+catalog/examples/glasswork-refraction/** -text
+catalog/examples/shared-object-kit/** -text
+catalog/examples/filament-procedural-lamp/** -text
+catalog/examples/trace-reference-object/** -text
+catalog/examples/tidebell-generative-soundscape/** -text
+catalog/examples/detent-interface-sounds/** -text
+catalog/examples/pressing-audio-print/** -text
+catalog/examples/shared-type/** -text
+catalog/examples/cadence-text-motion/** -text
+catalog/examples/elastic-variable-type/** -text
+catalog/examples/folio-editorial/** -text
+catalog/examples/monolith-lettering/** -text
+catalog/examples/slipstream-text-flow/** -text
+catalog/examples/template-quay-operations/** -text
+catalog/examples/template-tidehouse-restaurant/** -text
+catalog/examples/template-loudfield-festival/** -text
+catalog/examples/template-margin-longread/** -text
+catalog/examples/components-tactile-controls/** -text
+catalog/examples/components-working-parts/** -text
+catalog/examples/tare-model-weight/** -text
+catalog/examples/shared-rapier-0-21/** -text
+catalog/examples/heft-rigid-bodies/** -text
+catalog/examples/tether-balanced-mobile/** -text
+catalog/examples/atrium-walkable-gallery/** -text
+catalog/examples/shared-motion/** -text
+catalog/examples/hawser-gesture-sheet/** -text
+catalog/examples/relay-shared-continuity/** -text
+catalog/examples/overture-timeline-scene/** -text
+catalog/examples/reversal-interruption-bench/** -text
+catalog/examples/shared-volume-pass/** -text
+catalog/examples/cumulus-volumetric-clouds/** -text
+catalog/examples/nave-light-shafts/** -text
+catalog/examples/meld-distance-sculpture/** -text
+catalog/examples/seachange-environment-transition/** -text
+catalog/examples/template-adit-descent/** -text
+catalog/examples/outbound-star-flight/** -text

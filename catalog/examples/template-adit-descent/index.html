@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adit: a slate mine, open again</title>
+<meta name="description" content="Walk down a slate mine to a concert hall and an underground lake. Open Thursday to Sunday.">
+<meta name="theme-color" content="#14141f">
+<link rel="stylesheet" href="../shared-type/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports": {"three": "../shared-three-r182/three.module.min.js"}}</script>
+<script type="module" src="page.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#visit">Skip to times and prices</a>
+<div id="stage" aria-hidden="true"><canvas id="view"></canvas></div>
+
+<header>
+  <a class="name" href="#top">Adit</a>
+  <a class="book" href="#visit">Times and prices</a>
+</header>
+<nav id="gauge" aria-label="Depth">
+  <p aria-hidden="true"><span id="depth">0</span> m down</p>
+  <ol>
+    <li><a href="#top">The hill</a></li>
+    <li><a href="#seam">The seam</a></li>
+    <li><a href="#hall">The hall</a></li>
+    <li><a href="#lake">The lake</a></li>
+  </ol>
+</nav>
+
+<main>
+  <section id="top" class="chapter" data-stop data-depth="0">
+    <h1>Go down<br>and listen</h1>
+    <p>A slate mine closed for sixty years, now open to walk, hear and row. The stair starts on the grass.</p>
+  </section>
+  <section id="seam" class="chapter" data-stop data-depth="12">
+    <h2>The seam</h2>
+    <p>Slate splits because it was mud, pressed flat. Purple, blue and green mark different sea floors. Miners could tell a good block by the note it gave when struck.</p>
+    <p>Guides carry a hammer. You can try it.</p>
+  </section>
+  <section id="hall" class="chapter" data-stop data-depth="33">
+    <h2>The hall</h2>
+    <p>Forty tons of rock came out of here every week, and left a room with a four second echo. We added a piano, thirty-three seats and very little else.</p>
+    <p>Concerts are on Friday and Saturday at 19:30.</p>
+  </section>
+  <section id="lake" class="chapter" data-stop data-depth="52">
+    <h2>The lake</h2>
+    <p>When the pumps stopped, the lowest level filled with rain that takes nine years to arrive. It is clear, still and always 9 °C.</p>
+    <p>One boat, four people, no talking until the far wall.</p>
+  </section>
+
+  <section id="visit">
+    <h2>Before you come</h2>
+    <div class="facts">
+      <div>
+        <h3>Open</h3>
+        <dl>
+          <dt>Thursday, Friday</dt><dd>11:00 to 17:00</dd>
+          <dt>Saturday, Sunday</dt><dd>10:00 to 18:00</dd>
+          <dt>Last way down</dt><dd>90 minutes before closing</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Prices</h3>
+        <dl>
+          <dt>Walk to the lake</dt><dd>£14</dd>
+          <dt>Walk and boat</dt><dd>£22</dd>
+          <dt>Concert, with the walk down</dt><dd>£35</dd>
+          <dt>Under 16</dt><dd>Half price</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Good to know</h3>
+        <ul>
+          <li>210 steps down. The old hoist brings everyone back up.</li>
+          <li>The hoist also reaches the hall and the lake without steps, with room for a wheelchair and one other person. Ask for it when you book.</li>
+          <li>It is 9 °C all year. Bring a coat, even in July.</li>
+          <li>Helmets are lent. Flat shoes are not.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="act"><a href="mailto:visits@example.com">Write to book: visits@example.com</a></p>
+  </section>
+</main>
+<footer><p>Adit is an invented place, made as a Praxis template. Original code; drawn with Three.js.</p></footer>
+</body>
+</html>

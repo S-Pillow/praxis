@@ -1,0 +1,561 @@
+{
+  "version": 1,
+  "parent": "5f980eec6e5af4125bd34b066f5cecc8f3cca6e1",
+  "upstream_commit": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+  "upstream_tree": "d47ab695972d9090468c7d0a4186b39b1f09ccab",
+  "scope": "Template authoring recipes with separately inspected matching gallery examples; no standalone template implementation verified.",
+  "records": [
+    {
+      "catalog_id": "open-design:templates:web-prototype-taste-soft",
+      "recipe_path": "packages/content/assets/open-design/design-templates/web-prototype-taste-soft/SKILL.md",
+      "recipe_blob_sha1": "23e06dc695455327a821b6e81312b4434d1d9140",
+      "recipe_lines": "16–23, 36–52",
+      "example_id": "open-design:examples:web-prototype-taste-soft",
+      "example_path": "packages/content/assets/open-design/examples/web-prototype-taste-soft/example.html",
+      "example_blob_sha1": "baabeb82e7b1bb8a71c7f70887edbaa347a6b75c",
+      "example_lines": "115–122, 171–190, 240–267, 300–313, 365–368",
+      "finding": "Nested card shells, an animated trailing button icon and elevated hover states are prescribed in the recipe and implemented in the gallery example.",
+      "limitations": "Hover elevation is not hidden-content reveal; source taste prescriptions are conditional references, not Praxis rules.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "double bezel cards",
+          "nested card borders",
+          "spring eased button icon",
+          "hover elevation"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:web-prototype-taste-soft"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Hover elevation is not hidden-content reveal; source taste prescriptions are conditional references, not Praxis rules."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:web-prototype-taste-editorial",
+      "recipe_path": "packages/content/assets/open-design/design-templates/web-prototype-taste-editorial/SKILL.md",
+      "recipe_blob_sha1": "d69ff36bb35b7812c71c76718953d00def341bcd",
+      "recipe_lines": "16–23, 36–49",
+      "example_id": "open-design:examples:web-prototype-taste-editorial",
+      "example_path": "packages/content/assets/open-design/examples/web-prototype-taste-editorial/example.html",
+      "example_blob_sha1": "59cd8f6db027459f23abb14b133980db26907ea5",
+      "example_lines": "12–23, 115–142, 178–190, 220–225",
+      "finding": "Warm canvas, serif display paired with sans body, unequal grid spans, muted chips and subtle entrance transitions appear in both recipe and example.",
+      "limitations": "Font rules are not adopted; gallery uses its own font choices. Rendered contrast and responsive behavior not qualified.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "editorial minimalism",
+          "serif display sans body",
+          "uneven bento grid",
+          "pastel metadata chips"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:web-prototype-taste-editorial"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Font rules are not adopted; gallery uses its own font choices. Rendered contrast and responsive behavior not qualified."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:web-prototype-taste-brutalist",
+      "recipe_path": "packages/content/assets/open-design/design-templates/web-prototype-taste-brutalist/SKILL.md",
+      "recipe_blob_sha1": "b1a3d41cdd6fd45343d5ce74dfa4c68a1211c490",
+      "recipe_lines": "18–25, 37–44",
+      "example_id": "open-design:examples:web-prototype-taste-brutalist",
+      "example_path": "packages/content/assets/open-design/examples/web-prototype-taste-brutalist/example.html",
+      "example_blob_sha1": "f125830b20eddbdb07470c226247fd4343895dba",
+      "example_lines": "12–20, 80–101, 143–175, 188–210",
+      "finding": "Newsprint and hazard accent, outsized numeral, numbered theses and ink-backed one-pixel grid gaps are present in recipe and example.",
+      "limitations": "Genre-specific expression, not a universal rule against curves or other effects.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "Swiss industrial print",
+          "oversized numeral hero",
+          "numbered manifesto layout",
+          "ink grid dividers"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:web-prototype-taste-brutalist"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Genre-specific expression, not a universal rule against curves or other effects."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:blog-post",
+      "recipe_path": "packages/content/assets/open-design/design-templates/blog-post/SKILL.md",
+      "recipe_blob_sha1": "2eed0aa73871faa09a21d4f31cfccf206e0039a2",
+      "recipe_lines": "41–61",
+      "example_id": "open-design:examples:blog-post",
+      "example_path": "packages/content/assets/open-design/examples/blog-post/example.html",
+      "example_blob_sha1": "a8e1e46dc63a6ec949426cbfe8a62126ef4315d9",
+      "example_lines": "12–32, 37–48, 56–74",
+      "finding": "Recipe calls for readable article measure, optional drop cap and pull quotes; example implements these in a centered serif article.",
+      "limitations": "Gallery data and narrative claims are not verified; physical left border in example is not proof of RTL support.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "long form editorial",
+          "drop cap article",
+          "narrow reading column",
+          "accent rule pull quote"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:blog-post"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Gallery data and narrative claims are not verified; physical left border in example is not proof of RTL support."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:magazine-poster",
+      "recipe_path": "packages/content/assets/open-design/design-templates/magazine-poster/SKILL.md",
+      "recipe_blob_sha1": "a40d704e03a788146334aa500492655ea288ca9e",
+      "recipe_lines": "41–70",
+      "example_id": "open-design:examples:magazine-poster",
+      "example_path": "packages/content/assets/open-design/examples/magazine-poster/example.html",
+      "example_blob_sha1": "7cd4329af9d10ba989626dc877a3ed204c4007b9",
+      "example_lines": "49–82, 140–167",
+      "finding": "Recipe and example use oversized serif headline with strikethrough and italic accent, two-column numbered sections and annotated callouts.",
+      "limitations": "Source copy is illustrative; not a claim of effective marketing, print readiness or responsive acceptance.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "strikethrough headline",
+          "two column editorial poster",
+          "numbered editorial sections",
+          "italic accent headline"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:magazine-poster"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Source copy is illustrative; not a claim of effective marketing, print readiness or responsive acceptance."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:dashboard",
+      "recipe_path": "packages/content/assets/open-design/design-templates/dashboard/SKILL.md",
+      "recipe_blob_sha1": "fd66edffbafab30e16c02d05a845c8deba99269a",
+      "recipe_lines": "40–57",
+      "example_id": "open-design:examples:dashboard",
+      "example_path": "packages/content/assets/open-design/examples/dashboard/example.html",
+      "example_blob_sha1": "499f329c59326fbe7d55a4d9917c7ee65761e9d7",
+      "example_lines": "13–30, 51–92",
+      "finding": "Recipe and gallery combine sidebar, metric cards with period deltas, SVG line chart and secondary table.",
+      "limitations": "Gallery numbers are sample content, not live data; sticky behavior and working navigation not established.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "sidebar KPI layout",
+          "metric cards with deltas",
+          "inline SVG line chart",
+          "operational dashboard grid"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:dashboard"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Gallery numbers are sample content, not live data; sticky behavior and working navigation not established."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:motion-frames",
+      "recipe_path": "packages/content/assets/open-design/design-templates/motion-frames/SKILL.md",
+      "recipe_blob_sha1": "2505f54d008cf2a891a5f43853ba7362a0547392",
+      "recipe_lines": "57–66",
+      "example_id": "open-design:examples:motion-frames",
+      "example_path": "packages/content/assets/open-design/examples/motion-frames/example.html",
+      "example_blob_sha1": "36edc0ae6fdc2d66a61089407c6c41740c8e0f69",
+      "example_lines": "119–141, 206–211",
+      "finding": "Recipe describes letter-spacing and opacity entry; gallery demonstrates animated tracking.",
+      "limitations": "Not a typewriter reveal or proof of exporter compatibility.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "kinetic typography",
+          "animated letter spacing",
+          "headline tracking animation"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:motion-frames"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Not a typewriter reveal or proof of exporter compatibility."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:sprite-animation",
+      "recipe_path": "packages/content/assets/open-design/design-templates/sprite-animation/SKILL.md",
+      "recipe_blob_sha1": "4e9e85a2d3fe46793eeeb274bbecc29f30b770ec",
+      "recipe_lines": "54–66",
+      "example_id": "open-design:examples:sprite-animation",
+      "example_path": "packages/content/assets/open-design/examples/sprite-animation/example.html",
+      "example_blob_sha1": "238340ac2007d70662372bafeee1044d009491dc",
+      "example_lines": "119–128",
+      "finding": "Recipe describes fading/sliding kana; gallery demonstrates staggered character opacity and vertical motion.",
+      "limitations": "Do not infer every described scanline, sprite or exporter behavior from the inspected lines.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "kinetic kana",
+          "staggered character animation",
+          "animated Japanese lettering"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:sprite-animation"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Do not infer every described scanline, sprite or exporter behavior from the inspected lines."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-obsidian-claude-gradient",
+      "recipe_path": "packages/content/assets/open-design/design-templates/html-ppt-obsidian-claude-gradient/SKILL.md",
+      "recipe_blob_sha1": "5f17a9b0611233ccfb98219802ee5857ed8f531c",
+      "recipe_lines": "44–66",
+      "example_id": "open-design:examples:html-ppt-obsidian-claude-gradient",
+      "example_path": "packages/content/assets/open-design/examples/html-ppt-obsidian-claude-gradient/example.html",
+      "example_blob_sha1": "b55d35af6c9f6f1ff66a93cfba8a9d024f086e68",
+      "example_lines": "201, 232–242, 261, 276, 286",
+      "finding": "Recipe names the matching deck visual identity; corresponding gallery demonstrates static gradient-clipped text and staggered entrances.",
+      "limitations": "Actual master deck CSS and shared runtime unavailable at the pinned tree; static gradient is not animated gradient. Example evidence only.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "gradient text",
+          "gradient filled letters",
+          "staggered entrance"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:html-ppt-obsidian-claude-gradient"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Actual master deck CSS and shared runtime unavailable at the pinned tree; static gradient is not animated gradient. Example evidence only."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:saas-landing",
+      "recipe_path": "packages/content/assets/open-design/design-templates/saas-landing/SKILL.md",
+      "recipe_blob_sha1": "73783439a9bd01e408a118a128f2322e82316478",
+      "recipe_lines": "68–72",
+      "example_id": "open-design:examples:saas-landing",
+      "example_path": "packages/content/assets/open-design/examples/saas-landing/example.html",
+      "example_blob_sha1": "57704cd5b01a96e338f5de2f404a12269b5a14d1",
+      "example_lines": "67–104, 115–129",
+      "finding": "Recipe and gallery organize headline and calls to action, feature tiles, proof strip and pricing hierarchy.",
+      "limitations": "Named customer logos and pricing are sample content, not substantiated endorsements or working checkout.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "hero feature pricing sequence",
+          "social proof logo strip",
+          "featured subscription tier",
+          "SaaS conversion composition"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:saas-landing"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Named customer logos and pricing are sample content, not substantiated endorsements or working checkout."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:pricing-page",
+      "recipe_path": "packages/content/assets/open-design/design-templates/pricing-page/SKILL.md",
+      "recipe_blob_sha1": "f3676adf90f767aaf24623829bedc16925460070",
+      "recipe_lines": "42–53",
+      "example_id": "open-design:examples:pricing-page",
+      "example_path": "packages/content/assets/open-design/examples/pricing-page/example.html",
+      "example_blob_sha1": "3086a6dc3f88f4f3d08b6710984472f5b603d7cd",
+      "example_lines": "62–99, 103–124",
+      "finding": "Three plans with emphasized middle tier, comparison table and native details/summary elements implement progressive disclosure.",
+      "limitations": "Native disclosure is not hover reveal; billing claims and plan selection are illustrative, not integrated checkout.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "recommended plan highlight",
+          "feature comparison matrix",
+          "native details summary disclosure",
+          "expandable pricing questions"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:pricing-page"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Native disclosure is not hover reveal; billing claims and plan selection are illustrative, not integrated checkout."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:waitlist-page",
+      "recipe_path": "packages/content/assets/open-design/design-templates/waitlist-page/SKILL.md",
+      "recipe_blob_sha1": "a9c53c5ea4e601b31a5e0d956d64b4cd80cdaf36",
+      "recipe_lines": "106–118, 128–145",
+      "example_id": "open-design:examples:waitlist-page",
+      "example_path": "packages/content/assets/open-design/examples/waitlist-page/example.html",
+      "example_blob_sha1": "8dd97563e2fde9125a9f111fa01b7d8a7854e9ab",
+      "example_lines": "297–306, 389–397",
+      "finding": "Recipe specifies prelaunch entry and branded input styling; gallery uses required email and browser validity checks, then replaces form with status message.",
+      "limitations": "No network submission or stored signup; success is demonstration only. Placeholder-only input labeling requires review.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "prelaunch email capture",
+          "inline signup form",
+          "signup success state",
+          "client side form validation"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:waitlist-page"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. No network submission or stored signup; success is demonstration only. Placeholder-only input labeling requires review."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:mobile-onboarding",
+      "recipe_path": "packages/content/assets/open-design/design-templates/mobile-onboarding/SKILL.md",
+      "recipe_blob_sha1": "f1cfa518a83f01422ad5963b7079146f2ddc97a1",
+      "recipe_lines": "36–46",
+      "example_id": "open-design:examples:mobile-onboarding",
+      "example_path": "packages/content/assets/open-design/examples/mobile-onboarding/example.html",
+      "example_blob_sha1": "8dc47a2fe727837d9bb3064989919acb9bbbb3f8",
+      "example_lines": "130–154, 163–179, 188–201",
+      "finding": "Recipe and gallery show a sequence of illustrated welcome/value screens and sign-in choice screen, with page indicators.",
+      "limitations": "Static phone mockups; no swipe navigation, authentication, or native mobile implementation verified.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "three screen onboarding",
+          "pagination dots",
+          "illustrated welcome screens",
+          "sign in choice layout"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:mobile-onboarding"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Static phone mockups; no swipe navigation, authentication, or native mobile implementation verified."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:gamified-app",
+      "recipe_path": "packages/content/assets/open-design/design-templates/gamified-app/SKILL.md",
+      "recipe_blob_sha1": "34c47cc35264ab4907d5759b73c0b36e76fabb8b",
+      "recipe_lines": "70–84",
+      "example_id": "open-design:examples:gamified-app",
+      "example_path": "packages/content/assets/open-design/examples/gamified-app/example.html",
+      "example_blob_sha1": "089e60f53a75b0652b3e487ed9be75dcc2992e11",
+      "example_lines": "204–247, 251–279",
+      "finding": "Level/progress ribbon, color-coded quest tiles, reward labels and task completion states are specified and shown.",
+      "limitations": "Static mockups do not establish actual game mechanics, state persistence or functional controls.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "quest reward tiles",
+          "experience points level ribbon",
+          "gamified task checklist",
+          "quest detail composition"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:gamified-app"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Static mockups do not establish actual game mechanics, state persistence or functional controls."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:tweaks",
+      "recipe_path": "packages/content/assets/open-design/design-templates/tweaks/SKILL.md",
+      "recipe_blob_sha1": "5b4bdba85bdc3aaaf90e32676fdeb95878b63caa",
+      "recipe_lines": "36–60, 221–225",
+      "example_id": "open-design:examples:tweaks",
+      "example_path": "packages/content/assets/open-design/examples/tweaks/example.html",
+      "example_blob_sha1": "adb8eebf9e1204f5e633b9c4382fef19f6d68aea",
+      "example_lines": "650–686, 695–734",
+      "finding": "Recipe and gallery use local storage, CSS custom property updates and button-selected states for live visual controls.",
+      "limitations": "No universal wrapper compatibility established; inspect persistence, keyboard conflicts and reduced-motion handling in actual project.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "live design controls",
+          "CSS custom property controls",
+          "persistent visual preferences",
+          "interactive density and type scale",
+          "motion preference controls"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:tweaks"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. No universal wrapper compatibility established; inspect persistence, keyboard conflicts and reduced-motion handling in actual project."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:docs-page",
+      "recipe_path": "packages/content/assets/open-design/design-templates/docs-page/SKILL.md",
+      "recipe_blob_sha1": "9eb800affaa7e4f506dd16f54d0c732f52293c6f",
+      "recipe_lines": "39–55",
+      "example_id": "open-design:examples:docs-page",
+      "example_path": "packages/content/assets/open-design/examples/docs-page/example.html",
+      "example_blob_sha1": "871f6b26bd7748d16ded80053042560f79d3afbb",
+      "example_lines": "13–43, 113–119",
+      "finding": "Recipe and gallery contain navigation rail, central article/code/callouts and right-hand section anchor rail.",
+      "limitations": "Gallery hides rails at narrow widths; no mobile drawer, search implementation or dynamic scrollspy established.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "three column documentation",
+          "on this page anchor navigation",
+          "grouped documentation sidebar",
+          "code example callout layout"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:docs-page"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Gallery hides rails at narrow widths; no mobile drawer, search implementation or dynamic scrollspy established."
+      }
+    },
+    {
+      "catalog_id": "open-design:templates:email-marketing",
+      "recipe_path": "packages/content/assets/open-design/design-templates/email-marketing/SKILL.md",
+      "recipe_blob_sha1": "a01317e13a32c5c8db329cb625fd90b3a4260299",
+      "recipe_lines": "45–65",
+      "example_id": "open-design:examples:email-marketing",
+      "example_path": "packages/content/assets/open-design/examples/email-marketing/example.html",
+      "example_blob_sha1": "3ccc4a2e397ef972f9b8f9f8db8beccb1c6155cc",
+      "example_lines": "44–54, 116–141",
+      "finding": "Recipe and gallery present a product headline, one main action and large numeric specification callouts.",
+      "limitations": "Browser HTML concept, not verified email-client-compatible markup; product specifications and CTA destinations are illustrative.",
+      "before": {
+        "keywords": [
+          "templates"
+        ],
+        "related_entry_ids": [],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist."
+      },
+      "after": {
+        "keywords": [
+          "templates",
+          "product launch email composition",
+          "single primary shopping CTA",
+          "large number specification grid",
+          "product headline lockup"
+        ],
+        "related_entry_ids": [
+          "open-design:examples:email-marketing"
+        ],
+        "review_notes": "Pinned SKILL.md description extracted; skill code, dependent scripts, demos and media NOT bundled; not a runnable AIPF specialist. Vocabulary based on inspected authoring recipe and separate matching gallery example, not standalone template implementation. Browser HTML concept, not verified email-client-compatible markup; product specifications and CTA destinations are illustrative."
+      }
+    }
+  ],
+  "increments": [
+    {
+      "parent": "5f980eec6e5af4125bd34b066f5cecc8f3cca6e1",
+      "count": 9
+    },
+    {
+      "parent": "794a62c6ed8bb7de352768dd5f31e1f9642d1f49",
+      "count": 8
+    }
+  ]
+}

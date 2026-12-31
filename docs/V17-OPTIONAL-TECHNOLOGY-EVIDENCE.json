@@ -1,0 +1,3930 @@
+{
+  "provenance": {
+    "commit": "f62127c6ebe11140228c42660b292cb40185c73b",
+    "run": 52236435235,
+    "job": 161535706720,
+    "artifacts": [
+      {
+        "id": 18027000575,
+        "digest": "sha256:c9ea5665bea49682d810bd49ef313f670d0768ae33064bff53cff4a23d851e7b"
+      }
+    ],
+    "method": "Exact parsed workflow summaries"
+  },
+  "summaries": {
+    "CREATIVE_COVERAGE_SUMMARY": {
+      "commit": "f62127c6ebe11140228c42660b292cb40185c73b",
+      "tree": "943a5f13cc10c0bc8822f3efd80189c96fa0cbcf",
+      "production_count": 5518,
+      "exact_id_hits": 5518,
+      "dataset_count": 44,
+      "type_counts": {
+        "chart_type": 25,
+        "design_knowledge": 2370,
+        "design_system": 198,
+        "example": 210,
+        "font_family": 1934,
+        "font_pairing": 74,
+        "guideline": 196,
+        "illustration_style": 14,
+        "motion_preset": 17,
+        "palette": 192,
+        "style": 90,
+        "template": 148,
+        "theme": 50
+      },
+      "evidence_counts": {
+        "candidate_unverified": 45,
+        "reported_by_upstream": 3446,
+        "source_inspected": 2027
+      },
+      "source_counts": {
+        "MengTo/Skills": 137,
+        "Nutlope/hallmark": 54,
+        "S-Pillow/praxis": 18,
+        "feimacode/open-design-agent-kit": 702,
+        "nextlevelbuilder/ui-ux-pro-max-skill": 4562,
+        "pbakaus/impeccable": 45
+      },
+      "first_party_count": 18,
+      "first_party_example_count": 17,
+      "baseline_probes": {
+        "typed": {
+          "hits": 47,
+          "total": 48,
+          "by_form": {
+            "technical": {
+              "hits": 24,
+              "total": 24
+            },
+            "plain": {
+              "hits": 23,
+              "total": 24
+            }
+          },
+          "misses": [
+            {
+              "case_id": "magnetic-motion",
+              "form": "plain",
+              "rank": null
+            }
+          ]
+        },
+        "broad": {
+          "hits": 44,
+          "total": 48,
+          "by_form": {
+            "technical": {
+              "hits": 23,
+              "total": 24
+            },
+            "plain": {
+              "hits": 21,
+              "total": 24
+            }
+          },
+          "misses": [
+            {
+              "case_id": "word-scroll",
+              "form": "plain",
+              "rank": 9
+            },
+            {
+              "case_id": "magnetic-motion",
+              "form": "plain",
+              "rank": null
+            },
+            {
+              "case_id": "stagger-list",
+              "form": "plain",
+              "rank": 132
+            },
+            {
+              "case_id": "theme-editorial",
+              "form": "technical",
+              "rank": 8
+            }
+          ]
+        }
+      },
+      "current_original_probes": {
+        "typed": {
+          "hits": 48,
+          "total": 48,
+          "by_form": {
+            "technical": {
+              "hits": 24,
+              "total": 24
+            },
+            "plain": {
+              "hits": 24,
+              "total": 24
+            }
+          },
+          "misses": []
+        },
+        "broad": {
+          "hits": 46,
+          "total": 48,
+          "by_form": {
+            "technical": {
+              "hits": 23,
+              "total": 24
+            },
+            "plain": {
+              "hits": 23,
+              "total": 24
+            }
+          },
+          "misses": [
+            {
+              "case_id": "word-scroll",
+              "form": "plain",
+              "rank": 11
+            },
+            {
+              "case_id": "theme-editorial",
+              "form": "technical",
+              "rank": 8
+            }
+          ]
+        },
+        "focused": {
+          "hits": 46,
+          "total": 48,
+          "by_form": {
+            "technical": {
+              "hits": 23,
+              "total": 24
+            },
+            "plain": {
+              "hits": 23,
+              "total": 24
+            }
+          },
+          "misses": [
+            {
+              "case_id": "word-scroll",
+              "form": "plain",
+              "rank": null
+            },
+            {
+              "case_id": "theme-editorial",
+              "form": "technical",
+              "rank": null
+            }
+          ]
+        }
+      },
+      "new_creative_probes": {
+        "typed": {
+          "hits": 36,
+          "total": 36,
+          "by_form": {
+            "technical": {
+              "hits": 18,
+              "total": 18
+            },
+            "plain": {
+              "hits": 18,
+              "total": 18
+            }
+          },
+          "misses": []
+        },
+        "broad": {
+          "hits": 36,
+          "total": 36,
+          "by_form": {
+            "technical": {
+              "hits": 18,
+              "total": 18
+            },
+            "plain": {
+              "hits": 18,
+              "total": 18
+            }
+          },
+          "misses": []
+        },
+        "focused": {
+          "hits": 36,
+          "total": 36,
+          "by_form": {
+            "technical": {
+              "hits": 18,
+              "total": 18
+            },
+            "plain": {
+              "hits": 18,
+              "total": 18
+            }
+          },
+          "misses": []
+        }
+      },
+      "changed_baseline_ranks": [
+        {
+          "case_id": "gradient-static",
+          "form": "technical",
+          "scope": "typed",
+          "before": 1,
+          "after": 2
+        },
+        {
+          "case_id": "gradient-static",
+          "form": "technical",
+          "scope": "broad",
+          "before": 3,
+          "after": 4
+        },
+        {
+          "case_id": "gradient-animated",
+          "form": "technical",
+          "scope": "typed",
+          "before": 1,
+          "after": 2
+        },
+        {
+          "case_id": "gradient-animated",
+          "form": "technical",
+          "scope": "broad",
+          "before": 1,
+          "after": 2
+        },
+        {
+          "case_id": "shared-element",
+          "form": "technical",
+          "scope": "typed",
+          "before": 1,
+          "after": 2
+        },
+        {
+          "case_id": "shared-element",
+          "form": "technical",
+          "scope": "broad",
+          "before": 2,
+          "after": 3
+        },
+        {
+          "case_id": "word-scroll",
+          "form": "plain",
+          "scope": "broad",
+          "before": 9,
+          "after": 11
+        },
+        {
+          "case_id": "magnetic-motion",
+          "form": "plain",
+          "scope": "typed",
+          "before": null,
+          "after": 1
+        },
+        {
+          "case_id": "magnetic-motion",
+          "form": "plain",
+          "scope": "broad",
+          "before": null,
+          "after": 2
+        },
+        {
+          "case_id": "stagger-list",
+          "form": "plain",
+          "scope": "typed",
+          "before": 2,
+          "after": 1
+        },
+        {
+          "case_id": "stagger-list",
+          "form": "plain",
+          "scope": "broad",
+          "before": 132,
+          "after": 1
+        }
+      ],
+      "genre_delta": {
+        "presentation": 1,
+        "editorial": 6,
+        "commerce_conversion": 1,
+        "product_operations": 0,
+        "mobile": 0,
+        "portfolio_showcase": 3,
+        "documentation_education": 0,
+        "motion_media": 10,
+        "immersive_graphics": 9,
+        "wireframe_prototype": 0,
+        "interactive_controls": 10
+      },
+      "technique_delta": {
+        "hover_reveal": 2,
+        "masked_text": 1,
+        "text_animation": 2,
+        "expressive_controls": 1,
+        "scroll_choreography": 3,
+        "advanced_graphics": 6,
+        "design_judgment": 4,
+        "interaction_state": 8
+      },
+      "unresolved_relation_count": 0,
+      "first_party_unresolved": [],
+      "mixed": [
+        {
+          "id": "immersive-brand",
+          "focused": [
+            {
+              "decision": "composition",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [],
+                "requested_identity": [
+                  "direction",
+                  "palette",
+                  "typography"
+                ],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "praxis:examples:solstice-field-experience",
+                "praxis:examples:aurora-kinetic-typography"
+              ],
+              "group_hits": {
+                "narrative": [
+                  "praxis:examples:solstice-field-experience"
+                ],
+                "typography": [
+                  "praxis:examples:aurora-kinetic-typography"
+                ],
+                "particles": [
+                  "praxis:examples:solstice-field-experience"
+                ]
+              }
+            },
+            {
+              "decision": "graphics",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [],
+                "requested_identity": [
+                  "direction",
+                  "palette",
+                  "typography"
+                ],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "praxis:examples:solstice-field-experience",
+                "praxis:examples:aurora-kinetic-typography"
+              ],
+              "group_hits": {
+                "narrative": [
+                  "praxis:examples:solstice-field-experience"
+                ],
+                "typography": [
+                  "praxis:examples:aurora-kinetic-typography"
+                ],
+                "particles": [
+                  "praxis:examples:solstice-field-experience"
+                ]
+              }
+            },
+            {
+              "decision": "motion",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [],
+                "requested_identity": [
+                  "direction",
+                  "palette",
+                  "typography"
+                ],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "praxis:examples:solstice-field-experience",
+                "praxis:examples:aurora-kinetic-typography"
+              ],
+              "group_hits": {
+                "narrative": [
+                  "praxis:examples:solstice-field-experience"
+                ],
+                "typography": [
+                  "praxis:examples:aurora-kinetic-typography"
+                ],
+                "particles": [
+                  "praxis:examples:solstice-field-experience"
+                ]
+              }
+            }
+          ],
+          "cross_focus_group_hits": {
+            "narrative": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ],
+            "particles": [
+              "praxis:examples:solstice-field-experience"
+            ]
+          }
+        },
+        {
+          "id": "product-inspection",
+          "focused": [
+            {
+              "decision": "composition",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [],
+                "requested_identity": [],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "praxis:examples:forma-geometry-of-light",
+                "praxis:examples:mercury-liquid-surface",
+                "praxis:examples:lumen-product-showcase"
+              ],
+              "group_hits": {
+                "composition": [
+                  "praxis:examples:lumen-product-showcase"
+                ],
+                "geometry": [
+                  "praxis:examples:forma-geometry-of-light"
+                ],
+                "material": [
+                  "praxis:examples:mercury-liquid-surface"
+                ]
+              }
+            },
+            {
+              "decision": "graphics",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [],
+                "requested_identity": [],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "praxis:examples:forma-geometry-of-light",
+                "praxis:examples:mercury-liquid-surface",
+                "praxis:examples:lumen-product-showcase"
+              ],
+              "group_hits": {
+                "composition": [
+                  "praxis:examples:lumen-product-showcase"
+                ],
+                "geometry": [
+                  "praxis:examples:forma-geometry-of-light"
+                ],
+                "material": [
+                  "praxis:examples:mercury-liquid-surface"
+                ]
+              }
+            },
+            {
+              "decision": "interaction",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [],
+                "requested_identity": [],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "praxis:examples:forma-geometry-of-light",
+                "praxis:examples:mercury-liquid-surface",
+                "praxis:examples:lumen-product-showcase"
+              ],
+              "group_hits": {
+                "composition": [
+                  "praxis:examples:lumen-product-showcase"
+                ],
+                "geometry": [
+                  "praxis:examples:forma-geometry-of-light"
+                ],
+                "material": [
+                  "praxis:examples:mercury-liquid-surface"
+                ]
+              }
+            }
+          ],
+          "cross_focus_group_hits": {
+            "composition": [
+              "praxis:examples:lumen-product-showcase"
+            ],
+            "geometry": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "material": [
+              "praxis:examples:mercury-liquid-surface"
+            ]
+          }
+        },
+        {
+          "id": "editorial-exhibition",
+          "focused": [
+            {
+              "decision": "composition",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [],
+                "requested_identity": [
+                  "typography"
+                ],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "praxis:examples:directional-reveal",
+                "mengto:knowledge:web-design:editorial-portfolio-chapters",
+                "praxis:examples:offset-creative-portfolio"
+              ],
+              "group_hits": {
+                "portfolio": [
+                  "praxis:examples:offset-creative-portfolio"
+                ],
+                "gallery": [],
+                "reveal": [
+                  "praxis:examples:directional-reveal"
+                ]
+              }
+            },
+            {
+              "decision": "interaction",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [],
+                "requested_identity": [
+                  "typography"
+                ],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "praxis:examples:directional-reveal",
+                "mengto:knowledge:web-design:editorial-portfolio-chapters",
+                "praxis:examples:offset-creative-portfolio"
+              ],
+              "group_hits": {
+                "portfolio": [
+                  "praxis:examples:offset-creative-portfolio"
+                ],
+                "gallery": [],
+                "reveal": [
+                  "praxis:examples:directional-reveal"
+                ]
+              }
+            },
+            {
+              "decision": "motion",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [],
+                "requested_identity": [
+                  "typography"
+                ],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "praxis:examples:directional-reveal",
+                "mengto:knowledge:web-design:editorial-portfolio-chapters",
+                "praxis:examples:offset-creative-portfolio"
+              ],
+              "group_hits": {
+                "portfolio": [
+                  "praxis:examples:offset-creative-portfolio"
+                ],
+                "gallery": [],
+                "reveal": [
+                  "praxis:examples:directional-reveal"
+                ]
+              }
+            }
+          ],
+          "cross_focus_group_hits": {
+            "portfolio": [
+              "praxis:examples:offset-creative-portfolio"
+            ],
+            "gallery": [],
+            "reveal": [
+              "praxis:examples:directional-reveal"
+            ]
+          }
+        },
+        {
+          "id": "organic-optics",
+          "focused": [
+            {
+              "decision": "graphics",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [],
+                "requested_identity": [],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "praxis:examples:prism-optical-matter",
+                "open-design:examples:frame-liquid-bg-hero",
+                "praxis:examples:vesper-living-atmosphere"
+              ],
+              "group_hits": {
+                "atmosphere": [
+                  "praxis:examples:vesper-living-atmosphere"
+                ],
+                "optics": [
+                  "praxis:examples:prism-optical-matter"
+                ]
+              }
+            },
+            {
+              "decision": "composition",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [],
+                "requested_identity": [],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "praxis:examples:prism-optical-matter",
+                "open-design:examples:frame-liquid-bg-hero",
+                "praxis:examples:vesper-living-atmosphere"
+              ],
+              "group_hits": {
+                "atmosphere": [
+                  "praxis:examples:vesper-living-atmosphere"
+                ],
+                "optics": [
+                  "praxis:examples:prism-optical-matter"
+                ]
+              }
+            }
+          ],
+          "cross_focus_group_hits": {
+            "atmosphere": [
+              "praxis:examples:vesper-living-atmosphere"
+            ],
+            "optics": [
+              "praxis:examples:prism-optical-matter"
+            ]
+          }
+        },
+        {
+          "id": "native-only",
+          "focused": [
+            {
+              "decision": "motion",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [
+                  "webgl"
+                ],
+                "preserved_identity": [
+                  "palette",
+                  "typography"
+                ],
+                "requested_identity": [],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "praxis:examples:aurora-kinetic-typography"
+              ],
+              "group_hits": {
+                "native_typography": [
+                  "praxis:examples:aurora-kinetic-typography"
+                ]
+              }
+            },
+            {
+              "decision": "implementation",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [
+                  "webgl"
+                ],
+                "preserved_identity": [
+                  "palette",
+                  "typography"
+                ],
+                "requested_identity": [],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "praxis:examples:aurora-kinetic-typography"
+              ],
+              "group_hits": {
+                "native_typography": [
+                  "praxis:examples:aurora-kinetic-typography"
+                ]
+              }
+            }
+          ],
+          "cross_focus_group_hits": {
+            "native_typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ]
+          }
+        },
+        {
+          "id": "motion-accessibility",
+          "focused": [
+            {
+              "decision": "verification",
+              "scope": "focused_accessibility_correction",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [
+                  "direction",
+                  "palette",
+                  "typography"
+                ],
+                "requested_identity": [],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "uupm:ux-guidelines:9"
+              ],
+              "group_hits": {
+                "story": []
+              }
+            },
+            {
+              "decision": "interaction",
+              "scope": "focused_accessibility_correction",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [
+                  "direction",
+                  "palette",
+                  "typography"
+                ],
+                "requested_identity": [],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "uupm:ux-guidelines:9"
+              ],
+              "group_hits": {
+                "story": []
+              }
+            }
+          ],
+          "cross_focus_group_hits": {
+            "story": []
+          }
+        },
+        {
+          "id": "nonvisual",
+          "focused": [
+            {
+              "decision": "graphics",
+              "scope": "non_visual_task",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [],
+                "preserved_identity": [],
+                "requested_identity": [],
+                "not_sole_reliance": []
+              },
+              "top3": [],
+              "group_hits": {}
+            }
+          ],
+          "cross_focus_group_hits": {}
+        },
+        {
+          "id": "genre-diversity",
+          "focused": [
+            {
+              "decision": "composition",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [
+                  "decorative animation"
+                ],
+                "preserved_identity": [],
+                "requested_identity": [],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "open-design:templates:blog-post"
+              ],
+              "group_hits": {
+                "article": [
+                  "open-design:templates:blog-post"
+                ]
+              }
+            },
+            {
+              "decision": "direction",
+              "scope": "decision_focused",
+              "catalog_records_searched": 5518,
+              "task_signals": {
+                "interface_priority": null,
+                "prohibited": [
+                  "decorative animation"
+                ],
+                "preserved_identity": [],
+                "requested_identity": [],
+                "not_sole_reliance": []
+              },
+              "top3": [
+                "uupm:styles:editorial-grid-magazine",
+                "uupm:typography:14",
+                "praxis:styles:atmospheric-botanical-editorial"
+              ],
+              "group_hits": {
+                "article": []
+              }
+            }
+          ],
+          "cross_focus_group_hits": {
+            "article": [
+              "open-design:templates:blog-post"
+            ]
+          }
+        }
+      ],
+      "gap_observations": [
+        {
+          "case_id": "caption-hover",
+          "typed_top5": [
+            "praxis:examples:caption-reveal",
+            "open-design:examples:orbit-general",
+            "open-design:examples:social-carousel",
+            "open-design:examples:3d-scene",
+            "open-design:examples:image-poster"
+          ],
+          "broad_top5": [
+            "praxis:examples:caption-reveal",
+            "hallmark:theme:vantage",
+            "open-design:skills:image-to-code-skill",
+            "open-design:skills:reference-design-contract",
+            "uupm:font-family:1486"
+          ],
+          "focused_top3": [
+            "praxis:examples:caption-reveal"
+          ],
+          "focused_scope": "decision_focused"
+        },
+        {
+          "case_id": "masked-glyph",
+          "typed_top5": [
+            "praxis:examples:masked-glyph",
+            "open-design:examples:velar-luxury-real-estate",
+            "open-design:examples:html-ppt-obsidian-claude-gradient",
+            "open-design:examples:adr",
+            "open-design:examples:sprite-animation"
+          ],
+          "broad_top5": [
+            "praxis:examples:masked-glyph",
+            "uupm:phosphor-icon:box-arrow-up",
+            "uupm:colors:192",
+            "uupm:motion:5",
+            "uupm:phosphor-icon:newspaper-clipping"
+          ],
+          "focused_top3": [
+            "praxis:examples:masked-glyph"
+          ],
+          "focused_scope": "decision_focused"
+        },
+        {
+          "case_id": "magnetic-button",
+          "typed_top5": [
+            "praxis:examples:magnetic-control",
+            "praxis:examples:directional-reveal",
+            "praxis:examples:caption-reveal",
+            "open-design:examples:web-prototype-taste-soft",
+            "open-design:examples:webgl-horizontal-parallax"
+          ],
+          "broad_top5": [
+            "praxis:examples:magnetic-control",
+            "uupm:ux-guidelines:4",
+            "uupm:icons:2",
+            "uupm:motion:3",
+            "uupm:app-interface:9"
+          ],
+          "focused_top3": [
+            "praxis:examples:magnetic-control"
+          ],
+          "focused_scope": "decision_focused"
+        },
+        {
+          "case_id": "portfolio-showcase",
+          "typed_top5": [
+            "uupm:landing:portfolio-grid",
+            "open-design:templates:hyperframes",
+            "uupm:landing:hero-centric-design",
+            "open-design:templates:html-ppt",
+            "open-design:templates:html-ppt-zhangzara-studio"
+          ],
+          "broad_top5": [
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "open-design:skills:portfolio-share-pack",
+            "uupm:products:53",
+            "open-design:skills:portfolio-site",
+            "uupm:products:11"
+          ],
+          "focused_top3": [
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "uupm:products:53",
+            "uupm:products:11"
+          ],
+          "focused_scope": "decision_focused"
+        }
+      ]
+    },
+    "COMPLEMENTARY_SUMMARY": {
+      "commit": "f62127c6ebe11140228c42660b292cb40185c73b",
+      "production_count": 11,
+      "single_counts": {
+        "historical": {
+          "total": 48,
+          "current_hits": 46,
+          "trial_hits": 46,
+          "changed": 0,
+          "runtime_hits": 46,
+          "runtime_trial_mismatches": 0
+        },
+        "creative": {
+          "total": 36,
+          "current_hits": 36,
+          "trial_hits": 36,
+          "changed": 0,
+          "runtime_hits": 36,
+          "runtime_trial_mismatches": 0
+        },
+        "alternate": {
+          "total": 14,
+          "current_hits": 14,
+          "trial_hits": 14,
+          "changed": 0,
+          "runtime_hits": 14,
+          "runtime_trial_mismatches": 0
+        }
+      },
+      "runtime_mixed_mismatches": 0,
+      "intentional_optional_path_changes": [
+        {
+          "case": "native-only",
+          "decision": "motion",
+          "before": [
+            "open-design:skills:color-expert",
+            "praxis:examples:offset-creative-portfolio",
+            "uupm:ux-guidelines:50"
+          ],
+          "after": [
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "path": {
+            "catalog_id": "praxis:examples:aurora-kinetic-typography",
+            "source_path": "catalog/examples/aurora-native.html",
+            "path": {
+              "path_id": "native-css",
+              "relationship": "alternative",
+              "parent_source_ref": "d690e283c0c2c5c08ca36e41f9e577abb805f395",
+              "parent_source_path": "catalog/examples/aurora-kinetic-typography.html",
+              "required_technologies": [
+                "HTML",
+                "CSS"
+              ],
+              "excluded_technologies": [
+                "webgl"
+              ],
+              "source_sha256": "615fea37cca196f5bd2545a5583843b5dc96833c05e2dbba3436a7f2664caa88",
+              "scope": "Only the pinned independent alternative is suggested; do not use the prohibited renderer or copy the original dual-renderer implementation. Preserve existing project constraints. Not technology approval."
+            }
+          }
+        },
+        {
+          "case": "native-only",
+          "decision": "implementation",
+          "before": [
+            "open-design:skills:color-expert",
+            "praxis:examples:offset-creative-portfolio",
+            "uupm:ux-guidelines:50"
+          ],
+          "after": [
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "path": {
+            "catalog_id": "praxis:examples:aurora-kinetic-typography",
+            "source_path": "catalog/examples/aurora-native.html",
+            "path": {
+              "path_id": "native-css",
+              "relationship": "alternative",
+              "parent_source_ref": "d690e283c0c2c5c08ca36e41f9e577abb805f395",
+              "parent_source_path": "catalog/examples/aurora-kinetic-typography.html",
+              "required_technologies": [
+                "HTML",
+                "CSS"
+              ],
+              "excluded_technologies": [
+                "webgl"
+              ],
+              "source_sha256": "615fea37cca196f5bd2545a5583843b5dc96833c05e2dbba3436a7f2664caa88",
+              "scope": "Only the pinned independent alternative is suggested; do not use the prohibited renderer or copy the original dual-renderer implementation. Preserve existing project constraints. Not technology approval."
+            }
+          }
+        }
+      ],
+      "unexpected_mixed_changes": [],
+      "mixed": [
+        {
+          "case": "immersive-brand",
+          "decision": "composition",
+          "before": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:nebula-order-within-chaos",
+            "mengto:knowledge:web-design:cinematic-scroll-storytelling"
+          ],
+          "current": [
+            "praxis:examples:solstice-field-experience"
+          ],
+          "trial": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "runtime": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "before_targets": {
+            "praxis:examples:solstice-field-experience": {
+              "rank": 1,
+              "id": "praxis:examples:solstice-field-experience",
+              "score": 32.155398,
+              "share": 1,
+              "matched": [
+                "chapters",
+                "driven",
+                "immersive",
+                "particle",
+                "scroll",
+                "sculpture"
+              ]
+            },
+            "praxis:examples:nebula-order-within-chaos": {
+              "rank": 2,
+              "id": "praxis:examples:nebula-order-within-chaos",
+              "score": 21.439626,
+              "share": 0.6668,
+              "matched": [
+                "particle",
+                "sculpture",
+                "shape"
+              ]
+            },
+            "praxis:examples:noctiluca-observatory": {
+              "rank": 8,
+              "id": "praxis:examples:noctiluca-observatory",
+              "score": 13.720554,
+              "share": 0.4267,
+              "matched": [
+                "chapters",
+                "immersive",
+                "luminous"
+              ]
+            },
+            "praxis:examples:aurora-kinetic-typography": {
+              "rank": 71,
+              "id": "praxis:examples:aurora-kinetic-typography",
+              "score": 4.173645,
+              "share": 0.1298,
+              "matched": [
+                "color"
+              ]
+            }
+          },
+          "current_targets": {
+            "praxis:examples:solstice-field-experience": {
+              "rank": 1,
+              "id": "praxis:examples:solstice-field-experience",
+              "score": 45.936405,
+              "share": 1,
+              "matched": [
+                "changes",
+                "chapters",
+                "driven",
+                "headline",
+                "immersive",
+                "luminous",
+                "particle",
+                "scroll",
+                "sculpture"
+              ]
+            },
+            "praxis:examples:nebula-order-within-chaos": {
+              "rank": 2,
+              "id": "praxis:examples:nebula-order-within-chaos",
+              "score": 19.509618,
+              "share": 0.4247,
+              "matched": [
+                "particle",
+                "sculpture",
+                "shape"
+              ]
+            },
+            "praxis:examples:aurora-kinetic-typography": {
+              "rank": 3,
+              "id": "praxis:examples:aurora-kinetic-typography",
+              "score": 19.090578,
+              "share": 0.4156,
+              "matched": [
+                "color",
+                "flowing",
+                "headline",
+                "luminous"
+              ]
+            },
+            "praxis:examples:noctiluca-observatory": {
+              "rank": 9,
+              "id": "praxis:examples:noctiluca-observatory",
+              "score": 13.587735,
+              "share": 0.2958,
+              "matched": [
+                "chapters",
+                "immersive",
+                "luminous"
+              ]
+            }
+          },
+          "clauses": [
+            {
+              "clause": [
+                "immersive",
+                "brand"
+              ],
+              "best": "uupm:landing:immersive-interactive-experience",
+              "score": 9.055108,
+              "matched": [
+                "immersive"
+              ],
+              "incumbent_score": 6.513163,
+              "qualifies": false
+            },
+            {
+              "clause": [
+                "luminous",
+                "flowing",
+                "headline",
+                "color"
+              ],
+              "best": "praxis:examples:aurora-kinetic-typography",
+              "score": 19.090578,
+              "matched": [
+                "color",
+                "flowing",
+                "headline",
+                "luminous"
+              ],
+              "incumbent_score": 7.504816,
+              "qualifies": true
+            },
+            {
+              "clause": [
+                "particle",
+                "sculpture",
+                "changes",
+                "shape"
+              ],
+              "best": "praxis:examples:nebula-order-within-chaos",
+              "score": 19.509618,
+              "matched": [
+                "particle",
+                "sculpture",
+                "shape"
+              ],
+              "incumbent_score": 15.208965,
+              "qualifies": false
+            },
+            {
+              "clause": [
+                "scroll",
+                "driven",
+                "chapters"
+              ],
+              "best": "praxis:examples:solstice-field-experience",
+              "score": 16.709461,
+              "matched": [
+                "chapters",
+                "driven",
+                "scroll"
+              ],
+              "incumbent_score": 16.709461,
+              "qualifies": false
+            }
+          ],
+          "trial_groups": {
+            "narrative": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ],
+            "particles": [
+              "praxis:examples:solstice-field-experience"
+            ]
+          }
+        },
+        {
+          "case": "immersive-brand",
+          "decision": "graphics",
+          "before": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:nebula-order-within-chaos",
+            "mengto:knowledge:web-design:cinematic-scroll-storytelling"
+          ],
+          "current": [
+            "praxis:examples:solstice-field-experience"
+          ],
+          "trial": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "runtime": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "before_targets": {
+            "praxis:examples:solstice-field-experience": {
+              "rank": 1,
+              "id": "praxis:examples:solstice-field-experience",
+              "score": 32.272693,
+              "share": 1,
+              "matched": [
+                "chapters",
+                "driven",
+                "immersive",
+                "particle",
+                "scroll",
+                "sculpture"
+              ]
+            },
+            "praxis:examples:nebula-order-within-chaos": {
+              "rank": 2,
+              "id": "praxis:examples:nebula-order-within-chaos",
+              "score": 20.782659,
+              "share": 0.644,
+              "matched": [
+                "particle",
+                "sculpture",
+                "shape"
+              ]
+            },
+            "praxis:examples:noctiluca-observatory": {
+              "rank": 8,
+              "id": "praxis:examples:noctiluca-observatory",
+              "score": 13.770679,
+              "share": 0.4267,
+              "matched": [
+                "chapters",
+                "immersive",
+                "luminous"
+              ]
+            },
+            "praxis:examples:aurora-kinetic-typography": {
+              "rank": 79,
+              "id": "praxis:examples:aurora-kinetic-typography",
+              "score": 4.039985,
+              "share": 0.1252,
+              "matched": [
+                "color"
+              ]
+            }
+          },
+          "current_targets": {
+            "praxis:examples:solstice-field-experience": {
+              "rank": 1,
+              "id": "praxis:examples:solstice-field-experience",
+              "score": 46.107795,
+              "share": 1,
+              "matched": [
+                "changes",
+                "chapters",
+                "driven",
+                "headline",
+                "immersive",
+                "luminous",
+                "particle",
+                "scroll",
+                "sculpture"
+              ]
+            },
+            "praxis:examples:aurora-kinetic-typography": {
+              "rank": 2,
+              "id": "praxis:examples:aurora-kinetic-typography",
+              "score": 18.984844,
+              "share": 0.4117,
+              "matched": [
+                "color",
+                "flowing",
+                "headline",
+                "luminous"
+              ]
+            },
+            "praxis:examples:nebula-order-within-chaos": {
+              "rank": 3,
+              "id": "praxis:examples:nebula-order-within-chaos",
+              "score": 18.915384,
+              "share": 0.4102,
+              "matched": [
+                "particle",
+                "sculpture",
+                "shape"
+              ]
+            },
+            "praxis:examples:noctiluca-observatory": {
+              "rank": 9,
+              "id": "praxis:examples:noctiluca-observatory",
+              "score": 13.637318,
+              "share": 0.2958,
+              "matched": [
+                "chapters",
+                "immersive",
+                "luminous"
+              ]
+            }
+          },
+          "clauses": [
+            {
+              "clause": [
+                "immersive",
+                "brand"
+              ],
+              "best": "uupm:landing:immersive-interactive-experience",
+              "score": 9.082593,
+              "matched": [
+                "immersive"
+              ],
+              "incumbent_score": 6.536468,
+              "qualifies": false
+            },
+            {
+              "clause": [
+                "luminous",
+                "flowing",
+                "headline",
+                "color"
+              ],
+              "best": "praxis:examples:aurora-kinetic-typography",
+              "score": 18.984844,
+              "matched": [
+                "color",
+                "flowing",
+                "headline",
+                "luminous"
+              ],
+              "incumbent_score": 7.536254,
+              "qualifies": true
+            },
+            {
+              "clause": [
+                "particle",
+                "sculpture",
+                "changes",
+                "shape"
+              ],
+              "best": "praxis:examples:nebula-order-within-chaos",
+              "score": 18.915384,
+              "matched": [
+                "particle",
+                "sculpture",
+                "shape"
+              ],
+              "incumbent_score": 15.26571,
+              "qualifies": false
+            },
+            {
+              "clause": [
+                "scroll",
+                "driven",
+                "chapters"
+              ],
+              "best": "praxis:examples:solstice-field-experience",
+              "score": 16.769363,
+              "matched": [
+                "chapters",
+                "driven",
+                "scroll"
+              ],
+              "incumbent_score": 16.769363,
+              "qualifies": false
+            }
+          ],
+          "trial_groups": {
+            "narrative": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ],
+            "particles": [
+              "praxis:examples:solstice-field-experience"
+            ]
+          }
+        },
+        {
+          "case": "immersive-brand",
+          "decision": "motion",
+          "before": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:nebula-order-within-chaos",
+            "mengto:knowledge:web-design:cinematic-scroll-storytelling"
+          ],
+          "current": [
+            "praxis:examples:solstice-field-experience"
+          ],
+          "trial": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "runtime": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "before_targets": {
+            "praxis:examples:solstice-field-experience": {
+              "rank": 1,
+              "id": "praxis:examples:solstice-field-experience",
+              "score": 32.11473,
+              "share": 1,
+              "matched": [
+                "chapters",
+                "driven",
+                "immersive",
+                "particle",
+                "scroll",
+                "sculpture"
+              ]
+            },
+            "praxis:examples:nebula-order-within-chaos": {
+              "rank": 2,
+              "id": "praxis:examples:nebula-order-within-chaos",
+              "score": 21.490056,
+              "share": 0.6692,
+              "matched": [
+                "particle",
+                "sculpture",
+                "shape"
+              ]
+            },
+            "praxis:examples:noctiluca-observatory": {
+              "rank": 8,
+              "id": "praxis:examples:noctiluca-observatory",
+              "score": 13.733158,
+              "share": 0.4276,
+              "matched": [
+                "chapters",
+                "immersive",
+                "luminous"
+              ]
+            },
+            "praxis:examples:aurora-kinetic-typography": {
+              "rank": 76,
+              "id": "praxis:examples:aurora-kinetic-typography",
+              "score": 4.160273,
+              "share": 0.1295,
+              "matched": [
+                "color"
+              ]
+            }
+          },
+          "current_targets": {
+            "praxis:examples:solstice-field-experience": {
+              "rank": 1,
+              "id": "praxis:examples:solstice-field-experience",
+              "score": 45.627296,
+              "share": 1,
+              "matched": [
+                "changes",
+                "chapters",
+                "driven",
+                "headline",
+                "immersive",
+                "luminous",
+                "particle",
+                "scroll",
+                "sculpture"
+              ]
+            },
+            "praxis:examples:nebula-order-within-chaos": {
+              "rank": 2,
+              "id": "praxis:examples:nebula-order-within-chaos",
+              "score": 19.51647,
+              "share": 0.4277,
+              "matched": [
+                "particle",
+                "sculpture",
+                "shape"
+              ]
+            },
+            "praxis:examples:aurora-kinetic-typography": {
+              "rank": 3,
+              "id": "praxis:examples:aurora-kinetic-typography",
+              "score": 19.040963,
+              "share": 0.4173,
+              "matched": [
+                "color",
+                "flowing",
+                "headline",
+                "luminous"
+              ]
+            },
+            "praxis:examples:noctiluca-observatory": {
+              "rank": 9,
+              "id": "praxis:examples:noctiluca-observatory",
+              "score": 13.605349,
+              "share": 0.2982,
+              "matched": [
+                "chapters",
+                "immersive",
+                "luminous"
+              ]
+            }
+          },
+          "clauses": [
+            {
+              "clause": [
+                "immersive",
+                "brand"
+              ],
+              "best": "uupm:landing:immersive-interactive-experience",
+              "score": 9.242876,
+              "matched": [
+                "immersive"
+              ],
+              "incumbent_score": 6.553216,
+              "qualifies": false
+            },
+            {
+              "clause": [
+                "luminous",
+                "flowing",
+                "headline",
+                "color"
+              ],
+              "best": "praxis:examples:aurora-kinetic-typography",
+              "score": 19.040963,
+              "matched": [
+                "color",
+                "flowing",
+                "headline",
+                "luminous"
+              ],
+              "incumbent_score": 7.450469,
+              "qualifies": true
+            },
+            {
+              "clause": [
+                "particle",
+                "sculpture",
+                "changes",
+                "shape"
+              ],
+              "best": "praxis:examples:nebula-order-within-chaos",
+              "score": 19.51647,
+              "matched": [
+                "particle",
+                "sculpture",
+                "shape"
+              ],
+              "incumbent_score": 14.930961,
+              "qualifies": false
+            },
+            {
+              "clause": [
+                "scroll",
+                "driven",
+                "chapters"
+              ],
+              "best": "praxis:examples:solstice-field-experience",
+              "score": 16.69265,
+              "matched": [
+                "chapters",
+                "driven",
+                "scroll"
+              ],
+              "incumbent_score": 16.69265,
+              "qualifies": false
+            }
+          ],
+          "trial_groups": {
+            "narrative": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ],
+            "particles": [
+              "praxis:examples:solstice-field-experience"
+            ]
+          }
+        },
+        {
+          "case": "product-inspection",
+          "decision": "composition",
+          "before": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "current": [
+            "praxis:examples:forma-geometry-of-light"
+          ],
+          "trial": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "runtime": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "before_targets": {
+            "praxis:examples:forma-geometry-of-light": {
+              "rank": 1,
+              "id": "praxis:examples:forma-geometry-of-light",
+              "score": 17.852175,
+              "share": 1,
+              "matched": [
+                "dimensional",
+                "metallic",
+                "three"
+              ]
+            },
+            "praxis:examples:mercury-liquid-surface": {
+              "rank": 2,
+              "id": "praxis:examples:mercury-liquid-surface",
+              "score": 13.001477,
+              "share": 0.7283,
+              "matched": [
+                "metallic",
+                "reflective"
+              ]
+            },
+            "praxis:examples:lumen-product-showcase": {
+              "rank": 3,
+              "id": "praxis:examples:lumen-product-showcase",
+              "score": 12.090533,
+              "share": 0.6773,
+              "matched": [
+                "finish",
+                "showcase"
+              ]
+            }
+          },
+          "current_targets": {
+            "praxis:examples:forma-geometry-of-light": {
+              "rank": 1,
+              "id": "praxis:examples:forma-geometry-of-light",
+              "score": 34.49521,
+              "share": 1,
+              "matched": [
+                "dimensional",
+                "metallic",
+                "object",
+                "rotate",
+                "three"
+              ]
+            },
+            "praxis:examples:mercury-liquid-surface": {
+              "rank": 2,
+              "id": "praxis:examples:mercury-liquid-surface",
+              "score": 13.027143,
+              "share": 0.3777,
+              "matched": [
+                "metallic",
+                "reflective"
+              ]
+            },
+            "praxis:examples:lumen-product-showcase": {
+              "rank": 3,
+              "id": "praxis:examples:lumen-product-showcase",
+              "score": 12.108472,
+              "share": 0.351,
+              "matched": [
+                "finish",
+                "showcase"
+              ]
+            }
+          },
+          "clauses": [
+            {
+              "clause": [
+                "premium",
+                "showcase"
+              ],
+              "best": "uupm:ui-reasoning:33",
+              "score": 6.834361,
+              "matched": [
+                "premium"
+              ],
+              "incumbent_score": 0,
+              "qualifies": false
+            },
+            {
+              "clause": [
+                "visitors",
+                "rotate",
+                "three",
+                "dimensional",
+                "object"
+              ],
+              "best": "praxis:examples:forma-geometry-of-light",
+              "score": 29.552189,
+              "matched": [
+                "dimensional",
+                "object",
+                "rotate",
+                "three"
+              ],
+              "incumbent_score": 29.552189,
+              "qualifies": false
+            },
+            {
+              "clause": [
+                "change",
+                "reflective",
+                "metallic",
+                "finish"
+              ],
+              "best": "praxis:examples:mercury-liquid-surface",
+              "score": 13.027143,
+              "matched": [
+                "metallic",
+                "reflective"
+              ],
+              "incumbent_score": 4.943021,
+              "qualifies": true
+            },
+            {
+              "residual": "praxis:examples:lumen-product-showcase",
+              "score": 12.108472,
+              "new_terms": [
+                "finish",
+                "showcase"
+              ],
+              "qualifies": true
+            }
+          ],
+          "trial_groups": {
+            "composition": [
+              "praxis:examples:lumen-product-showcase"
+            ],
+            "geometry": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "material": [
+              "praxis:examples:mercury-liquid-surface"
+            ]
+          }
+        },
+        {
+          "case": "product-inspection",
+          "decision": "graphics",
+          "before": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "current": [
+            "praxis:examples:forma-geometry-of-light"
+          ],
+          "trial": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "runtime": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "before_targets": {
+            "praxis:examples:forma-geometry-of-light": {
+              "rank": 1,
+              "id": "praxis:examples:forma-geometry-of-light",
+              "score": 17.910859,
+              "share": 1,
+              "matched": [
+                "dimensional",
+                "metallic",
+                "three"
+              ]
+            },
+            "praxis:examples:mercury-liquid-surface": {
+              "rank": 2,
+              "id": "praxis:examples:mercury-liquid-surface",
+              "score": 13.043136,
+              "share": 0.7282,
+              "matched": [
+                "metallic",
+                "reflective"
+              ]
+            },
+            "praxis:examples:lumen-product-showcase": {
+              "rank": 3,
+              "id": "praxis:examples:lumen-product-showcase",
+              "score": 12.137465,
+              "share": 0.6777,
+              "matched": [
+                "finish",
+                "showcase"
+              ]
+            }
+          },
+          "current_targets": {
+            "praxis:examples:forma-geometry-of-light": {
+              "rank": 1,
+              "id": "praxis:examples:forma-geometry-of-light",
+              "score": 34.320575,
+              "share": 1,
+              "matched": [
+                "dimensional",
+                "metallic",
+                "object",
+                "rotate",
+                "three"
+              ]
+            },
+            "praxis:examples:mercury-liquid-surface": {
+              "rank": 2,
+              "id": "praxis:examples:mercury-liquid-surface",
+              "score": 13.068462,
+              "share": 0.3808,
+              "matched": [
+                "metallic",
+                "reflective"
+              ]
+            },
+            "praxis:examples:lumen-product-showcase": {
+              "rank": 3,
+              "id": "praxis:examples:lumen-product-showcase",
+              "score": 12.155169,
+              "share": 0.3542,
+              "matched": [
+                "finish",
+                "showcase"
+              ]
+            }
+          },
+          "clauses": [
+            {
+              "clause": [
+                "premium",
+                "showcase"
+              ],
+              "best": "uupm:ui-reasoning:33",
+              "score": 6.861386,
+              "matched": [
+                "premium"
+              ],
+              "incumbent_score": 0,
+              "qualifies": false
+            },
+            {
+              "clause": [
+                "visitors",
+                "rotate",
+                "three",
+                "dimensional",
+                "object"
+              ],
+              "best": "praxis:examples:forma-geometry-of-light",
+              "score": 29.36005,
+              "matched": [
+                "dimensional",
+                "object",
+                "rotate",
+                "three"
+              ],
+              "incumbent_score": 29.36005,
+              "qualifies": false
+            },
+            {
+              "clause": [
+                "change",
+                "reflective",
+                "metallic",
+                "finish"
+              ],
+              "best": "praxis:examples:mercury-liquid-surface",
+              "score": 13.068462,
+              "matched": [
+                "metallic",
+                "reflective"
+              ],
+              "incumbent_score": 4.960525,
+              "qualifies": true
+            },
+            {
+              "residual": "praxis:examples:lumen-product-showcase",
+              "score": 12.155169,
+              "new_terms": [
+                "finish",
+                "showcase"
+              ],
+              "qualifies": true
+            }
+          ],
+          "trial_groups": {
+            "composition": [
+              "praxis:examples:lumen-product-showcase"
+            ],
+            "geometry": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "material": [
+              "praxis:examples:mercury-liquid-surface"
+            ]
+          }
+        },
+        {
+          "case": "product-inspection",
+          "decision": "interaction",
+          "before": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "current": [
+            "praxis:examples:forma-geometry-of-light"
+          ],
+          "trial": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "runtime": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "before_targets": {
+            "praxis:examples:forma-geometry-of-light": {
+              "rank": 1,
+              "id": "praxis:examples:forma-geometry-of-light",
+              "score": 17.01161,
+              "share": 1,
+              "matched": [
+                "dimensional",
+                "metallic",
+                "three"
+              ]
+            },
+            "praxis:examples:mercury-liquid-surface": {
+              "rank": 2,
+              "id": "praxis:examples:mercury-liquid-surface",
+              "score": 12.445458,
+              "share": 0.7316,
+              "matched": [
+                "metallic",
+                "reflective"
+              ]
+            },
+            "praxis:examples:lumen-product-showcase": {
+              "rank": 3,
+              "id": "praxis:examples:lumen-product-showcase",
+              "score": 11.883048,
+              "share": 0.6985,
+              "matched": [
+                "finish",
+                "showcase"
+              ]
+            }
+          },
+          "current_targets": {
+            "praxis:examples:forma-geometry-of-light": {
+              "rank": 1,
+              "id": "praxis:examples:forma-geometry-of-light",
+              "score": 32.905213,
+              "share": 1,
+              "matched": [
+                "dimensional",
+                "metallic",
+                "object",
+                "rotate",
+                "three"
+              ]
+            },
+            "praxis:examples:mercury-liquid-surface": {
+              "rank": 2,
+              "id": "praxis:examples:mercury-liquid-surface",
+              "score": 12.474437,
+              "share": 0.3791,
+              "matched": [
+                "metallic",
+                "reflective"
+              ]
+            },
+            "praxis:examples:lumen-product-showcase": {
+              "rank": 3,
+              "id": "praxis:examples:lumen-product-showcase",
+              "score": 11.903739,
+              "share": 0.3618,
+              "matched": [
+                "finish",
+                "showcase"
+              ]
+            }
+          },
+          "clauses": [
+            {
+              "clause": [
+                "premium",
+                "showcase"
+              ],
+              "best": "uupm:ui-reasoning:33",
+              "score": 6.759949,
+              "matched": [
+                "premium"
+              ],
+              "incumbent_score": 0,
+              "qualifies": false
+            },
+            {
+              "clause": [
+                "visitors",
+                "rotate",
+                "three",
+                "dimensional",
+                "object"
+              ],
+              "best": "praxis:examples:forma-geometry-of-light",
+              "score": 28.220155,
+              "matched": [
+                "dimensional",
+                "object",
+                "rotate",
+                "three"
+              ],
+              "incumbent_score": 28.220155,
+              "qualifies": false
+            },
+            {
+              "clause": [
+                "change",
+                "reflective",
+                "metallic",
+                "finish"
+              ],
+              "best": "praxis:examples:mercury-liquid-surface",
+              "score": 12.474437,
+              "matched": [
+                "metallic",
+                "reflective"
+              ],
+              "incumbent_score": 4.685058,
+              "qualifies": true
+            },
+            {
+              "residual": "praxis:examples:lumen-product-showcase",
+              "score": 11.903739,
+              "new_terms": [
+                "finish",
+                "showcase"
+              ],
+              "qualifies": true
+            }
+          ],
+          "trial_groups": {
+            "composition": [
+              "praxis:examples:lumen-product-showcase"
+            ],
+            "geometry": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "material": [
+              "praxis:examples:mercury-liquid-surface"
+            ]
+          }
+        },
+        {
+          "case": "editorial-exhibition",
+          "decision": "composition",
+          "before": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "current": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "trial": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "runtime": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "before_targets": {
+            "praxis:examples:directional-reveal": {
+              "rank": 1,
+              "id": "praxis:examples:directional-reveal",
+              "score": 19.555843,
+              "share": 1,
+              "matched": [
+                "enters",
+                "pointer",
+                "reveal"
+              ]
+            },
+            "praxis:examples:offset-creative-portfolio": {
+              "rank": 3,
+              "id": "praxis:examples:offset-creative-portfolio",
+              "score": 18.437494,
+              "share": 0.9428,
+              "matched": [
+                "creative",
+                "editorial",
+                "gallery",
+                "portfolio"
+              ]
+            },
+            "praxis:examples:caption-reveal": {
+              "rank": 9,
+              "id": "praxis:examples:caption-reveal",
+              "score": 13.942745,
+              "share": 0.713,
+              "matched": [
+                "enters",
+                "pointer",
+                "reveal"
+              ]
+            },
+            "praxis:examples:expanding-gallery": {
+              "rank": 38,
+              "id": "praxis:examples:expanding-gallery",
+              "score": 7.804707,
+              "share": 0.3991,
+              "matched": [
+                "gallery"
+              ]
+            }
+          },
+          "current_targets": {
+            "praxis:examples:directional-reveal": {
+              "rank": 1,
+              "id": "praxis:examples:directional-reveal",
+              "score": 19.574207,
+              "share": 1,
+              "matched": [
+                "enters",
+                "pointer",
+                "reveal"
+              ]
+            },
+            "praxis:examples:offset-creative-portfolio": {
+              "rank": 3,
+              "id": "praxis:examples:offset-creative-portfolio",
+              "score": 18.464553,
+              "share": 0.9433,
+              "matched": [
+                "creative",
+                "editorial",
+                "gallery",
+                "portfolio"
+              ]
+            },
+            "praxis:examples:expanding-gallery": {
+              "rank": 5,
+              "id": "praxis:examples:expanding-gallery",
+              "score": 17.491274,
+              "share": 0.8936,
+              "matched": [
+                "expand",
+                "gallery",
+                "images"
+              ]
+            },
+            "praxis:examples:caption-reveal": {
+              "rank": 10,
+              "id": "praxis:examples:caption-reveal",
+              "score": 13.967789,
+              "share": 0.7136,
+              "matched": [
+                "enters",
+                "pointer",
+                "reveal"
+              ]
+            }
+          },
+          "clauses": [],
+          "trial_groups": {
+            "portfolio": [
+              "praxis:examples:offset-creative-portfolio"
+            ],
+            "gallery": [],
+            "reveal": [
+              "praxis:examples:directional-reveal"
+            ]
+          }
+        },
+        {
+          "case": "editorial-exhibition",
+          "decision": "interaction",
+          "before": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "current": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "trial": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "runtime": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "before_targets": {
+            "praxis:examples:directional-reveal": {
+              "rank": 1,
+              "id": "praxis:examples:directional-reveal",
+              "score": 19.010779,
+              "share": 1,
+              "matched": [
+                "enters",
+                "pointer",
+                "reveal"
+              ]
+            },
+            "praxis:examples:offset-creative-portfolio": {
+              "rank": 3,
+              "id": "praxis:examples:offset-creative-portfolio",
+              "score": 18.272386,
+              "share": 0.9612,
+              "matched": [
+                "creative",
+                "editorial",
+                "gallery",
+                "portfolio"
+              ]
+            },
+            "praxis:examples:caption-reveal": {
+              "rank": 10,
+              "id": "praxis:examples:caption-reveal",
+              "score": 13.308748,
+              "share": 0.7001,
+              "matched": [
+                "enters",
+                "pointer",
+                "reveal"
+              ]
+            },
+            "praxis:examples:expanding-gallery": {
+              "rank": 34,
+              "id": "praxis:examples:expanding-gallery",
+              "score": 7.90581,
+              "share": 0.4159,
+              "matched": [
+                "gallery"
+              ]
+            }
+          },
+          "current_targets": {
+            "praxis:examples:directional-reveal": {
+              "rank": 1,
+              "id": "praxis:examples:directional-reveal",
+              "score": 19.031693,
+              "share": 1,
+              "matched": [
+                "enters",
+                "pointer",
+                "reveal"
+              ]
+            },
+            "praxis:examples:offset-creative-portfolio": {
+              "rank": 3,
+              "id": "praxis:examples:offset-creative-portfolio",
+              "score": 18.303993,
+              "share": 0.9618,
+              "matched": [
+                "creative",
+                "editorial",
+                "gallery",
+                "portfolio"
+              ]
+            },
+            "praxis:examples:expanding-gallery": {
+              "rank": 5,
+              "id": "praxis:examples:expanding-gallery",
+              "score": 16.956247,
+              "share": 0.8909,
+              "matched": [
+                "expand",
+                "gallery",
+                "images"
+              ]
+            },
+            "praxis:examples:caption-reveal": {
+              "rank": 11,
+              "id": "praxis:examples:caption-reveal",
+              "score": 13.336747,
+              "share": 0.7008,
+              "matched": [
+                "enters",
+                "pointer",
+                "reveal"
+              ]
+            }
+          },
+          "clauses": [],
+          "trial_groups": {
+            "portfolio": [
+              "praxis:examples:offset-creative-portfolio"
+            ],
+            "gallery": [],
+            "reveal": [
+              "praxis:examples:directional-reveal"
+            ]
+          }
+        },
+        {
+          "case": "editorial-exhibition",
+          "decision": "motion",
+          "before": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "current": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "trial": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "runtime": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "before_targets": {
+            "praxis:examples:directional-reveal": {
+              "rank": 1,
+              "id": "praxis:examples:directional-reveal",
+              "score": 19.273328,
+              "share": 1,
+              "matched": [
+                "enters",
+                "pointer",
+                "reveal"
+              ]
+            },
+            "praxis:examples:offset-creative-portfolio": {
+              "rank": 3,
+              "id": "praxis:examples:offset-creative-portfolio",
+              "score": 18.673775,
+              "share": 0.9689,
+              "matched": [
+                "creative",
+                "editorial",
+                "gallery",
+                "portfolio"
+              ]
+            },
+            "praxis:examples:caption-reveal": {
+              "rank": 10,
+              "id": "praxis:examples:caption-reveal",
+              "score": 13.622193,
+              "share": 0.7068,
+              "matched": [
+                "enters",
+                "pointer",
+                "reveal"
+              ]
+            },
+            "praxis:examples:expanding-gallery": {
+              "rank": 38,
+              "id": "praxis:examples:expanding-gallery",
+              "score": 7.973245,
+              "share": 0.4137,
+              "matched": [
+                "gallery"
+              ]
+            }
+          },
+          "current_targets": {
+            "praxis:examples:directional-reveal": {
+              "rank": 1,
+              "id": "praxis:examples:directional-reveal",
+              "score": 19.291084,
+              "share": 1,
+              "matched": [
+                "enters",
+                "pointer",
+                "reveal"
+              ]
+            },
+            "praxis:examples:offset-creative-portfolio": {
+              "rank": 3,
+              "id": "praxis:examples:offset-creative-portfolio",
+              "score": 18.700434,
+              "share": 0.9694,
+              "matched": [
+                "creative",
+                "editorial",
+                "gallery",
+                "portfolio"
+              ]
+            },
+            "praxis:examples:expanding-gallery": {
+              "rank": 5,
+              "id": "praxis:examples:expanding-gallery",
+              "score": 17.44528,
+              "share": 0.9043,
+              "matched": [
+                "expand",
+                "gallery",
+                "images"
+              ]
+            },
+            "praxis:examples:caption-reveal": {
+              "rank": 11,
+              "id": "praxis:examples:caption-reveal",
+              "score": 13.646048,
+              "share": 0.7074,
+              "matched": [
+                "enters",
+                "pointer",
+                "reveal"
+              ]
+            }
+          },
+          "clauses": [],
+          "trial_groups": {
+            "portfolio": [
+              "praxis:examples:offset-creative-portfolio"
+            ],
+            "gallery": [],
+            "reveal": [
+              "praxis:examples:directional-reveal"
+            ]
+          }
+        },
+        {
+          "case": "organic-optics",
+          "decision": "graphics",
+          "before": [
+            "praxis:examples:prism-optical-matter",
+            "open-design:examples:webgl-liquid-iridescence",
+            "praxis:examples:vesper-living-atmosphere"
+          ],
+          "current": [
+            "praxis:examples:prism-optical-matter"
+          ],
+          "trial": [
+            "praxis:examples:prism-optical-matter",
+            "open-design:examples:frame-liquid-bg-hero",
+            "praxis:examples:vesper-living-atmosphere"
+          ],
+          "runtime": [
+            "praxis:examples:prism-optical-matter",
+            "open-design:examples:frame-liquid-bg-hero",
+            "praxis:examples:vesper-living-atmosphere"
+          ],
+          "before_targets": {
+            "praxis:examples:prism-optical-matter": {
+              "rank": 1,
+              "id": "praxis:examples:prism-optical-matter",
+              "score": 18.665607,
+              "share": 1,
+              "matched": [
+                "lens",
+                "optical"
+              ]
+            },
+            "praxis:examples:vesper-living-atmosphere": {
+              "rank": 3,
+              "id": "praxis:examples:vesper-living-atmosphere",
+              "score": 15.891488,
+              "share": 0.8514,
+              "matched": [
+                "color",
+                "flowing",
+                "luminous"
+              ]
+            }
+          },
+          "current_targets": {
+            "praxis:examples:prism-optical-matter": {
+              "rank": 1,
+              "id": "praxis:examples:prism-optical-matter",
+              "score": 37.448034,
+              "share": 1,
+              "matched": [
+                "around",
+                "bends",
+                "color",
+                "cursor",
+                "image",
+                "lens",
+                "optical"
+              ]
+            },
+            "praxis:examples:vesper-living-atmosphere": {
+              "rank": 3,
+              "id": "praxis:examples:vesper-living-atmosphere",
+              "score": 14.960341,
+              "share": 0.3995,
+              "matched": [
+                "color",
+                "flowing",
+                "luminous"
+              ]
+            }
+          },
+          "clauses": [
+            {
+              "clause": [
+                "flowing",
+                "dreamlike",
+                "hero",
+                "background"
+              ],
+              "best": "open-design:examples:frame-liquid-bg-hero",
+              "score": 11.865138,
+              "matched": [
+                "background",
+                "hero"
+              ],
+              "incumbent_score": 0,
+              "qualifies": true
+            },
+            {
+              "clause": [
+                "luminous",
+                "color"
+              ],
+              "best": "praxis:examples:vesper-living-atmosphere",
+              "score": 9.329175,
+              "matched": [
+                "color",
+                "luminous"
+              ],
+              "incumbent_score": 2.809625,
+              "qualifies": true
+            }
+          ],
+          "trial_groups": {
+            "atmosphere": [
+              "praxis:examples:vesper-living-atmosphere"
+            ],
+            "optics": [
+              "praxis:examples:prism-optical-matter"
+            ]
+          }
+        },
+        {
+          "case": "organic-optics",
+          "decision": "composition",
+          "before": [
+            "praxis:examples:prism-optical-matter",
+            "open-design:examples:webgl-liquid-iridescence",
+            "praxis:examples:vesper-living-atmosphere"
+          ],
+          "current": [
+            "praxis:examples:prism-optical-matter"
+          ],
+          "trial": [
+            "praxis:examples:prism-optical-matter",
+            "open-design:examples:frame-liquid-bg-hero",
+            "praxis:examples:vesper-living-atmosphere"
+          ],
+          "runtime": [
+            "praxis:examples:prism-optical-matter",
+            "open-design:examples:frame-liquid-bg-hero",
+            "praxis:examples:vesper-living-atmosphere"
+          ],
+          "before_targets": {
+            "praxis:examples:prism-optical-matter": {
+              "rank": 1,
+              "id": "praxis:examples:prism-optical-matter",
+              "score": 18.615992,
+              "share": 1,
+              "matched": [
+                "lens",
+                "optical"
+              ]
+            },
+            "praxis:examples:vesper-living-atmosphere": {
+              "rank": 3,
+              "id": "praxis:examples:vesper-living-atmosphere",
+              "score": 15.958318,
+              "share": 0.8572,
+              "matched": [
+                "color",
+                "flowing",
+                "luminous"
+              ]
+            }
+          },
+          "current_targets": {
+            "praxis:examples:prism-optical-matter": {
+              "rank": 1,
+              "id": "praxis:examples:prism-optical-matter",
+              "score": 37.576698,
+              "share": 1,
+              "matched": [
+                "around",
+                "bends",
+                "color",
+                "cursor",
+                "image",
+                "lens",
+                "optical"
+              ]
+            },
+            "praxis:examples:vesper-living-atmosphere": {
+              "rank": 3,
+              "id": "praxis:examples:vesper-living-atmosphere",
+              "score": 15.025758,
+              "share": 0.3999,
+              "matched": [
+                "color",
+                "flowing",
+                "luminous"
+              ]
+            }
+          },
+          "clauses": [
+            {
+              "clause": [
+                "flowing",
+                "dreamlike",
+                "hero",
+                "background"
+              ],
+              "best": "open-design:examples:frame-liquid-bg-hero",
+              "score": 11.811708,
+              "matched": [
+                "background",
+                "hero"
+              ],
+              "incumbent_score": 0,
+              "qualifies": true
+            },
+            {
+              "clause": [
+                "luminous",
+                "color"
+              ],
+              "best": "praxis:examples:vesper-living-atmosphere",
+              "score": 9.413633,
+              "matched": [
+                "color",
+                "luminous"
+              ],
+              "incumbent_score": 2.899764,
+              "qualifies": true
+            }
+          ],
+          "trial_groups": {
+            "atmosphere": [
+              "praxis:examples:vesper-living-atmosphere"
+            ],
+            "optics": [
+              "praxis:examples:prism-optical-matter"
+            ]
+          }
+        },
+        {
+          "case": "native-only",
+          "decision": "motion",
+          "before": [
+            "open-design:skills:color-expert",
+            "praxis:examples:offset-creative-portfolio",
+            "uupm:ux-guidelines:50"
+          ],
+          "current": [
+            "open-design:skills:color-expert",
+            "praxis:examples:offset-creative-portfolio",
+            "uupm:ux-guidelines:50"
+          ],
+          "trial": [
+            "open-design:skills:color-expert",
+            "praxis:examples:offset-creative-portfolio",
+            "uupm:ux-guidelines:50"
+          ],
+          "runtime": [
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "before_targets": {},
+          "current_targets": {},
+          "clauses": [],
+          "trial_groups": {
+            "native_typography": []
+          }
+        },
+        {
+          "case": "native-only",
+          "decision": "implementation",
+          "before": [
+            "open-design:skills:color-expert",
+            "praxis:examples:offset-creative-portfolio",
+            "uupm:ux-guidelines:50"
+          ],
+          "current": [
+            "open-design:skills:color-expert",
+            "praxis:examples:offset-creative-portfolio",
+            "uupm:ux-guidelines:50"
+          ],
+          "trial": [
+            "open-design:skills:color-expert",
+            "praxis:examples:offset-creative-portfolio",
+            "uupm:ux-guidelines:50"
+          ],
+          "runtime": [
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "before_targets": {},
+          "current_targets": {},
+          "clauses": [],
+          "trial_groups": {
+            "native_typography": []
+          }
+        },
+        {
+          "case": "motion-accessibility",
+          "decision": "verification",
+          "before": [
+            "uupm:ux-guidelines:9"
+          ],
+          "current": [
+            "uupm:ux-guidelines:9"
+          ],
+          "trial": [
+            "uupm:ux-guidelines:9"
+          ],
+          "runtime": [
+            "uupm:ux-guidelines:9"
+          ],
+          "before_targets": {},
+          "current_targets": {},
+          "clauses": [],
+          "trial_groups": {
+            "story": []
+          }
+        },
+        {
+          "case": "motion-accessibility",
+          "decision": "interaction",
+          "before": [
+            "uupm:ux-guidelines:9"
+          ],
+          "current": [
+            "uupm:ux-guidelines:9"
+          ],
+          "trial": [
+            "uupm:ux-guidelines:9"
+          ],
+          "runtime": [
+            "uupm:ux-guidelines:9"
+          ],
+          "before_targets": {},
+          "current_targets": {},
+          "clauses": [],
+          "trial_groups": {
+            "story": []
+          }
+        },
+        {
+          "case": "nonvisual",
+          "decision": "graphics",
+          "before": [],
+          "current": [],
+          "trial": [],
+          "runtime": [],
+          "before_targets": {},
+          "current_targets": {},
+          "clauses": [],
+          "trial_groups": {}
+        },
+        {
+          "case": "genre-diversity",
+          "decision": "composition",
+          "before": [
+            "open-design:templates:blog-post"
+          ],
+          "current": [
+            "open-design:templates:blog-post"
+          ],
+          "trial": [
+            "open-design:templates:blog-post"
+          ],
+          "runtime": [
+            "open-design:templates:blog-post"
+          ],
+          "before_targets": {
+            "open-design:templates:blog-post": {
+              "rank": 1,
+              "id": "open-design:templates:blog-post",
+              "score": 36.578695,
+              "share": 1,
+              "matched": [
+                "article",
+                "column",
+                "drop",
+                "editorial",
+                "narrow",
+                "reading"
+              ]
+            }
+          },
+          "current_targets": {
+            "open-design:templates:blog-post": {
+              "rank": 1,
+              "id": "open-design:templates:blog-post",
+              "score": 36.632443,
+              "share": 1,
+              "matched": [
+                "article",
+                "column",
+                "drop",
+                "editorial",
+                "narrow",
+                "reading"
+              ]
+            }
+          },
+          "clauses": [],
+          "trial_groups": {
+            "article": [
+              "open-design:templates:blog-post"
+            ]
+          }
+        },
+        {
+          "case": "genre-diversity",
+          "decision": "direction",
+          "before": [
+            "uupm:styles:editorial-grid-magazine",
+            "uupm:typography:14",
+            "praxis:styles:atmospheric-botanical-editorial"
+          ],
+          "current": [
+            "uupm:styles:editorial-grid-magazine",
+            "uupm:typography:14",
+            "praxis:styles:atmospheric-botanical-editorial"
+          ],
+          "trial": [
+            "uupm:styles:editorial-grid-magazine",
+            "uupm:typography:14",
+            "praxis:styles:atmospheric-botanical-editorial"
+          ],
+          "runtime": [
+            "uupm:styles:editorial-grid-magazine",
+            "uupm:typography:14",
+            "praxis:styles:atmospheric-botanical-editorial"
+          ],
+          "before_targets": {},
+          "current_targets": {},
+          "clauses": [],
+          "trial_groups": {
+            "article": []
+          }
+        }
+      ]
+    },
+    "DIVERSIFICATION_SUMMARY": {
+      "commit": "f62127c6ebe11140228c42660b292cb40185c73b",
+      "catalog_count": 5518,
+      "single_counts": {
+        "historical": {
+          "total": 48,
+          "before_hits": 46,
+          "trial_hits": 46,
+          "changed": 1,
+          "lost_targets": []
+        },
+        "creative": {
+          "total": 36,
+          "before_hits": 36,
+          "trial_hits": 36,
+          "changed": 0,
+          "lost_targets": []
+        },
+        "alternate": {
+          "total": 14,
+          "before_hits": 14,
+          "trial_hits": 14,
+          "changed": 1,
+          "lost_targets": []
+        }
+      },
+      "mixed": [
+        {
+          "set": "existing",
+          "case": "immersive-brand",
+          "decision": "composition",
+          "selected": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "trial": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "reason": "not a full eligible compound shortlist",
+          "groups_before": {
+            "narrative": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ],
+            "particles": [
+              "praxis:examples:solstice-field-experience"
+            ]
+          },
+          "groups_after": {
+            "narrative": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ],
+            "particles": [
+              "praxis:examples:solstice-field-experience"
+            ]
+          },
+          "replacement": null,
+          "covered_before": null,
+          "covered_after": null
+        },
+        {
+          "set": "existing",
+          "case": "immersive-brand",
+          "decision": "graphics",
+          "selected": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "trial": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "reason": "not a full eligible compound shortlist",
+          "groups_before": {
+            "narrative": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ],
+            "particles": [
+              "praxis:examples:solstice-field-experience"
+            ]
+          },
+          "groups_after": {
+            "narrative": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ],
+            "particles": [
+              "praxis:examples:solstice-field-experience"
+            ]
+          },
+          "replacement": null,
+          "covered_before": null,
+          "covered_after": null
+        },
+        {
+          "set": "existing",
+          "case": "immersive-brand",
+          "decision": "motion",
+          "selected": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "trial": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "reason": "not a full eligible compound shortlist",
+          "groups_before": {
+            "narrative": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ],
+            "particles": [
+              "praxis:examples:solstice-field-experience"
+            ]
+          },
+          "groups_after": {
+            "narrative": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ],
+            "particles": [
+              "praxis:examples:solstice-field-experience"
+            ]
+          },
+          "replacement": null,
+          "covered_before": null,
+          "covered_after": null
+        },
+        {
+          "set": "existing",
+          "case": "product-inspection",
+          "decision": "composition",
+          "selected": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "trial": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "reason": "no safe coverage-improving swap",
+          "groups_before": {
+            "composition": [
+              "praxis:examples:lumen-product-showcase"
+            ],
+            "geometry": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "material": [
+              "praxis:examples:mercury-liquid-surface"
+            ]
+          },
+          "groups_after": {
+            "composition": [
+              "praxis:examples:lumen-product-showcase"
+            ],
+            "geometry": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "material": [
+              "praxis:examples:mercury-liquid-surface"
+            ]
+          },
+          "replacement": null,
+          "covered_before": [
+            1,
+            2
+          ],
+          "covered_after": [
+            1,
+            2
+          ]
+        },
+        {
+          "set": "existing",
+          "case": "product-inspection",
+          "decision": "graphics",
+          "selected": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "trial": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "reason": "no safe coverage-improving swap",
+          "groups_before": {
+            "composition": [
+              "praxis:examples:lumen-product-showcase"
+            ],
+            "geometry": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "material": [
+              "praxis:examples:mercury-liquid-surface"
+            ]
+          },
+          "groups_after": {
+            "composition": [
+              "praxis:examples:lumen-product-showcase"
+            ],
+            "geometry": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "material": [
+              "praxis:examples:mercury-liquid-surface"
+            ]
+          },
+          "replacement": null,
+          "covered_before": [
+            1,
+            2
+          ],
+          "covered_after": [
+            1,
+            2
+          ]
+        },
+        {
+          "set": "existing",
+          "case": "product-inspection",
+          "decision": "interaction",
+          "selected": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "trial": [
+            "praxis:examples:forma-geometry-of-light",
+            "praxis:examples:mercury-liquid-surface",
+            "praxis:examples:lumen-product-showcase"
+          ],
+          "reason": "no safe coverage-improving swap",
+          "groups_before": {
+            "composition": [
+              "praxis:examples:lumen-product-showcase"
+            ],
+            "geometry": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "material": [
+              "praxis:examples:mercury-liquid-surface"
+            ]
+          },
+          "groups_after": {
+            "composition": [
+              "praxis:examples:lumen-product-showcase"
+            ],
+            "geometry": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "material": [
+              "praxis:examples:mercury-liquid-surface"
+            ]
+          },
+          "replacement": null,
+          "covered_before": [
+            1,
+            2
+          ],
+          "covered_after": [
+            1,
+            2
+          ]
+        },
+        {
+          "set": "existing",
+          "case": "editorial-exhibition",
+          "decision": "composition",
+          "selected": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "trial": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:expanding-gallery"
+          ],
+          "reason": "coverage-improving swap",
+          "groups_before": {
+            "portfolio": [
+              "praxis:examples:offset-creative-portfolio"
+            ],
+            "gallery": [],
+            "reveal": [
+              "praxis:examples:directional-reveal"
+            ]
+          },
+          "groups_after": {
+            "portfolio": [],
+            "gallery": [
+              "praxis:examples:expanding-gallery"
+            ],
+            "reveal": [
+              "praxis:examples:directional-reveal"
+            ]
+          },
+          "replacement": {
+            "added": "praxis:examples:expanding-gallery",
+            "removed": "praxis:examples:offset-creative-portfolio",
+            "score": 17.491274,
+            "removed_score": 18.464553,
+            "gained_clauses": [
+              2
+            ],
+            "lost_clauses": []
+          },
+          "covered_before": [
+            0,
+            1,
+            3
+          ],
+          "covered_after": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "set": "existing",
+          "case": "editorial-exhibition",
+          "decision": "interaction",
+          "selected": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "trial": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:expanding-gallery"
+          ],
+          "reason": "coverage-improving swap",
+          "groups_before": {
+            "portfolio": [
+              "praxis:examples:offset-creative-portfolio"
+            ],
+            "gallery": [],
+            "reveal": [
+              "praxis:examples:directional-reveal"
+            ]
+          },
+          "groups_after": {
+            "portfolio": [],
+            "gallery": [
+              "praxis:examples:expanding-gallery"
+            ],
+            "reveal": [
+              "praxis:examples:directional-reveal"
+            ]
+          },
+          "replacement": {
+            "added": "praxis:examples:expanding-gallery",
+            "removed": "praxis:examples:offset-creative-portfolio",
+            "score": 16.956247,
+            "removed_score": 18.303993,
+            "gained_clauses": [
+              2
+            ],
+            "lost_clauses": []
+          },
+          "covered_before": [
+            0,
+            1,
+            3
+          ],
+          "covered_after": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "set": "existing",
+          "case": "editorial-exhibition",
+          "decision": "motion",
+          "selected": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:offset-creative-portfolio"
+          ],
+          "trial": [
+            "praxis:examples:directional-reveal",
+            "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "praxis:examples:expanding-gallery"
+          ],
+          "reason": "coverage-improving swap",
+          "groups_before": {
+            "portfolio": [
+              "praxis:examples:offset-creative-portfolio"
+            ],
+            "gallery": [],
+            "reveal": [
+              "praxis:examples:directional-reveal"
+            ]
+          },
+          "groups_after": {
+            "portfolio": [],
+            "gallery": [
+              "praxis:examples:expanding-gallery"
+            ],
+            "reveal": [
+              "praxis:examples:directional-reveal"
+            ]
+          },
+          "replacement": {
+            "added": "praxis:examples:expanding-gallery",
+            "removed": "praxis:examples:offset-creative-portfolio",
+            "score": 17.44528,
+            "removed_score": 18.700434,
+            "gained_clauses": [
+              2
+            ],
+            "lost_clauses": []
+          },
+          "covered_before": [
+            0,
+            1,
+            3
+          ],
+          "covered_after": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "set": "existing",
+          "case": "organic-optics",
+          "decision": "graphics",
+          "selected": [
+            "praxis:examples:prism-optical-matter",
+            "open-design:examples:frame-liquid-bg-hero",
+            "praxis:examples:vesper-living-atmosphere"
+          ],
+          "trial": [
+            "praxis:examples:prism-optical-matter",
+            "open-design:examples:frame-liquid-bg-hero",
+            "praxis:examples:vesper-living-atmosphere"
+          ],
+          "reason": "no safe coverage-improving swap",
+          "groups_before": {
+            "atmosphere": [
+              "praxis:examples:vesper-living-atmosphere"
+            ],
+            "optics": [
+              "praxis:examples:prism-optical-matter"
+            ]
+          },
+          "groups_after": {
+            "atmosphere": [
+              "praxis:examples:vesper-living-atmosphere"
+            ],
+            "optics": [
+              "praxis:examples:prism-optical-matter"
+            ]
+          },
+          "replacement": null,
+          "covered_before": [
+            0,
+            1,
+            2
+          ],
+          "covered_after": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "set": "existing",
+          "case": "organic-optics",
+          "decision": "composition",
+          "selected": [
+            "praxis:examples:prism-optical-matter",
+            "open-design:examples:frame-liquid-bg-hero",
+            "praxis:examples:vesper-living-atmosphere"
+          ],
+          "trial": [
+            "praxis:examples:prism-optical-matter",
+            "open-design:examples:frame-liquid-bg-hero",
+            "praxis:examples:vesper-living-atmosphere"
+          ],
+          "reason": "no safe coverage-improving swap",
+          "groups_before": {
+            "atmosphere": [
+              "praxis:examples:vesper-living-atmosphere"
+            ],
+            "optics": [
+              "praxis:examples:prism-optical-matter"
+            ]
+          },
+          "groups_after": {
+            "atmosphere": [
+              "praxis:examples:vesper-living-atmosphere"
+            ],
+            "optics": [
+              "praxis:examples:prism-optical-matter"
+            ]
+          },
+          "replacement": null,
+          "covered_before": [
+            0,
+            1,
+            2
+          ],
+          "covered_after": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "set": "existing",
+          "case": "native-only",
+          "decision": "motion",
+          "selected": [
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "trial": [
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "reason": "not a full eligible compound shortlist",
+          "groups_before": {
+            "native_typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ]
+          },
+          "groups_after": {
+            "native_typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ]
+          },
+          "replacement": null,
+          "covered_before": null,
+          "covered_after": null
+        },
+        {
+          "set": "existing",
+          "case": "native-only",
+          "decision": "implementation",
+          "selected": [
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "trial": [
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "reason": "not a full eligible compound shortlist",
+          "groups_before": {
+            "native_typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ]
+          },
+          "groups_after": {
+            "native_typography": [
+              "praxis:examples:aurora-kinetic-typography"
+            ]
+          },
+          "replacement": null,
+          "covered_before": null,
+          "covered_after": null
+        },
+        {
+          "set": "existing",
+          "case": "motion-accessibility",
+          "decision": "verification",
+          "selected": [
+            "uupm:ux-guidelines:9"
+          ],
+          "trial": [
+            "uupm:ux-guidelines:9"
+          ],
+          "reason": "not a full eligible compound shortlist",
+          "groups_before": {
+            "story": []
+          },
+          "groups_after": {
+            "story": []
+          },
+          "replacement": null,
+          "covered_before": null,
+          "covered_after": null
+        },
+        {
+          "set": "existing",
+          "case": "motion-accessibility",
+          "decision": "interaction",
+          "selected": [
+            "uupm:ux-guidelines:9"
+          ],
+          "trial": [
+            "uupm:ux-guidelines:9"
+          ],
+          "reason": "not a full eligible compound shortlist",
+          "groups_before": {
+            "story": []
+          },
+          "groups_after": {
+            "story": []
+          },
+          "replacement": null,
+          "covered_before": null,
+          "covered_after": null
+        },
+        {
+          "set": "existing",
+          "case": "nonvisual",
+          "decision": "graphics",
+          "selected": [],
+          "trial": [],
+          "reason": "not a full eligible compound shortlist",
+          "groups_before": {},
+          "groups_after": {},
+          "replacement": null,
+          "covered_before": null,
+          "covered_after": null
+        },
+        {
+          "set": "existing",
+          "case": "genre-diversity",
+          "decision": "composition",
+          "selected": [
+            "open-design:templates:blog-post"
+          ],
+          "trial": [
+            "open-design:templates:blog-post"
+          ],
+          "reason": "not a full eligible compound shortlist",
+          "groups_before": {
+            "article": [
+              "open-design:templates:blog-post"
+            ]
+          },
+          "groups_after": {
+            "article": [
+              "open-design:templates:blog-post"
+            ]
+          },
+          "replacement": null,
+          "covered_before": null,
+          "covered_after": null
+        },
+        {
+          "set": "existing",
+          "case": "genre-diversity",
+          "decision": "direction",
+          "selected": [
+            "uupm:styles:editorial-grid-magazine",
+            "uupm:typography:14",
+            "praxis:styles:atmospheric-botanical-editorial"
+          ],
+          "trial": [
+            "uupm:styles:editorial-grid-magazine",
+            "uupm:typography:14",
+            "praxis:styles:atmospheric-botanical-editorial"
+          ],
+          "reason": "not a full eligible compound shortlist",
+          "groups_before": {
+            "article": []
+          },
+          "groups_after": {
+            "article": []
+          },
+          "replacement": null,
+          "covered_before": null,
+          "covered_after": null
+        },
+        {
+          "set": "new",
+          "case": "museum-exhibit",
+          "decision": "composition",
+          "selected": [
+            "praxis:examples:vesper-living-atmosphere",
+            "praxis:examples:solstice-field-experience",
+            "open-design:examples:html-ppt-zhangzara-biennale-yellow"
+          ],
+          "trial": [
+            "praxis:examples:vesper-living-atmosphere",
+            "praxis:examples:solstice-field-experience",
+            "open-design:examples:html-ppt-zhangzara-biennale-yellow"
+          ],
+          "reason": "no safe coverage-improving swap",
+          "groups_before": {
+            "sculpture": [],
+            "type": [],
+            "atmosphere": [
+              "praxis:examples:vesper-living-atmosphere"
+            ]
+          },
+          "groups_after": {
+            "sculpture": [],
+            "type": [],
+            "atmosphere": [
+              "praxis:examples:vesper-living-atmosphere"
+            ]
+          },
+          "replacement": null,
+          "covered_before": [
+            3
+          ],
+          "covered_after": [
+            3
+          ]
+        },
+        {
+          "set": "new",
+          "case": "craft-showroom",
+          "decision": "composition",
+          "selected": [
+            "praxis:examples:forma-geometry-of-light",
+            "mengto:knowledge:3d:3d-orbit-inspect-demo",
+            "praxis:examples:expanding-gallery"
+          ],
+          "trial": [
+            "praxis:examples:forma-geometry-of-light",
+            "mengto:knowledge:3d:3d-orbit-inspect-demo",
+            "praxis:examples:expanding-gallery"
+          ],
+          "reason": "no safe coverage-improving swap",
+          "groups_before": {
+            "geometry": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "product": [],
+            "gallery": [
+              "praxis:examples:expanding-gallery"
+            ]
+          },
+          "groups_after": {
+            "geometry": [
+              "praxis:examples:forma-geometry-of-light"
+            ],
+            "product": [],
+            "gallery": [
+              "praxis:examples:expanding-gallery"
+            ]
+          },
+          "replacement": null,
+          "covered_before": [
+            1,
+            3
+          ],
+          "covered_after": [
+            1,
+            3
+          ]
+        },
+        {
+          "set": "new",
+          "case": "music-release",
+          "decision": "motion",
+          "selected": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography",
+            "open-design:examples:html-ppt-zhangzara-broadside"
+          ],
+          "trial": [
+            "praxis:examples:solstice-field-experience",
+            "praxis:examples:aurora-kinetic-typography",
+            "praxis:examples:nebula-order-within-chaos"
+          ],
+          "reason": "coverage-improving swap",
+          "groups_before": {
+            "type": [
+              "praxis:examples:aurora-kinetic-typography"
+            ],
+            "particles": [
+              "praxis:examples:solstice-field-experience"
+            ],
+            "story": [
+              "praxis:examples:solstice-field-experience"
+            ]
+          },
+          "groups_after": {
+            "type": [
+              "praxis:examples:aurora-kinetic-typography"
+            ],
+            "particles": [
+              "praxis:examples:nebula-order-within-chaos",
+              "praxis:examples:solstice-field-experience"
+            ],
+            "story": [
+              "praxis:examples:solstice-field-experience"
+            ]
+          },
+          "replacement": {
+            "added": "praxis:examples:nebula-order-within-chaos",
+            "removed": "open-design:examples:html-ppt-zhangzara-broadside",
+            "score": 15.538428,
+            "removed_score": 18.08501,
+            "gained_clauses": [
+              2
+            ],
+            "lost_clauses": []
+          },
+          "covered_before": [
+            1,
+            3
+          ],
+          "covered_after": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "set": "new",
+          "case": "gallery-control",
+          "decision": "interaction",
+          "selected": [
+            "praxis:examples:expanding-gallery"
+          ],
+          "trial": [
+            "praxis:examples:expanding-gallery"
+          ],
+          "reason": "not a full eligible compound shortlist",
+          "groups_before": {
+            "gallery": [
+              "praxis:examples:expanding-gallery"
+            ]
+          },
+          "groups_after": {
+            "gallery": [
+              "praxis:examples:expanding-gallery"
+            ]
+          },
+          "replacement": null,
+          "covered_before": null,
+          "covered_after": null
+        },
+        {
+          "set": "new",
+          "case": "documentation",
+          "decision": "composition",
+          "selected": [
+            "open-design:templates:blog-post",
+            "open-design:examples:blog-post",
+            "uupm:products:67"
+          ],
+          "trial": [
+            "open-design:templates:blog-post",
+            "open-design:examples:blog-post",
+            "uupm:products:67"
+          ],
+          "reason": "no safe coverage-improving swap",
+          "groups_before": {
+            "article": [
+              "open-design:templates:blog-post"
+            ]
+          },
+          "groups_after": {
+            "article": [
+              "open-design:templates:blog-post"
+            ]
+          },
+          "replacement": null,
+          "covered_before": [
+            1,
+            2,
+            3
+          ],
+          "covered_after": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "set": "new",
+          "case": "finance-operations",
+          "decision": "interaction",
+          "selected": [
+            "uupm:ui-reasoning:6",
+            "uupm:products:24",
+            "uupm:ui-reasoning:7"
+          ],
+          "trial": [
+            "uupm:ui-reasoning:6",
+            "uupm:products:24",
+            "uupm:ui-reasoning:7"
+          ],
+          "reason": "no safe coverage-improving swap",
+          "groups_before": {},
+          "groups_after": {},
+          "replacement": null,
+          "covered_before": [],
+          "covered_after": []
+        },
+        {
+          "set": "new",
+          "case": "css-restriction",
+          "decision": "motion",
+          "selected": [
+            "open-design:examples:frame-logo-outro",
+            "uupm:motion:15",
+            "open-design:skills:brand-guidelines"
+          ],
+          "trial": [
+            "open-design:examples:frame-logo-outro",
+            "uupm:motion:15",
+            "open-design:skills:brand-guidelines"
+          ],
+          "reason": "not a full eligible compound shortlist",
+          "groups_before": {},
+          "groups_after": {},
+          "replacement": null,
+          "covered_before": null,
+          "covered_after": null
+        },
+        {
+          "set": "new",
+          "case": "backend-control",
+          "decision": "graphics",
+          "selected": [],
+          "trial": [],
+          "reason": "not a full eligible compound shortlist",
+          "groups_before": {},
+          "groups_after": {},
+          "replacement": null,
+          "covered_before": null,
+          "covered_after": null
+        }
+      ]
+    }
+  },
+  "regression": {
+    "run": 52236441016,
+    "checks": [
+      {
+        "name": "validate",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/S-Pillow/praxis/actions/runs/52236441016/job/161535724635"
+      },
+      {
+        "name": "validate-windows",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/S-Pillow/praxis/actions/runs/52236441016/job/161535724240"
+      },
+      {
+        "name": "coverage",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/S-Pillow/praxis/actions/runs/52236435235/job/161535706720"
+      }
+    ]
+  },
+  "local_browser": {
+    "source_sha256": "615fea37cca196f5bd2545a5583843b5dc96833c05e2dbba3436a7f2664caa88",
+    "chromium": "PASS",
+    "rendered_animation": "PASS",
+    "static_after_disable": "PASS",
+    "palettes": "PASS",
+    "keyboard_with_js_disabled": "PASS",
+    "reduced_motion": "PASS",
+    "forced_colors": "PASS",
+    "narrow_layout": "PASS",
+    "scope": "set_content local browser, file URL blocked; no real device or owner validation"
+  }
+}

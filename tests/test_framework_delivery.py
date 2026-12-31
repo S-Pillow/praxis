@@ -14,8 +14,8 @@ from scripts import framework_delivery as d
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / 'scripts/framework_delivery.py'
-# Independent exact line oracle from v8.11 entry step 2, not helper constants.
-STEP2_REQUIRED = set(range(138, 208)) | set(range(303, 345)) | set(range(614, 640)) | {
+# Independent exact line oracle from v8.12 entry step 2, not helper constants.
+STEP2_REQUIRED = set(range(138, 208)) | set(range(285, 345)) | set(range(614, 640)) | {
     93, 106, 216, 217, 226, 228, 230, 349, 350,
 }
 
@@ -84,6 +84,9 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(seen[:42], list(range(1, 43)))
         self.assertLess(seen.index(458), seen.index(93))
         self.assertEqual(seen.count(106), 1)
+        self.assertEqual(seen[seen.index(285):seen.index(302)+1], list(range(285,303)))
+        self.assertLess(seen.index(302), seen.index(614))
+        self.assertIn(b'Material implementation selection check.', b''.join(frames))
         self.assertIn(self.lines[105], b''.join(frames))
         self.assertTrue(all(len(x) <= 8192 for x in frames))
         self.assertTrue(p.check(b''.join(frames))['transport_complete'])
@@ -132,7 +135,7 @@ class DeliveryTests(unittest.TestCase):
     def test_missing_index_full_fallback(self):
         (self.root / 'manifest.json').unlink()
         p = d.make_plan(d.Projection.load(self.root), 'full', max_output=4096)
-        self.assertEqual(read_frames(self.frames(p), self.lines), list(range(1,1455)))
+        self.assertEqual(read_frames(self.frames(p), self.lines), list(range(1,1456)))
         self.assertTrue(all(len(x) <= 4096 for x in self.frames(p)))
 
     def test_missing_or_corrupt_canonical_blocks(self):

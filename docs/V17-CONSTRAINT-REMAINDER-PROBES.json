@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "scope": "Remaining issue #40 behavior, frozen before implementation. Positive terms must stay searchable; every listed prohibition must survive. The guard cases are lists in which the later items really are prohibited.",
+  "clauses": [
+    {"text": "No assets or dependencies, responsive keyboard accessible reduced motion", "prohibited": ["assets", "dependencies"], "positive": ["keyboard", "accessible", "reduced", "motion"], "origin": "V17-CONSTRAINT-CORRECTION open fragment"},
+    {"text": "No parallax, and I want notes, not a complete working demo.", "prohibited": ["parallax"], "positive": ["notes"], "origin": "V17-RESOURCE-FORM-PROBES retained miss"},
+    {"text": "No gradients and we need a calm reading rhythm.", "prohibited": ["gradients"], "positive": ["calm", "reading", "rhythm"]},
+    {"text": "No parallax, use simple fades.", "prohibited": ["parallax"], "positive": ["simple", "fades"]},
+    {"text": "No WebGL, prefer CSS animation.", "prohibited": ["webgl"], "positive": ["css", "animation"]},
+    {"text": "Avoid popups, show inline errors.", "prohibited": ["popups"], "positive": ["inline", "errors"]},
+    {"text": "Without a carousel, high contrast and screen reader support.", "prohibited": ["carousel"], "positive": ["contrast", "screen", "reader"]},
+    {"text": "No tiny text, keyboard traps or low contrast.", "prohibited": ["tiny text", "keyboard traps", "low contrast"], "positive": [], "guard": true},
+    {"text": "Do not add gradients, show popups, or use parallax.", "prohibited": ["gradients", "popups", "parallax"], "positive": [], "guard": true},
+    {"text": "No parallax, autoplay, flashing.", "prohibited": ["parallax", "autoplay", "flashing"], "positive": [], "guard": true},
+    {"text": "No low contrast, keyboard traps.", "prohibited": ["low contrast", "keyboard traps"], "positive": [], "guard": true},
+    {"text": "Never use dark mode, glassmorphism and neon.", "prohibited": ["dark mode", "glassmorphism", "neon"], "positive": [], "guard": true}
+  ],
+  "stack": [
+    {"query": "Design a settings page with long lists, memoized rows and fast rendering.", "platform": null, "framework_allowed": false},
+    {"query": "Design a settings page with long lists, memoized rows and fast rendering.", "platform": "web", "framework_allowed": false},
+    {"query": "Improve list rendering performance and keyboard navigation in our React app.", "platform": "web", "framework_allowed": true}
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "parent": "6224a8227560fd089d65d6cc5e25985380bedb70",
+  "source_commit": "0783da5dcbd30cce47018af7988a6c0156b411bb",
+  "source_path": "catalog/examples/undertow-current-field.html",
+  "source_blob_sha1": "78f99e38eef4d8a8cd4eb04d9bf8ae54b7b57f84",
+  "source_sha256": "efe69a6ed1d1748d0c2372d72eb4bab0b37692a685a4b985a75e07a06281eddd",
+  "new_ids": [
+    "praxis:examples:undertow-current-field"
+  ],
+  "scope": "One original complete composition, no third-party code or assets; no new mandatory guidance, technology preference, or extra lookup.",
+  "overlap_review": {
+    "baseline": "V17-DESIGN-COVERAGE.md: all 5500 historical production records previously audited; current 5510, frozen corpus unchanged",
+    "targeted_screen": "Eight current datasets parsed: open-design-examples (193), templates (114), skills (197), design systems (198), uupm-motion (17), hallmark-design-knowledge (4), mengto-design-knowledge (123), impeccable-knowledge (45). 891 total targeted rows. Lexical screen for particles, field, fluid distortion, flow field, WebGL/WebGPU; not new exhaustive semantic audit of all 5510.",
+    "existing": [
+      "open-design:examples:webgl-particle-galaxy",
+      "open-design:examples:frame-liquid-bg-hero",
+      "open-design:skills:shader-dev",
+      "open-design:templates:webgl-experience",
+      "mengto:knowledge:web-design:ambient-section-particles",
+      "mengto:knowledge:web-design:shaders-cursor-ripples",
+      "mengto:knowledge:web-design:globe-particles",
+      "UX-M01–16 / B01–12 / CAP-G01–10: relevant guidance UX-M07/M09/M13–16, B09, CAP-G04/G05 already exists"
+    ],
+    "distinct_value": "Complete native Canvas 2D interactive study combining two views of one field; browser-observed responses, pause, keyboard/touch controls and static alternative; no duplication of generic particle/shader advice."
+  },
+  "browser_check": {
+    "engine": "Local Chromium Playwright set_content (file:// navigation blocked by host)",
+    "result": "PASS within listed local checks",
+    "animated_pixels_percent": 13.69,
+    "paused_pixels_percent": 0,
+    "keyboard_pulse_pixels_percent": 18.67,
+    "pointer_pulse_pixels_percent": 15.36,
+    "mobile_touch_pixels_percent": 43.87,
+    "keyboard_range": "PASS",
+    "reset": "PASS",
+    "dynamic_reduced_motion": "PASS",
+    "mobile_no_overflow": "PASS",
+    "no_js_fallback": "PASS",
+    "page_errors": [],
+    "desktop_observed_raf_ms": {
+      "median": 16.7,
+      "max": 16.8,
+      "samples": 60
+    },
+    "method": "Rendered screenshots compared over 500 ms; luminance-difference pixel fraction, excluding one-pixel rasterization edge. Initial 7.05% short-trail animation failed the 10% study-specific check; lengthened directional strokes and removed per-mark DOM range reads. Initial reset screenshot differed by 0.02% exclusively on outer raster edge; interior comparison used thereafter. Pointer movement exercised with animation active, isolated pointer press comparison while paused. One-second frame callback sample with particles active; not device-wide or sustained performance measurement.",
+    "limits": "No independent observer or owner acceptance, Firefox/Edge/Safari test for this artifact, real mobile, AT, isolated hover attribution, offscreen-loop verification or long-session performance. No physical fluid or shader claim. Actual screenshot previews reviewed."
+  },
+  "owner_observation": {
+    "date": "2026-12-27",
+    "observer": "Steven Pillow, decision owner",
+    "statement": "Works great across firefox, Edge, and Chrome desktop",
+    "classification": "positive owner experiential assessment across three named desktop browsers; exact browser builds, tested file hash and criterion-level observations not independently captured",
+    "remaining_limits": [
+      "Safari desktop/mobile",
+      "physical mobile",
+      "assistive technology",
+      "sustained performance"
+    ]
+  },
+  "candidate_ci": {
+    "commit": "d4e9c090d38615a11dea2a2ca799dd4f7feaa634",
+    "run": 52187812087,
+    "linux": "success",
+    "windows": "success"
+  }
+}

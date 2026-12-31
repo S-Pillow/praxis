@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tactile · Eight controls you can feel</title>
+<link rel="stylesheet" href="controls.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e3e6e4;color:#1d2321;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:40px clamp(18px,4vw,56px) 26px;max-width:1400px;margin:auto}h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.04em;margin:0 0 12px}header p{margin:0;max-width:36em;font-size:19px}
+main{display:grid;grid-template-columns:repeat(12,1fr);max-width:1400px;margin:auto;padding:0 clamp(18px,4vw,56px) 56px;gap:2px}
+section{grid-column:span 3;background:#f4f5f3;padding:18px 18px 16px;display:grid;grid-template-rows:auto 1fr auto;min-height:330px;min-width:0}section.w{grid-column:span 4}section.x{grid-column:span 5}section.h{grid-column:span 6}
+h2{font-size:18px;margin:0}.stage{display:grid;place-items:center;padding:26px 0}.state{margin:0;font-weight:650;min-height:1.5em}.by{margin:0;font-size:14px;color:#545d59}
+.keys{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media(max-width:1050px){section,section.w,section.x{grid-column:span 6}}@media(max-width:640px){section,section.w,section.x,section.h{grid-column:1/-1;min-height:0}}
+</style>
+</head>
+<body>
+<header><h1>Tactile</h1><p>Eight controls that behave like objects. Each one is a real form control, so it works with a keyboard, a finger or a mouse.</p></header>
+<main>
+<section><h2>Lever switch</h2><div class="stage"><label class="tc-lever"><span class="tc-hide">Pump</span><input type="checkbox" role="switch" id="lever"><span class="arm"></span><span class="slot"></span></label></div><div><p class="state" id="lever-out">Pump off</p><p class="by">After njesenberger</p></div></section>
+<section class="x"><h2>Rotary selector</h2><div class="stage"><fieldset class="tc-knob" id="knob"><legend>Heat</legend><label style="--turn:-60deg"><input type="radio" name="heat" value="1" data-step="1" checked>1</label><label style="--turn:-30deg"><input type="radio" name="heat" value="2" data-step="2">2</label><label style="--turn:0deg"><input type="radio" name="heat" value="3" data-step="3">3</label><label style="--turn:30deg"><input type="radio" name="heat" value="4" data-step="4">4</label><label style="--turn:60deg"><input type="radio" name="heat" value="5" data-step="5">5</label><span class="dial"></span></fieldset></div><div><p class="state" id="knob-out">Heat 1</p><p class="by">After Subaashbala</p></div></section>
+<section class="w"><h2>Guarded stop</h2><div class="stage"><div class="tc-stop"><span><button type="button" id="stop" aria-pressed="false">STOP</button></span></div></div><div><p class="state" id="stop-out" role="status">Running</p><p class="by">After NguyenHaiNam24082000</p></div></section>
+<section class="w"><h2>Key caps</h2><div class="stage"><div class="keys"><button type="button" class="tc-key" data-key="Esc"><span>esc</span></button><button type="button" class="tc-key" data-key="Shift"><span>shift</span></button><button type="button" class="tc-key" data-key="Enter" style="--cap:#c8471b;min-width:118px"><span>enter</span></button></div></div><div><p class="state" id="key-out" role="status">Press a key</p><p class="by">After dylanharriscameron</p></div></section>
+<section class="w"><h2>Offset field</h2><div class="stage"><div class="tc-field"><label for="title">Zine title</label><input id="title" type="text" autocomplete="off" maxlength="24"></div></div><div><p class="state" id="title-out">Untitled</p><p class="by">After 0xnihilism</p></div></section>
+<section class="w"><h2>Save ribbon</h2><div class="stage"><label class="tc-save"><input type="checkbox" id="save" aria-label="Save this recipe"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="22"/><path d="M27 4v27l-11-8.500L5 31V4a4 4 0 0 1 4-4h14a4 4 0 0 1 4 4z"/></svg><span class="off">Save</span><span class="on">Saved</span></label></div><div><p class="state" id="save-out">Not in your list</p><p class="by">After Galahhad</p></div></section>
+<section class="h"><h2>Framed tip</h2><div class="stage" style="padding-top:110px"><span class="tc-tip"><button type="button" aria-describedby="tip">What is a star day?</button><span role="tooltip" id="tip">A day that counts twice toward your streak.</span></span></div><div><p class="state">Hover, focus or tap</p><p class="by">After SelfMadeSystem</p></div></section>
+<section class="h"><h2>Stillness switch</h2><div class="stage"><label class="tc-still"><input type="checkbox" role="switch" id="still"><svg viewBox="0 0 74 40" aria-hidden="true"><g><circle class="trail" cx="13" cy="20" r="11"/><circle class="trail" cx="25" cy="20" r="11"/><circle class="trail" cx="38" cy="20" r="11"/><circle class="ball" cx="54" cy="20" r="12"/></g><path class="bar" d="M22 37 52 3"/></svg><span>Reduce motion</span></label></div><div><p class="state" id="still-out">Controls animate</p><p class="by">After Type-Delta</p></div></section>
+</main>
+<script src="controls.js"></script>
+<script>
+const $ = id => document.getElementById(id), say = (id, text) => { $(id + '-out').textContent = text; };
+$('lever').onchange = e => say('lever', e.target.checked ? 'Pump on' : 'Pump off');
+$('knob').onchange = e => say('knob', 'Heat ' + e.target.value);
+$('stop').onclick = () => { const down = $('stop').getAttribute('aria-pressed') !== 'true'; $('stop').setAttribute('aria-pressed', down); say('stop', down ? 'Stopped. Press again to release.' : 'Running'); };
+for (const key of document.querySelectorAll('.tc-key')) key.onclick = () => say('key', key.dataset.key + ' pressed');
+$('title').oninput = e => say('title', e.target.value.trim() || 'Untitled');
+$('save').onchange = e => say('save', e.target.checked ? 'In your list' : 'Not in your list');
+$('still').onchange = e => { document.body.classList.toggle('tc-calm', e.target.checked); say('still', e.target.checked ? 'Controls change without animation' : 'Controls animate'); };
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { $('still').checked = true; $('still').onchange({target: $('still')}); }
+</script>
+</body>
+</html>

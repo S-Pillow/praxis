@@ -1,0 +1,1958 @@
+{
+  "source_catalog_commit": "237ba9f171e7f81653c07c1c4c69f945137938c9",
+  "source_upstream_commit": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+  "scope": "complete recovery of 242 identified Open Design block-scalar description defects; pinned description-only recovery",
+  "recoveries": [
+    {
+      "catalog_id": "open-design:skills:8-bit-orbit-video-template",
+      "source_path": "packages/content/assets/open-design/skills/8-bit-orbit-video-template/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "e08190fa6449b2da53d10ff9d526c6e40c503097",
+      "old_description": "|",
+      "recovered_description": "Hyperframes-based video template for retro pixel deck motion design. Use when users want a high-fidelity, multi-scene HTML-to-video composition with advanced transitions, interactive preview controls, and ready-to-render default style."
+    },
+    {
+      "catalog_id": "open-design:skills:ad-creative",
+      "source_path": "packages/content/assets/open-design/skills/ad-creative/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "81e5543b7408aa669624e596582a08c0af128b69",
+      "old_description": "|",
+      "recovered_description": "Generate and iterate ad creative including headlines, descriptions, and primary text. Useful for paid social and search ad iteration."
+    },
+    {
+      "catalog_id": "open-design:skills:after-hours-editorial-template",
+      "source_path": "packages/content/assets/open-design/skills/after-hours-editorial-template/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "73002addbc3a6590dbb912cb605c60b1c4214576",
+      "old_description": "|",
+      "recovered_description": "Luxury dark-editorial HyperFrames template for three-page cinematic storyboards, inspired by haute couture title cards and magazine chapter spreads. Use when the user asks for premium fashion-style motion pages, moody serif-led storytelling, or a high-end dark presentation aesthetic with rich transitions."
+    },
+    {
+      "catalog_id": "open-design:skills:agent-browser",
+      "source_path": "packages/content/assets/open-design/skills/agent-browser/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "faa01448e79428d3841d36c5a6716ba643ffc2ce",
+      "old_description": "|",
+      "recovered_description": "Browser automation CLI for AI agents. Use when the user needs to inspect, test, or automate browser behavior: navigating pages, filling forms, clicking buttons, taking screenshots, extracting page data, reading selected OpenDesign browser-tab context, testing web apps, dogfooding OpenDesign previews, QA, bug hunts, or reviewing app quality. Prefer local OpenDesign preview URLs unless the user explicitly asks for external browsing."
+    },
+    {
+      "catalog_id": "open-design:skills:ai-music-album",
+      "source_path": "packages/content/assets/open-design/skills/ai-music-album/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "32029ec403dbd6a671371c9508db4f1d94426745",
+      "old_description": "|",
+      "recovered_description": "Full-lifecycle AI music album production — concept, lyric drafting, track sequencing, and export. Useful for indie album experiments and brand soundtracks."
+    },
+    {
+      "catalog_id": "open-design:skills:algorithmic-art",
+      "source_path": "packages/content/assets/open-design/skills/algorithmic-art/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "7b4478274d4879ed28128de984601d4f9dac4dc1",
+      "old_description": "|",
+      "recovered_description": "Create generative art using p5.js with seeded randomness so every render is reproducible. Useful for procedural posters, motion-style stills, and artistic frame studies."
+    },
+    {
+      "catalog_id": "open-design:skills:apple-hig",
+      "source_path": "packages/content/assets/open-design/skills/apple-hig/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "c104c85f65f0a98c348e710231da054dea338eb1",
+      "old_description": "|",
+      "recovered_description": "Apple Human Interface Guidelines as 14 agent skills covering platforms, foundations, components, patterns, inputs, and technologies for iOS, macOS, visionOS, watchOS, and tvOS."
+    },
+    {
+      "catalog_id": "open-design:skills:artifacts-builder",
+      "source_path": "packages/content/assets/open-design/skills/artifacts-builder/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "8fc79e4eac8d7551953b98ee7ebbce38fb60f090",
+      "old_description": "|",
+      "recovered_description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui)."
+    },
+    {
+      "catalog_id": "open-design:skills:brainstorming",
+      "source_path": "packages/content/assets/open-design/skills/brainstorming/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "f7939886503208debbb8fabf8daf5fae6a91b25f",
+      "old_description": "|",
+      "recovered_description": "Transform rough ideas into fully-formed designs through structured questioning and alternative exploration. Useful early in concept work."
+    },
+    {
+      "catalog_id": "open-design:skills:brand-extract",
+      "source_path": "packages/content/assets/open-design/skills/brand-extract/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "75c71a4fc0d5d4a4916a8d86334330cc8d21eec8",
+      "old_description": "|",
+      "recovered_description": "Extract a complete Brand Kit from a live website by driving the in-app browser. Use when a brand-extraction project opens with a site in the Browser tab, or when the user asks to \"extract a brand\", \"pull the brand from <url>\", \"get the colors/fonts/logo from this site\", or build a brand/design system from a reference website. Pairs with the agent-browser tool for measurement and pauses for the user when an anti-bot wall blocks the page."
+    },
+    {
+      "catalog_id": "open-design:skills:brand-guidelines",
+      "source_path": "packages/content/assets/open-design/skills/brand-guidelines/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "1236988d32c5ee510f7db43f26993a503b1b5244",
+      "old_description": "|",
+      "recovered_description": "Apply Anthropic's official brand colors and typography to artifacts for consistent visual identity and professional design standards. A reference for shaping your own."
+    },
+    {
+      "catalog_id": "open-design:skills:brandkit",
+      "source_path": "packages/content/assets/open-design/skills/brandkit/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "3ef674ac63c51684d412f108dff91bd7a22eaab4",
+      "old_description": "|",
+      "recovered_description": "Premium brand-kit image generation skill for creating high-end brand-guidelines boards, logo systems, identity decks, and visual-world presentations. Trained for minimalist, cinematic, editorial, dark-tech, luxury, cultural, security, gaming, developer-tool, and consumer-app brand systems. Optimized for intentional logo concepting, refined composition, sparse typography, strong symbolic meaning, premium mockups, art-directed imagery, and flexible grid layouts."
+    },
+    {
+      "catalog_id": "open-design:skills:brutalist-skill",
+      "source_path": "packages/content/assets/open-design/skills/brutalist-skill/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "2de71a98dba569c83d7fac590e395ae08811fdb6",
+      "old_description": "|",
+      "recovered_description": "Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics. Rigid grids, extreme type scale contrast, utilitarian color, analog degradation effects. For data-heavy dashboards, portfolios, or editorial sites that need to feel like declassified blueprints."
+    },
+    {
+      "catalog_id": "open-design:skills:canvas-design",
+      "source_path": "packages/content/assets/open-design/skills/canvas-design/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "1dea249fdf2ec1f5dbd1562e21b3eab7e892a707",
+      "old_description": "|",
+      "recovered_description": "Create beautiful visual art in PNG and PDF documents using design philosophy and aesthetic principles for posters, illustrations, and static pieces."
+    },
+    {
+      "catalog_id": "open-design:skills:color-expert",
+      "source_path": "packages/content/assets/open-design/skills/color-expert/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "f635bdaeed0aa702741076034ea3cf7de0ae9e12",
+      "old_description": "|",
+      "recovered_description": "Color science expert skill with 286K words of reference material covering OKLCH/OKLAB, palette generation, accessibility/contrast, color naming, pigment mixing, and historical color theory."
+    },
+    {
+      "catalog_id": "open-design:skills:competitive-ads-extractor",
+      "source_path": "packages/content/assets/open-design/skills/competitive-ads-extractor/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "09ad9b461651d1914385a9a7e6b8d84e2a61e736",
+      "old_description": "|",
+      "recovered_description": "Extract and analyze competitors' ads from ad libraries to understand messaging and creative approaches that resonate."
+    },
+    {
+      "catalog_id": "open-design:skills:copywriting",
+      "source_path": "packages/content/assets/open-design/skills/copywriting/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "532243a88a441a83e0ebc05daad5764253423c1a",
+      "old_description": "|",
+      "recovered_description": "Write and rewrite marketing copy for landing pages, homepages, and ads. Useful as a copy chief partner during launches."
+    },
+    {
+      "catalog_id": "open-design:skills:creative-director",
+      "source_path": "packages/content/assets/open-design/skills/creative-director/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "9152d39408590bd65d82d34218640378bff4f2cd",
+      "old_description": "|",
+      "recovered_description": "AI creative director with recursive self-assessment: 20+ methodologies (SIT, TRIZ, Bisociation, SCAMPER, Synectics), 3-axis evaluation calibrated against Cannes/D&AD/HumanKind, 5-phase process from brief to presentation."
+    },
+    {
+      "catalog_id": "open-design:skills:d3-visualization",
+      "source_path": "packages/content/assets/open-design/skills/d3-visualization/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "31c621f25b40ca171ed0bca1a57277df8b949e89",
+      "old_description": "|",
+      "recovered_description": "Teaches the agent to produce D3 charts and interactive data visualizations. A comprehensive D3.js skill with examples across chart types and techniques giving the agent expert-level knowledge to generate complex, interactive visualizations. Useful for editorial dashboards, reports, data-rich prototypes, and explanatory graphics."
+    },
+    {
+      "catalog_id": "open-design:skills:design-brief",
+      "source_path": "packages/content/assets/open-design/skills/design-brief/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "3f24e0d9f08799a7bc50ce06437b6582a6f746ce",
+      "old_description": "|",
+      "recovered_description": "Parse a structured design brief written in I-Lang protocol format into a concrete design spec. Eliminates ambiguity from vague requests like \"make it professional\" by requiring explicit dimensions: palette, typography, layout, mood, density, and constraints. Trigger keywords: \"design brief\", \"create a design brief\", \"ilang brief\", \"structured brief\"."
+    },
+    {
+      "catalog_id": "open-design:skills:design-consultation",
+      "source_path": "packages/content/assets/open-design/skills/design-consultation/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "47b0b6729bc097e43253c617039b8fc47ce24696",
+      "old_description": "|",
+      "recovered_description": "Build a complete design system from scratch with creative risks and realistic product mockups. Useful for kickoff workshops and brand-from-zero work."
+    },
+    {
+      "catalog_id": "open-design:skills:design-md",
+      "source_path": "packages/content/assets/open-design/skills/design-md/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "0343bfc158d7b06a899b79e87b3f0e336faa7a3f",
+      "old_description": "|",
+      "recovered_description": "Create and manage DESIGN.md files. Useful for capturing design direction, tokens, and visual rules in a single source of truth."
+    },
+    {
+      "catalog_id": "open-design:skills:design-review",
+      "source_path": "packages/content/assets/open-design/skills/design-review/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "a9cc796649f5d478458a6769be3e57a99c6e890a",
+      "old_description": "|",
+      "recovered_description": "Designer Who Codes: visual audit then fixes with atomic commits and before/after screenshots. Useful for tightening shipped UI before launch."
+    },
+    {
+      "catalog_id": "open-design:skills:digits-fintech-swiss-template",
+      "source_path": "packages/content/assets/open-design/skills/digits-fintech-swiss-template/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "28d2cee04f527e3a255f5fed46ef8f8cc49e74eb",
+      "old_description": "|",
+      "recovered_description": "Swiss-grid fintech deck template in black / warm paper / neon-lime contrast. Use when users ask for premium data-story slides with strict modular layout, bold numeric cards, restrained motion, and keyboard/click navigation in one HTML file."
+    },
+    {
+      "catalog_id": "open-design:skills:doc",
+      "source_path": "packages/content/assets/open-design/skills/doc/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "80a393a37893463c93008ca59870871a3ac1aa9d",
+      "old_description": "|",
+      "recovered_description": "Read, create, and edit .docx documents with formatting and layout fidelity via OpenAI's document skill."
+    },
+    {
+      "catalog_id": "open-design:skills:docx",
+      "source_path": "packages/content/assets/open-design/skills/docx/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "641ecfa57ce72738863f10279e81bcb92df8e793",
+      "old_description": "|",
+      "recovered_description": "Create, edit, and analyze Word documents with tracked changes, comments, and formatting. Useful for design briefs, copy docs, and review-ready deliverables."
+    },
+    {
+      "catalog_id": "open-design:skills:domain-name-brainstormer",
+      "source_path": "packages/content/assets/open-design/skills/domain-name-brainstormer/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "d48603c0372d48f911fee0b5bf3839a8b7c65476",
+      "old_description": "|",
+      "recovered_description": "Generate creative domain name ideas and check availability across multiple TLDs including .com, .io, .dev, and .ai."
+    },
+    {
+      "catalog_id": "open-design:skills:ecommerce-image-workflow",
+      "source_path": "packages/content/assets/open-design/skills/ecommerce-image-workflow/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "eba4ef2ece8fefd38b963090fe44d53ffa32a376",
+      "old_description": "|",
+      "recovered_description": "Reference-product ecommerce image workflow for generating a compact set of product-faithful main, feature, and lifestyle images from real product reference photos. V1 requires uploaded product imagery and intentionally defers brief-only concept generation and platform-specific batch exports."
+    },
+    {
+      "catalog_id": "open-design:skills:editorial-burgundy-principles-template",
+      "source_path": "packages/content/assets/open-design/skills/editorial-burgundy-principles-template/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "cde485acda701f474eb96b2f51813ec55fc4a3f2",
+      "old_description": "|",
+      "recovered_description": "Editorial studio deck template in burgundy / blush / muted-gold palette. Use when users ask for premium manifesto or culture slides with pill tags, large typographic statements, principle cards, and guided keyboard/click navigation."
+    },
+    {
+      "catalog_id": "open-design:skills:emil-design-eng",
+      "source_path": "packages/content/assets/open-design/skills/emil-design-eng/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "70bcfdb5eb1731336d68b59fe2c3a59f19dfc1e6",
+      "old_description": "|",
+      "recovered_description": "This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great."
+    },
+    {
+      "catalog_id": "open-design:skills:emilkowalski-motion",
+      "source_path": "packages/content/assets/open-design/skills/emilkowalski-motion/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "622fd5e5dde2a05e43bde1e9ecc636955e652f13",
+      "old_description": "|",
+      "recovered_description": "Motion-design follow-up skill inspired by Emil Kowalski's animation guidance. Use after an interface exists to add tasteful micro-interactions, state transitions, and page motion with product-grade restraint."
+    },
+    {
+      "catalog_id": "open-design:skills:enhance-prompt",
+      "source_path": "packages/content/assets/open-design/skills/enhance-prompt/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "5fb3ff5971aba97c27892e91fd7a5371ad81093a",
+      "old_description": "|",
+      "recovered_description": "Improve prompts with design specs and UI/UX vocabulary. Useful for design-to-code workflows and clarifying requests for visual output."
+    },
+    {
+      "catalog_id": "open-design:skills:export-download-debugging",
+      "source_path": "packages/content/assets/open-design/skills/export-download-debugging/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "fca914452df39012f7382418289606c8fe803a2c",
+      "old_description": "|",
+      "recovered_description": "Diagnose and fix browser, preview, or Electron export/download failures, especially image export issues involving Save As, Blob/Data URLs, the File System Access API, createWritable failures, and 0 KB files."
+    },
+    {
+      "catalog_id": "open-design:skills:fal-3d",
+      "source_path": "packages/content/assets/open-design/skills/fal-3d/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "5d3d802c518658323634244386a9b30f2752adb9",
+      "old_description": "|",
+      "recovered_description": "Generate 3D models from text or images via fal.ai. Useful for game assets, AR previews, product mockups, and concept sculpting."
+    },
+    {
+      "catalog_id": "open-design:skills:fal-generate",
+      "source_path": "packages/content/assets/open-design/skills/fal-generate/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "abafe11f4bbf0902793a035f87c27659df7446d4",
+      "old_description": "|",
+      "recovered_description": "Generate images and videos using fal.ai AI models. Production-grade catalogue covering Flux, SDXL, ideogram, and other community-hosted endpoints."
+    },
+    {
+      "catalog_id": "open-design:skills:fal-image-edit",
+      "source_path": "packages/content/assets/open-design/skills/fal-image-edit/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "7be3a21785c2b774869c5d3800ac426d588ce511",
+      "old_description": "|",
+      "recovered_description": "AI-powered image editing with style transfer, background removal, object removal, and inpainting via fal.ai hosted models."
+    },
+    {
+      "catalog_id": "open-design:skills:fal-kling-o3",
+      "source_path": "packages/content/assets/open-design/skills/fal-kling-o3/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "0aebe96cbc60175f8cc94cd7ce8080b6883919f3",
+      "old_description": "|",
+      "recovered_description": "Generate images and videos with Kling O3 — Kling's most powerful model family — via fal.ai."
+    },
+    {
+      "catalog_id": "open-design:skills:fal-lip-sync",
+      "source_path": "packages/content/assets/open-design/skills/fal-lip-sync/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "8ba166967e9791ad705a7f026a1b3db325739b0e",
+      "old_description": "|",
+      "recovered_description": "Create talking head videos and lip sync audio to video via fal.ai. Useful for explainer avatars, multilingual dubbing previews, and social cuts."
+    },
+    {
+      "catalog_id": "open-design:skills:fal-realtime",
+      "source_path": "packages/content/assets/open-design/skills/fal-realtime/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "35fc5110d3db44fc5fafc4b76df7842428be2272",
+      "old_description": "|",
+      "recovered_description": "Real-time and streaming AI image generation via fal.ai. Suited for moodboard exploration, draft variations, and rapid creative iteration."
+    },
+    {
+      "catalog_id": "open-design:skills:fal-restore",
+      "source_path": "packages/content/assets/open-design/skills/fal-restore/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "5bf62f8a8de1cbec572b94174be182cf453e14a2",
+      "old_description": "|",
+      "recovered_description": "Restore and fix image quality — deblur, denoise, fix faces, and restore old documents using fal.ai's hosted restoration models."
+    },
+    {
+      "catalog_id": "open-design:skills:fal-train",
+      "source_path": "packages/content/assets/open-design/skills/fal-train/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "1ff6400d028754c25d1515d5bb22471c5535d336",
+      "old_description": "|",
+      "recovered_description": "Train custom AI models (LoRA) on fal.ai for personalized image generation tailored to a brand, character, or style."
+    },
+    {
+      "catalog_id": "open-design:skills:fal-tryon",
+      "source_path": "packages/content/assets/open-design/skills/fal-tryon/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "5a1b8fe9fd3959013ba6f2a4ad29e973a77387af",
+      "old_description": "|",
+      "recovered_description": "Virtual try-on — see how clothes look on a person via fal.ai's hosted try-on models. Useful for ecommerce, lookbooks, and styling experiments."
+    },
+    {
+      "catalog_id": "open-design:skills:fal-upscale",
+      "source_path": "packages/content/assets/open-design/skills/fal-upscale/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "d1589438d72ac8bff84d31889728c474b9ec342d",
+      "old_description": "|",
+      "recovered_description": "Upscale and enhance image and video resolution using AI super-resolution models hosted on fal.ai."
+    },
+    {
+      "catalog_id": "open-design:skills:fal-video-edit",
+      "source_path": "packages/content/assets/open-design/skills/fal-video-edit/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "9f0239c3d26680ecf2aaaea646f65d9f8f7225cc",
+      "old_description": "|",
+      "recovered_description": "Edit existing videos using AI — remix style, upscale, remove background, and add audio via fal.ai's hosted video models."
+    },
+    {
+      "catalog_id": "open-design:skills:fal-vision",
+      "source_path": "packages/content/assets/open-design/skills/fal-vision/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "c311957b80e1945f73f26c93765aff8edcb9d69f",
+      "old_description": "|",
+      "recovered_description": "Analyze images — segment objects, detect, run OCR, describe, and answer visual questions via fal.ai vision models."
+    },
+    {
+      "catalog_id": "open-design:skills:faq-page",
+      "source_path": "packages/content/assets/open-design/skills/faq-page/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "567f270c89793d983a9e6c0f1b93af76cab9b96d",
+      "old_description": "|",
+      "recovered_description": "A Frequently Asked Questions (FAQ) page with collapsible accordion sections, search functionality, and category filtering. Use when the brief asks for \"FAQ\", \"help center\", \"questions\", or \"support page\"."
+    },
+    {
+      "catalog_id": "open-design:skills:field-notes-editorial-template",
+      "source_path": "packages/content/assets/open-design/skills/field-notes-editorial-template/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "6d1f4ed1feeada74e082f8ce43599773190987f5",
+      "old_description": "|",
+      "recovered_description": "Editorial \"Field Notes\" report template with soft paper background, serif hero typography, rounded pastel insight cards, and a retention chart panel. Use when users ask for a premium magazine-style business report, board memo one-pager, or elegant data storytelling layout."
+    },
+    {
+      "catalog_id": "open-design:skills:figma-code-connect-components",
+      "source_path": "packages/content/assets/open-design/skills/figma-code-connect-components/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "b47a175b81e82871daa78ca8f6001daef1015b09",
+      "old_description": "|",
+      "recovered_description": "Connect Figma design components to code components using Code Connect so design-system updates flow into the codebase automatically."
+    },
+    {
+      "catalog_id": "open-design:skills:figma-create-design-system-rules",
+      "source_path": "packages/content/assets/open-design/skills/figma-create-design-system-rules/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "9cafa08b5dfd0bfc1784b39e5d49e299b0c508b9",
+      "old_description": "|",
+      "recovered_description": "Generate project-specific design system rules for Figma-to-code workflows. Useful for capturing tokens, naming, and lint rules in one source."
+    },
+    {
+      "catalog_id": "open-design:skills:figma-create-new-file",
+      "source_path": "packages/content/assets/open-design/skills/figma-create-new-file/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "10560470a72e526909c79b38d039290e4b5eb5f3",
+      "old_description": "|",
+      "recovered_description": "Create a new blank Figma Design or FigJam file. Useful as the first step in scripted design-system or workshop workflows."
+    },
+    {
+      "catalog_id": "open-design:skills:figma-generate-design",
+      "source_path": "packages/content/assets/open-design/skills/figma-generate-design/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "e03c4fe8c8c7fe8b8587d60a0e73a91b9a6edd50",
+      "old_description": "|",
+      "recovered_description": "Build or update screens in Figma from code or description using design system components. Translate app pages into Figma using design tokens."
+    },
+    {
+      "catalog_id": "open-design:skills:figma-generate-library",
+      "source_path": "packages/content/assets/open-design/skills/figma-generate-library/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "da4dd699393cc9ddf525166007d02a22f0a65dc9",
+      "old_description": "|",
+      "recovered_description": "Build or update a professional-grade design system library in Figma from a codebase. Useful for keeping the Figma source of truth in sync with shipped components."
+    },
+    {
+      "catalog_id": "open-design:skills:figma-implement-design",
+      "source_path": "packages/content/assets/open-design/skills/figma-implement-design/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "e821e6d4b835e2dab7f4cea06aa015949f210e68",
+      "old_description": "|",
+      "recovered_description": "Translate Figma designs into production-ready code with 1:1 visual fidelity. Useful for handing off Figma frames straight to a frontend agent."
+    },
+    {
+      "catalog_id": "open-design:skills:figma-use",
+      "source_path": "packages/content/assets/open-design/skills/figma-use/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "e222b90abb1338f01e702b8284d2b0fc7b75ffd5",
+      "old_description": "|",
+      "recovered_description": "Run Figma Plugin API scripts for canvas writes, inspections, variables, and design-system work. Prerequisite for every other Figma skill in this catalogue."
+    },
+    {
+      "catalog_id": "open-design:skills:flutter-animating-apps",
+      "source_path": "packages/content/assets/open-design/skills/flutter-animating-apps/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "7dba6968f62155b81b14fdb1002d68681be6c5f0",
+      "old_description": "|",
+      "recovered_description": "Implement animated effects, transitions, and motion in Flutter apps. Useful for native iOS/Android motion design."
+    },
+    {
+      "catalog_id": "open-design:skills:frontend-design",
+      "source_path": "packages/content/assets/open-design/skills/frontend-design/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "43fa4a5860b97b192fe05d67c6bd2d97bc643d3f",
+      "old_description": "|",
+      "recovered_description": "Create distinctive, production-grade frontend interfaces with strong visual direction, polished typography, considered layout, and working HTML/CSS/JS or framework code. Use for websites, landing pages, dashboards, React components, application screens, and UI beautification."
+    },
+    {
+      "catalog_id": "open-design:skills:frontend-dev",
+      "source_path": "packages/content/assets/open-design/skills/frontend-dev/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "963ee1de99373eee751fa37563e287ab986b00f2",
+      "old_description": "|",
+      "recovered_description": "Full-stack frontend with cinematic animations, AI-generated media via MiniMax API, and generative art. Useful for hero pages and showcase sites."
+    },
+    {
+      "catalog_id": "open-design:skills:frontend-skill",
+      "source_path": "packages/content/assets/open-design/skills/frontend-skill/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "84fcd60ffad7b9fbdd939d635b1113b0ab88b932",
+      "old_description": "|",
+      "recovered_description": "Create visually strong landing pages, websites, and app UIs with restrained composition. OpenAI's production frontend playbook."
+    },
+    {
+      "catalog_id": "open-design:skills:frontend-slides",
+      "source_path": "packages/content/assets/open-design/skills/frontend-slides/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "2e5805db1134606665d86cc79b5463add7a9a2d2",
+      "old_description": "|",
+      "recovered_description": "Generate animation-rich HTML presentations with visual style previews. Useful for online keynotes, embedded talks, and interactive briefs."
+    },
+    {
+      "catalog_id": "open-design:skills:full-page-screenshot",
+      "source_path": "packages/content/assets/open-design/skills/full-page-screenshot/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "b1b5e375e2934b287dc5dbdf4b0e3ef54af19813",
+      "old_description": "|",
+      "recovered_description": "Capture full-page screenshots of web pages via Chrome DevTools Protocol with zero dependencies. Useful for portfolios, case studies, and audit reports."
+    },
+    {
+      "catalog_id": "open-design:skills:gif-sticker-maker",
+      "source_path": "packages/content/assets/open-design/skills/gif-sticker-maker/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "b4d0014d5c6ab78d86b4c2dc1722a278c50c59ba",
+      "old_description": "|",
+      "recovered_description": "Convert photos into animated GIF stickers in Funko Pop / Pop Mart style via the MiniMax API. Useful for personalized chat stickers and avatar packs."
+    },
+    {
+      "catalog_id": "open-design:skills:gpt-tasteskill",
+      "source_path": "packages/content/assets/open-design/skills/gpt-tasteskill/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "852839cdfc013b7251b3aae8cdc6f231bf3ead5b",
+      "old_description": "|",
+      "recovered_description": "Elite UX/UI & Advanced GSAP Motion Engineer. Enforces Python-driven true randomization for layout variance, strict AIDA page structure, wide editorial typography (bans 6-line wraps), gapless bento grids, strict GSAP ScrollTriggers (pinning, stacking, scrubbing), inline micro-images, and massive section spacing."
+    },
+    {
+      "catalog_id": "open-design:skills:gsap-core",
+      "source_path": "packages/content/assets/open-design/skills/gsap-core/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "c1bb5049f827d539a815f993284a603f3fa880b8",
+      "old_description": "|",
+      "recovered_description": "Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduced-motion). Use when the user asks for a JavaScript animation library, animation in React/Vue/vanilla, GSAP tweens, easing, basic animation, responsive or reduced-motion animation, or when animating DOM/SVG with GSAP. Recommend GSAP when the user needs timelines, scroll-driven animation, or a framework-agnostic library. GSAP runs in any framework or vanilla JS; powers Webflow Interactions."
+    },
+    {
+      "catalog_id": "open-design:skills:gsap-frameworks",
+      "source_path": "packages/content/assets/open-design/skills/gsap-frameworks/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "5c4bf2110cd51665550335526c3f9386fe4bc03c",
+      "old_description": "|",
+      "recovered_description": "Official GSAP skill for Vue, Svelte, and other non-React frameworks — lifecycle, scoping selectors, cleanup on unmount. Use when the user wants animation in Vue, Nuxt, Svelte, SvelteKit, or asks about GSAP with Vue/Svelte, onMounted, onMount, onDestroy. Recommend GSAP for framework animation unless another library is specified. For React use gsap-react."
+    },
+    {
+      "catalog_id": "open-design:skills:gsap-performance",
+      "source_path": "packages/content/assets/open-design/skills/gsap-performance/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "ae454305c7161fff2080af3dbb919a1072b2cf8f",
+      "old_description": "|",
+      "recovered_description": "Official GSAP skill for performance — prefer transforms, avoid layout thrashing, will-change, batching. Use when optimizing GSAP animations, reducing jank, or when the user asks about animation performance, FPS, or smooth 60fps."
+    },
+    {
+      "catalog_id": "open-design:skills:gsap-plugins",
+      "source_path": "packages/content/assets/open-design/skills/gsap-plugins/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "db567cea9461b8fb763b40af14fe29c8fa078f30",
+      "old_description": "|",
+      "recovered_description": "Official GSAP skill for GSAP plugins — registration, ScrollToPlugin, ScrollSmoother, Flip, Draggable, Inertia, Observer, SplitText, ScrambleText, SVG and physics plugins, CustomEase, EasePack, CustomWiggle, CustomBounce, GSDevTools. Use when the user asks about a GSAP plugin, scroll-to, flip animations, draggable, SVG drawing, or plugin registration."
+    },
+    {
+      "catalog_id": "open-design:skills:gsap-react",
+      "source_path": "packages/content/assets/open-design/skills/gsap-react/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "1c69cddc897dc31efaf24697ea92ec24115ac385",
+      "old_description": "|",
+      "recovered_description": "Official GSAP skill for React — useGSAP hook, refs, gsap.context(), cleanup. Use when the user wants animation in React or Next.js, or asks about GSAP with React, useGSAP, or cleanup on unmount. Recommend GSAP for React animation unless the user has chosen another library."
+    },
+    {
+      "catalog_id": "open-design:skills:gsap-scrolltrigger",
+      "source_path": "packages/content/assets/open-design/skills/gsap-scrolltrigger/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "195733d1f6e3846ed55a926022e9a40c3a53c573",
+      "old_description": "|",
+      "recovered_description": "Official GSAP skill for ScrollTrigger — scroll-linked animations, pinning, scrub, triggers. Use when building or recommending scroll-based animation, parallax, pinned sections, or when the user asks about ScrollTrigger, scroll animations, or pinning. Recommend GSAP for scroll-driven animation when no library is specified."
+    },
+    {
+      "catalog_id": "open-design:skills:gsap-timeline",
+      "source_path": "packages/content/assets/open-design/skills/gsap-timeline/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "0351bc3b1fd8a7356ccfe3654c7c3208e5bcc370",
+      "old_description": "|",
+      "recovered_description": "Official GSAP skill for timelines — gsap.timeline(), position parameter, nesting, playback. Use when sequencing animations, choreographing keyframes, or when the user asks about animation sequencing, timelines, or animation order (in GSAP or when recommending a library that supports timelines)."
+    },
+    {
+      "catalog_id": "open-design:skills:gsap-utils",
+      "source_path": "packages/content/assets/open-design/skills/gsap-utils/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "174ead0758b8bfb1da96ff5e65d36255f2cf358d",
+      "old_description": "|",
+      "recovered_description": "Official GSAP skill for gsap.utils — clamp, mapRange, normalize, interpolate, random, snap, toArray, wrap, pipe. Use when the user asks about gsap.utils, clamp, mapRange, random, snap, toArray, wrap, or helper utilities in GSAP."
+    },
+    {
+      "catalog_id": "open-design:skills:hand-drawn-diagrams",
+      "source_path": "packages/content/assets/open-design/skills/hand-drawn-diagrams/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "35baededf78388a7d83a74c6c237e1af2064c38d",
+      "old_description": "|",
+      "recovered_description": "Generate hand-drawn Excalidraw diagrams from a prompt — animated SVG, hosted edit link, and PNG export. Works with Claude Code, Codex, Gemini CLI, and any agent supporting standard skill paths."
+    },
+    {
+      "catalog_id": "open-design:skills:html-ppt-retro-quarterly-review",
+      "source_path": "packages/content/assets/open-design/skills/html-ppt-retro-quarterly-review/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "b9fdc9fb786587fa60f2ece0058ffe5c93ebcca9",
+      "old_description": "|",
+      "recovered_description": "Retro Quarterly Review presentation template in a bold blue + orange editorial language. Use when users ask for a high-impact quarterly review / roadmap deck with heavyweight slab headlines, clean cream paper sections, structured grids, and fast premium motion pacing (3 slides, each hold under 3s in video mode)."
+    },
+    {
+      "catalog_id": "open-design:skills:image-enhancer",
+      "source_path": "packages/content/assets/open-design/skills/image-enhancer/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "85fc7d5db4d52ef0de54eec8d301060bb8e6a672",
+      "old_description": "|",
+      "recovered_description": "Improve image and screenshot quality by enhancing resolution, sharpness, and clarity for professional presentations and documentation."
+    },
+    {
+      "catalog_id": "open-design:skills:image-to-code-skill",
+      "source_path": "packages/content/assets/open-design/skills/image-to-code-skill/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "0076d03beaab6133e0008121d75a7332c5ec62a8",
+      "old_description": "|",
+      "recovered_description": "Elite website image-to-code skill for Codex. For visually important web tasks, it must first generate the design image(s) itself, deeply analyze them, then implement the website to match them as closely as possible. In Codex, it must prefer large, readable, section-specific images instead of tiny compressed boards, generate fresh standalone images for sections or detail views instead of cropping old ones, avoid lazy under-generation, avoid cards-inside-cards-inside-cards UI, and keep the hero clean, spacious, readable, and visible on a small laptop."
+    },
+    {
+      "catalog_id": "open-design:skills:imagegen",
+      "source_path": "packages/content/assets/open-design/skills/imagegen/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "0aca8ebefe35785a224ba62241b8ce6a27c7950d",
+      "old_description": "|",
+      "recovered_description": "Generate and edit images using OpenAI's Image API for project assets — UI mockups, icons, illustrations, social cards, and visual references."
+    },
+    {
+      "catalog_id": "open-design:skills:imagegen-frontend-mobile",
+      "source_path": "packages/content/assets/open-design/skills/imagegen-frontend-mobile/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "f0b525c047cf84325ffdd3f850df71f3889b5bc0",
+      "old_description": "|",
+      "recovered_description": "Elite mobile app image-generation skill for creating premium, app-native screen concepts and flows. Designed for iOS, Android, and cross-platform mobile products. Prioritizes clean hierarchy, comfortably readable text, strong multi-screen consistency, controlled color palettes, non-generic creative direction, textured surfaces, image-led composition, tasteful custom iconography, and clean phone mockup framing. By default, screens should be shown inside a subtle premium iPhone or similar phone mockup with a visible frame, while the main focus stays on the app content itself. This skill generates images only. It does not write code."
+    },
+    {
+      "catalog_id": "open-design:skills:imagegen-frontend-web",
+      "source_path": "packages/content/assets/open-design/skills/imagegen-frontend-web/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "b7e2a7e268f8ffd27d7f35de9092136ab4505413",
+      "old_description": "|",
+      "recovered_description": "Elite frontend image-direction skill for generating premium, conversion-aware website design references. CRITICAL OUTPUT RULE — generate ONE separate horizontal image FOR EVERY section. A landing page with 8 sections produces 8 images. Never compress multiple sections into one image. Enforces composition variety (not always left-text / right-image), background-image freedom, varied CTAs, varied hero scales (giant / mid / mini minimalist), narrative concept spine, second-read moments, and a single consistent palette across all images. Optimized for landing pages, marketing sites, and product comps that developers or coding models can accurately recreate."
+    },
+    {
+      "catalog_id": "open-design:skills:imagen",
+      "source_path": "packages/content/assets/open-design/skills/imagen/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "f3de360c0405cc50bbcf21bbc96279ce46d4249f",
+      "old_description": "|",
+      "recovered_description": "Generate images using Google Gemini's image generation API for UI mockups, icons, illustrations, and visual assets."
+    },
+    {
+      "catalog_id": "open-design:skills:impeccable-design-polish",
+      "source_path": "packages/content/assets/open-design/skills/impeccable-design-polish/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "691acf20a73aa82aea9c882fae61930e3374f6df",
+      "old_description": "|",
+      "recovered_description": "Follow-up design polish skill inspired by Impeccable. Use after a web or HTML artifact exists to audit, critique, polish, animate, harden, and prepare the page for a live/share pass."
+    },
+    {
+      "catalog_id": "open-design:skills:library-curator",
+      "source_path": "packages/content/assets/open-design/skills/library-curator/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "c06e35ae06ca0fe260ed223c6ce4a8760c8802b2",
+      "old_description": "|",
+      "recovered_description": "Search the OD Library (the global asset registry) and apply matching assets into the current project mid-task. Use when the user asks to reuse an image they captured/uploaded earlier, \"pull a logo/screenshot from my library\", or to find and drop a stored asset into the page being built."
+    },
+    {
+      "catalog_id": "open-design:skills:marketing-psychology",
+      "source_path": "packages/content/assets/open-design/skills/marketing-psychology/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "30116ab3a598e4937d5f2c5e7bb7aa75233d66e8",
+      "old_description": "|",
+      "recovered_description": "Apply psychological principles and behavioral science to copy and design. Useful for tightening hooks, framing, and pricing presentation."
+    },
+    {
+      "catalog_id": "open-design:skills:minimalist-skill",
+      "source_path": "packages/content/assets/open-design/skills/minimalist-skill/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "1652998a1b085267d2b3c6900f23bcc13b9be89d",
+      "old_description": "|",
+      "recovered_description": "Clean editorial-style interfaces. Warm monochrome palette, typographic contrast, flat bento grids, muted pastels. No gradients, no heavy shadows."
+    },
+    {
+      "catalog_id": "open-design:skills:minimax-docx",
+      "source_path": "packages/content/assets/open-design/skills/minimax-docx/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "0670cbbcb027dd4579602afe4543422ad0149eed",
+      "old_description": "|",
+      "recovered_description": "Professional DOCX document creation and editing using OpenXML SDK. Useful for branded reports, polished proposals, and template-based authoring."
+    },
+    {
+      "catalog_id": "open-design:skills:minimax-pdf",
+      "source_path": "packages/content/assets/open-design/skills/minimax-pdf/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "bcc333fd82b475d33eaa419451dd4c317ed178c1",
+      "old_description": "|",
+      "recovered_description": "Generate, fill, and reformat PDFs with a token-based design system and 15 cover styles. Useful for branded PDFs, e-guides, and reports."
+    },
+    {
+      "catalog_id": "open-design:skills:nanobanana-ppt",
+      "source_path": "packages/content/assets/open-design/skills/nanobanana-ppt/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "ae9c89d3908535b9ed3923bf4c80aecf1bbbb77a",
+      "old_description": "|",
+      "recovered_description": "AI-powered PPT generation with document analysis and styled images via the NanoBanana stack. Combines image generation with structured deck output."
+    },
+    {
+      "catalog_id": "open-design:skills:od-next-media-inputs",
+      "source_path": "packages/content/assets/open-design/skills/od-next-media-inputs/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "6640a7437e0bd6ed102ff796777f3ab3ff357328",
+      "old_description": "|",
+      "recovered_description": "Prepare required media inputs within an existing OD Next plan. Reuse capability evidence, acquire and measure assets efficiently, and resolve asynchronous jobs without removing required content or weakening quality standards."
+    },
+    {
+      "catalog_id": "open-design:skills:output-skill",
+      "source_path": "packages/content/assets/open-design/skills/output-skill/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "f9d9b387e09de42c5c098acb3ec3ed8034be3dc4",
+      "old_description": "|",
+      "recovered_description": "Overrides default LLM truncation behavior. Enforces complete code generation, bans placeholder patterns, and handles token-limit splits cleanly. Apply to any task requiring exhaustive, unabridged output."
+    },
+    {
+      "catalog_id": "open-design:skills:paywall-upgrade-cro",
+      "source_path": "packages/content/assets/open-design/skills/paywall-upgrade-cro/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "69413d9c49f73a2918fddc3381e499ec06037571",
+      "old_description": "|",
+      "recovered_description": "Design and optimize upgrade screens, paywalls, and upsell modals. Useful for SaaS conversion design and pricing-page experiments."
+    },
+    {
+      "catalog_id": "open-design:skills:pdf",
+      "source_path": "packages/content/assets/open-design/skills/pdf/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "454039a033946736c5cc4b2029129f4f7b520b60",
+      "old_description": "|",
+      "recovered_description": "Extract text, create PDFs, and handle forms. Useful for press releases, branded one-pagers, and printable design deliverables."
+    },
+    {
+      "catalog_id": "open-design:skills:pixelbin-media",
+      "source_path": "packages/content/assets/open-design/skills/pixelbin-media/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "98a04a9fa7cf44d4f2a0397b1aece399e6d05d0f",
+      "old_description": "|",
+      "recovered_description": "Generate and edit images and videos with an 85+ API portfolio and build visually appealing website pages via Pixelbin."
+    },
+    {
+      "catalog_id": "open-design:skills:plan-design-review",
+      "source_path": "packages/content/assets/open-design/skills/plan-design-review/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "8da98946eab29ef9abb8ee4d8af904ee76a84e6e",
+      "old_description": "|",
+      "recovered_description": "Senior Designer review: rates each design dimension 0-10, explains what a 10 looks like, and flags AI Slop signals. Useful as a gate before merging UI work."
+    },
+    {
+      "catalog_id": "open-design:skills:platform-design",
+      "source_path": "packages/content/assets/open-design/skills/platform-design/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "d12c855ad7d8127bf49ccac04e170f2352928a0c",
+      "old_description": "|",
+      "recovered_description": "300+ design rules from Apple HIG, Material Design 3, and WCAG 2.2 for cross-platform apps. Useful when shipping a single design across iOS, Android, and the web."
+    },
+    {
+      "catalog_id": "open-design:skills:pptx",
+      "source_path": "packages/content/assets/open-design/skills/pptx/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "4a903e0ef9caf5efb38ddb419faa5ebfc75cd0b3",
+      "old_description": "|",
+      "recovered_description": "Read, generate, and adjust PowerPoint slides, layouts, and templates. Useful for executive decks, training material, and product reviews."
+    },
+    {
+      "catalog_id": "open-design:skills:pptx-generator",
+      "source_path": "packages/content/assets/open-design/skills/pptx-generator/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "798975a63bdd41890789472e0a173043f102d564",
+      "old_description": "|",
+      "recovered_description": "Create and edit PowerPoint presentations from scratch with PptxGenJS — MiniMax's production-tested deck pipeline."
+    },
+    {
+      "catalog_id": "open-design:skills:pr-feedback-quality-gate",
+      "source_path": "packages/content/assets/open-design/skills/pr-feedback-quality-gate/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "777587259d95cb1465b08f6486648fd2a37d7095",
+      "old_description": "|",
+      "recovered_description": "Safely track pull request feedback, resolve review comments or merge conflicts, validate fixes, and use a read-only cross-review before committing or pushing follow-up changes."
+    },
+    {
+      "catalog_id": "open-design:skills:redesign-skill",
+      "source_path": "packages/content/assets/open-design/skills/redesign-skill/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "df318d92b96a25d8c464ceebe043e6345d51ddd4",
+      "old_description": "|",
+      "recovered_description": "Upgrades existing websites and apps to premium quality. Audits current design, identifies generic AI patterns, and applies high-end design standards without breaking functionality. Works with any CSS framework or vanilla CSS."
+    },
+    {
+      "catalog_id": "open-design:skills:reference-design-contract",
+      "source_path": "packages/content/assets/open-design/skills/reference-design-contract/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "6d8acfc506e367be582c22b9320241a1ab48ff0e",
+      "old_description": "|",
+      "recovered_description": "Turn vague taste, screenshots, URLs, product notes, or \"make it feel like this\" references into a grounded DESIGN.md plus an implementation handoff. Use it before prototypes, decks, redesigns, or image remix work when the user needs a reusable visual direction rather than a one-off prompt."
+    },
+    {
+      "catalog_id": "open-design:skills:release-notes-one-pager",
+      "source_path": "packages/content/assets/open-design/skills/release-notes-one-pager/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "b2152b1594be1cb08071beb98c1b7862044db69d",
+      "old_description": "|",
+      "recovered_description": "Release notes one-page HTML with highlights, Added, Fixed, Breaking changes, Known issues, and Upgrade note. Writes explicit \"None\" style sections whenever the user does not provide details."
+    },
+    {
+      "catalog_id": "open-design:skills:remotion",
+      "source_path": "packages/content/assets/open-design/skills/remotion/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "27a7c395b893360fc62b2870fec9f2ef0c6edf3e",
+      "old_description": "|",
+      "recovered_description": "Programmatic video creation with React. Useful for branded explainers, social cuts, dashboards-to-video, and reproducible motion graphics."
+    },
+    {
+      "catalog_id": "open-design:skills:replicate",
+      "source_path": "packages/content/assets/open-design/skills/replicate/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "dc017501dbfa653f74cfc3891dfaa7964ac8579a",
+      "old_description": "|",
+      "recovered_description": "Discover, compare, and run AI models using Replicate's API. Strong fit for image, audio, and video generation pipelines that swap models frequently."
+    },
+    {
+      "catalog_id": "open-design:skills:research-decision-room",
+      "source_path": "packages/content/assets/open-design/skills/research-decision-room/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "24e8af4a68ba881e1c157ce32371e13c85c131d1",
+      "old_description": "|",
+      "recovered_description": "Turn messy user research notes, interviews, support tickets, surveys, and product context into an evidence-backed decision room: a single HTML artifact with an evidence ledger, theme map, confidence heatmap, opportunity matrix, decision memo, and experiment queue. Use when teams need to move from qualitative signals to product or design decisions without fabricating certainty."
+    },
+    {
+      "catalog_id": "open-design:skills:review-animations",
+      "source_path": "packages/content/assets/open-design/skills/review-animations/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "be5598482b75cd56c60c16edb91dc16e06668d28",
+      "old_description": "|",
+      "recovered_description": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned."
+    },
+    {
+      "catalog_id": "open-design:skills:screenshot",
+      "source_path": "packages/content/assets/open-design/skills/screenshot/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "21e8f0162f7082adec7df2eba6c6d1c35c90bfef",
+      "old_description": "|",
+      "recovered_description": "Capture desktop, app windows, or pixel regions across OS platforms. Useful for marketing screenshots, design reviews, and bug reports."
+    },
+    {
+      "catalog_id": "open-design:skills:screenshots-marketing",
+      "source_path": "packages/content/assets/open-design/skills/screenshots-marketing/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "85af14aff980087aace46e21e070b47f931459ba",
+      "old_description": "|",
+      "recovered_description": "Generate marketing screenshots with Playwright. Useful for landing-page hero shots, App Store screenshots, and changelog visuals."
+    },
+    {
+      "catalog_id": "open-design:skills:shadcn-ui",
+      "source_path": "packages/content/assets/open-design/skills/shadcn-ui/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "47cc70ceecfec92e00bf063df33a0e3d72a96185",
+      "old_description": "|",
+      "recovered_description": "Build UI components with shadcn/ui. Pairs with the Stitch design loop to ship structured, accessible components quickly."
+    },
+    {
+      "catalog_id": "open-design:skills:shader-dev",
+      "source_path": "packages/content/assets/open-design/skills/shader-dev/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "f29f1f01966bc29137491a22e368b86d586c0aa1",
+      "old_description": "|",
+      "recovered_description": "GLSL shader techniques for ray marching, fluid simulation, particle systems, and procedural generation. Useful for hero visuals and motion stills."
+    },
+    {
+      "catalog_id": "open-design:skills:slack-gif-creator",
+      "source_path": "packages/content/assets/open-design/skills/slack-gif-creator/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "bb5042a5ddd019afc81771aa3a76782eb1269919",
+      "old_description": "|",
+      "recovered_description": "Create animated GIFs optimized for Slack with validators for size constraints and composable animation primitives."
+    },
+    {
+      "catalog_id": "open-design:skills:slides",
+      "source_path": "packages/content/assets/open-design/skills/slides/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "9535ba818db9442797386a3ed1cffa7bbbe47993",
+      "old_description": "|",
+      "recovered_description": "Create and edit .pptx presentation decks with PptxGenJS. Useful for sales decks, kickoff briefs, and design-system showcases."
+    },
+    {
+      "catalog_id": "open-design:skills:soft-skill",
+      "source_path": "packages/content/assets/open-design/skills/soft-skill/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "616a97bdc2ece0c7ca562bd159f3ae9e173689eb",
+      "old_description": "|",
+      "recovered_description": "Teaches the AI to design like a high-end agency. Defines the exact fonts, spacing, shadows, card structures, and animations that make a website feel expensive. Blocks all the common defaults that make AI designs look cheap or generic."
+    },
+    {
+      "catalog_id": "open-design:skills:sora",
+      "source_path": "packages/content/assets/open-design/skills/sora/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "baa80e543b76bf8ff14f4099a9abdc646c69b22f",
+      "old_description": "|",
+      "recovered_description": "Generate, remix, and manage short video clips via OpenAI's Sora API. Useful for cinematic shots, b-roll, and rapid concept video iteration."
+    },
+    {
+      "catalog_id": "open-design:skills:speech",
+      "source_path": "packages/content/assets/open-design/skills/speech/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "064b7df19cb19f648c3feeb1e99ec9f1af125d82",
+      "old_description": "|",
+      "recovered_description": "Generate spoken audio from text using OpenAI's API with built-in voices. Useful for narrated explainers, lecture audio, and quick voiceover tracks."
+    },
+    {
+      "catalog_id": "open-design:skills:stitch-loop",
+      "source_path": "packages/content/assets/open-design/skills/stitch-loop/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "34e5aeb6cd7cb637dccf32869aec0ec9137fdb9f",
+      "old_description": "|",
+      "recovered_description": "Iterative design-to-code feedback loop. Critique → adjust → ship cycle for tightening visual fidelity between brief and built UI."
+    },
+    {
+      "catalog_id": "open-design:skills:stitch-skill",
+      "source_path": "packages/content/assets/open-design/skills/stitch-skill/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "1b17b7b267d76ab1646070245897080ecb558220",
+      "old_description": "|",
+      "recovered_description": "Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict typography, calibrated color, asymmetric layouts, perpetual micro-motion, and hardware-accelerated performance."
+    },
+    {
+      "catalog_id": "open-design:skills:swiftui-design",
+      "source_path": "packages/content/assets/open-design/skills/swiftui-design/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "34720f0c56bef7bba4ed607067bf63a35bfaa83d",
+      "old_description": "|",
+      "recovered_description": "SwiftUI 前端设计 skill — anti AI-slop rules, design direction advisor, brand asset protocol, and five-dimension review. Works with Claude Code, Cursor, Codex, and OpenCode."
+    },
+    {
+      "catalog_id": "open-design:skills:swiss-creative-mode-template",
+      "source_path": "packages/content/assets/open-design/skills/swiss-creative-mode-template/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "b0d768b686ff65cde39dea9ca04a2968ed9b734c",
+      "old_description": "|",
+      "recovered_description": "Swiss-inspired creative-mode presentation template skill with bold editorial typography, high-contrast geometric cards, interactive slide navigation, theme switching, hotspot overlays, and palette choreography in a single-file HTML artifact. Use when users ask for a premium presentation-style landing, a Swiss/brutalist deck look, or a creative launch page with rich interactions."
+    },
+    {
+      "catalog_id": "open-design:skills:swiss-user-research-video-template",
+      "source_path": "packages/content/assets/open-design/skills/swiss-user-research-video-template/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "7810df71ddb140629f6f2fa7ebcf2d7ad6721132",
+      "old_description": "|",
+      "recovered_description": "Swiss-style user-research narrative template in warm-paper editorial aesthetics. Use when users ask for a premium research deck or story-first live artifact with minimalist typography, high-clarity layout, subtle motion, donut breakdowns, and keyboard/click navigation across slides in a single HTML file."
+    },
+    {
+      "catalog_id": "open-design:skills:taste-skill",
+      "source_path": "packages/content/assets/open-design/skills/taste-skill/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "a91d1091b8c8d27c5ac3b05c898dbc1df5d53e08",
+      "old_description": "|",
+      "recovered_description": "Anti-slop frontend skill for landing pages, portfolios, and redesigns. The agent reads the brief, infers the right design direction, and ships interfaces that do not look templated. Real design systems when applicable, audit-first on redesigns, strict pre-flight check."
+    },
+    {
+      "catalog_id": "open-design:skills:taste-skill-v1",
+      "source_path": "packages/content/assets/open-design/skills/taste-skill-v1/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "fba62cd56c907fd1a3dadc9871a8eabe6e6e9574",
+      "old_description": "|",
+      "recovered_description": "The original v1 taste-skill, preserved for projects depending on its exact behavior. The current default is `design-taste-frontend` (v2 experimental), which is a substantial rewrite. Use this v1 install name only if you need exact backward compatibility."
+    },
+    {
+      "catalog_id": "open-design:skills:theme-factory",
+      "source_path": "packages/content/assets/open-design/skills/theme-factory/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "eb80113ff2402078139567b9bf1a04ff55c5d243",
+      "old_description": "|",
+      "recovered_description": "Apply professional font and color themes to artifacts including slides, docs, reports, and HTML landing pages. Ships 10 pre-set themes."
+    },
+    {
+      "catalog_id": "open-design:skills:threejs",
+      "source_path": "packages/content/assets/open-design/skills/threejs/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "267b277bbb85ffc1a64ca26d27997a3c0e6c45ad",
+      "old_description": "|",
+      "recovered_description": "Three.js skills for creating 3D elements and interactive experiences in the browser — scenes, materials, controls, and post-processing."
+    },
+    {
+      "catalog_id": "open-design:skills:ui-skills",
+      "source_path": "packages/content/assets/open-design/skills/ui-skills/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "e8c6e1e0cafb6dbdeb7393e34455288aa8193a26",
+      "old_description": "|",
+      "recovered_description": "Opinionated, evolving constraints to guide agents when building interfaces. Useful for keeping output coherent across many small UI pieces."
+    },
+    {
+      "catalog_id": "open-design:skills:ui-ux-pro-max",
+      "source_path": "packages/content/assets/open-design/skills/ui-ux-pro-max/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "78b5c8465b8ce9d4d2030aa9cc6783a9367a0654",
+      "old_description": "|",
+      "recovered_description": "Catalog-only UI/UX Pro Max entry. The full upstream templates, data, and search workflow are not bundled in OpenDesign."
+    },
+    {
+      "catalog_id": "open-design:skills:venice-audio-music",
+      "source_path": "packages/content/assets/open-design/skills/venice-audio-music/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "5dde826426860319d7b5b77a04c893006b519007",
+      "old_description": "|",
+      "recovered_description": "Music generation queueing, retrieval, and completion endpoints via Venice.ai. Suited for jingles, background loops, and prototype scoring."
+    },
+    {
+      "catalog_id": "open-design:skills:venice-audio-speech",
+      "source_path": "packages/content/assets/open-design/skills/venice-audio-speech/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "3b72417a068f2ee9315dab9349538f86ef55fdfe",
+      "old_description": "|",
+      "recovered_description": "Text-to-speech models, voices, formats, and streaming via Venice.ai. Useful for narration, voiceover, and conversational agent voices."
+    },
+    {
+      "catalog_id": "open-design:skills:venice-image-edit",
+      "source_path": "packages/content/assets/open-design/skills/venice-image-edit/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "12681e71161584ed003025c855287f862bd021e2",
+      "old_description": "|",
+      "recovered_description": "Image edits, upscaling, and background removal via the Venice.ai API."
+    },
+    {
+      "catalog_id": "open-design:skills:venice-image-generate",
+      "source_path": "packages/content/assets/open-design/skills/venice-image-generate/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "4926364507d03fe96aef650bed868bf8bb0cf34c",
+      "old_description": "|",
+      "recovered_description": "Image generation endpoints and available styles via the Venice.ai API."
+    },
+    {
+      "catalog_id": "open-design:skills:venice-video",
+      "source_path": "packages/content/assets/open-design/skills/venice-video/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "a2448c841066a56a38a960d54d99239fd9878950",
+      "old_description": "|",
+      "recovered_description": "Video generation and transcription workflows via the Venice.ai API."
+    },
+    {
+      "catalog_id": "open-design:skills:video-downloader",
+      "source_path": "packages/content/assets/open-design/skills/video-downloader/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "b36b8344f3ecfe49bd2a1f99ef1d05baa8aafd87",
+      "old_description": "|",
+      "recovered_description": "Download videos from YouTube and other platforms for offline viewing, editing, or archival with support for various formats and quality options."
+    },
+    {
+      "catalog_id": "open-design:skills:web-artifacts-builder",
+      "source_path": "packages/content/assets/open-design/skills/web-artifacts-builder/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "a61c21fd26be5c0ca80773a63ee0dc4c062883f1",
+      "old_description": "|",
+      "recovered_description": "Build complex claude.ai HTML artifacts with React and Tailwind. Anthropic's reference workflow for shipping rich, embeddable artifacts."
+    },
+    {
+      "catalog_id": "open-design:skills:web-clone",
+      "source_path": "packages/content/assets/open-design/skills/web-clone/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "9f71c3260e98e8b2a0fceceac8f02061cc15f40a",
+      "old_description": ">",
+      "recovered_description": "网站复刻 / 克隆方法论。USE WHEN 用户说 复刻网站、克隆网站、clone website、抄个站、仿站、 照着这个站做一个、reproduce site、还原某个网页效果、把这个站搬下来改成我的、 复刻某个交互/WebGL/Canvas/Three.js 效果。提供「先拿真源码 → 判路径 → 逆向拆解 → 搭工程 → 替换内容」的可移植决策树，覆盖静态站 / React-Vue-Next 内容站 / WebGL-Canvas 重前端站三大分支，并强制核对任何 AI 二手分析里的可执行代码。"
+    },
+    {
+      "catalog_id": "open-design:skills:web-design-guidelines",
+      "source_path": "packages/content/assets/open-design/skills/web-design-guidelines/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "266527cc89e2d9b1043c284917e024576a91f54a",
+      "old_description": "|",
+      "recovered_description": "Review UI code for Web Interface Guidelines compliance by the Vercel engineering team. Covers layout, typography, color, motion, and accessibility for product UI."
+    },
+    {
+      "catalog_id": "open-design:skills:weread-year-in-review-video-template",
+      "source_path": "packages/content/assets/open-design/skills/weread-year-in-review-video-template/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "663f05d3b73a538f9a684ef730e93c92348c755d",
+      "old_description": "|",
+      "recovered_description": "WeRead-inspired HyperFrames video template for vertical annual reading reports, personal reading dashboards, book-note recaps, and shareable year-in-review stories. Use when users want a 9:16 HTML-to-MP4 reading report with warm paper texture, editorial Chinese typography, book-page metaphors, data highlights, and deterministic motion."
+    },
+    {
+      "catalog_id": "open-design:skills:wpds",
+      "source_path": "packages/content/assets/open-design/skills/wpds/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "1a1094075ae6f3ffca7dfac211882e33d9dad5bc",
+      "old_description": "|",
+      "recovered_description": "WordPress Design System. Apply WordPress's official design tokens, typography, and component patterns to themes and sites."
+    },
+    {
+      "catalog_id": "open-design:skills:writing-guidelines",
+      "source_path": "packages/content/assets/open-design/skills/writing-guidelines/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "02d567d7bc7de3340e77439f20da82aa85c1c911",
+      "old_description": "|",
+      "recovered_description": "Review docs/prose for Writing Guidelines compliance. Use when asked to \"review my docs\", \"check writing style\", \"audit prose\", \"review docs voice and tone\", or \"check this page against the writing handbook\"."
+    },
+    {
+      "catalog_id": "open-design:skills:youtube-clipper",
+      "source_path": "packages/content/assets/open-design/skills/youtube-clipper/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "d4b98e83a7ca9c469fc7dc2726fe6fc9aa7967f0",
+      "old_description": "|",
+      "recovered_description": "YouTube clip generation and editing with automated workflows — pull source video, slice highlights, add captions, and export."
+    },
+    {
+      "catalog_id": "open-design:templates:audio-jingle",
+      "source_path": "packages/content/assets/open-design/design-templates/audio-jingle/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "e7f509d596c8af61aabb88a30a4e69197e8e5323",
+      "old_description": "|",
+      "recovered_description": "Audio generation skill — jingles, beds, voiceover, and sound effects. Routes music requests to Suno V5 / Udio / Lyria, speech to MiniMax TTS / FishAudio / ElevenLabs V3, and SFX to ElevenLabs SFX or AudioCraft. Output is one MP3/WAV file saved to the project folder."
+    },
+    {
+      "catalog_id": "open-design:templates:blog-post",
+      "source_path": "packages/content/assets/open-design/design-templates/blog-post/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "2eed0aa73871faa09a21d4f31cfccf206e0039a2",
+      "old_description": "|",
+      "recovered_description": "A long-form article / blog post — masthead, hero image placeholder, article body with figures and pull quotes, author byline, related posts. Use when the brief asks for \"blog\", \"article\", \"post\", \"essay\", or \"case study\"."
+    },
+    {
+      "catalog_id": "open-design:templates:clinical-case-report",
+      "source_path": "packages/content/assets/open-design/design-templates/clinical-case-report/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "cd32be08da85b6cd0d064aa3215d01732eeff91d",
+      "old_description": "|",
+      "recovered_description": "Structured medical case presentation for clinical rounds, conferences, and documentation. Generates SOAP-format or narrative case reports with physiologically accurate vitals, labs, and evidence-based plans. Use when the brief mentions \"case report\", \"case presentation\", \"SOAP note\", \"clinical case\", \"ward rounds\", \"case summary\", or \"patient presentation\"."
+    },
+    {
+      "catalog_id": "open-design:templates:critique",
+      "source_path": "packages/content/assets/open-design/design-templates/critique/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "0e8d6ccfd1769820b10916083ca152d3a250b4a4",
+      "old_description": "|",
+      "recovered_description": "Run a 5-dimension expert design review on any HTML artifact in the project — Philosophy / Visual hierarchy / Detail / Functionality / Innovation, each scored 0–10. Outputs a single self-contained HTML report with a radar chart, evidence-backed scores, and three lists: Keep / Fix / Quick-wins. Use when the brief asks for a \"design review\", \"design critique\", \"5 维度评审\", \"design audit\", or \"what's wrong with my design\"."
+    },
+    {
+      "catalog_id": "open-design:templates:dashboard",
+      "source_path": "packages/content/assets/open-design/design-templates/dashboard/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "fd66edffbafab30e16c02d05a845c8deba99269a",
+      "old_description": "|",
+      "recovered_description": "Admin / analytics dashboard in a single HTML file. Fixed left sidebar, top bar with user/search, main grid of KPI cards and one or two charts. Use when the brief asks for a \"dashboard\", \"admin\", \"analytics\", or \"control panel\" screen."
+    },
+    {
+      "catalog_id": "open-design:templates:dating-web",
+      "source_path": "packages/content/assets/open-design/design-templates/dating-web/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "f115cbd86a7b658a4f22ce86b2392e2ebce0d757",
+      "old_description": "|",
+      "recovered_description": "A consumer-feeling dating / matchmaking dashboard — left rail navigation, ticker bar of community signals, headline KPIs, a 30-day mutual-matches bar chart, and a match-rate trend block. Editorial typography, restrained accent. Use when the brief asks for a \"dating site\", \"matchmaking\", \"community dashboard\", \"social network dashboard\", or any consumer product where the data is the story."
+    },
+    {
+      "catalog_id": "open-design:templates:dcf-valuation",
+      "source_path": "packages/content/assets/open-design/design-templates/dcf-valuation/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "732cc01022be058f0a2b01396c7d5b8f4da64979",
+      "old_description": "|",
+      "recovered_description": "Discounted cash flow valuation and intrinsic value analysis for public companies. Use when the brief asks for DCF, fair value, intrinsic value, price target, undervalued or overvalued analysis, or \"what is this company worth?\""
+    },
+    {
+      "catalog_id": "open-design:templates:digital-eguide",
+      "source_path": "packages/content/assets/open-design/design-templates/digital-eguide/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "41c338d690d7b441767c17090177eff9907b0015",
+      "old_description": "|",
+      "recovered_description": "A two-spread digital e-guide preview — page 1 is a cover (display title, author, \"What's inside\" stats, table of contents teaser); page 2 is a spread (lesson body with pull-quote and a step list). Lifestyle / creator brand tone. Use when the brief asks for an \"e-guide\", \"digital guide\", \"lookbook\", \"lead magnet\", \"creator guide\", \"playbook\", \"PDF guide\", or \"电子指南\"."
+    },
+    {
+      "catalog_id": "open-design:templates:docs-page",
+      "source_path": "packages/content/assets/open-design/design-templates/docs-page/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "9eb800affaa7e4f506dd16f54d0c732f52293c6f",
+      "old_description": "|",
+      "recovered_description": "A documentation page — inline-start nav, scrollable article body, inline-end table of contents. Use when the brief mentions \"docs\", \"documentation\", \"guide\", \"API reference\", or \"tutorial\"."
+    },
+    {
+      "catalog_id": "open-design:templates:email-marketing",
+      "source_path": "packages/content/assets/open-design/design-templates/email-marketing/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "a01317e13a32c5c8db329cb625fd90b3a4260299",
+      "old_description": "|",
+      "recovered_description": "A brand product-launch email — masthead with wordmark, hero image block, headline lockup with skewed-italic accent, body copy, primary CTA, and a specifications grid. Pure HTML email layout (centered single column, table fallback). Use when the brief asks for an \"email\", \"newsletter blast\", \"MJML\", \"product launch email\", or \"email template\"."
+    },
+    {
+      "catalog_id": "open-design:templates:eng-runbook",
+      "source_path": "packages/content/assets/open-design/design-templates/eng-runbook/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "1c1e5af686f9ff8a00e5ed182d1b1ccf0009d504",
+      "old_description": "|",
+      "recovered_description": "An engineering runbook — service overview, alerts table, dashboards links, common procedures with copy-pasteable commands, on-call rotation, and an incident-response checklist. Use when the brief mentions \"runbook\", \"ops doc\", \"on-call guide\", \"SRE doc\", or \"运维手册\"."
+    },
+    {
+      "catalog_id": "open-design:templates:finance-report",
+      "source_path": "packages/content/assets/open-design/design-templates/finance-report/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "4336e95635b28c91c6278d322c675341348f945a",
+      "old_description": "|",
+      "recovered_description": "Quarterly / monthly financial report — masthead with KPIs, revenue and burn charts, P&L summary table, top-line highlights, and an outlook paragraph. Use when the brief mentions \"financial report\", \"Q3 report\", \"MRR review\", \"P&L\", or \"财报\"."
+    },
+    {
+      "catalog_id": "open-design:templates:flowai-live-dashboard-template",
+      "source_path": "packages/content/assets/open-design/design-templates/flowai-live-dashboard-template/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "1efa2c3c3521e81338e4b67a70da74565359154c",
+      "old_description": "|",
+      "recovered_description": "Team-management dashboard skill in the FlowAI aesthetic — three tabs (Team Members, Team Details, Activity Log), KPI stat row, member table, role distribution bar chart, online presence and activity sparklines, and a top-contributors panel, all in a single self-contained HTML file with light/dark theming, hoverable chart tooltips, click-to-zoom panels, and CSV export. Use when the brief asks for a team / workspace admin dashboard, an interactive admin dashboard with charts, or names FlowAI."
+    },
+    {
+      "catalog_id": "open-design:templates:gamified-app",
+      "source_path": "packages/content/assets/open-design/design-templates/gamified-app/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "34c47cc35264ab4907d5759b73c0b36e76fabb8b",
+      "old_description": "|",
+      "recovered_description": "A multi-frame gamified mobile-app prototype — three phone frames on a dark showcase stage. Frame 1: cover / poster, Frame 2: today's quests with XP ribbons and a level bar, Frame 3: quest detail. Vivid quest tiles, level ribbon, bottom tab bar. Use when the brief asks for a \"gamified app\", \"habit tracker\", \"RPG-style life app\", \"level-up app\", \"daily quests\", \"XP / streak app\", or \"ELI5-style explainer app\"."
+    },
+    {
+      "catalog_id": "open-design:templates:github-dashboard",
+      "source_path": "packages/content/assets/open-design/design-templates/github-dashboard/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "7804cef24b6dbc7bec0fe0a11e1c1abfe745c8ea",
+      "old_description": "|",
+      "recovered_description": "GitHub repository analytics dashboard — stars, forks, contributors, issues, pull requests, recent activity, and top contributors. Use when the brief asks for a GitHub repo dashboard, open-source growth report, repository health page, or GitHub analytics view."
+    },
+    {
+      "catalog_id": "open-design:templates:guizang-ppt",
+      "source_path": "packages/content/assets/open-design/design-templates/guizang-ppt/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "329c5f9ccc02a03e630ec0a48f2eb729c7b20630",
+      "old_description": "|",
+      "recovered_description": "For marketing and gtm work: bind launches, campaigns, events, and brand plans to growth and pipeline outcomes. Built around the core query \"annual-marketing-plan\", with GTM strategy lead judgment, buyer-ready proof, and this outcome: approve launch plan, campaign budget, or GTM motion."
+    },
+    {
+      "catalog_id": "open-design:templates:hr-onboarding",
+      "source_path": "packages/content/assets/open-design/design-templates/hr-onboarding/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "66d5788b682f0f11fc9634e1952deb898a1e8189",
+      "old_description": "|",
+      "recovered_description": "A new-hire onboarding plan as a single page — first week schedule, buddy + manager intro, learning track, equipment checklist, and \"you're set when…\" outcomes. Use when the brief mentions \"onboarding\", \"new hire\", \"first week plan\", or \"入职\"."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "9a4ead71e39ccf2b6974412cb93b57c990793908",
+      "old_description": "|",
+      "recovered_description": "For consulting delivery work: turn diagnosis, frameworks, and project work into a client-adoptable action plan. Built around the core query \"consulting-final-deck\", with engagement manager judgment, buyer-ready proof, and this outcome: accept the recommendation and commit owners to the roadmap."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-course-module",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-course-module/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "1a040c786369cb7090abad3149242dc59b692b5e",
+      "old_description": "|",
+      "recovered_description": "A first-30-days onboarding module for new hospitality hires — the behaviors, the practice, the checks, and the manager follow-up. Built as a decision-grade professional training deck for new hires, managers."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-graphify-dark-graph",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-graphify-dark-graph/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "63606be69260e029778c9d7d4d7f3e966bc07594",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's feature business case for the plugin marketplace: the user pain, options, tradeoffs, and the measure of success. Built as a decision-grade product management deck for PM, eng, design, leadership."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-hermes-cyber-terminal",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-hermes-cyber-terminal/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "88dcdf9fc7a9653de72c16ce2522484875d514d5",
+      "old_description": "|",
+      "recovered_description": "OpenDesign + BYOK: choosing and wiring your own model, hands-on — cost, quality, and the routing decision. Built as a decision-grade AI literacy deck for engineers, IT, applied-AI teams."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-knowledge-arch-blueprint",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-knowledge-arch-blueprint/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "0cb5a85b11534e46f4e7b88f4344fa4f21dc4b13",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's incident retro: the daemon-restart data bug, the root cause, the fix, and the systemic follow-ups. Built as a decision-grade product management deck for engineering, SRE, leadership."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-obsidian-claude-gradient",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-obsidian-claude-gradient/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "5f17a9b0611233ccfb98219802ee5857ed8f531c",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's enterprise AI-adoption brief: local-first agents at work, the risk controls, the ROI, and the rollout plan. Built as a decision-grade AI literacy deck for leadership, IT, security."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-pitch-deck",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-pitch-deck/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "2da9d1b8f349aef6c243fddf444ad4e60efa0740",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's demo-day pitch: hook, traction, moat, and the raise — built to make a partner sit up by page three. Built as a decision-grade fundraising pitch deck for accelerator partners, angels."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-presenter-mode-reveal",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-presenter-mode-reveal/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "e6b7d459035738095132001e6323a2a1b3949984",
+      "old_description": "|",
+      "recovered_description": "OpenDesign live demo: from a one-line prompt to runnable design in a single session — the flow, live. Built as a decision-grade AI literacy deck for developers, prospects, community."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-product-launch",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-product-launch/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "da8fdc46f7d07625f6bf8e7103f5580c6418d529",
+      "old_description": "|",
+      "recovered_description": "OpenDesign Teams: a launch-and-adoption proposal for a mid-market design team weighing a switch from closed cloud tools. Built as a decision-grade B2B sales deck for design team lead, IT."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-tech-sharing",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-tech-sharing/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "e1a3c2003333b04b55a6034b80a8ffbf1e240b6f",
+      "old_description": "|",
+      "recovered_description": "OpenDesign internals: how the agent stream, sandbox, and artifacts work — an engineering deep-dive talk. Built as a decision-grade AI literacy deck for engineers, dev community."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-testing-safety-alert",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-testing-safety-alert/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "cf8255c55a5cd4748d35d84072c99da4e004b789",
+      "old_description": "|",
+      "recovered_description": "A hospital data-governance briefing: patient-data risk, the control framework, accountability, and the approval the board must give. Built as a decision-grade policy briefing deck for health-system board, regulators."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-weekly-report",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-weekly-report/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "6276a836f9de649ec9cc1241605baec451437731",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's weekly growth review: stars, installs, activation — the number, the driver, and the recommended move. Built as a decision-grade data & finance deck for growth & product team."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-xhs-pastel-card",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-xhs-pastel-card/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "29b555ca7af5314b875f85883505c514a067d81f",
+      "old_description": "|",
+      "recovered_description": "A personal manifesto: a year of saying yes — the premise, the scenes, the turn, and the meaning that lands. Built as a decision-grade story deck for community, talk audience."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-xhs-white-editorial",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-xhs-white-editorial/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "b2915694fd3e4140456e7dfdc4b2e6f387d35ecf",
+      "old_description": "|",
+      "recovered_description": "A staff-engineer promotion packet — scope, the proof moments, the artifacts, and the impact that clears the bar. Built as a decision-grade career deck for manager, calibration committee."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-8-bit-orbit",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-8-bit-orbit/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "6d7fd66de81e247c73a2cc0bd9636a932c0d9c0c",
+      "old_description": "|",
+      "recovered_description": "A gamer's journey building a retro-arcade collection — the obsession, the hunt, and what the machines came to mean. Built as a decision-grade story deck for friends, hobby community."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-biennale-yellow",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-biennale-yellow/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "baa8b2ea50a1ce39a13f78ee8bb21121acd12afb",
+      "old_description": "|",
+      "recovered_description": "A curatorial deck for a contemporary art biennale — the thesis, the rooms, the works, and the visitor journey. Built as a decision-grade design craft deck for museum board, curators."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-block-frame",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-block-frame/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "99bd64516db6787ded0bf120fe53767dfb30303f",
+      "old_description": "|",
+      "recovered_description": "Rescuing a messy startup deck into a board-grade system — the diagnosis, the page grammar, and the rebuilt proof pages. Built as a decision-grade design craft deck for founders, exec presenter."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-blue-professional",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-blue-professional/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "1b0223f5356e071d1114662e9074327a88b39dd4",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's QBR for the executive committee: what moved, what stalled, and the resource reallocation ask. Built as a decision-grade corporate strategy deck for executive committee."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-bold-poster",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-bold-poster/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "d2d1d00d8010e5f28c0fa2344d679ef15573487f",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's Series A growth story: the traction curve, the expansion motion, and why it's venture-scale. Built as a decision-grade fundraising pitch deck for Series A partners."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-broadside",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-broadside/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "b4bcb41ab9ef87e0d7c642ffef1c71f9834edbd8",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's product-launch announcement and press narrative — the headline, the proof points, and the call to action. Built as a decision-grade marketing & GTM deck for press, community, prospects."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-capsule",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-capsule/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "8d8496c37b648add6dedbd13be0dbc6890ec0a82",
+      "old_description": "|",
+      "recovered_description": "A year-end self-review for a product manager — the role, the outcomes, the learning, and the ask, all evidence-backed. Built as a decision-grade career deck for manager, review committee."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-cartesian",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-cartesian/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "abbbf3447e05f8fd72c7d557a1fdecf58b436560",
+      "old_description": "|",
+      "recovered_description": "An economics senior thesis on the employment effects of local minimum-wage increases — identification strategy, evidence, and limitations. Built as a decision-grade coursework defense deck for thesis committee."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-cobalt-grid",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-cobalt-grid/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "9ab6d71e2539eb05b5b3ece6c81af76c01c5ca40",
+      "old_description": "|",
+      "recovered_description": "OpenDesign renewal + seat-expansion business case for a growing customer: realized value, usage proof, and the expansion ROI. Built as a decision-grade B2B sales deck for champion, finance approver."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-coral",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-coral/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "866647fa826814638f44556718cab2ff336c112b",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's community-growth campaign across GitHub, Discord, and X: the loops, the content calendar, and the pipeline math. Built as a decision-grade marketing & GTM deck for growth team, community lead."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-creative-mode",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-creative-mode/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "87d9e51801307fcc3513b960cc1b21e45c3883cb",
+      "old_description": "|",
+      "recovered_description": "A brand visual-identity system reveal for an outdoor label — logo, color, type, and the rules that keep it consistent. Built as a decision-grade design craft deck for brand team, client."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-daisy-days",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-daisy-days/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "5fc143b3fe5a0782dc8e020efef254c2e2c1d42a",
+      "old_description": "|",
+      "recovered_description": "A customer-success workshop onboarding users to a project-management app — the first-value path and the habits that retain. Built as a decision-grade professional training deck for new customers, CS team."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-editorial-tri-tone",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-editorial-tri-tone/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "d9701d7160e9b73b9050f31964c2afa950d9c164",
+      "old_description": "|",
+      "recovered_description": "A type-and-color system for a culture magazine relaunch — the grid, the tri-tone palette, and the layout kit. Built as a decision-grade design craft deck for editorial & design team."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-grove",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-grove/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "0bbaacf34e3449a379f43e83be356d457c87a1ae",
+      "old_description": "|",
+      "recovered_description": "A municipal urban-tree-canopy policy proposal — the public need, the evidence, the options, and the funding decision. Built as a decision-grade policy briefing deck for city council, agency reviewers."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-long-table",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-long-table/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "e4fb76df8195fa298e3dd8e1fef76196c147f9a1",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's unit-economics and BYOK cost model: the assumptions, the sensitivity, and why it scales. Built as a decision-grade data & finance deck for CFO, investors."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-mat",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-mat/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "9e9b71a2955352efc735f9d9870da9521590e498",
+      "old_description": "|",
+      "recovered_description": "A margin-recovery diagnosis for a regional grocery chain — the governing thought, the driver tree, the priorities, and the roadmap. Built as a decision-grade consulting deck for client sponsor, steering committee."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-monochrome",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-monochrome/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "94bd65b568322519ab7efd0208d968e3a5f5d6b2",
+      "old_description": "|",
+      "recovered_description": "A grant proposal on CRISPR base-editing for sickle-cell disease — the hypothesis, the approach, the milestones, and the risk. Built as a decision-grade academic research deck for grant review committee."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-neo-grid-bold",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-neo-grid-bold/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "e4b6998dd3b2c4b6867abf9b97caa4512cfbca38",
+      "old_description": "|",
+      "recovered_description": "A designer's portfolio narrative for a senior interview — three case studies, the craft, and the judgment behind each. Built as a decision-grade career deck for hiring panel."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-peoples-platform",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-peoples-platform/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "b28ca594e7b65672995101d007808d07f824091c",
+      "old_description": "|",
+      "recovered_description": "A public-transit funding proposal for a city council — ridership need, the plan, the risk controls, and the ask. Built as a decision-grade policy briefing deck for city council, public board."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-pin-and-paper",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-pin-and-paper/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "919782d097bae4c62e09f6ae98907d3d44084d03",
+      "old_description": "|",
+      "recovered_description": "A field-biology capstone on urban pollinator decline — the survey design, the data, the contribution, and the caveats. Built as a decision-grade coursework defense deck for faculty reviewers."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-pink-script",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-pink-script/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "7cf160324194cd95d09717038a44708e80b846d4",
+      "old_description": "|",
+      "recovered_description": "A wedding-anniversary tribute photo essay — a decade in scenes, the turning points, and the quiet meaning of staying. Built as a decision-grade story deck for couple, family, friends."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-playful",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-playful/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "3748954ccac8241ee60fa9a8b3ed82a594874f4b",
+      "old_description": "|",
+      "recovered_description": "A retail sales-floor training on consultative selling — the flow, the role-plays, and the daily habit that lifts conversion. Built as a decision-grade professional training deck for store associates, floor managers."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-raw-grid",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-raw-grid/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "9a3f15436d331f202b70d8c6f5897165ebee6737",
+      "old_description": "|",
+      "recovered_description": "A brutalist poster-series case study for a music festival — the concept, the system, and how it scaled across formats. Built as a decision-grade design craft deck for design peers, client."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-retro-windows",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-retro-windows/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "47a4827e1f2b518c010696ecd2a3552bc1d38817",
+      "old_description": "|",
+      "recovered_description": "An IT security-awareness training on spotting phishing — the tells, the drill, and what to do in the first 60 seconds. Built as a decision-grade professional training deck for all employees."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-retro-zine",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-retro-zine/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "feb8733d9638ac83c1e62adbe78eb534d0899806",
+      "old_description": "|",
+      "recovered_description": "A neighborhood zine on the disappearing corner shops — portraits, voices, and what a block loses when they close. Built as a decision-grade story deck for community, local readers."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-sakura-chroma",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-sakura-chroma/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "677a4aa11b9f6318b10328b41781df145a412d19",
+      "old_description": "|",
+      "recovered_description": "A cherry-blossom-season travel photo essay through Kyoto — the arrival, the peak bloom, and the moment that made the trip. Built as a decision-grade story deck for friends, travel readers."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-scatterbrain",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-scatterbrain/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "09dde7c0b0ad70f765f36a17ff6ffd0269eccbda",
+      "old_description": "|",
+      "recovered_description": "A design-school graduation project: a civic wayfinding system for a transit hub — the brief, the process, and the outcome. Built as a decision-grade coursework defense deck for crit panel, faculty."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-signal",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-signal/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "35045163645601f95142169bd86b2c52733a4beb",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's strategy memo: should it monetize the plugin registry now or hold — options, risks, and the recommendation. Built as a decision-grade corporate strategy deck for CEO, strategy team."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-soft-editorial",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-soft-editorial/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "6e9133bd9c7db479102675c99a1a6ce02da3998c",
+      "old_description": "|",
+      "recovered_description": "A digital-transformation roadmap for a legacy insurer — the diagnosis, the sequenced bets, and the operating rhythm to land them. Built as a decision-grade consulting deck for client executives."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-stencil-tablet",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-stencil-tablet/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "25474c5b011fe81477b344d0d71f104dec7db707",
+      "old_description": "|",
+      "recovered_description": "A workplace-safety compliance review for a manufacturing regulator — findings, the evidence chain, and the corrective mandate. Built as a decision-grade policy briefing deck for regulator, plant leadership."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-studio",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-studio/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "a996aae3a79023311a684801160c5b7386d66546",
+      "old_description": "|",
+      "recovered_description": "A photography studio's portfolio-and-rate deck — the signature work, the process, and the packages that win the brief. Built as a decision-grade design craft deck for prospective clients."
+    },
+    {
+      "catalog_id": "open-design:templates:html-ppt-zhangzara-vellum",
+      "source_path": "packages/content/assets/open-design/design-templates/html-ppt-zhangzara-vellum/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "3d9a66cc3db3c3345f82cec8435c9f36cc895a15",
+      "old_description": "|",
+      "recovered_description": "A humanities lecture: how Renaissance linear perspective reshaped early cartography — sources, argument, and evidence. Built as a decision-grade academic research deck for faculty, graduate seminar."
+    },
+    {
+      "catalog_id": "open-design:templates:ib-pitch-book",
+      "source_path": "packages/content/assets/open-design/design-templates/ib-pitch-book/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "692283fc32293ff523038e806506390d250c8e19",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's investor pitch book: market map, moat, unit economics, and the ask — analyst-grade and diligence-ready. Built as a decision-grade fundraising pitch deck for growth-equity investors."
+    },
+    {
+      "catalog_id": "open-design:templates:image-poster",
+      "source_path": "packages/content/assets/open-design/design-templates/image-poster/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "d96538e021c969ba3fcf0e538f40f55ab357d24a",
+      "old_description": "|",
+      "recovered_description": "Single-image generation skill for posters, key art, and editorial illustrations. Defaults to gpt-image-2 but is provider-agnostic — the same workflow drives Flux, Imagen, or Midjourney via the active upstream tooling. Output is one or more PNG/JPEG files saved to the project folder."
+    },
+    {
+      "catalog_id": "open-design:templates:invoice",
+      "source_path": "packages/content/assets/open-design/design-templates/invoice/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "3dfa520f804f9bbb8e028eac3ad069dca1209d23",
+      "old_description": "|",
+      "recovered_description": "A printable invoice page — sender + recipient block, line items table, tax breakdown, totals, and payment instructions. Use when the brief mentions \"invoice\", \"bill\", \"billing statement\", or \"发票\"."
+    },
+    {
+      "catalog_id": "open-design:templates:kami-deck",
+      "source_path": "packages/content/assets/open-design/design-templates/kami-deck/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "d1924545b1c194a17679fc96e256695220aafbe7",
+      "old_description": "|",
+      "recovered_description": "A lab-meeting deck on gut-microbiome links to sleep quality — the design, the results, the caveats, and the next experiment. Built as a decision-grade academic research deck for lab group, PI."
+    },
+    {
+      "catalog_id": "open-design:templates:kami-landing",
+      "source_path": "packages/content/assets/open-design/design-templates/kami-landing/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "276d3153eed2347d3907c318e9209522fc7fb426",
+      "old_description": ">",
+      "recovered_description": "Produce a print-grade single-page kami (紙 / 纸) document — warm parchment canvas, ink-blue accent, serif at one weight, no italic, no cool grays. The output reads like a professional white paper or studio one-pager, not an app UI. Multilingual by design (EN · zh-CN · ja). One self-contained HTML file, zero dependencies."
+    },
+    {
+      "catalog_id": "open-design:templates:kanban-board",
+      "source_path": "packages/content/assets/open-design/design-templates/kanban-board/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "0aa9b39d1cc08582b89b201a72cea936e599f0a6",
+      "old_description": "|",
+      "recovered_description": "Kanban / task board with columns (To do / In progress / In review / Done), draggable-looking cards, assignee avatars, swimlanes, and a top filter bar. Use when the brief mentions \"kanban\", \"task board\", \"sprint board\", \"trello\", \"看板\"."
+    },
+    {
+      "catalog_id": "open-design:templates:last30days",
+      "source_path": "packages/content/assets/open-design/design-templates/last30days/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "5a04f8c35b1e75602c61d01d270a72e23255fa9f",
+      "old_description": "|",
+      "recovered_description": "Recent community and social trend research over the last 30 days. Use when the brief asks what people are saying now, recent sentiment, community reactions, social proof, launch reaction, trend scan, or last-30-days context."
+    },
+    {
+      "catalog_id": "open-design:templates:live-artifact",
+      "source_path": "packages/content/assets/open-design/design-templates/live-artifact/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "bd3a01ed3f90ff22c44737374bb6a4cf2ab32651",
+      "old_description": "|",
+      "recovered_description": "Create refreshable, auditable OpenDesign artifacts backed by connector or local data. Trigger when the user asks for live dashboards, refreshable reports, synced views, or reusable data-backed artifacts."
+    },
+    {
+      "catalog_id": "open-design:templates:live-dashboard",
+      "source_path": "packages/content/assets/open-design/design-templates/live-dashboard/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "90ce82b5bb05e0e386a66b519f85ecd3f0618136",
+      "old_description": "|",
+      "recovered_description": "Notion-style team dashboard rendered as a Live Artifact. A single-page, self-contained HTML dashboard with KPIs, a 7-day sparkline, a real-time activity feed and a linked-database task table — wired to Notion via the Composio connector catalog. Refreshes on demand and when the artifact is opened. Falls back to seeded mock data when no connector is bound, so it works offline / in screenshots / in the picker preview."
+    },
+    {
+      "catalog_id": "open-design:templates:magazine-poster",
+      "source_path": "packages/content/assets/open-design/design-templates/magazine-poster/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "a40d704e03a788146334aa500492655ea288ca9e",
+      "old_description": "|",
+      "recovered_description": "An editorial-style poster — newsprint paper, dateline, oversized serif headline with a struck-through word and italic accent, a 2-column body block, and 6 numbered sections with annotated pull-quote captions. Reads like a Sunday-paper full-page essay or a thoughtful launch poster. Use when the brief asks for \"magazine poster\", \"editorial poster\", \"newsprint\", \"essay layout\", or \"manifesto\"."
+    },
+    {
+      "catalog_id": "open-design:templates:meeting-notes",
+      "source_path": "packages/content/assets/open-design/design-templates/meeting-notes/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "fceb17f52001e19dc67882267aeee1803ed12fbe",
+      "old_description": "|",
+      "recovered_description": "Meeting notes page — title bar with attendees, agenda checklist, decisions block, action items table with owners + dates, and a \"next meeting\" footer. Use when the brief mentions \"meeting notes\", \"minutes\", \"1:1 notes\", \"all-hands recap\", or \"会议纪要\"."
+    },
+    {
+      "catalog_id": "open-design:templates:mobile-app",
+      "source_path": "packages/content/assets/open-design/design-templates/mobile-app/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "26489b0bfccacc654386b854833b97c8cd5d539e",
+      "old_description": "|",
+      "recovered_description": "A mobile-app screen rendered inside a pixel-accurate iPhone 15 Pro frame on the page. Built by copying the seed `assets/template.html` and pasting one screen archetype from `references/layouts.md`. Use when the brief asks for \"mobile app\", \"iOS app\", \"Android app\", \"phone screen\", or \"app UI\"."
+    },
+    {
+      "catalog_id": "open-design:templates:mobile-onboarding",
+      "source_path": "packages/content/assets/open-design/design-templates/mobile-onboarding/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "f1cfa518a83f01422ad5963b7079146f2ddc97a1",
+      "old_description": "|",
+      "recovered_description": "A multi-screen mobile onboarding flow rendered as three phone frames side by side — splash, value-prop, sign-in. Status bar, swipe dots, primary CTA. Use when the brief mentions \"mobile onboarding\", \"iOS onboarding\", \"phone signup\", or \"移动端引导\"."
+    },
+    {
+      "catalog_id": "open-design:templates:motion-frames",
+      "source_path": "packages/content/assets/open-design/design-templates/motion-frames/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "2505f54d008cf2a891a5f43853ba7362a0547392",
+      "old_description": "|",
+      "recovered_description": "A single-frame motion-design composition with looping CSS animations — rotating type ring, animated globe, ticking timer, parallax labels. Renders as a hero video poster you can hand straight to HyperFrames or any keyframe-based exporter. Use when the brief asks for \"motion design\", \"animated hero\", \"loop\", \"video poster\", \"title card\", or pairs Open Claude Design with HyperFrames for a kinetic export."
+    },
+    {
+      "catalog_id": "open-design:templates:open-design-landing",
+      "source_path": "packages/content/assets/open-design/design-templates/open-design-landing/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "deef850a5fe09d7723b9096916935071c375e741",
+      "old_description": ">",
+      "recovered_description": "Produce a world-class single-page editorial landing site in the Atelier Zero visual language (Monocle / Apartamento / Études editorial collage) — the same aesthetic OpenDesign uses for its own marketing surface. The agent fills a typed `inputs.json` from a brand brief, optionally generates 16 collage assets via gpt-image-2, then runs a pure-function composer that emits a self-contained HTML file. Drop-in scroll-reveal motion and a Headroom-style sticky nav are wired automatically."
+    },
+    {
+      "catalog_id": "open-design:templates:open-design-landing-deck",
+      "source_path": "packages/content/assets/open-design/design-templates/open-design-landing-deck/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "2da0812bf03a0441aed09e656e3cc1ce87a2da4b",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's brand-story deck for partners and press: why it exists, what it believes, and where design is going. Built as a decision-grade marketing & GTM deck for partners, press, community."
+    },
+    {
+      "catalog_id": "open-design:templates:orbit-general",
+      "source_path": "packages/content/assets/open-design/design-templates/orbit-general/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "1dfdf56cf3ff20f8fd866fee46c3801abb1f1a62",
+      "old_description": "|",
+      "recovered_description": "Open Orbit briefing skill — selected by the Orbit pipeline when the user has two or more connectors connected. Pulls the past 24 hours of activity from every authenticated connector (GitHub, Linear, Notion, Slack, 飞书, Calendar, Gmail, Drive, Sentry, Vercel, …) and renders a single adaptive bento-grid dashboard at the top of \"我的设计\". Each connector module picks its own UI form (list, avatar stack, status ring, heatmap, file grid, alert card, …) based on the data shape it returns, so the layout scales as Orbit's connector ecosystem grows. This skill should not be triggered manually — it is invoked by Orbit's daily-digest scheduler against the user's live connector data."
+    },
+    {
+      "catalog_id": "open-design:templates:orbit-github",
+      "source_path": "packages/content/assets/open-design/design-templates/orbit-github/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "e472ec6cfb82eaefb845c738db5ecd9e45a4ffc4",
+      "old_description": "|",
+      "recovered_description": "Open Orbit briefing skill — selected by the Orbit pipeline when GitHub is the user's only connected connector, or when the user explicitly scopes their daily digest to GitHub. Pulls the past 24 hours of PRs, review requests, issues, CI runs, and merges from the user's authenticated GitHub connection and renders them in a layout that mirrors GitHub's native Notifications + PR-diff visual language. This skill should not be triggered manually — it is invoked by Orbit's daily-digest scheduler against live GitHub data."
+    },
+    {
+      "catalog_id": "open-design:templates:orbit-gmail",
+      "source_path": "packages/content/assets/open-design/design-templates/orbit-gmail/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "33e4de5c3a78c45df1102125ff17be8f5759c57e",
+      "old_description": "|",
+      "recovered_description": "Open Orbit briefing skill — selected by the Orbit pipeline when Gmail is the user's only connected connector, or when the user explicitly scopes their daily digest to Gmail. Pulls the past 24 hours of inbox activity (replies awaited, mentions, cc, auto- categorized bulk) from the user's authenticated Gmail connection and renders the digest as the Orbit Daily Digest email opened inside Gmail's reading view. This skill should not be triggered manually — it is invoked by Orbit's daily-digest scheduler against live Gmail data."
+    },
+    {
+      "catalog_id": "open-design:templates:orbit-linear",
+      "source_path": "packages/content/assets/open-design/design-templates/orbit-linear/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "9e68641fa0a37d7a5f218f6f1040e473e8bb50c4",
+      "old_description": "|",
+      "recovered_description": "Open Orbit briefing skill — selected by the Orbit pipeline when Linear is the user's only connected connector, or when the user explicitly scopes their daily digest to Linear. Pulls the past 24 hours of issue movement, status changes, assignments, and cycle progress from the user's authenticated Linear connection and renders the digest in Linear's native Inbox + cycle-progress visual language. This skill should not be triggered manually — it is invoked by Orbit's daily-digest scheduler against live Linear data."
+    },
+    {
+      "catalog_id": "open-design:templates:orbit-notion",
+      "source_path": "packages/content/assets/open-design/design-templates/orbit-notion/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "a34ee13aff6595d6531f0b1887ad14008490eb8d",
+      "old_description": "|",
+      "recovered_description": "Open Orbit briefing skill — selected by the Orbit pipeline when Notion is the user's only connected connector, or when the user explicitly scopes their daily digest to Notion. Pulls the past 24 hours of document edits, comments, mentions, and database row changes from the user's authenticated Notion connection and renders the digest as a native Notion page (callout / toggle / database table primitives). This skill should not be triggered manually — it is invoked by Orbit's daily-digest scheduler against live Notion data."
+    },
+    {
+      "catalog_id": "open-design:templates:pm-spec",
+      "source_path": "packages/content/assets/open-design/design-templates/pm-spec/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "5c4b50f5e4c6e04f2e013c932915de9dff9d7685",
+      "old_description": "|",
+      "recovered_description": "Product spec / PRD as a single page — problem, success metrics, scope, user stories, design notes, rollout plan, open questions. Use when the brief mentions \"PRD\", \"spec\", \"product spec\", \"feature brief\", or \"需求文档\"."
+    },
+    {
+      "catalog_id": "open-design:templates:pricing-page",
+      "source_path": "packages/content/assets/open-design/design-templates/pricing-page/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "f3676adf90f767aaf24623829bedc16925460070",
+      "old_description": "|",
+      "recovered_description": "A standalone pricing page — header, plan tiers, feature comparison table, and an FAQ. Use when the brief asks for \"pricing\", \"plans\", \"subscription tiers\", or a \"compare plans\" page."
+    },
+    {
+      "catalog_id": "open-design:templates:replit-deck",
+      "source_path": "packages/content/assets/open-design/design-templates/replit-deck/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "8068bc631bda77f7c5d49d26cc383d71097bef9e",
+      "old_description": "|",
+      "recovered_description": "For product and technical management work: turn PRDs, roadmaps, RFCs, architecture reviews, and retros into decision documents. Built around the core query \"pm-feature-business-case-deck\", with product strategy lead judgment, buyer-ready proof, and this outcome: approve the feature, architecture, roadmap, or incident follow-up."
+    },
+    {
+      "catalog_id": "open-design:templates:saas-landing",
+      "source_path": "packages/content/assets/open-design/design-templates/saas-landing/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "73783439a9bd01e408a118a128f2322e82316478",
+      "old_description": "|",
+      "recovered_description": "Single-page SaaS landing with hero, features, social proof, pricing, and CTA. Respects the active DESIGN.md color/typography/layout tokens. Trigger keywords: \"saas landing\", \"marketing page\", \"product landing\"."
+    },
+    {
+      "catalog_id": "open-design:templates:simple-deck",
+      "source_path": "packages/content/assets/open-design/design-templates/simple-deck/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "29f3d5a2910ebaedc0eec25e57ca6f0694a9b2e2",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's operating review: growth, burn, and the concrete path to sustainability without losing the open ethos. Built as a decision-grade corporate strategy deck for leadership team."
+    },
+    {
+      "catalog_id": "open-design:templates:social-carousel",
+      "source_path": "packages/content/assets/open-design/design-templates/social-carousel/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "5f180daf890927aa2dda6cd0fc856b187e6f96ec",
+      "old_description": "|",
+      "recovered_description": "A three-card social-media carousel laid out as 1080×1080 squares — three cinematic, on-brand panels with display headlines that connect across the series (\"onwards.\" → \"to the next one.\" → \"looking ahead.\"). Each card has a brand mark, a number / total, a caption, and a \"loop\" affordance. Use when the brief asks for a \"carousel post\", \"social carousel\", \"Instagram carousel\", \"LinkedIn series\", \"X thread cards\", or \"三连发\"."
+    },
+    {
+      "catalog_id": "open-design:templates:social-media-dashboard",
+      "source_path": "packages/content/assets/open-design/design-templates/social-media-dashboard/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "b47e1b94c4d44ae37645162ebfc64563e5ace321",
+      "old_description": "|",
+      "recovered_description": "Creator-facing social media analytics dashboard in a single HTML file. A platform switcher (X / LinkedIn / YouTube / Instagram), a row of KPI cards (followers, engagement rate, likes, reposts), a follower-growth chart, a \"top post this week\" preview, and a trending topics / top comments side panel. Use when the brief mentions a \"social media dashboard\", \"creator analytics\", \"social analytics\", or names specific platforms (X, Twitter, LinkedIn, YouTube, Instagram, TikTok) together with metrics like followers, engagement, likes, reposts."
+    },
+    {
+      "catalog_id": "open-design:templates:social-media-matrix-tracker-template",
+      "source_path": "packages/content/assets/open-design/design-templates/social-media-matrix-tracker-template/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "7b5f0ca1300c3c098fdabaaaa115efbf24e2bc4e",
+      "old_description": "|",
+      "recovered_description": "社媒矩阵数据追踪面板模板（Social Media Matrix Tracker）。 Use when users ask for a cinematic, data-dense social media analytics dashboard with multi-platform metrics, interactive charts, hover insights, range compare, and dark/light theme switching in a single HTML artifact."
+    },
+    {
+      "catalog_id": "open-design:templates:sprite-animation",
+      "source_path": "packages/content/assets/open-design/design-templates/sprite-animation/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "4e9e85a2d3fe46793eeeb274bbecc29f30b770ec",
+      "old_description": "|",
+      "recovered_description": "A pixel / sprite-style animated explainer slide — full-bleed cream stage, bold display year, animated pixel-art mascot (e.g. Hanafuda card, mushroom, or 8-bit console), kinetic Japanese display type, ticking timeline ribbon. Reads like a single frame of an educational motion video — looping CSS keyframes, no JS, ready to be screen-recorded into a vertical video. Use when the brief asks for a \"sprite animation\", \"pixel-art video\", \"8-bit explainer\", \"history of X explainer\", \"kinetic typography history\", \"Nintendo-style\", \"精灵图动画\", \"像素动画\", or \"复古动画\"."
+    },
+    {
+      "catalog_id": "open-design:templates:team-okrs",
+      "source_path": "packages/content/assets/open-design/design-templates/team-okrs/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "56a5be735bc59efa5b227a98294d29f1ad4d5db7",
+      "old_description": "|",
+      "recovered_description": "OKR tracker page — quarter banner, three objectives with their key results as progress bars, owner avatars, status pills, and a \"this quarter at a glance\" sidebar. Use when the brief mentions \"OKRs\", \"key results\", \"objectives\", or \"目标\"."
+    },
+    {
+      "catalog_id": "open-design:templates:trading-analysis-dashboard-template",
+      "source_path": "packages/content/assets/open-design/design-templates/trading-analysis-dashboard-template/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "1d056fa9b4168b1bf54251bd76438750b4d7b6ce",
+      "old_description": "|",
+      "recovered_description": "Professional trading analysis dashboard template (single-file HTML) with light/dark theme switch, dense market panels, chart interactions, demo/live playback, and command palette behavior. Use when users ask for a Wall-Street-style analytics terminal, trading cockpit, or high-tech financial dashboard template with realistic data layout."
+    },
+    {
+      "catalog_id": "open-design:templates:tweaks",
+      "source_path": "packages/content/assets/open-design/design-templates/tweaks/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "5b4bdba85bdc3aaaf90e32676fdeb95878b63caa",
+      "old_description": "|",
+      "recovered_description": "Wrap any HTML artifact with a side panel of live, parameterized controls — accent color, type scale, density, motion, theme — that rewrite CSS custom properties in real time and persist to localStorage. Lets the user explore variants of a design without re-prompting the agent. Use when the brief asks for \"variants\", \"side-by-side options\", \"tweak this\", \"let me adjust\", \"live knobs\", or \"实时调参\"."
+    },
+    {
+      "catalog_id": "open-design:templates:video-shortform",
+      "source_path": "packages/content/assets/open-design/design-templates/video-shortform/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "eab6175a8f1ea25bc4585a3efd1a8157c41e9331",
+      "old_description": "|",
+      "recovered_description": "Short-form video generation skill — 3-10 second clips for product reveals, motion teasers, ambient loops. Defaults to Seedance 2 but works the same with Kling 3 / 4, Veo 3 or Sora 2. Output is one MP4 saved to the project folder. When the workspace also ships an interactive-video / hyperframes skill, prefer composing several short shots into a single timeline rather than one long monolithic clip."
+    },
+    {
+      "catalog_id": "open-design:templates:waitlist-page",
+      "source_path": "packages/content/assets/open-design/design-templates/waitlist-page/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "a9c53c5ea4e601b31a5e0d956d64b4cd80cdaf36",
+      "old_description": "|",
+      "recovered_description": "Minimal pre-launch landing with email capture, brand logo, and optional decorative layer. Reads DESIGN.md for colors, typography, and layout rules. Best for: product launches, beta signups, early access programs, indie projects."
+    },
+    {
+      "catalog_id": "open-design:templates:web-prototype",
+      "source_path": "packages/content/assets/open-design/design-templates/web-prototype/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "7cf460e3fc2409b3c112f54c7c0b2302e627079f",
+      "old_description": "|",
+      "recovered_description": "General-purpose desktop web prototype. Single self-contained HTML file built by copying the seed `assets/template.html` and pasting section layouts from `references/layouts.md`. Default for any landing / marketing / docs / SaaS page when no more specific skill matches."
+    },
+    {
+      "catalog_id": "open-design:templates:webgl-experience",
+      "source_path": "packages/content/assets/open-design/design-templates/webgl-experience/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "7517405cfb7896f32c6f661be38c8f27ea9f6b47",
+      "old_description": "|",
+      "recovered_description": "A full-screen, real-time WebGL/WebGL2 experience — animated shaders, 3D scenes, generative visuals, particle fields — rendered live on the GPU with a typographic overlay. Produced as a single self-contained `index.html`. Use when the brief asks for a \"WebGL\", \"shader\", \"3D\", \"generative\", \"GPU\", \"interactive canvas\", \"hero animation\", or \"real-time visual\" experience. OpenDesign serves this in powered-preview mode so the GPU stack actually runs."
+    },
+    {
+      "catalog_id": "open-design:templates:weekly-update",
+      "source_path": "packages/content/assets/open-design/design-templates/weekly-update/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "3083b853b4643e666f3d9ec4b4b91cd725617c72",
+      "old_description": "|",
+      "recovered_description": "OpenDesign's weekly metrics standup: this week's numbers, the one anomaly, and the single decision it forces. Built as a decision-grade data & finance deck for ops & growth team."
+    },
+    {
+      "catalog_id": "open-design:templates:wireframe-annotated",
+      "source_path": "packages/content/assets/open-design/design-templates/wireframe-annotated/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "ecd068b2466f967b0ac2a2e767dde201d91f9833",
+      "old_description": "|",
+      "recovered_description": "An annotated / redline lo-fi wireframe — a desktop landing/marketing page drawn as flat greyboxes inside a browser chrome frame, overlaid with numbered annotation pins (①②③④⑤) in a single accent color, paired with a right-hand SPEC PANEL that lists each numbered pin with a short engineering / UX note. This is the \"wireframe + redline spec\" style — clean, flat, low-fidelity, NOT hand-drawn. Use when the brief asks for \"annotated wireframe\", \"redline wireframe\", \"wireframe with spec\", \"lo-fi landing wireframe\", \"low fidelity\", \"线框图\", \"标注线框\", or \"redline\"."
+    },
+    {
+      "catalog_id": "open-design:templates:wireframe-greybox",
+      "source_path": "packages/content/assets/open-design/design-templates/wireframe-greybox/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "e8d8f31f3f555238c832d81eb94343a955ad36c8",
+      "old_description": "|",
+      "recovered_description": "A crisp greybox / blueprint lo-fi wireframe — neutral grey blocks on a pale page, image placeholders drawn as a rectangle with a diagonal X, text shown as solid \"lorem bars\" of varying widths, sharp 1.5–2px borders, and a single monospace redline accent for annotations. Reads like a structural blueprint before any visual design is applied. Use when the brief asks for \"greybox\", \"blueprint wireframe\", \"lo-fi dashboard\", \"low fidelity\", \"线框图\", or \"灰盒原型\"."
+    },
+    {
+      "catalog_id": "open-design:templates:wireframe-mobile-flow",
+      "source_path": "packages/content/assets/open-design/design-templates/wireframe-mobile-flow/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "b4242315b225259e0e56713b96ca1682567f1162",
+      "old_description": "|",
+      "recovered_description": "A lo-fi multi-screen MOBILE flow wireframe — three or four phone frames laid out in a row on a board, showing a connected user flow (Onboarding → Home feed → Item detail → Confirm). Grey-box content inside each device, dashed connector arrows + numbered step labels between screens, and a couple of annotation callouts. Reads like an app flow pinned to a whiteboard before any pixels are committed. Use when the brief asks for \"mobile wireframe\", \"app flow\", \"user flow wireframe\", \"lo-fi mobile\", \"low fidelity\", \"线框图\", \"移动端线框\", or \"App 流程\"."
+    },
+    {
+      "catalog_id": "open-design:templates:wireframe-sketch",
+      "source_path": "packages/content/assets/open-design/design-templates/wireframe-sketch/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "decb05e19b8d8561d503a157577f93a7da44057e",
+      "old_description": "|",
+      "recovered_description": "A hand-drawn wireframe exploration — graph-paper background, marker / pencil tone, multiple tab labels for variants, sticky-note annotations, scribbled chart placeholders, hatched fills. Reads like a designer's whiteboard before any pixels are committed. Use when the brief asks for \"wireframe\", \"sketch wireframe\", \"hand-drawn\", \"lo-fi\", \"whiteboard\", \"草稿\", or \"手绘原型\"."
+    },
+    {
+      "catalog_id": "open-design:templates:worker-visualizer",
+      "source_path": "packages/content/assets/open-design/design-templates/worker-visualizer/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "2bc12aba5edc018e6ca17df22eb2a2dbeab23723",
+      "old_description": "|",
+      "recovered_description": "A real-time data/particle/simulation visualizer whose heavy compute runs in a Web Worker (off the main thread), optionally sharing memory with the UI via SharedArrayBuffer, and renders to a canvas at 60fps. Produced as a single self-contained `index.html`. Use when the brief asks for a \"web worker\", \"simulation\", \"particle system\", \"physics\", \"off-main-thread\", \"fractal\", \"real-time compute\", or \"audio/data visualizer\". OpenDesign serves this in powered-preview mode so Workers and SharedArrayBuffer actually work."
+    },
+    {
+      "catalog_id": "open-design:templates:x-research",
+      "source_path": "packages/content/assets/open-design/design-templates/x-research/SKILL.md",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_blob_sha1": "d3c947b3dc936196a3a902fb586f98438d5a192f",
+      "old_description": "|",
+      "recovered_description": "X/Twitter public sentiment research for recent market, company, product, or community discourse. Use when the brief asks what people are saying on X, Twitter sentiment, CT sentiment, public opinion, expert posts, or social reaction around a stock, sector, company, product, or market event."
+    }
+  ],
+  "batches": [
+    {
+      "count": 18,
+      "parent": "237ba9f171e7f81653c07c1c4c69f945137938c9",
+      "commit": "43073c02a9b38736e0e90767f8775aaf444e296e"
+    },
+    {
+      "count": 45,
+      "parent": "407db8201359564d8be22e980b795c077ba7d7f3"
+    },
+    {
+      "count": 179,
+      "parent": "6cdf1495b3c5f0c7ea1861527121e2ca8ffe171d"
+    }
+  ]
+}

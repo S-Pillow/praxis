@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Berth plan · Northquay Terminal</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#calls">Skip to vessel calls</a>
+<header class="bar">
+  <p class="site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h18l-2.5 6h-13zM7 13V8h6v5M13 10h4v3"/></svg>Northquay Terminal</p>
+  <nav aria-label="Main"><a href="#plan" aria-current="page">Berths</a><a href="#calls">Vessel calls</a><a href="#handover">Handover</a></nav>
+  <button type="button" id="theme" class="quiet" aria-pressed="false" hidden>Dark</button>
+</header>
+<main>
+  <section class="lead" aria-labelledby="title">
+    <div>
+      <h1 id="title">Berth plan</h1>
+      <p>Tuesday 14 May, 14:20. Three calls need a decision before the evening shift.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Berths in use</dt><dd>3 of 4</dd></div>
+      <div><dt>Moves today</dt><dd>1,284</dd></div>
+      <div><dt>Longest wait</dt><dd>5 h 10 min</dd></div>
+    </dl>
+  </section>
+
+  <section id="plan" aria-labelledby="plan-title" hidden>
+    <div class="head"><h2 id="plan-title">Next 48 hours</h2>
+      <ul class="key" aria-label="Status key"><li data-status="working">Working</li><li data-status="planned">Planned</li><li data-status="late">Late</li><li data-status="held">Held</li></ul></div>
+    <div class="scroll" tabindex="0" role="group" aria-label="Berth timeline, scrolls sideways. The table below has the same calls."><div class="chart" id="chart"></div></div>
+  </section>
+
+  <div class="split">
+    <section id="calls" aria-labelledby="calls-title">
+      <div class="head"><h2 id="calls-title">Vessel calls</h2>
+        <form class="filters" id="filters" role="search" hidden>
+          <label>Find<input type="search" id="find" placeholder="Vessel, line or cargo" autocomplete="off"></label>
+          <label>Status<select id="status"><option value="">All</option><option value="working">Working</option><option value="planned">Planned</option><option value="late">Late</option><option value="held">Held</option></select></label>
+        </form></div>
+      <div class="scroll" tabindex="0" role="group" aria-label="Vessel calls table">
+      <table id="table">
+        <caption class="hide">Vessel calls for the next 48 hours. Times are local.</caption>
+        <thead><tr><th scope="col" data-sort="text">Vessel</th><th scope="col" data-sort="text">Status</th><th scope="col" data-sort="text">Berth</th><th scope="col" data-sort="number">Arrives</th><th scope="col" data-sort="number">Leaves</th><th scope="col" data-sort="number" class="num">Moves</th></tr></thead>
+        <!-- One row is one call. start and hours are measured in hours from 14:00 today, and drive the timeline. -->
+        <tbody>
+          <tr data-id="ARV" data-status="working" data-start="-6" data-hours="13" data-line="Halden Line" data-cargo="Containers" data-note="Crane 3 is running 11% under plan. The crew change at 18:00 is confirmed."><th scope="row">Arvika Star</th><td class="status">Working</td><td>B1</td><td data-value="-6">Tue 08:00</td><td data-value="7">Tue 21:00</td><td class="num" data-value="612">612</td></tr>
+          <tr data-id="COR" data-status="held" data-start="-2" data-hours="11" data-line="Corvo Shipping" data-cargo="Reefer" data-note="Customs has held two reefer units. Power is connected. Release is needed by 17:00 or the 01:00 departure moves."><th scope="row">Corvo Passage</th><td class="status">Held</td><td>B2</td><td data-value="-2">Tue 12:00</td><td data-value="9">Tue 23:00</td><td class="num" data-value="240">240</td></tr>
+          <tr data-id="MIR" data-status="working" data-start="-4" data-hours="8" data-line="Mirador Bulk" data-cargo="Grain" data-note="On plan. The last hatch opens at 16:30."><th scope="row">Mirador</th><td class="status">Working</td><td>B4</td><td data-value="-4">Tue 10:00</td><td data-value="4">Tue 18:00</td><td class="num" data-value="96">96</td></tr>
+          <tr data-id="SAL" data-status="late" data-start="5" data-hours="12" data-line="Halden Line" data-cargo="Containers" data-note="Now expected at 19:00, five hours late. Berth 3 stays open, but the pilot booking must be moved."><th scope="row">Saltholm</th><td class="status">Late</td><td>B3</td><td data-value="5">Tue 19:00</td><td data-value="17">Wed 07:00</td><td class="num" data-value="455">455</td></tr>
+          <tr data-id="TER" data-status="planned" data-start="10" data-hours="9" data-line="Terna Feeders" data-cargo="Containers" data-note="Needs Berth 1 clear by 22:00. Draught is 9.4 m, inside the limit at that tide."><th scope="row">Terna</th><td class="status">Planned</td><td>B1</td><td data-value="10">Wed 00:00</td><td data-value="19">Wed 09:00</td><td class="num" data-value="318">318</td></tr>
+          <tr data-id="OST" data-status="planned" data-start="13" data-hours="14" data-line="Corvo Shipping" data-cargo="Reefer" data-note="Follows Corvo Passage. A late customs release would push this call by the same amount."><th scope="row">Osterfjord</th><td class="status">Planned</td><td>B2</td><td data-value="13">Wed 03:00</td><td data-value="27">Wed 17:00</td><td class="num" data-value="502">502</td></tr>
+          <tr data-id="LIN" data-status="planned" data-start="8" data-hours="16" data-line="Mirador Bulk" data-cargo="Timber" data-note="Two mobile cranes are booked. Wind limit is 15 m/s and the forecast is 9 m/s."><th scope="row">Lindesnes</th><td class="status">Planned</td><td>B4</td><td data-value="8">Tue 22:00</td><td data-value="24">Wed 14:00</td><td class="num" data-value="140">140</td></tr>
+          <tr data-id="KES" data-status="planned" data-start="21" data-hours="12" data-line="Terna Feeders" data-cargo="Containers" data-note="No open points."><th scope="row">Kestrel Bay</th><td class="status">Planned</td><td>B3</td><td data-value="21">Wed 11:00</td><td data-value="33">Wed 23:00</td><td class="num" data-value="388">388</td></tr>
+          <tr data-id="VAN" data-status="planned" data-start="23" data-hours="15" data-line="Halden Line" data-cargo="Containers" data-note="No open points."><th scope="row">Vannes</th><td class="status">Planned</td><td>B1</td><td data-value="23">Wed 13:00</td><td data-value="38">Thu 04:00</td><td class="num" data-value="670">670</td></tr>
+        </tbody>
+      </table></div>
+      <p id="count" role="status" class="muted"></p>
+    </section>
+    <aside id="detail" aria-labelledby="detail-title" tabindex="-1" hidden><div id="detail-body"></div></aside>
+  </div>
+
+  <section id="handover" aria-labelledby="handover-title">
+    <h2 id="handover-title">For the evening shift</h2>
+    <ol>
+      <li><b>Corvo Passage</b> Get the customs release, or tell Osterfjord to slow down.</li>
+      <li><b>Saltholm</b> Move the pilot booking from 14:00 to 19:00.</li>
+      <li><b>Arvika Star</b> Decide whether to add crane 4 after the crew change.</li>
+    </ol>
+  </section>
+</main>
+<footer>Sample data. Northquay Terminal and every vessel here are invented.</footer>
+<script src="app.js"></script>
+</body>
+</html>

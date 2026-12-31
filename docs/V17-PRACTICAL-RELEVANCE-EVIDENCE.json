@@ -1,0 +1,525 @@
+{
+  "provenance": {
+    "commit": "cc192f28509f4e0f0c440f9556d9b0b5d1c5a607",
+    "run": 52268839261,
+    "job": 161640471342,
+    "artifact": 18039756559,
+    "digest": "sha256:cb500f5e28f58fa989c402f11a62a4030d2e0925641e181e47b3b0da8d58a654",
+    "runs": [
+      {
+        "id": 52268846576,
+        "name": "Catalog validation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52268846502,
+        "name": "Praxis release",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52268839261,
+        "name": "V17 practical relevance investigation",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "summary": {
+    "commit": "cc192f28509f4e0f0c440f9556d9b0b5d1c5a607",
+    "baseline": "d36c4ee5ea5825e1b85fbf916a2a9a44e51b2012",
+    "catalog_count": 5518,
+    "word_form_weight": 0.5,
+    "single_counts": {
+      "original": {
+        "total": 98,
+        "before": 97,
+        "trial": 97,
+        "lost": [],
+        "changed": 17
+      },
+      "mechanical": {
+        "total": 98,
+        "before": 91,
+        "trial": 91,
+        "lost": [],
+        "changed": 2
+      }
+    },
+    "mixed": {
+      "before": 25,
+      "trial": 26,
+      "lost": [],
+      "gained": [
+        [
+          "watch-inspection",
+          "graphics",
+          "material"
+        ]
+      ]
+    },
+    "focuses": {
+      "before": 28,
+      "trial": 29,
+      "lost": [
+        [
+          "product-inspection",
+          "composition",
+          "composition"
+        ],
+        [
+          "product-inspection",
+          "graphics",
+          "composition"
+        ],
+        [
+          "product-inspection",
+          "interaction",
+          "composition"
+        ]
+      ],
+      "gained": [
+        [
+          "editorial-exhibition",
+          "composition",
+          "gallery"
+        ],
+        [
+          "editorial-exhibition",
+          "composition",
+          "portfolio"
+        ],
+        [
+          "editorial-exhibition",
+          "interaction",
+          "gallery"
+        ],
+        [
+          "editorial-exhibition",
+          "motion",
+          "gallery"
+        ]
+      ]
+    },
+    "editorial": [
+      {
+        "id": "editorial-exhibition",
+        "decision": "composition",
+        "before": [
+          "praxis:examples:directional-reveal",
+          "mengto:knowledge:web-design:editorial-portfolio-chapters",
+          "open-design:examples:webgl-pixel-reveal-gallery"
+        ],
+        "trial": [
+          "praxis:examples:expanding-gallery",
+          "praxis:examples:directional-reveal",
+          "praxis:examples:offset-creative-portfolio"
+        ],
+        "candidates": [
+          {
+            "id": "praxis:examples:directional-reveal",
+            "rank": 1,
+            "trial_rank": 2,
+            "score": 21.700819,
+            "parts": [
+              {
+                "term": "expand",
+                "kind": "word_form",
+                "score": 2.126611946476136
+              },
+              {
+                "term": "reveal",
+                "kind": "exact",
+                "score": 7.505991217757133
+              },
+              {
+                "term": "pointer",
+                "kind": "exact",
+                "score": 7.619461972022784
+              },
+              {
+                "term": "enters",
+                "kind": "exact",
+                "score": 4.448754246408101
+              }
+            ],
+            "phrases": [
+              "pointer enters"
+            ],
+            "role": {
+              "role": "interaction_study",
+              "observed": "Working study of one interaction."
+            }
+          },
+          {
+            "id": "mengto:knowledge:web-design:editorial-portfolio-chapters",
+            "rank": 2,
+            "trial_rank": 4,
+            "score": 20.248674,
+            "parts": [
+              {
+                "term": "creative",
+                "kind": "exact",
+                "score": 3.4984107346949784
+              },
+              {
+                "term": "portfolio",
+                "kind": "exact",
+                "score": 6.780482336974911
+              },
+              {
+                "term": "editorial",
+                "kind": "exact",
+                "score": 5.573023955221771
+              },
+              {
+                "term": "typography",
+                "kind": "exact",
+                "score": 2.846327380966119
+              },
+              {
+                "term": "reveal",
+                "kind": "word_form",
+                "score": 1.550429132619659
+              }
+            ],
+            "phrases": [],
+            "role": {
+              "role": "technique_guide",
+              "observed": "Written method; no implementation included."
+            }
+          },
+          {
+            "id": "open-design:examples:webgl-pixel-reveal-gallery",
+            "rank": 3,
+            "trial_rank": 5,
+            "score": 20.163041,
+            "parts": [
+              {
+                "term": "images",
+                "kind": "word_form",
+                "score": 2.2365674381213263
+              },
+              {
+                "term": "expand",
+                "kind": "word_form",
+                "score": 3.0872775453673302
+              },
+              {
+                "term": "gallery",
+                "kind": "exact",
+                "score": 7.365265129178923
+              },
+              {
+                "term": "reveal",
+                "kind": "exact",
+                "score": 7.4739304142356495
+              }
+            ],
+            "phrases": [],
+            "role": {
+              "role": "interaction_study",
+              "observed": "Pixel reveal for a set of images on scroll and click; one heading, no wider page. Loads Three.js and GSAP from a CDN."
+            }
+          },
+          {
+            "id": "praxis:examples:expanding-gallery",
+            "rank": 4,
+            "trial_rank": 1,
+            "score": 20.048745,
+            "parts": [
+              {
+                "term": "images",
+                "kind": "exact",
+                "score": 3.7802066783405706
+              },
+              {
+                "term": "expand",
+                "kind": "exact",
+                "score": 5.933564351851118
+              },
+              {
+                "term": "gallery",
+                "kind": "exact",
+                "score": 7.777502563898571
+              },
+              {
+                "term": "details",
+                "kind": "word_form",
+                "score": 2.5574709224502454
+              }
+            ],
+            "phrases": [
+              "expand gallery",
+              "images expand"
+            ],
+            "role": {
+              "role": "interaction_study",
+              "observed": "Working study of one interaction."
+            }
+          },
+          {
+            "id": "praxis:examples:offset-creative-portfolio",
+            "rank": 5,
+            "trial_rank": 3,
+            "score": 18.464553,
+            "parts": [
+              {
+                "term": "creative",
+                "kind": "exact",
+                "score": 6.602507441847466
+              },
+              {
+                "term": "portfolio",
+                "kind": "exact",
+                "score": 6.121017975279582
+              },
+              {
+                "term": "editorial",
+                "kind": "exact",
+                "score": 2.379086228426773
+              },
+              {
+                "term": "gallery",
+                "kind": "exact",
+                "score": 3.361941506342565
+              }
+            ],
+            "phrases": [
+              "creative portfolio"
+            ],
+            "role": {
+              "role": "complete_composition",
+              "observed": "Working full composition; study hierarchy, narrative and behavior together."
+            }
+          },
+          {
+            "id": "mengto:knowledge:web-design:staggered-word-reveal",
+            "rank": 6,
+            "trial_rank": 7,
+            "score": 18.309448,
+            "parts": [
+              {
+                "term": "portfolio",
+                "kind": "exact",
+                "score": 3.1065389416568787
+              },
+              {
+                "term": "editorial",
+                "kind": "exact",
+                "score": 2.5533310285720954
+              },
+              {
+                "term": "reveal",
+                "kind": "exact",
+                "score": 7.559124092317258
+              },
+              {
+                "term": "enters",
+                "kind": "exact",
+                "score": 5.090453776972691
+              }
+            ],
+            "phrases": [],
+            "role": null
+          },
+          {
+            "id": "open-design:examples:velar-luxury-real-estate",
+            "rank": 7,
+            "trial_rank": 6,
+            "score": 17.34623,
+            "parts": [
+              {
+                "term": "images",
+                "kind": "word_form",
+                "score": 1.79672500170161
+              },
+              {
+                "term": "expand",
+                "kind": "exact",
+                "score": 9.314318870370558
+              },
+              {
+                "term": "gallery",
+                "kind": "exact",
+                "score": 6.235186044287573
+              }
+            ],
+            "phrases": [
+              "expand gallery"
+            ],
+            "role": {
+              "role": "page_composition",
+              "observed": "One cinematic scroll scene with navigation and little copy; scripted."
+            }
+          },
+          {
+            "id": "open-design:examples:webgl-distortion-grain",
+            "rank": 8,
+            "trial_rank": 9,
+            "score": 16.393318,
+            "parts": [
+              {
+                "term": "images",
+                "kind": "exact",
+                "score": 5.062592344751617
+              },
+              {
+                "term": "gallery",
+                "kind": "exact",
+                "score": 6.145951762144617
+              },
+              {
+                "term": "pointer",
+                "kind": "exact",
+                "score": 5.184773475804899
+              }
+            ],
+            "phrases": [],
+            "role": null
+          }
+        ]
+      }
+    ],
+    "fresh": [
+      {
+        "id": "community-service",
+        "decision": "composition",
+        "before": [
+          "uupm:products:55",
+          "uupm:ui-reasoning:55",
+          "open-design:examples:hps-retro-tv"
+        ],
+        "trial": [
+          "uupm:products:55",
+          "uupm:ui-reasoning:55",
+          "open-design:examples:hps-retro-tv"
+        ]
+      },
+      {
+        "id": "booking",
+        "decision": "composition",
+        "before": [
+          "uupm:products:104",
+          "mengto:knowledge:web-design:editorial-service-booking"
+        ],
+        "trial": [
+          "uupm:products:104",
+          "mengto:knowledge:web-design:editorial-service-booking"
+        ]
+      },
+      {
+        "id": "audio",
+        "decision": "interaction",
+        "before": [
+          "uupm:ux-guidelines:28",
+          "uupm:ux-guidelines:41",
+          "uupm:ux-guidelines:117"
+        ],
+        "trial": [
+          "uupm:ux-guidelines:28",
+          "uupm:ux-guidelines:41",
+          "uupm:ux-guidelines:101"
+        ]
+      },
+      {
+        "id": "museum",
+        "decision": "composition",
+        "before": [
+          "open-design:examples:html-ppt-zhangzara-biennale-yellow",
+          "mengto:knowledge:web-design:editorial-portfolio-chapters",
+          "uupm:products:53"
+        ],
+        "trial": [
+          "open-design:examples:html-ppt-zhangzara-biennale-yellow",
+          "mengto:knowledge:web-design:editorial-portfolio-chapters",
+          "uupm:products:53"
+        ]
+      },
+      {
+        "id": "motion-study",
+        "decision": "motion",
+        "before": [
+          "praxis:examples:text-scramble",
+          "praxis:examples:masked-glyph"
+        ],
+        "trial": [
+          "praxis:examples:text-scramble",
+          "praxis:examples:masked-glyph"
+        ]
+      },
+      {
+        "id": "dashboard",
+        "decision": "composition",
+        "before": [
+          "uupm:ui-reasoning:166",
+          "uupm:landing:real-time-operations-landing",
+          "uupm:products:166"
+        ],
+        "trial": [
+          "uupm:ui-reasoning:166",
+          "uupm:landing:real-time-operations-landing",
+          "uupm:products:166"
+        ]
+      },
+      {
+        "id": "charts",
+        "decision": "data-visualization",
+        "before": [
+          "uupm:charts:9",
+          "uupm:charts:13"
+        ],
+        "trial": [
+          "uupm:charts:9",
+          "uupm:charts:13"
+        ]
+      },
+      {
+        "id": "product",
+        "decision": "graphics",
+        "before": [
+          "praxis:examples:lumen-product-showcase",
+          "praxis:examples:forma-geometry-of-light",
+          "praxis:examples:mercury-liquid-surface"
+        ],
+        "trial": [
+          "praxis:examples:lumen-product-showcase",
+          "praxis:examples:forma-geometry-of-light",
+          "praxis:examples:mercury-liquid-surface"
+        ]
+      },
+      {
+        "id": "restrained",
+        "decision": "direction",
+        "before": [
+          "uupm:typography:14",
+          "uupm:colors:162",
+          "uupm:colors:100"
+        ],
+        "trial": [
+          "uupm:typography:14",
+          "uupm:colors:162",
+          "uupm:colors:100"
+        ]
+      },
+      {
+        "id": "repair",
+        "decision": "verification",
+        "before": [
+          "uupm:ux-guidelines:28"
+        ],
+        "trial": [
+          "uupm:ux-guidelines:28"
+        ]
+      },
+      {
+        "id": "backend",
+        "decision": "graphics",
+        "before": [],
+        "trial": []
+      }
+    ]
+  },
+  "decision": "not adopted; preserve current ranker"
+}

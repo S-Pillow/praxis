@@ -1,0 +1,210 @@
+{
+  "provenance": {
+    "commit": "3188e5e5fa699f498a6f7c3bcf4ff71c07ba05e1",
+    "run": 52270603042,
+    "artifacts": [
+      {
+        "id": 18039099948,
+        "digest": "sha256:40e2c082b181c09d28ffd85efebba8aa1103c64b1b4fedad0009d31e97670e8b",
+        "name": "v17-packaged-preflight-windows-latest-3188e5e5fa699f498a6f7c3bcf4ff71c07ba05e1"
+      },
+      {
+        "id": 18037974319,
+        "digest": "sha256:48ddb4d12c6fb06ff81de3d326b1fe81c861b83c4c0cea47ff76a1db16585edb",
+        "name": "v17-packaged-preflight-ubuntu-latest-3188e5e5fa699f498a6f7c3bcf4ff71c07ba05e1"
+      }
+    ],
+    "regression_runs": [
+      {
+        "id": 52270610189,
+        "name": "Catalog validation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52270610177,
+        "name": "Praxis release",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52270603042,
+        "name": "V17 packaged resource preflight",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "summaries": [
+    {
+      "job": 161646374714,
+      "summary": {
+        "commit": "3188e5e5fa699f498a6f7c3bcf4ff71c07ba05e1",
+        "tree": "87ede6a707da22c27be60077a0acf92f48bf60ed",
+        "version": "1.6.0",
+        "framework": "8.11",
+        "catalog": 5518,
+        "platform": "Windows-2025Server-10.0.26100-SP0",
+        "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+        "candidate_only": true,
+        "installed_host_qualified": false,
+        "model_session_executed": false,
+        "checksums_verified": 600,
+        "status": "PASS",
+        "distributions": [
+          {
+            "distribution": "Claude",
+            "artifact": {
+              "name": "Praxis_Claude_v1.6.0-candidate-3188e5e5fa69.plugin",
+              "sha256": "896b8ba9229c4de25622ba5de88c9ade5b769e3d6173e96ccd58df2b5f9caa2f"
+            },
+            "status": "PASS",
+            "calls": 61
+          },
+          {
+            "distribution": "Cursor",
+            "artifact": {
+              "name": "Praxis_Cursor_Plugin_v1.6.0-candidate-3188e5e5fa69.zip",
+              "sha256": "896b8ba9229c4de25622ba5de88c9ade5b769e3d6173e96ccd58df2b5f9caa2f"
+            },
+            "status": "PASS",
+            "calls": 61
+          },
+          {
+            "distribution": "OpenAI",
+            "artifact": {
+              "name": "Praxis_OpenAI_Plugin_v1.6.0-candidate-3188e5e5fa69.zip",
+              "sha256": "e59df6eda44fdfe9ac19092a49257e210b15ca7cc3b8a0363849606ade3adcd7"
+            },
+            "status": "PASS",
+            "calls": 61
+          },
+          {
+            "distribution": "CopilotPlugin",
+            "artifact": {
+              "name": "Praxis_Copilot_Plugin_v1.6.0-candidate-3188e5e5fa69.zip",
+              "sha256": "11c08723b3d80670ad78001f930e4a92c8ee0784419b548316a6c2e20e7613e1"
+            },
+            "status": "PASS",
+            "calls": 61
+          },
+          {
+            "distribution": "AgentSkill",
+            "artifact": {
+              "name": "Praxis_Agent_Skill_v1.6.0-candidate-3188e5e5fa69.zip",
+              "sha256": "085aee8da7fceb904f2cab9fe3c0f7f47d96087bcfe0b200f4c2ce8a05f42e19"
+            },
+            "status": "PASS",
+            "calls": 61
+          },
+          {
+            "distribution": "CopilotSkill",
+            "artifact": {
+              "name": "Praxis_Copilot_Skill_v1.6.0-candidate-3188e5e5fa69.zip",
+              "sha256": "a3f070941579c0d6778c2d19383cc0cd2e314df14b85664239d604cab8d3b167"
+            },
+            "status": "PASS",
+            "calls": 61
+          },
+          {
+            "distribution": "VSCodeStage",
+            "artifact": {
+              "name": "vscode-stage",
+              "file_count": 593,
+              "identity_sha256": "515ef941205c6b5b9a611cdb9a9edbd66f455935b5430bcd497709280b4bb75f"
+            },
+            "status": "PASS",
+            "calls": 61
+          }
+        ]
+      }
+    },
+    {
+      "job": 161646375137,
+      "summary": {
+        "commit": "3188e5e5fa699f498a6f7c3bcf4ff71c07ba05e1",
+        "tree": "87ede6a707da22c27be60077a0acf92f48bf60ed",
+        "version": "1.6.0",
+        "framework": "8.11",
+        "catalog": 5518,
+        "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+        "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+        "candidate_only": true,
+        "installed_host_qualified": false,
+        "model_session_executed": false,
+        "checksums_verified": 600,
+        "status": "PASS",
+        "distributions": [
+          {
+            "distribution": "Claude",
+            "artifact": {
+              "name": "Praxis_Claude_v1.6.0-candidate-3188e5e5fa69.plugin",
+              "sha256": "896b8ba9229c4de25622ba5de88c9ade5b769e3d6173e96ccd58df2b5f9caa2f"
+            },
+            "status": "PASS",
+            "calls": 61
+          },
+          {
+            "distribution": "Cursor",
+            "artifact": {
+              "name": "Praxis_Cursor_Plugin_v1.6.0-candidate-3188e5e5fa69.zip",
+              "sha256": "896b8ba9229c4de25622ba5de88c9ade5b769e3d6173e96ccd58df2b5f9caa2f"
+            },
+            "status": "PASS",
+            "calls": 61
+          },
+          {
+            "distribution": "OpenAI",
+            "artifact": {
+              "name": "Praxis_OpenAI_Plugin_v1.6.0-candidate-3188e5e5fa69.zip",
+              "sha256": "e59df6eda44fdfe9ac19092a49257e210b15ca7cc3b8a0363849606ade3adcd7"
+            },
+            "status": "PASS",
+            "calls": 61
+          },
+          {
+            "distribution": "CopilotPlugin",
+            "artifact": {
+              "name": "Praxis_Copilot_Plugin_v1.6.0-candidate-3188e5e5fa69.zip",
+              "sha256": "11c08723b3d80670ad78001f930e4a92c8ee0784419b548316a6c2e20e7613e1"
+            },
+            "status": "PASS",
+            "calls": 61
+          },
+          {
+            "distribution": "AgentSkill",
+            "artifact": {
+              "name": "Praxis_Agent_Skill_v1.6.0-candidate-3188e5e5fa69.zip",
+              "sha256": "085aee8da7fceb904f2cab9fe3c0f7f47d96087bcfe0b200f4c2ce8a05f42e19"
+            },
+            "status": "PASS",
+            "calls": 61
+          },
+          {
+            "distribution": "CopilotSkill",
+            "artifact": {
+              "name": "Praxis_Copilot_Skill_v1.6.0-candidate-3188e5e5fa69.zip",
+              "sha256": "a3f070941579c0d6778c2d19383cc0cd2e314df14b85664239d604cab8d3b167"
+            },
+            "status": "PASS",
+            "calls": 61
+          },
+          {
+            "distribution": "VSCodeStage",
+            "artifact": {
+              "name": "vscode-stage",
+              "file_count": 593,
+              "identity_sha256": "515ef941205c6b5b9a611cdb9a9edbd66f455935b5430bcd497709280b4bb75f"
+            },
+            "status": "PASS",
+            "calls": 61
+          }
+        ]
+      }
+    }
+  ],
+  "comparison": {
+    "archive_and_stage_identity_match": true,
+    "installed_host_qualified": false
+  }
+}

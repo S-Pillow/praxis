@@ -1,0 +1,3 @@
+# CT development regression reconciliation
+
+2026-12-29. Run 52498110976: retrieval succeeded; both platform regression jobs ran 462 tests, one failed and one skipped. Failure was the whole research-tree identity assertion in tests/test_plugin_packaging.py; expected c08827a01f24455050fe699aa9b34e2e6663c9fd, observed 9a2ed183ef67eb12f0835be7d935b84a5705c4ea. Scope correction compares all original immediate tree entries including mode/name/object ID, excluding only the explicitly authorized v17-creative-toolbox subtree. No original hash replaced, no existing historical research changed, no product runtime or release authorization changed. New CI outcome pending.

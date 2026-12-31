@@ -1,0 +1,291 @@
+{
+  "version": 2,
+  "scope": "Predeclared diagnostic known-item probes and mixed relevance groups; targets are illustrative, not exhaustive and not exclusive. No new gate or agent trial.",
+  "cases": [
+    {
+      "id": "creative-caption",
+      "entry_type": "example",
+      "decision": "interaction",
+      "technical": "hover caption disclosure",
+      "plain": "show the caption when I point at an image",
+      "target": "praxis:examples:caption-reveal"
+    },
+    {
+      "id": "creative-glyph",
+      "entry_type": "example",
+      "decision": "motion",
+      "technical": "masked glyph entrance",
+      "plain": "letters slide up from behind a clipping box",
+      "target": "praxis:examples:masked-glyph"
+    },
+    {
+      "id": "creative-magnetic",
+      "entry_type": "example",
+      "decision": "interaction",
+      "technical": "bounded magnetic button",
+      "plain": "button moves toward the pointer and springs back",
+      "target": "praxis:examples:magnetic-control"
+    },
+    {
+      "id": "creative-scramble",
+      "entry_type": "example",
+      "decision": "motion",
+      "technical": "resolving text scramble",
+      "plain": "letters appear scrambled then settle into words",
+      "target": "praxis:examples:text-scramble"
+    },
+    {
+      "id": "creative-directional",
+      "entry_type": "example",
+      "decision": "interaction",
+      "technical": "pointer origin accent reveal",
+      "plain": "color spreads into a card from where the mouse entered",
+      "target": "praxis:examples:directional-reveal"
+    },
+    {
+      "id": "creative-gallery",
+      "entry_type": "example",
+      "decision": "interaction",
+      "technical": "shared geometry gallery expansion",
+      "plain": "open an image from its thumbnail into an enlarged gallery view",
+      "target": "praxis:examples:expanding-gallery"
+    },
+    {
+      "id": "creative-botanical",
+      "entry_type": "style",
+      "decision": "direction",
+      "technical": "atmospheric botanical editorial",
+      "plain": "airy botanical magazine with soft natural colors and editorial type",
+      "target": "praxis:styles:atmospheric-botanical-editorial"
+    },
+    {
+      "id": "creative-lumen",
+      "entry_type": "example",
+      "decision": "composition",
+      "technical": "cinematic product showcase",
+      "plain": "premium product page where visitors customize the finish",
+      "target": "praxis:examples:lumen-product-showcase"
+    },
+    {
+      "id": "creative-offset",
+      "entry_type": "example",
+      "decision": "composition",
+      "technical": "expressive creative portfolio",
+      "plain": "artist portfolio with rotating graphics and filterable projects",
+      "target": "praxis:examples:offset-creative-portfolio"
+    },
+    {
+      "id": "creative-noctiluca",
+      "entry_type": "example",
+      "decision": "graphics",
+      "technical": "procedural SVG landscape illumination",
+      "plain": "move a pool of light around a nighttime landscape",
+      "target": "praxis:examples:noctiluca-observatory"
+    },
+    {
+      "id": "creative-undertow",
+      "entry_type": "example",
+      "decision": "graphics",
+      "technical": "interactive particle advection vector field",
+      "plain": "move the mouse through thousands of flowing dots and ribbons",
+      "target": "praxis:examples:undertow-current-field"
+    },
+    {
+      "id": "creative-prism",
+      "entry_type": "example",
+      "decision": "graphics",
+      "technical": "chromatic dispersion texture UV displacement",
+      "plain": "make the image bend and split into rainbow colors around my cursor",
+      "target": "praxis:examples:prism-optical-matter"
+    },
+    {
+      "id": "creative-vesper",
+      "entry_type": "example",
+      "decision": "graphics",
+      "technical": "procedural organic shader domain warping",
+      "plain": "create a flowing dreamlike luminous background",
+      "target": "praxis:examples:vesper-living-atmosphere"
+    },
+    {
+      "id": "creative-mercury",
+      "entry_type": "example",
+      "decision": "graphics",
+      "technical": "liquid metal reflective material shader",
+      "plain": "make a shiny metallic surface flow and move the reflections",
+      "target": "praxis:examples:mercury-liquid-surface"
+    },
+    {
+      "id": "creative-aurora",
+      "entry_type": "example",
+      "decision": "motion",
+      "technical": "shader painted animated gradient typography",
+      "plain": "make the headline shimmer with flowing colors",
+      "target": "praxis:examples:aurora-kinetic-typography"
+    },
+    {
+      "id": "creative-forma",
+      "entry_type": "example",
+      "decision": "graphics",
+      "technical": "interactive indexed 3D mesh camera orbit",
+      "plain": "let visitors rotate and inspect an object",
+      "target": "praxis:examples:forma-geometry-of-light"
+    },
+    {
+      "id": "creative-nebula",
+      "entry_type": "example",
+      "decision": "graphics",
+      "technical": "vertex shader particle morphing",
+      "plain": "make thousands of particles form different shapes",
+      "target": "praxis:examples:nebula-order-within-chaos"
+    },
+    {
+      "id": "creative-solstice",
+      "entry_type": "example",
+      "decision": "composition",
+      "technical": "cinematic scroll driven particle storytelling",
+      "plain": "create a cinematic website that transforms as I scroll",
+      "target": "praxis:examples:solstice-field-experience"
+    }
+  ],
+  "mixed_cases": [
+    {
+      "id": "immersive-brand",
+      "query": "Create an immersive brand website with luminous flowing headline colors, a particle sculpture that changes shape, and scroll-driven chapters.",
+      "platform": "web",
+      "decisions": [
+        "composition",
+        "graphics",
+        "motion"
+      ],
+      "relevance_groups": {
+        "narrative": [
+          "praxis:examples:solstice-field-experience",
+          "praxis:examples:noctiluca-observatory"
+        ],
+        "typography": [
+          "praxis:examples:aurora-kinetic-typography"
+        ],
+        "particles": [
+          "praxis:examples:nebula-order-within-chaos",
+          "praxis:examples:solstice-field-experience"
+        ]
+      }
+    },
+    {
+      "id": "product-inspection",
+      "query": "Build a premium product showcase where visitors rotate a three-dimensional object and change its reflective metallic finish.",
+      "platform": "web",
+      "decisions": [
+        "composition",
+        "graphics",
+        "interaction"
+      ],
+      "relevance_groups": {
+        "composition": [
+          "praxis:examples:lumen-product-showcase"
+        ],
+        "geometry": [
+          "praxis:examples:forma-geometry-of-light"
+        ],
+        "material": [
+          "praxis:examples:mercury-liquid-surface"
+        ]
+      }
+    },
+    {
+      "id": "editorial-exhibition",
+      "query": "Design a creative portfolio with editorial typography, images that expand from a gallery, and reveal details as the pointer enters.",
+      "platform": "web",
+      "decisions": [
+        "composition",
+        "interaction",
+        "motion"
+      ],
+      "relevance_groups": {
+        "portfolio": [
+          "praxis:examples:offset-creative-portfolio"
+        ],
+        "gallery": [
+          "praxis:examples:expanding-gallery"
+        ],
+        "reveal": [
+          "praxis:examples:directional-reveal",
+          "praxis:examples:caption-reveal"
+        ]
+      }
+    },
+    {
+      "id": "organic-optics",
+      "query": "Build a flowing dreamlike hero background with luminous colors and an optical lens that bends the image around the cursor.",
+      "platform": "web",
+      "decisions": [
+        "graphics",
+        "composition"
+      ],
+      "relevance_groups": {
+        "atmosphere": [
+          "praxis:examples:vesper-living-atmosphere"
+        ],
+        "optics": [
+          "praxis:examples:prism-optical-matter"
+        ]
+      }
+    },
+    {
+      "id": "native-only",
+      "query": "Make the headline shimmer with flowing colors using native CSS, no WebGL; keep the existing font and palette.",
+      "platform": "web",
+      "decisions": [
+        "motion",
+        "implementation"
+      ],
+      "relevance_groups": {
+        "native_typography": [
+          "praxis:examples:aurora-kinetic-typography"
+        ]
+      },
+      "review": "Inspect whether the optional native path is discoverable without overriding the user's explicit no-WebGL constraint; a mixed-renderer reference is not automatic approval."
+    },
+    {
+      "id": "motion-accessibility",
+      "query": "Improve keyboard access and reduced motion in an existing scroll-driven interactive particle story; preserve the existing visual identity.",
+      "platform": "web",
+      "decisions": [
+        "verification",
+        "interaction"
+      ],
+      "relevance_groups": {
+        "story": [
+          "praxis:examples:solstice-field-experience",
+          "praxis:examples:noctiluca-observatory"
+        ]
+      },
+      "review": "Accessibility guidance may be more appropriate than a first-party composition; record the actual selection scope and constraints."
+    },
+    {
+      "id": "nonvisual",
+      "query": "Optimize a SQL migration and database indexes for the backend.",
+      "platform": "web",
+      "decisions": [
+        "graphics"
+      ],
+      "relevance_groups": {},
+      "review": "Expect no visual recommendation."
+    },
+    {
+      "id": "genre-diversity",
+      "query": "Make a quiet readable editorial article with a narrow reading column, drop caps and no decorative animation.",
+      "platform": "web",
+      "decisions": [
+        "composition",
+        "direction"
+      ],
+      "relevance_groups": {
+        "article": [
+          "open-design:templates:blog-post"
+        ]
+      },
+      "review": "Do not conflate cinematic enrichment with every design request; inspect candidate suitability."
+    }
+  ]
+}

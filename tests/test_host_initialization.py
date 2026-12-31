@@ -32,8 +32,9 @@ class StartupTests(unittest.TestCase):
             a,b,n=map(int,m.groups()[:3]); data=text[m.end():m.end()+n]
             self.assertEqual(data,b''.join(lines[a-1:b])); self.assertEqual(hashlib.sha256(data).hexdigest().encode(),m[4]); observed.extend(range(a,b+1))
         self.assertEqual(observed,[i for a,b in meta['ranges'] for i in range(a,b+1)])
-        self.assertEqual(meta['body_sha256'], '5eec71725768750a78f659bcf844ba205b7738f5b694a63ba6e717fbc43a85b2')
-        self.assertEqual(meta['plan_id'], 'cd829ae8a4d5e71f9f21c2c53ef5b5cf2d80955da586f7813990ac2820bfff25')
+        self.assertEqual(meta['body_sha256'], 'e56124c885bb68aac202fea8c758163e81d444a5246f869e4da6a96d79b88406')
+        self.assertEqual(meta['plan_id'], '418c8a405cbb7b7d8c7afcde1157117533ba61b9831974662d9156483b38f3e8')
+        self.assertIn((285,302), meta['ranges'])
         self.assertFalse(meta['actual_host_delivery_verified']); self.assertFalse(meta['authority_or_attention_established'])
     def test_recovery_guidance_precedes_canonical_body(self):
         text, _ = self.build()

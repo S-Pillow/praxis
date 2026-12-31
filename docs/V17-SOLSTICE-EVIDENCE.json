@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "parent": "5498030227758026e83e5aca4c859f6d27745038",
+  "source_commit": "eb8967459b90e0370412f3580cda7399e58e0483",
+  "source_path": "catalog/examples/solstice-field-experience.html",
+  "source_blob_sha1": "5651fc8ded0fe6562f70112877e4b25c94c9cdef",
+  "source_sha256": "f35927a67a79b29789903e7cc1e94a13d86b4b16e1599a7a5838246b4901ba2a",
+  "new_ids": [
+    "praxis:examples:solstice-field-experience"
+  ],
+  "scope": "Exact previously shared complete original composition; no source change during adoption or mandatory technique rule.",
+  "overlap_review": {
+    "basis": "Prior historical 5500-record audit and targeted 891-row screen; current comprehensive reassessment separate.",
+    "existing": [
+      "praxis:examples:nebula-order-within-chaos",
+      "praxis:examples:noctiluca-observatory",
+      "praxis:examples:aurora-kinetic-typography",
+      "praxis:examples:vesper-living-atmosphere"
+    ],
+    "distinct_value": "Coordinated narrative, graphical state, CSS typography and atmospheric hierarchy in a complete site rather than an isolated particle study."
+  },
+  "local_browser": {
+    "renderer": "Illustrated SVG fallback; WebGL unavailable",
+    "rendered_scene_changes": "PASS",
+    "forward_reverse_scroll": "PASS",
+    "manual_follow_pause_reduced_motion": "PASS",
+    "narrow_layout_no_js": "PASS",
+    "page_errors": []
+  },
+  "owner_observation": {
+    "statement": "Looks and works amazing on all browsers",
+    "date": "2026-12-27",
+    "browsers": "Chrome, Edge and Firefox desktop inferred from preceding context",
+    "classification": "Positive overall owner-reported visual and interactive experience; renderer status, individual quality settings, exact tested file hash and browser builds not captured"
+  },
+  "prior_ci": {
+    "commit": "5498030227758026e83e5aca4c859f6d27745038",
+    "run": 52216354137,
+    "linux": "success",
+    "windows": "success"
+  },
+  "limits": [
+    "Integrated WebGL not independently confirmed in local browser",
+    "Hardware acceleration, sustained performance, individual controls, context recovery, physical mobile, Safari and AT remain unqualified"
+  ]
+}

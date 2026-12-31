@@ -1,0 +1,74 @@
+name: Creative Toolbox development verification
+on:
+  push:
+    branches: [dev/v17-creative-toolbox, claude/project-thread-ccfl8x, claude/project-thread-l449ol, claude/project-thread-z7gxde, claude/project-thread-gwjq1o, claude/project-thread-6oym08]
+permissions:
+  contents: read
+# A newer push replaces the run of an older one on the same branch.
+concurrency:
+  group: creative-toolbox-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 08213b741050e60ba9bd038ccf6f54fcb7697899
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Frozen baseline and candidate retrieval
+        run: python candidate/research/v17-creative-toolbox/replay_probes.py --baseline baseline --candidate candidate --out ct-retrieval.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ct-retrieval-${{ github.sha }}
+          path: ct-retrieval.json
+          if-no-files-found: error
+  samples:
+    uses: ./.github/workflows/sample-tests.yml
+    with:
+      ref: ${{ github.sha }}
+  regression:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact source identity
+        run: |
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+      - name: Python regressions
+        run: python -m unittest discover -s tests -v
+      - name: Cursor regression
+        run: node --test tests/cursor/validator.test.mjs
+      - name: Stage VS Code
+        run: python scripts/package_vscode.py --ref HEAD --out ../praxis-vscode-test-stage
+      - name: VS Code regression
+        env:
+          PRAXIS_TEST_STAGE: ../praxis-vscode-test-stage
+        run: node --test tests/vscode/runtime.test.cjs
+      - name: Verify tracked source unchanged
+        run: git diff --exit-code -- .

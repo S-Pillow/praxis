@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "parent": "069fefc99bd4f12baf24f0ba4c26f0466e253dc9",
+  "source_commit": "c681ccc8f9f6c51d0b3c8b648a80f4dd733eb623",
+  "source_path": "catalog/examples/vesper-living-atmosphere.html",
+  "source_blob_sha1": "ecb02a5eb85d689aa179e88001d0ba165b5030bd",
+  "source_sha256": "be41631a78c840317c1eaf33293b8fa75c1a45f360c9cb8b71d0b6a2d7e6c9df",
+  "new_ids": [
+    "praxis:examples:vesper-living-atmosphere"
+  ],
+  "scope": "Exact previously shared original WebGL1 reference; no source mutation or third-party code/assets.",
+  "overlap_review": {
+    "basis": "Prior historical full audit and targeted 891-row screen; no fresh comprehensive current coverage audit.",
+    "existing": [
+      "praxis:examples:prism-optical-matter",
+      "praxis:examples:undertow-current-field",
+      "open-design:skills:shader-dev",
+      "open-design:templates:webgl-experience"
+    ],
+    "distinct_value": "Texture-free value noise, four-octave fBm, domain warping and luminous color fields; distinct from PRISM texture sampling."
+  },
+  "diagnostic": {
+    "renderer": "Mesa llvmpipe software GLES 3.2",
+    "shader_compile_link": "PASS",
+    "changed_pixels_luminance_delta_at_least_5_percent": {
+      "time": 78.15,
+      "strength": 79.09,
+      "mode": 97,
+      "center": 42.86,
+      "same_input": 0
+    }
+  },
+  "local_browser": {
+    "webgl": "Unavailable",
+    "fallback": "PASS",
+    "mobile_fallback": "PASS",
+    "no_js": "PASS",
+    "page_errors": []
+  },
+  "owner_observation": {
+    "statement": "worked at all 3 quality settings across the different browsers",
+    "date": "2026-12-27",
+    "browsers": "Chrome, Edge, Firefox desktop inferred from preceding context",
+    "classification": "Positive owner-reported experience; no direct renderer-status screenshot, browser versions, exact tested hash or individual control evidence captured"
+  },
+  "limits": [
+    "Hardware acceleration not independently confirmed",
+    "No sustained performance, Safari, real mobile, AT or context recovery qualification"
+  ],
+  "prior_ci": {
+    "commit": "069fefc99bd4f12baf24f0ba4c26f0466e253dc9",
+    "run": 52194803432,
+    "linux": "success",
+    "windows": "success"
+  }
+}

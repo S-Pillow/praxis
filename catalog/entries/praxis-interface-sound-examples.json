@@ -1,0 +1,60 @@
+[
+  {
+    "catalog_id": "praxis:examples:detent-interface-sounds",
+    "entry_type": "example",
+    "original_name": "DETENT",
+    "normalized_name": "DETENT interface sounds",
+    "description": "Interface sounds with manners, shown on a working kitchen timer whose dial clicks at every half minute. Six meanings, tick, press, on, off, done and refuse, in three voices: wood, glass and relay. Synthesized in code with no files or libraries. One sound switch, volume, dropped late sounds, thinned repeats and idle rest are built in, and every sound has a visible partner. Reusable ui-sound.mjs.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/92e0c12384493dba82d100bf1c8db9d8a006add0/catalog/examples/detent-interface-sounds/ui-sound.mjs",
+    "source_path_or_key": "catalog/examples/detent-interface-sounds/ui-sound.mjs",
+    "source_ref": "92e0c12384493dba82d100bf1c8db9d8a006add0",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/92e0c12384493dba82d100bf1c8db9d8a006add0/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Praxis attribution under Apache-2.0.",
+    "upstream_dependencies": [],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/detent-interface-sounds/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP",
+      "Needs Web Audio for sound; the timer works without it",
+      "Does not store the sound preference",
+      "Checked only in Chromium with software rendering; sound was measured, not listened to. No Safari, Firefox, physical phone, screen reader, Bluetooth delay or real speaker claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "interface sounds",
+      "UI sound effects",
+      "button click sounds",
+      "click sound with mute",
+      "toggle sound",
+      "success chime",
+      "error sound",
+      "notification sound",
+      "slider ticks",
+      "detent dial",
+      "rotary dial",
+      "sound design for apps",
+      "sound feedback",
+      "earcons",
+      "sound on off switch",
+      "volume control",
+      "synthesized sounds without files",
+      "kitchen timer",
+      "timer finished alert",
+      "Web Audio"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:pressing-audio-print"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering: Keyboard, drag, refusal, finish and faster run; no audio before an action; off, thinning, cap and idle rest; all 18 sounds audible, below clipping and starting and ending near silence in offline renders; no Web Audio, remount and phone layout.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

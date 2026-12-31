@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "parent": "a22ab7421900c8339a2da7ea990f1d48b8a9bad7",
+  "scope": "Metadata-only first pass, seven first-party records; no ranker changes or compatibility exceptions. Holdout phrases authored separately before candidate execution, not independent human or blinded evaluation. Retain failures and do not tune repeatedly to these phrases.",
+  "changes": [
+    {
+      "catalog_id": "praxis:examples:undertow-current-field",
+      "source_ref": "0783da5dcbd30cce47018af7988a6c0156b411bb",
+      "added_keywords": [
+        "flowing dots and ribbons",
+        "mouse movement disturbs thousands of particles",
+        "swirling trails respond to cursor movement",
+        "interactive streamlines and flowing ribbons"
+      ],
+      "reason": "Describe demonstrated behavior in ordinary language; no added feature or evidence claim."
+    },
+    {
+      "catalog_id": "praxis:examples:prism-optical-matter",
+      "source_ref": "f91f0ee5f74bc8396ada33225a16c2142e220963",
+      "added_keywords": [
+        "image bends around cursor",
+        "rainbow color splitting through movable lens",
+        "distorted pattern follows mouse",
+        "rippling optical texture with spectral fringes"
+      ],
+      "reason": "Describe demonstrated behavior in ordinary language; no added feature or evidence claim."
+    },
+    {
+      "catalog_id": "praxis:examples:aurora-kinetic-typography",
+      "source_ref": "d690e283c0c2c5c08ca36e41f9e577abb805f395",
+      "added_keywords": [
+        "headline shimmer with flowing colors",
+        "moving luminous colors inside letters",
+        "shifting rainbow gradient headline",
+        "native CSS animated text fill",
+        "independent CSS text gradient renderer"
+      ],
+      "reason": "Describe demonstrated behavior in ordinary language; no added feature or evidence claim."
+    },
+    {
+      "catalog_id": "praxis:examples:forma-geometry-of-light",
+      "source_ref": "e523838f78c3112be63e5e8a0bf881a4699ac0cf",
+      "added_keywords": [
+        "rotate and inspect an object",
+        "drag to rotate three dimensional sculpture",
+        "view object from different angles",
+        "interactive object inspection and zoom"
+      ],
+      "reason": "Describe demonstrated behavior in ordinary language; no added feature or evidence claim."
+    },
+    {
+      "catalog_id": "praxis:examples:nebula-order-within-chaos",
+      "source_ref": "5b732413cd491dccc7c88a2bbe9c1d1a9bfae36b",
+      "added_keywords": [
+        "thousands of particles form different shapes",
+        "dots assemble into recognizable shapes",
+        "particles scatter and reassemble",
+        "morphing points into sphere ring galaxy"
+      ],
+      "reason": "Describe demonstrated behavior in ordinary language; no added feature or evidence claim."
+    },
+    {
+      "catalog_id": "praxis:examples:solstice-field-experience",
+      "source_ref": "eb8967459b90e0370412f3580cda7399e58e0483",
+      "added_keywords": [
+        "cinematic website transforms as visitors scroll",
+        "scrolling changes the scene across chapters",
+        "continuous story with evolving particle shapes",
+        "immersive scroll narrative and luminous headline"
+      ],
+      "reason": "Describe demonstrated behavior in ordinary language; no added feature or evidence claim."
+    },
+    {
+      "catalog_id": "praxis:examples:expanding-gallery",
+      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "added_keywords": [
+        "images expand from gallery thumbnails",
+        "open thumbnail into enlarged image detail",
+        "gallery tile grows into full size view",
+        "animated image expansion and return"
+      ],
+      "reason": "Describe demonstrated behavior in ordinary language; no added feature or evidence claim."
+    }
+  ],
+  "holdout": [
+    {
+      "target": "praxis:examples:undertow-current-field",
+      "decision": "graphics",
+      "entry_type": "example",
+      "queries": [
+        "Let me stir a moving field of tiny points and wavy lines with the mouse.",
+        "Make streamlines curl away from the pointer as it passes."
+      ]
+    },
+    {
+      "target": "praxis:examples:prism-optical-matter",
+      "decision": "graphics",
+      "entry_type": "example",
+      "queries": [
+        "Give a patterned surface a movable glass lens with colored fringes.",
+        "Warp the texture under a moving rainbow lens."
+      ]
+    },
+    {
+      "target": "praxis:examples:aurora-kinetic-typography",
+      "decision": "motion",
+      "entry_type": "example",
+      "queries": [
+        "Sweep luminous bands through the headline lettering.",
+        "Make the title's rainbow fill move across the text."
+      ]
+    },
+    {
+      "target": "praxis:examples:forma-geometry-of-light",
+      "decision": "graphics",
+      "entry_type": "example",
+      "queries": [
+        "Drag a sculpture to see it from other sides and zoom closer.",
+        "Give visitors a rotatable dimensional model with adjustable relief."
+      ]
+    },
+    {
+      "target": "praxis:examples:nebula-order-within-chaos",
+      "decision": "graphics",
+      "entry_type": "example",
+      "queries": [
+        "Scatter a cloud of dots and gather them into a planet or ring.",
+        "Transition a constellation of points between a ball and a spiral."
+      ]
+    },
+    {
+      "target": "praxis:examples:solstice-field-experience",
+      "decision": "composition",
+      "entry_type": "example",
+      "queries": [
+        "Tell a story in chapters while a shared space scene evolves down the page.",
+        "Keep an artwork pinned as scrolling changes its particle configuration."
+      ]
+    },
+    {
+      "target": "praxis:examples:expanding-gallery",
+      "decision": "interaction",
+      "entry_type": "example",
+      "queries": [
+        "Let a clicked picture grow out of its thumbnail and return when closed.",
+        "Animate a gallery tile into a large detail overlay."
+      ]
+    }
+  ]
+}

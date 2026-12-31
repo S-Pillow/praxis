@@ -1,0 +1,16 @@
+{
+  "source_ref": "8f7c98978e4fc7b6b2f3566ac7799a2e13be1acd",
+  "source_path": "catalog/examples/aurora-native.html",
+  "source_blob_sha1": "0854b8c8e6fecb72b02259a9286c108a0ae65a9a",
+  "source_sha256": "615fea37cca196f5bd2545a5583843b5dc96833c05e2dbba3436a7f2664caa88",
+  "owner_observation": {
+    "statement": "Works across all browsers. Has a very nice slow subtle color change.",
+    "date": "2026-12-28",
+    "browser_scope": "Chrome, Edge and Firefox desktop inferred from preceding context; exact browsers/builds and tested hash not provided",
+    "classification": "Positive reported overall experience and appreciation for restrained gradient motion, not a general technology preference or per-control assertion"
+  },
+  "limits": [
+    "Safari, real mobile, AT, performance and exact owner-tested hash unverified",
+    "No new empirical agent session"
+  ]
+}

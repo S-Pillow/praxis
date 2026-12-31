@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "baseline": "d36c4ee5ea5825e1b85fbf916a2a9a44e51b2012",
+  "scope": "Author-generated practical-review prompts frozen before trial execution; qualitative observations, not exhaustive relevance labels.",
+  "trial": {
+    "max_bonus": 0.2,
+    "increment": 0.1,
+    "scope": "Default creative decision, no form, no exclusions or preservation; full-query ranking only. Exact adjacent ranking-word pairs in individual source fields; no cross-field joins, no role quotas, no specific IDs."
+  },
+  "cases": [
+    {
+      "id": "community-service",
+      "query": "Design a funeral home website with quiet typography, service information, and a clear way for families to contact someone.",
+      "decision": "composition",
+      "review": "A smart-home or unrelated technology reference matching only home is not useful; calm composition and readable service information may be."
+    },
+    {
+      "id": "booking",
+      "query": "Build a dog grooming appointment booking flow with service selection, available times and confirmation.",
+      "decision": "composition",
+      "review": "Look for usable appointment or multi-step form structures, not pet imagery alone."
+    },
+    {
+      "id": "audio",
+      "query": "Create an audio player with a scrubber, playback controls, and clear keyboard focus.",
+      "decision": "interaction",
+      "review": "A playback or slider study can help; unrelated animations do not demonstrate audio controls."
+    },
+    {
+      "id": "museum",
+      "query": "Build a museum exhibition site with editorial project chapters, full-bleed photography and small labels that appear as visitors hover.",
+      "decision": "composition",
+      "review": "Complete editorial composition and image-label interaction contribute different things."
+    },
+    {
+      "id": "motion-study",
+      "query": "Create a text animation where the letters rise from a masked region and resolve from scrambled characters.",
+      "decision": "motion",
+      "review": "Specific text animation techniques, not just matching the word text."
+    },
+    {
+      "id": "dashboard",
+      "query": "Design an operations dashboard with incident status cards, a sortable table, and readable error messages.",
+      "decision": "composition",
+      "review": "Operational layout or task-specific guidance; static screens must not be called working table implementations."
+    },
+    {
+      "id": "charts",
+      "query": "Show uncertainty in a forecast using a confidence band and compare positive and negative drivers in a waterfall chart.",
+      "decision": "data-visualization",
+      "review": "Chart semantics, not ornamental visual similarity."
+    },
+    {
+      "id": "product",
+      "query": "Make a jewelry showcase with a rotating sculptural object and an adjustable reflective metallic finish.",
+      "decision": "graphics",
+      "review": "Spatial interaction, material behavior and product context are distinct."
+    },
+    {
+      "id": "restrained",
+      "query": "Improve a quiet literary journal with long-form reading typography and subtle accent colors. No decorative animation.",
+      "decision": "direction",
+      "review": "Preserve explicit restraint; no automatic effect preference."
+    },
+    {
+      "id": "repair",
+      "query": "Fix keyboard focus without changing the typography.",
+      "decision": "verification",
+      "review": "Targeted guidelines, not a redesign."
+    },
+    {
+      "id": "backend",
+      "query": "Optimize SQL database indexes and migration performance.",
+      "decision": "graphics",
+      "review": "No visual reference."
+    }
+  ]
+}

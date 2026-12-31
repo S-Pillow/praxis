@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "parent": "09a1c17372650b42b47e69486e2b7d64fded319e",
+  "source_commit": "b22ee5b14ca7c906dac8422541c684e112cd9eb3",
+  "source_path": "catalog/examples/mercury-liquid-surface.html",
+  "source_blob_sha1": "627052a5db39d7a6abae0b6957f9435510895288",
+  "source_sha256": "49efaefb7d42fac4bf55e4efe80777aaa0573f74b70aecc396f727a682b7b6e9",
+  "new_ids": [
+    "praxis:examples:mercury-liquid-surface"
+  ],
+  "scope": "Original previously shared WebGL1 reference; no source changes during adoption, external code/assets or physical simulation claims.",
+  "overlap_review": {
+    "basis": "Prior historical 5500-record audit and 891-row targeted screen, not fresh comprehensive audit.",
+    "existing": [
+      "praxis:examples:prism-optical-matter",
+      "praxis:examples:vesper-living-atmosphere",
+      "open-design:skills:shader-dev",
+      "mengto:knowledge:web-design:liquid-metal-border"
+    ],
+    "distinct_value": "Procedural reflection direction, surface normals, environmental bands and specular/Fresnel-inspired material behavior, rather than optical texture displacement or atmospheric noise."
+  },
+  "diagnostic": {
+    "renderer": "Mesa llvmpipe software GLES",
+    "shader_compile_link": "PASS",
+    "changed_pixels_luminance_delta_at_least_5_percent": {
+      "time": 72.34,
+      "strength": 63.41,
+      "mode": 100,
+      "center": 14.04,
+      "same_input": 0
+    }
+  },
+  "local_browser": {
+    "webgl": "Unavailable",
+    "fallback": "PASS",
+    "narrow_layout": "PASS",
+    "no_js": "PASS",
+    "page_errors": []
+  },
+  "owner_observation": {
+    "statement": "Worked at all 3 quality settings across the different browsers",
+    "date": "2026-12-27",
+    "browsers": "Chrome, Edge and Firefox desktop inferred from preceding context",
+    "classification": "Positive reported experience; no direct renderer-status screenshot, browser versions, exact tested hash or per-control results captured"
+  },
+  "prior_ci": {
+    "commit": "09a1c17372650b42b47e69486e2b7d64fded319e",
+    "run": 52199360369,
+    "linux": "success",
+    "windows": "success"
+  },
+  "limits": [
+    "Hardware acceleration and sustained performance not independently confirmed",
+    "Safari, physical mobile, AT, context recovery and individual controls remain unqualified"
+  ]
+}

@@ -1,0 +1,3 @@
+# CARVE and WAKE host lifecycle
+
+Prior 6362bfeb green across four jobs, run 52687350446. Add exported mount/unmount with idempotent cleanup, abortable listeners, resize observer disconnection, cancelled frames, geometry/material/texture/target cleanup, explicit particle system removal and shared batch cleanup. Keep original module source identity and all upstream library/notice bytes. Update exact host pins. Browser test exercises two remount cycles, repeated unmount, controls and keyboard visual response. This does not measure GPU memory or prove absence of every leak; CI pending. No catalog count or ranking change. Accessible landscape adaptation and new external acquisitions still open.

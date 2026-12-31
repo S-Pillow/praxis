@@ -1,0 +1,98 @@
+name: V17 creative coverage diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev/v17-intelligent-autonomy]
+    paths:
+      - 'scripts/audit_creative_coverage.py'
+      - 'scripts/audit_complementary_selection.py'
+      - 'scripts/audit_shortlist_diversification.py'
+      - 'scripts/audit_mixed_intent.py'
+      - 'scripts/audit_technology_constraints.py'
+      - 'scripts/audit_accessibility_preservation.py'
+      - 'scripts/audit_resource_forms.py'
+      - 'scripts/audit_word_forms.py'
+      - 'scripts/audit_live_runtime.py'
+      - 'catalog/relations/practical-roles.json'
+      - 'docs/V17-WORD-FORM-PROTOCOL.json'
+      - 'docs/V17-RESOURCE-FORM-PROBES.json'
+      - 'docs/V17-ACCESSIBILITY-PRESERVATION-PROBES.json'
+      - 'catalog/relations/technology-requirements.json'
+      - 'catalog/relations/implementation-paths.json'
+      - 'docs/V17-MIXED-INTENT-PROBES.json'
+      - 'docs/V17-DIVERSIFICATION-PROBES.json'
+      - 'scripts/recommend_design.py'
+      - 'catalog/entries/**'
+      - 'docs/V17-CREATIVE-VOCABULARY-REFINEMENT.json'
+      - 'docs/V17-CREATIVE-COVERAGE-PROBES.json'
+      - '.github/workflows/v17-creative-coverage.yml'
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute actual production retrieval diagnostics
+        run: |
+          args=()
+          if [ -f docs/V17-CREATIVE-VOCABULARY-REFINEMENT.json ]; then
+            parent=$(python -c 'import json; print(json.load(open("docs/V17-CREATIVE-VOCABULARY-REFINEMENT.json"))["parent"])')
+            if [ "$(git rev-parse HEAD^)" = "$parent" ]; then
+              args+=(--verify-refinement)
+            fi
+          fi
+          python scripts/audit_creative_coverage.py --out /tmp/praxis-creative-coverage.json "${args[@]}"
+      - name: Diagnose complementary selection and evaluate trial
+        run: python scripts/audit_complementary_selection.py --out /tmp/praxis-complementary-selection.json
+      - name: Evaluate full-shortlist diversification trial
+        run: python scripts/audit_shortlist_diversification.py --out /tmp/praxis-shortlist-diversification.json
+      - name: Assess frozen mixed-intent requests
+        run: |
+          baseline=$(python -c 'import json; print(json.load(open("docs/V17-MIXED-INTENT-PROBES.json"))["stages"][-1]["commit"])')
+          if git diff --quiet "$baseline" HEAD -- scripts/recommend_design.py scripts/search_catalog.py catalog/entries catalog/relations catalog/examples; then
+            python scripts/audit_mixed_intent.py --out /tmp/praxis-mixed-intent.json
+          else
+            echo "Frozen mixed-intent snapshot differs; preserve prior evidence and declare a new assessment before replay."
+          fi
+      - name: Replay technology constraint cases
+        run: python scripts/audit_technology_constraints.py --out /tmp/praxis-technology-constraints.json
+      - name: Replay preservation-aware accessibility cases
+        run: |
+          baseline=$(python -c 'import json; print(json.load(open("docs/V17-ACCESSIBILITY-PRESERVATION-PROBES.json"))["baseline"])')
+          if git diff --quiet "$baseline" HEAD -- catalog scripts/search_catalog.py; then
+            python scripts/audit_accessibility_preservation.py --out /tmp/praxis-accessibility-preservation.json
+          else
+            echo "Preservation snapshot catalog differs; preserve prior evidence and declare new replay."
+          fi
+      - name: Replay explicit resource-form cases
+        run: python scripts/audit_resource_forms.py --out /tmp/praxis-resource-forms.json
+      - name: Compare word-form matching on known targets
+        run: python scripts/audit_word_forms.py --out /tmp/praxis-word-forms.json
+      - name: Replay full live runtime and preservation controls
+        run: python scripts/audit_live_runtime.py --out /tmp/praxis-live-runtime.json
+      - name: Preserve complete diagnostic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v17-creative-coverage-${{ github.sha }}
+          path: |
+            /tmp/praxis-creative-coverage.json
+            /tmp/praxis-complementary-selection.json
+            /tmp/praxis-shortlist-diversification.json
+            /tmp/praxis-mixed-intent.json
+            /tmp/praxis-technology-constraints.json
+            /tmp/praxis-accessibility-preservation.json
+            /tmp/praxis-resource-forms.json
+            /tmp/praxis-word-forms.json
+            /tmp/praxis-live-runtime.json
+          if-no-files-found: error
+      - name: Verify tracked source unchanged
+        run: git diff --exit-code -- .

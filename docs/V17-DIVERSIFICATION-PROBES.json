@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "scope": "New author-generated mixed and control scenarios, fixed before trial execution. Not independent human judgments, not blinded, not a release gate. Relevance groups illustrative only.",
+  "cases": [
+    {
+      "id": "museum-exhibit",
+      "query": "Design an interactive exhibition with a rotatable sculpture, shimmering title lettering, and a luminous flowing atmospheric backdrop.",
+      "decision": "composition",
+      "platform": "web",
+      "groups": {
+        "sculpture": [
+          "praxis:examples:forma-geometry-of-light"
+        ],
+        "type": [
+          "praxis:examples:aurora-kinetic-typography"
+        ],
+        "atmosphere": [
+          "praxis:examples:vesper-living-atmosphere"
+        ]
+      }
+    },
+    {
+      "id": "craft-showroom",
+      "query": "Create a ceramic showroom where a visitor can orbit a three-dimensional model, choose a finish, and inspect a large detail image from a thumbnail.",
+      "decision": "composition",
+      "platform": "web",
+      "groups": {
+        "geometry": [
+          "praxis:examples:forma-geometry-of-light"
+        ],
+        "product": [
+          "praxis:examples:lumen-product-showcase"
+        ],
+        "gallery": [
+          "praxis:examples:expanding-gallery"
+        ]
+      }
+    },
+    {
+      "id": "music-release",
+      "query": "Create an expressive album launch with a headline of moving spectral colors, a constellation of points that assemble into shapes, and a narrative that changes during scrolling.",
+      "decision": "motion",
+      "platform": "web",
+      "groups": {
+        "type": [
+          "praxis:examples:aurora-kinetic-typography"
+        ],
+        "particles": [
+          "praxis:examples:nebula-order-within-chaos",
+          "praxis:examples:solstice-field-experience"
+        ],
+        "story": [
+          "praxis:examples:solstice-field-experience",
+          "praxis:examples:noctiluca-observatory"
+        ]
+      }
+    },
+    {
+      "id": "gallery-control",
+      "query": "Build a gallery with expanding thumbnails, enlarged image detail, and return animation to the originating thumbnail.",
+      "decision": "interaction",
+      "platform": "web",
+      "groups": {
+        "gallery": [
+          "praxis:examples:expanding-gallery"
+        ]
+      }
+    },
+    {
+      "id": "documentation",
+      "query": "Design a readable documentation article with a narrow reading column, an author byline, and related posts.",
+      "decision": "composition",
+      "platform": "web",
+      "groups": {
+        "article": [
+          "open-design:templates:blog-post"
+        ]
+      }
+    },
+    {
+      "id": "finance-operations",
+      "query": "Design a technical dashboard with dense readable results, a data table, status summaries, and keyboard-accessible row actions.",
+      "decision": "interaction",
+      "platform": "web",
+      "groups": {},
+      "review": "Assess operational relevance; no demand for cinematic examples."
+    },
+    {
+      "id": "css-restriction",
+      "query": "Make the title shimmer with moving color, and keep the current typography. No WebGL or decorative motion outside the title.",
+      "decision": "motion",
+      "platform": "web",
+      "groups": {},
+      "review": "No diversification across explicit prohibited/preserved scope."
+    },
+    {
+      "id": "backend-control",
+      "query": "Optimize SQL queries, indexes and migration performance in the backend.",
+      "decision": "graphics",
+      "platform": "web",
+      "groups": {},
+      "review": "No visual results."
+    }
+  ]
+}

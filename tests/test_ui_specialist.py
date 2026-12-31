@@ -22,7 +22,7 @@ class UISpecialistSmokeTests(unittest.TestCase):
         content = SKILL.read_text(encoding="utf-8")
         self.assertTrue(content.startswith("---\nname: aipf-ui-ux\n"))
         self.assertIn("description:", content.split("---", 2)[1])
-        self.assertIn("AIPF v8.11", content)
+        self.assertIn("AIPF v8.12", content)
         self.assertIn("not another development framework", content)
 
     def test_build_query_preserves_provenance_and_tokens(self):
@@ -69,6 +69,23 @@ class UISpecialistSmokeTests(unittest.TestCase):
         self.assertCountEqual(re.findall(r"(?m)^\| (B\d{2}) ", briefs),
                               [f"B{i:02d}" for i in range(1, 13)])
 
+
+    def test_supplementary_motion_guidance_is_original_and_conditional(self):
+        refs = SKILL.parent / "references"
+        craft = (refs / "motion-craft.md").read_text(encoding="utf-8")
+        quality = (refs / "motion-quality.md").read_text(encoding="utf-8")
+        sources = (ROOT / "knowledge/capabilities/SOURCES.md").read_text(encoding="utf-8")
+        self.assertIn("## MOT-02 supplementary source", sources)
+        for text, count in ((craft, 2), (quality, 1)):
+            self.assertEqual(text.count("SOURCES.md#mot-02-supplementary-source"), count)
+        added = [p for p in (craft + quality).split("\n\n") if "MOT-02 L01" in p or "It feels" in p]
+        self.assertEqual(len(added), 4)
+        for paragraph in added:
+            # No imported fixed timings or absolute motion rules.
+            self.assertNotRegex(paragraph, r"\d+\s*(?:ms|px|%)")
+            self.assertNotRegex(paragraph, r"\bNEVER\b")
+        self.assertIn("often the right one is none", craft)
+        self.assertIn("Removing motion is a valid correction", quality)
 
 if __name__ == "__main__":
     unittest.main()

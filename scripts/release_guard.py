@@ -17,6 +17,13 @@ except ImportError:
 
 REPO = "S-Pillow/praxis"
 ROOT = core.ROOT
+# Publication needs a decision by one of these accounts, recorded by GitHub for
+# this exact workflow run. Creating a tag alone never publishes.
+APPROVAL_ENVIRONMENT = "release"
+APPROVERS = frozenset({"S-Pillow"})
+WORKFLOW = ".github/workflows/release.yml"
+POLICY_FILES = (WORKFLOW, ".github/workflows/sample-tests.yml", "scripts/release_guard.py", "scripts/package_plugins.py",
+                "scripts/package_agent_skills.py", "scripts/package_distributions.py", "scripts/package_vscode.py")
 
 
 def require(condition, message):
@@ -100,6 +107,72 @@ def ensure_tag(tag, commit):
             "Remote lightweight tag must point to exact source commit")
 
 
+def require_protected_environment():
+    """Stop before any write when the owner gate is absent or weaker than declared."""
+    env = api("environments/" + APPROVAL_ENVIRONMENT, absent_ok=True)
+    require(env is not None, f"Environment '{APPROVAL_ENVIRONMENT}' is not configured; see docs/RELEASING.md")
+    reviewers = [r for rule in env.get("protection_rules") or [] if rule.get("type") == "required_reviewers"
+                 for r in rule.get("reviewers") or []]
+    require(reviewers, f"Environment '{APPROVAL_ENVIRONMENT}' has no required reviewer")
+    require(all(r.get("type") == "User" and r["reviewer"]["login"] in APPROVERS for r in reviewers),
+            "Environment reviewers differ from the approved release accounts")
+
+
+def require_run_approval(commit):
+    """Accept only a decision recorded for this first attempt of this exact run."""
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    require(re.fullmatch(r"[1-9][0-9]*", run_id), "Publication must run inside the release workflow")
+    # Approval history belongs to the run, not to an attempt. A re-run would
+    # rebuild artifacts under an earlier decision, so it needs a new run.
+    require(os.environ.get("GITHUB_RUN_ATTEMPT") == "1", "A re-run cannot reuse an earlier approval; start a new run")
+    run = api("actions/runs/" + run_id)
+    require(str(run["id"]) == run_id and run["path"].split("@")[0] == WORKFLOW, "Not the release workflow")
+    require(run["head_sha"] == commit, "Approved run is for a different commit")
+    require(run.get("run_attempt") == 1, "Remote run attempt changed or is unknown")
+    require(run["event"] in ("push", "workflow_dispatch"), "Unsupported release trigger")
+    decisions = [d for d in api("actions/runs/" + run_id + "/approvals")
+                 if any(e["name"] == APPROVAL_ENVIRONMENT for e in d.get("environments") or [])]
+    require(decisions, "No recorded approval for this run")
+    require(all(d["state"] == "approved" for d in decisions), "This run was not approved")
+    who = {d["user"]["login"] for d in decisions}
+    require(who <= APPROVERS and all(d["user"].get("type") == "User" for d in decisions),
+            "Approval came from an account that cannot approve releases")
+    return {"environment": APPROVAL_ENVIRONMENT, "approved_by": sorted(who), "workflow_run": run_id,
+            "comments": [d["comment"] for d in decisions if d.get("comment")]}
+
+
+def candidate(tag, linux, windows):
+    """Exact source, artifacts and release policy that an approver is asked to accept."""
+    a, b = assets(tag, linux), assets(tag, windows)
+    require(a == b, "Cross-platform source identity differs")
+    hashes, other = inventory(linux), inventory(windows)
+    # Official VSIX ZIP metadata may vary by OS. Each payload was independently verified.
+    vsix = f"Praxis_ForgeForward_{tag}.vsix"
+    require(all(hashes[p] == other[p] for p in hashes if p not in (vsix, "SHA256SUMS.txt")),
+            "Cross-platform deterministic assets differ")
+    record = {"tag": tag, "source_commit": a["source_commit"], "source_tree": a["source_git_tree_sha1"],
+              "linux_sha256": hashes, "windows_sha256": other,
+              "policy_blobs": {p: git("rev-parse", "HEAD:" + p) for p in POLICY_FILES}}
+    return record, hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
+
+
+def describe_candidate(tag, linux, windows):
+    """Read-only step before the approval prompt."""
+    record, identity = candidate(tag, linux, windows)
+    lines = [f"## Release candidate {tag}", "", "Approving publishes exactly this and nothing else.", "",
+             f"- Candidate: `{identity}`", f"- Commit: `{record['source_commit']}`", f"- Tree: `{record['source_tree']}`",
+             "- Linux and Windows regression, repeat builds and package checks passed in this run",
+             "- Every bundled sample passed its Chromium and Firefox tests in this run", "",
+             "| Asset | SHA-256 |", "| --- | --- |"]
+    lines += [f"| {name} | `{value}` |" for name, value in sorted(record["linux_sha256"].items())]
+    for variable, text in (("GITHUB_STEP_SUMMARY", "\n".join(lines) + "\n"), ("GITHUB_OUTPUT", f"candidate={identity}\n")):
+        if os.environ.get(variable):
+            with open(os.environ[variable], "a", encoding="utf-8") as f:
+                f.write(text)
+    print("\n".join(lines))
+    return identity
+
+
 def preflight(tag):
     v = tag_version(tag)
     require(os.environ.get("GITHUB_REPOSITORY") == REPO, "Wrong repository")
@@ -122,6 +195,7 @@ def preflight(tag):
     for p in ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"):
         require(p in source and source[p], "Missing license or notice")
     core.source_identity(source, commit, tree, v, "candidate")
+    require_protected_environment()
     print("Preflight:", tag, commit, tree)
     return commit, tree
 
@@ -155,20 +229,52 @@ def readback(tag, release, expected, folder, draft):
     return current
 
 
-def publish(tag, linux, windows, receipt):
+def draft_signature(release):
+    """Compare stable draft and asset identities, not mutable download counts."""
+    return {
+        "release": {k: release.get(k) for k in
+                    ("id", "tag_name", "target_commitish", "name", "body",
+                     "draft", "prerelease", "published_at")},
+        "assets": sorted(
+            ({k: a.get(k) for k in ("id", "name", "size", "digest", "state", "updated_at")}
+             for a in release["assets"]), key=lambda a: a["name"]),
+    }
+
+
+def verify_publication_boundary(tag, commit, tree, linux, windows, approved_candidate,
+                                approval, verified_draft):
+    """Repeat approval/source checks after readback, immediately before PATCH.
+
+    This is not an atomic transaction with GitHub. A change after the last
+    observation remains possible; never claim the API provides such a lock.
+    """
+    require(git("rev-parse", "HEAD") == commit and git("rev-parse", "HEAD^{tree}") == tree
+            and git("rev-parse", "refs/tags/" + tag + "^{commit}") == commit,
+            "Local source changed before publication")
+    _, identity = candidate(tag, linux, windows)
+    require(identity == approved_candidate, "Artifacts or release policy changed before publication")
+    require_protected_environment()
+    require(require_run_approval(commit) == approval, "Recorded approval changed before publication")
+    require(api("git/ref/heads/main")["object"]["sha"] == commit,
+            "Main changed before publication")
+    ensure_tag(tag, commit)
+    current = api("releases/" + str(verified_draft["id"]))
+    require(current["draft"] is True and not current["prerelease"] and not current.get("published_at")
+            and draft_signature(current) == draft_signature(verified_draft),
+            "Verified draft or asset identity changed before publication")
+
+
+def publish(tag, linux, windows, receipt, approved_candidate):
     commit, tree = preflight(tag)
-    a, b = assets(tag, linux), assets(tag, windows)
-    require(a == b, "Cross-platform source identity differs")
-    hashes = inventory(linux)
-    other = inventory(windows)
-    # Official VSIX ZIP metadata may vary by OS. Each payload was independently verified.
-    vsix = f"Praxis_ForgeForward_{tag}.vsix"
-    require(all(hashes[p] == other[p] for p in hashes if p not in (vsix, "SHA256SUMS.txt")),
-            "Cross-platform deterministic assets differ")
+    approval = require_run_approval(commit)
+    shown, identity = candidate(tag, linux, windows)
+    require(identity == approved_candidate, "Artifacts or release policy differ from the approved candidate")
+    hashes, other = shown["linux_sha256"], shown["windows_sha256"]
     receipt.mkdir()
     record = {"tag": tag, "source_commit": commit, "source_tree": tree,
               "workflow_run": os.environ.get("GITHUB_RUN_ID"), "linux_sha256": hashes,
               "windows_sha256": other, "selected_platform": "Linux",
+              "approval": approval, "approved_candidate": identity, "policy_blobs": shown["policy_blobs"],
               "status": "validated_before_draft"}
     def save():
         (receipt / "release-receipt.json").write_text(json.dumps(record, indent=2) + "\n")
@@ -181,9 +287,17 @@ def publish(tag, linux, windows, receipt):
     record.update(status="draft_created", release_id=release["id"])
     save()
     gh("release", "upload", tag, *[str(linux / p) for p in sorted(hashes)])
-    readback(tag, release, hashes, receipt / "draft-download", True)
-    ensure_tag(tag, commit)
+    verified_draft = readback(tag, release, hashes, receipt / "draft-download", True)
     record["status"] = "draft_verified"
+    save()
+    try:
+        verify_publication_boundary(tag, commit, tree, linux, windows, identity,
+                                    approval, verified_draft)
+    except (ValueError, OSError, KeyError, subprocess.CalledProcessError) as exc:
+        record.update(status="publication_boundary_blocked", boundary_error=str(exc))
+        save()
+        raise
+    record["publication_boundary_revalidated"] = True
     save()
     current = api("releases/" + str(release["id"]), "PATCH", {"draft": False})
     record["status"] = "published_pending_readback"
@@ -208,11 +322,16 @@ def main():
     s = sub.add_parser("assets")
     s.add_argument("tag")
     s.add_argument("root", type=Path)
+    s = sub.add_parser("candidate")
+    s.add_argument("tag")
+    s.add_argument("linux", type=Path)
+    s.add_argument("windows", type=Path)
     s = sub.add_parser("publish")
     s.add_argument("tag")
     s.add_argument("linux", type=Path)
     s.add_argument("windows", type=Path)
     s.add_argument("receipt", type=Path)
+    s.add_argument("--approved-candidate", required=True, help="Identity shown before the approval prompt")
     a = p.parse_args()
     if a.action == "preflight":
         preflight(a.tag)
@@ -220,8 +339,10 @@ def main():
         compare(a.a, a.b)
     elif a.action == "assets":
         assets(a.tag, a.root)
+    elif a.action == "candidate":
+        describe_candidate(a.tag, a.linux, a.windows)
     else:
-        publish(a.tag, a.linux, a.windows, a.receipt)
+        publish(a.tag, a.linux, a.windows, a.receipt, a.approved_candidate)
 
 
 if __name__ == "__main__":

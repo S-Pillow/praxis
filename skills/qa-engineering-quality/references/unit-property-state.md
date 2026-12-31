@@ -22,7 +22,7 @@ Original conditional QA guidance. Examples below are illustrative, not executed 
 
 **Counterexample:** Revoke then update returns denial but note text changes; a final failure status hides the write.
 
-**Observable verification:** Check initial/allowed/invalid/repeated transitions, negative mutation, independent resource and reset; preserve sequence or seed.
+**Observable verification:** Check initial/allowed/invalid/repeated transitions, negative mutation, independent resource and reset; preserve sequence or seed. Check state again after a later successful operation, not only after the error: [failed change](../../../knowledge/engineering-examples/OPERATION-INTEGRITY.md#a-failed-change-leaks-into-a-later-save). If context can change while pending, compare what was shown, approved, executed and changed: [context](../../../knowledge/engineering-examples/OPERATION-INTEGRITY.md#context-changes-while-an-operation-is-pending).
 
 **Sources and limits:** QA-S24, QA-S30, QA-S03. Reference-only observations; no upstream runtime, benchmark or blanket rights claim. See source register.
 
@@ -34,7 +34,7 @@ Original conditional QA guidance. Examples below are illustrative, not executed 
 
 **Counterexample:** Mocking all network and time removes the race being investigated.
 
-**Observable verification:** Run known order A/B and B/A with expected effect; check cleanup, no extra effects; record seed/schedule and mock limits.
+**Observable verification:** Run known order A/B and B/A with expected effect; check cleanup, no extra effects; record seed/schedule and mock limits. When two ordered paths share state, force the harmful interleaving at the shared decision: [two queues](../../../knowledge/engineering-examples/OPERATION-INTEGRITY.md#two-correct-queues-break-one-shared-rule).
 
 **Sources and limits:** QA-S24, QA-S27, QA-S32. Reference-only observations; no upstream runtime, benchmark or blanket rights claim. See source register.
 

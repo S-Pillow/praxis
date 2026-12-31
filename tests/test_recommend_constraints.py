@@ -1,4 +1,5 @@
 """Experimental retrieval behaviour (SPECIALIST-UIUX-02) against the real catalog."""
+from tests.current_catalog_contract import CURRENT_RECORDS
 import importlib.util
 import json
 import os
@@ -171,17 +172,22 @@ class RecommendCliTests(unittest.TestCase):
     def test_lumenfold_json_preserves_unicode_with_legacy_stdout(self):
         query = (
             'Build an expressive premium single-page fictional portable task light launch. '
-            'Inspect three nested hinged panels in closed, opening and deployed states; '
+            'Inspect three nested hinged panels in closed \u2192 opening \u2192 deployed states; '
             'fixed center, two rotating outer panels. Original code geometry, no assets or '
             'dependencies, responsive keyboard accessible reduced motion.'
         )
         # Compare the entire wire object with the recommendation before serialization.
         expected = json.loads(json.dumps(recommend(query, load_catalog(), mode='build',
                                                    platform='web', limit=3)))
-        self.assertEqual(expected['catalog_records_searched'], 5500)
+        self.assertEqual(expected['catalog_records_searched'], CURRENT_RECORDS)
         self.assertEqual([r['catalog_id'] for r in expected['references']], [
-            'uupm:styles:claymorphism-mobile', 'uupm:colors:33', 'uupm:typography:9',
+            # Formerly claymorphism-mobile and a font pairing: the trailing
+            # "responsive keyboard accessible reduced motion" was read as
+            # prohibited (#40). It is a requirement, so a reduced-motion
+            # guideline now belongs in the shortlist.
+            'uupm:styles:accessible-and-ethical', 'uupm:colors:33', 'uupm:ux-guidelines:9',
         ])
+        self.assertEqual(expected['task_signals']['prohibited'], ['assets', 'dependencies'])
         self.assertIn('\u2192', json.dumps(expected, ensure_ascii=False))
         for encoding in ('cp1252', 'utf-8'):
             with self.subTest(encoding=encoding):

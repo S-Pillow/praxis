@@ -1,0 +1,54 @@
+{
+  "baseline": "08213b741050e60ba9bd038ccf6f54fcb7697899",
+  "limit": 5,
+  "probes": [
+    {
+      "id": "VSP01",
+      "query": "Generate a rocky moon with seeded overlapping craters and worn impact rims",
+      "decision": "graphics",
+      "form": null
+    },
+    {
+      "id": "VSP02",
+      "query": "Create raised individual letters using signed distance fields instead of mesh text",
+      "decision": "graphics",
+      "form": null
+    },
+    {
+      "id": "VSP03",
+      "query": "Keep the landscape detailed while pulling back from ground to planet",
+      "decision": "graphics",
+      "form": null
+    },
+    {
+      "id": "VSP04",
+      "query": "Make planetary rings cast stripes of shadow across the surface",
+      "decision": "graphics",
+      "form": null
+    },
+    {
+      "id": "VSP05",
+      "query": "Make folded luminous aurora curtains over a reflective landscape",
+      "decision": "graphics",
+      "form": null
+    },
+    {
+      "id": "VSP06",
+      "query": "Sweep a band of light across the screen to reveal a different world",
+      "decision": "motion",
+      "form": null
+    },
+    {
+      "id": "VSP07",
+      "query": "Drag a split line to reveal the matching interior of a spacecraft",
+      "decision": "interaction",
+      "form": null
+    },
+    {
+      "id": "VSP08",
+      "query": "Preserve a static accessible alternative when WebGL is unavailable and reduce motion",
+      "decision": "interaction",
+      "form": null
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "catalog_id": "mengto:examples:threejs-landscape",
+    "entry_type": "example",
+    "original_name": "Three.js Landscape",
+    "normalized_name": "MengTo procedural landscape",
+    "description": "Original offline Three.js r149 landscape demonstration: camera-centered polar terrain heightfield, domain-warped simplex fractal noise, ridged mountain profiles, slope and moisture coloring, analytically grounded stones, GPU-instanced grass with vertex shader wind, sky dome, stars, lighting, shadows and time-of-day crossfade. Orbit and zoom controls; grass and grid toggles.",
+    "source_repo": "MengTo/Skills",
+    "source_url": "https://github.com/MengTo/Skills/blob/3cc93458c4949c39a04e938ea7892a1d6d3d40bf/agent-skills/web-design/threejs-landscape/demo/index.html",
+    "source_path_or_key": "agent-skills/web-design/threejs-landscape/demo/index.html",
+    "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+    "verified_at": "2026-12-29",
+    "source_license": "MIT Meng To demo; exact official Three.js r149 MIT build; both full notices bundled",
+    "license_evidence_url": "https://github.com/MengTo/Skills/blob/3cc93458c4949c39a04e938ea7892a1d6d3d40bf/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Retain LICENSE-MENGTO.txt and LICENSE-THREE.txt with copied source and dependency; approval is limited to these exact acquired files.",
+    "upstream_dependencies": [
+      "Three.js r149 (local assets/three.min.js; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/mengto-landscape/index.html",
+    "compatibility_restrictions": [
+      "Open local preview_reference with its assets directory intact; HTML and JavaScript with WebGL required",
+      "Original demo uses continuous rendering and random grass/scatter placement; no deterministic full scene, keyboard orbit, reduced-motion or hardware performance qualification claimed",
+      "No third-party scene images or fonts included; preserve both notices; do not generalize rights to other upstream assets"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "procedural landscape",
+      "rocky terrain",
+      "mountain ridges",
+      "domain warped fractal noise",
+      "simplex fBm",
+      "ridged noise",
+      "polar heightfield",
+      "camera relative terrain detail",
+      "slope moisture coloring",
+      "GPU instanced grass",
+      "wind driven vegetation",
+      "vertex shader wind",
+      "scatter stones on terrain",
+      "ground conforming objects",
+      "procedural sky dome",
+      "time of day crossfade",
+      "dynamic environmental lighting",
+      "interactive orbit and zoom",
+      "immersive landscape hero backdrop"
+    ],
+    "related_entry_ids": [
+      "mengto:knowledge:web-design:threejs-landscape",
+      "praxis:examples:vesper-living-atmosphere",
+      "praxis:examples:landscape-motion-optional"
+    ],
+    "review_notes": "Exact source and official library blobs independently matched, root and library MIT notices copied byte for byte. No external asset bytes imported. No separate conflicting notice observed; independent algorithm origin beyond source attribution not established. Rendered and exercised in Chromium 159 with software rendering on 2026-12-29; real GPU, other browsers and assistive technology untested.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

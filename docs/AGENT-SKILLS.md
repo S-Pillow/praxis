@@ -1,32 +1,59 @@
-# Praxis Agent Skills and GitHub Copilot installation
+# Praxis for GitHub Copilot and Agent Skills
 
-**Current release:** [Praxis v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) includes AIPF v8.11. All seven packages and checksums were verified in the release runner. Historical host observations below remain bound to their tested versions; final native reinstall was not established. See [release evidence](releases/1.6.0.md).
+<!-- release-status -->
+**Version:** the downloads below are [Praxis 1.7.0](https://github.com/S-Pillow/praxis/releases/tag/v1.7.0) with AIPF v8.12.
 
-These self-contained distributions are available in the [published Praxis v1.6.0 release](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0), building on v1.4.1 packaging work. See the [unified installation guide](PLUGIN-DISTRIBUTION.md) and [SHA-256 checksums](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/SHA256SUMS.txt). Candidate filenames are distinct from published release assets. The published v1.6.0 incorporates AIPF v8.11 and expanded advisory guidance. No public marketplace approval, extension, server, API key or automatic activation is required by Praxis.
+Each package is self-contained. There is no server, API key or automatic activation. Install **one**:
+
+| Package | Choose it for |
+| --- | --- |
+| [Copilot plugin](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Copilot_Plugin_v1.7.0.zip) | Copilot in VS Code, managed from the plugin screen |
+| [Copilot skill](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Copilot_Skill_v1.7.0.zip) | Copilot, as a folder in your project or home directory |
+| [Universal Agent Skill](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/Praxis_Agent_Skill_v1.7.0.zip) | Any other assistant that supports [Agent Skills](https://agentskills.io/specification) |
+
+Compare your download with the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.7.0/SHA256SUMS.txt). On Windows, extract to a short path such as `C:\PX`, and don't skip files if extraction reports an error.
 
 ## Install the Copilot plugin
 
-1. Download the [Copilot plugin ZIP](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Plugin_v1.6.0.zip) and verify it against the published checksum index. Extract it into a new directory. Choose the `praxis` folder containing `plugin.json`, not the ZIP itself or the outer folder.
-2. In VS Code select the Copilot harness. Open the Command Palette and run **Chat: Install Plugin from Source**. Choose the extracted local plugin folder (or use Chat: Open Customizations > Plugins > add under User or Workspace). Review trust prompts. Availability depends on VS Code/Copilot version, account and organizational policy.
-3. Start a fresh Copilot chat in a disposable workspace. Select the Praxis skill from the slash menu (plugin-prefixed name, normally `/praxis:praxis`). Ask it to report the loaded framework version, specialist registry and source commit without changing files. Then explicitly authorize one representative design-catalog lookup. Inspect the actual file/tool activity. Python is needed only for the ranked helper. Do not infer tool access from successful skill discovery.
-4. In an unrelated fresh chat, confirm that Praxis does not activate. To uninstall, use the same plugin management interface; fully exit and restart the host if discovery remains cached. Keep only one Praxis installation to avoid duplicate skill resolution.
+1. Extract the ZIP into a new folder. You need the inner `praxis` folder, the one that contains `plugin.json`.
+2. In VS Code, open the Command Palette and run **Chat: Install Plugin from Source**. Choose that folder and read the trust prompts. Whether this is available depends on your VS Code and Copilot versions, account and organization.
+3. Start a new Copilot chat in **Agent mode** and pick Praxis from the slash menu, normally `/praxis:praxis`. Ask mode may read the guides but can't run the design lookup.
 
-## Skill-only alternative
+## Or install a skill folder
 
-Use the [Copilot standalone skill ZIP](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Skill_v1.6.0.zip) for VS Code/Copilot. Extract the full `praxis/` directory to `<project>/.github/skills/` for a project or `~/.copilot/skills/` for personal use. The standalone loader is `<project>/.github/skills/praxis/SKILL.md`, with `references/` and `agents/` alongside. The plugin ZIP instead contains `praxis/plugin.json` and `praxis/skills/praxis/SKILL.md`. The [Universal Agent Skill ZIP](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Agent_Skill_v1.6.0.zip) uses the top-level `praxis/SKILL.md` layout; place it in a supported directory such as `<project>/.agents/skills/`. Open the project root, not the skill directory. Do not replace an existing directory. Restart/reopen the chat and select `/praxis`. Check the exact loader path (e.g. `Test-Path "C:\PX\Test\.github\skills\praxis\SKILL.md"` in PowerShell); extract to a short root and never skip files. Ask mode may lack a runner; use authorized Agent mode for execution. Remove only the installed directory to uninstall; fully exit and restart VS Code if Reload Window leaves cached skill discovery. The Copilot loader sets `disable-model-invocation: true`. The separate Agent Skill ZIP uses the open standard's minimal frontmatter; other hosts may use different discovery paths and may load it automatically, but the loader expressly forbids activation unless Praxis is selected. Codex synchronized OpenAI plugin execution was observed; standalone universal wrapper/discovery evidence remains unresolved.
+Extract the whole `praxis/` folder into one of these places. Don't overwrite an existing one.
 
-## Build and GitHub distribution
+| Package | One project | All your projects |
+| --- | --- | --- |
+| Copilot skill | `<project>/.github/skills/` | `~/.copilot/skills/` |
+| Universal skill | `<project>/.agents/skills/`, or your assistant's own skills folder | See your assistant's documentation |
 
-From the reviewed checkout, use `python scripts/package_agent_skills.py --ref HEAD --out ../praxis-skills-candidate`. This reuses the v1.4.1 raw Git blob and framework verification and deterministic archive primitives. It reads the exact committed source, preserves every source file in the skill directory, and includes no executable hook or MCP server. It does not install, update or remove anything. The candidate version is derived from the selected source; `--release` requires the exact matching version tag; publication remains separately authorized. The portable plugin uses Agent Plugins 1.0, with one immediate skill directory.
+`SKILL.md` should end up at `.../skills/praxis/SKILL.md`. Open the project itself, not the skill folder, start a new chat and select `/praxis`. In PowerShell you can check the path with `Test-Path "C:\PX\Test\.github\skills\praxis\SKILL.md"`.
 
-VS Code also documents direct Git repository installs and marketplace deep links. The existing Claude-format repository marketplace is a compatibility path to evaluate after its separate qualification and integration; it is not yet a verified VS Code install route. Do not publish a live install badge or advertise remote installation until exact native installation, update and uninstall are observed. Use the published local-install packages above; a remote repository or Marketplace install claim requires its own evidence. No OpenAI publisher approval is involved.
+The Copilot skill can't be started by the model on its own. The universal skill uses the standard's minimal format, so another host may load it automatically, but its instructions forbid activation unless Praxis is selected. Some hosts also search subfolders and list the bundled copies as separate skills. In Codex CLI 0.180.0, the copies in 1.6.0 may also start unasked; from 1.7 they don't. For Codex, [use the route in the installation guide](https://github.com/S-Pillow/praxis/blob/main/docs/PLUGIN-DISTRIBUTION.md#codex).
 
-References: [VS Code agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins), [VS Code Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills), [Copilot plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference), [Agent Skills specification](https://agentskills.io/specification).
+## Check it, and remove it
 
-## Qualification evidence and future checks
+Ask: *"Which AIPF version, specialists and source commit are loaded? Change nothing."* Then ask for one design lookup, which needs Python. In a new, unrelated chat, Praxis should stay silent.
 
-The v1.5.0 candidate Copilot plugin and standalone skill both exercised local Agent-mode ranked lookup; Ask mode did not provide a runner. Plugin removal was confirmed; standalone discovery required a full restart, with post-restart absence not independently established. Negative-control traces were incomplete. See [candidate evidence](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7282630994) and [release closure](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7286302368). The final tag-bound packages were built and verified, not freshly installed in every host.
+To remove it, use the same plugin screen or delete the folder you added. If it still appears, close VS Code completely; reloading the window may not be enough.
 
-When qualifying a changed host or package, record exact archive checksum and source commit, VS Code version, Copilot harness, user/workspace scope, visible skill, actual framework and registry resource access, catalog helper result, unrelated-task nonactivation and uninstall. Record any blocked or unsupported step; a static archive or external Python test is not a native pass. Marketplace submission remains separate.
+[Working with Praxis](https://github.com/S-Pillow/praxis/blob/main/docs/USING-PRAXIS.md) has requests to copy. The [installation guide](https://github.com/S-Pillow/praxis/blob/main/docs/PLUGIN-DISTRIBUTION.md) covers other hosts, updates and recovery.
 
-Current v1.6.0 package and publication evidence: [verified release record](releases/1.6.0.md). Prior native observations do not establish a new installation or universal host support.
+## For maintainers
+
+```bash
+python scripts/package_agent_skills.py --ref HEAD --out ../praxis-skills-candidate
+```
+
+This builds from the exact committed source, keeps every source file and adds no hook or MCP server. It installs and publishes nothing. `--release` requires the exact matching version tag. The plugin uses Agent Plugins 1.0 with one skill directory.
+
+VS Code also documents installs from a Git repository and marketplace links. Do not advertise either until installing, updating and removing Praxis that way has been observed.
+
+**Evidence.** The v1.5.0 candidate Copilot plugin and standalone skill both exercised local Agent-mode ranked lookup; Ask mode did not provide a runner. Plugin removal was confirmed; standalone discovery required a full restart, with post-restart absence not independently established. Negative-control traces were incomplete. See [candidate evidence](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7282630994) and [release closure](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7286302368). The final tag-bound packages were built and verified, not freshly installed in every host.
+
+For 1.7, both Copilot packages and the universal skill were installed in Copilot CLI 1.0.129 in a clean Linux container, without running an AI session. Copilot CLI warned that installing plugins from a local folder is deprecated and that only marketplace installs will remain.
+
+When a host or package changes, record the archive checksum, source commit, host version, scope, visible skill, actual framework and registry reads, lookup result, silence in an unrelated chat and removal. A static check is not a pass in the real app.
+
+References: [VS Code agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins), [VS Code Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills), [Copilot plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference).

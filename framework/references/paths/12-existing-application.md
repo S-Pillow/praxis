@@ -2,7 +2,7 @@
 
 When to use: any existing app, repo, deployed site, packaged executable, working tool, or current workflow — including new or major features, bug fixes, and production changes to one.
 
-Companion chapters when applicable: Ch. 20 at release; Ch. 16/17/18 per application type; Ch. 21 only when Section 8 Execution mechanism activates Platform Capability controls or Two-Agent Orchestration.
+Companion chapters when applicable: Ch. 20 at release; Ch. 16/17/18 per application type; Ch. 21 only when Section 8 Order 4 Execution wrappers activates Platform Capability controls or Two-Agent Orchestration.
 
 **Rules.**
 

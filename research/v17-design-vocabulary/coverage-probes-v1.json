@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "scope": "Diagnostic lexical screening and known-target retrieval probes, not exhaustive semantic labels, judgments, or release gates.",
+  "genre_patterns": {
+    "presentation": "\\b(deck|slides?|presentation|pitch book)\\b|^(html-ppt|hps)-",
+    "editorial": "\\b(editorial|magazine|article|blog|newsprint|manifesto|zine|parchment)\\b",
+    "commerce_conversion": "\\b(landing|pricing|waitlist|product launch|checkout|ecommerce|shop|conversion)\\b",
+    "product_operations": "\\b(dashboard|analytics|admin|kanban|runbook|tracker|specification|okr|invoice|report)\\b",
+    "mobile": "\\b(mobile|phone|onboarding|gamified|ios|android)\\b",
+    "portfolio_showcase": "\\b(portfolio|gallery|showcase|case study|creative studio)\\b",
+    "documentation_education": "\\b(documentation|docs|guide|course|training|lesson|tutorial|explainer)\\b",
+    "motion_media": "\\b(motion|animated|animation|video|sprite|audio|poster|kinetic)\\b",
+    "immersive_graphics": "\\b(webgl2?|shader|three\\.js|particles?|3d|immersive|caustics|raymarch\\w*)\\b",
+    "wireframe_prototype": "\\b(wireframe|prototype|greybox|redline)\\b",
+    "interactive_controls": "\\b(controls|interactive|customization|tweaks|tooltip|filter|hover|disclosure)\\b"
+  },
+  "technique_patterns": {
+    "hover_reveal": "\\b(hover[- ]?(?:to[- ]?)?reveal|reveal[- ]hover|hover[- ]to[- ]color|spotlight reveal)\\b",
+    "masked_text": "\\b(masked (?:staggered )?(?:word|text|glyph)|masked-reveal|clip(?:ped)?[- ](?:text|glyph))\\b",
+    "text_animation": "\\b(kinetic typography|text (?:animation|reveal)|typewriter|staggered[- ]word|scrambletext|animated (?:letter|gradient text)|glitch typography)\\b",
+    "expressive_controls": "\\b(magnetic|button[- ]in[- ]button|double[- ]bezel|nested card borders|spring eased|live design controls|custom property controls)\\b",
+    "scroll_choreography": "\\b(scroll[- ](?:triggered|driven|scrubbed|linked|reactive|controlled|reveal|choreography)|scrolltrigger|parallax)\\b",
+    "advanced_graphics": "\\b(webgl2?|shader|caustics|raymarch\\w*|particle system|metaballs|refraction|three\\.js)\\b",
+    "design_judgment": "\\b(art direction|design judgment|visual hierarchy|composition|design critique|editorial grid|design review)\\b",
+    "interaction_state": "\\b(disclosure|tooltip|focus|keyboard|microinteraction|micro-interaction|success state|loading|skeleton|state coverage)\\b"
+  },
+  "cases": [
+    {
+      "id": "genre-editorial",
+      "entry_type": "template",
+      "decision": "composition",
+      "technical": "editorial minimalism",
+      "plain": "uneven bento grid",
+      "target": "open-design:templates:web-prototype-taste-editorial"
+    },
+    {
+      "id": "genre-industrial",
+      "entry_type": "template",
+      "decision": "composition",
+      "technical": "Swiss industrial print",
+      "plain": "oversized numeral hero",
+      "target": "open-design:templates:web-prototype-taste-brutalist"
+    },
+    {
+      "id": "genre-soft",
+      "entry_type": "template",
+      "decision": "composition",
+      "technical": "double bezel cards",
+      "plain": "nested card borders",
+      "target": "open-design:templates:web-prototype-taste-soft"
+    },
+    {
+      "id": "article",
+      "entry_type": "template",
+      "decision": "composition",
+      "technical": "drop cap article",
+      "plain": "narrow reading column",
+      "target": "open-design:templates:blog-post"
+    },
+    {
+      "id": "pricing",
+      "entry_type": "template",
+      "decision": "composition",
+      "technical": "native details summary disclosure",
+      "plain": "expandable pricing questions",
+      "target": "open-design:templates:pricing-page"
+    },
+    {
+      "id": "onboarding",
+      "entry_type": "template",
+      "decision": "composition",
+      "technical": "three screen onboarding",
+      "plain": "illustrated welcome screens",
+      "target": "open-design:templates:mobile-onboarding"
+    },
+    {
+      "id": "customization",
+      "entry_type": "template",
+      "decision": "composition",
+      "technical": "CSS custom property controls",
+      "plain": "interactive density and type scale",
+      "target": "open-design:templates:tweaks"
+    },
+    {
+      "id": "gradient-static",
+      "entry_type": "example",
+      "decision": "composition",
+      "technical": "gradient text",
+      "plain": "gradient filled letters",
+      "target": "open-design:examples:html-ppt-obsidian-claude-gradient"
+    },
+    {
+      "id": "gradient-animated",
+      "entry_type": "example",
+      "decision": "motion",
+      "technical": "animated gradient text",
+      "plain": "moving highlight across letters",
+      "target": "open-design:examples:frame-logo-outro"
+    },
+    {
+      "id": "shared-element",
+      "entry_type": "example",
+      "decision": "interaction",
+      "technical": "shared element transition",
+      "plain": "image expands from grid to fullscreen",
+      "target": "open-design:examples:webgl-pixel-reveal-gallery"
+    },
+    {
+      "id": "caustics",
+      "entry_type": "example",
+      "decision": "graphics",
+      "technical": "water caustics",
+      "plain": "shimmering underwater light",
+      "target": "open-design:examples:webgl-caustic-pool"
+    },
+    {
+      "id": "shader-metaball",
+      "entry_type": "example",
+      "decision": "graphics",
+      "technical": "SDF ray marching",
+      "plain": "merging liquid blobs",
+      "target": "open-design:examples:webgl-raymarched-hero"
+    },
+    {
+      "id": "hover-spotlight",
+      "entry_type": "design_knowledge",
+      "decision": "interaction",
+      "technical": "reveal hover effect",
+      "plain": "reveal another image where the pointer moves",
+      "target": "mengto:knowledge:web-design:reveal-hover-effect"
+    },
+    {
+      "id": "masked-word",
+      "entry_type": "design_knowledge",
+      "decision": "motion",
+      "technical": "masked staggered word reveals",
+      "plain": "words rise from behind a mask as I scroll",
+      "target": "mengto:knowledge:web-design:masked-reveal"
+    },
+    {
+      "id": "word-scroll",
+      "entry_type": "design_knowledge",
+      "decision": "motion",
+      "technical": "scroll scrubbed word reveal",
+      "plain": "words appear as scrolling progresses",
+      "target": "mengto:knowledge:web-design:scroll-scrubbed-word-reveal"
+    },
+    {
+      "id": "magnetic-motion",
+      "entry_type": "motion_preset",
+      "decision": "motion",
+      "technical": "magnetic cursor follow",
+      "plain": "button follows the pointer",
+      "target": "uupm:motion:3"
+    },
+    {
+      "id": "stagger-list",
+      "entry_type": "motion_preset",
+      "decision": "motion",
+      "technical": "stagger list grid entrance",
+      "plain": "cards enter one after another",
+      "target": "uupm:motion:7"
+    },
+    {
+      "id": "chart-uncertainty",
+      "entry_type": "chart_type",
+      "decision": "data-visualization",
+      "technical": "line with confidence band",
+      "plain": "show uncertainty around predictions",
+      "target": "uupm:charts:9"
+    },
+    {
+      "id": "chart-variance",
+      "entry_type": "chart_type",
+      "decision": "data-visualization",
+      "technical": "waterfall chart",
+      "plain": "positive and negative contributions to a total",
+      "target": "uupm:charts:13"
+    },
+    {
+      "id": "style-clay",
+      "entry_type": "style",
+      "decision": "direction",
+      "technical": "claymorphism",
+      "plain": "chunky toy like soft 3D surfaces",
+      "target": "uupm:styles:claymorphism"
+    },
+    {
+      "id": "theme-editorial",
+      "entry_type": "theme",
+      "decision": "direction",
+      "technical": "editorial magazine",
+      "plain": "warm uncoated paper and printed ink",
+      "target": "hallmark:theme:editorial"
+    },
+    {
+      "id": "palette-finance",
+      "entry_type": "palette",
+      "decision": "direction",
+      "technical": "financial dashboard",
+      "plain": "dark background green positive indicators",
+      "target": "uupm:colors:6"
+    },
+    {
+      "id": "type-editorial",
+      "entry_type": "font_pairing",
+      "decision": "typography",
+      "technical": "news editorial",
+      "plain": "long form reading typography",
+      "target": "uupm:typography:14"
+    },
+    {
+      "id": "icon-accessibility",
+      "entry_type": "design_knowledge",
+      "decision": "icons",
+      "technical": "icon context accessibility",
+      "plain": "accessible name for icon button",
+      "target": "uupm:icons:105"
+    }
+  ],
+  "gap_cases": [
+    {
+      "id": "caption-hover",
+      "entry_type": "example",
+      "decision": "interaction",
+      "query": "show the image caption when I point at it",
+      "question": "Is there an inspected hidden-content reveal with focus/touch equivalent?"
+    },
+    {
+      "id": "masked-glyph",
+      "entry_type": "example",
+      "decision": "motion",
+      "query": "letters slide up out of a clipping box",
+      "question": "Is there a complete example of masked glyph entrance (not an edge-faded marquee)?"
+    },
+    {
+      "id": "magnetic-button",
+      "entry_type": "example",
+      "decision": "interaction",
+      "query": "button moves toward the pointer and springs back",
+      "question": "Is there a concrete bounded magnetic button implementation?"
+    },
+    {
+      "id": "portfolio-showcase",
+      "entry_type": "template",
+      "decision": "composition",
+      "query": "photographer portfolio with full bleed work and project detail transitions",
+      "question": "Is there a complete site composition rather than a portfolio slide deck?"
+    }
+  ]
+}

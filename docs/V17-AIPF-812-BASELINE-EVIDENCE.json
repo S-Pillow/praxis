@@ -1,0 +1,133 @@
+{
+  "source": {
+    "commit": "216fb27a2c46084aa42e36cd33aadf8b85913b62",
+    "tree": "33ce0e699e75145e14b71725877248c0f9683ce3",
+    "branch": "dev/v17-intelligent-autonomy"
+  },
+  "runs": [
+    {
+      "run": 52271293566,
+      "conclusion": "success",
+      "jobs": [
+        161648729912,
+        161648730295
+      ]
+    },
+    {
+      "run": 52271293567,
+      "conclusion": "success",
+      "jobs": [
+        161648730393,
+        161648730782
+      ],
+      "skipped_jobs": [
+        161651162224,
+        161651162470
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "job": 161648729912,
+      "lines": [
+        "2026-12-28T10:00:31.5498891Z test_approval_changed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_approval_changed_after_draft_readback) ... ok",
+        "2026-12-28T10:00:31.7305368Z test_approval_removed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_approval_removed_after_draft_readback) ... ok",
+        "2026-12-28T10:00:32.1179235Z test_asset_inventory_changed_after_readback (test_release_approval.ReleaseApprovalTests.test_asset_inventory_changed_after_readback) ... ok",
+        "2026-12-28T10:00:32.2987523Z test_candidate_changed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_candidate_changed_after_draft_readback) ... ok",
+        "2026-12-28T10:00:32.8597786Z test_draft_changed_after_readback (test_release_approval.ReleaseApprovalTests.test_draft_changed_after_readback) ... ok",
+        "2026-12-28T10:00:33.0416330Z test_environment_removed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_environment_removed_after_draft_readback) ... ok",
+        "2026-12-28T10:00:33.2208706Z test_main_moves_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_main_moves_after_draft_readback) ... ok",
+        "2026-12-28T10:00:34.5265653Z test_remote_attempt_changed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_remote_attempt_changed_after_draft_readback) ... ok",
+        "2026-12-28T10:00:35.5560612Z test_tag_moves_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_tag_moves_after_draft_readback) ... ok",
+        "2026-12-28T10:01:00.9938288Z Ran 457 tests in 57.345s",
+        "2026-12-28T10:01:00.9938593Z OK (skipped=1)",
+        "2026-12-28T10:01:02.8920774Z 33ce0e699e75145e14b71725877248c0f9683ce3",
+        "2026-12-28T10:01:04.1419502Z # tests 20",
+        "2026-12-28T10:01:04.1419981Z # pass 20",
+        "2026-12-28T10:01:04.3729118Z Source: 167ae4a7a56456c520457348d99d139458ab7416 33ce0e699e75145e14b71725877248c0f9683ce3 581",
+        "2026-12-28T10:01:06.7792081Z # tests 9",
+        "2026-12-28T10:01:06.7792565Z # pass 9"
+      ]
+    },
+    {
+      "job": 161648730295,
+      "lines": [
+        "2026-12-28T10:00:55.1494837Z test_approval_changed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_approval_changed_after_draft_readback) ... ok\r",
+        "2026-12-28T10:00:56.3773450Z test_approval_removed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_approval_removed_after_draft_readback) ... ok\r",
+        "2026-12-28T10:00:58.8841233Z test_asset_inventory_changed_after_readback (test_release_approval.ReleaseApprovalTests.test_asset_inventory_changed_after_readback) ... ok\r",
+        "2026-12-28T10:01:01.5071748Z test_candidate_changed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_candidate_changed_after_draft_readback) ... ok\r",
+        "2026-12-28T10:01:06.6565390Z test_draft_changed_after_readback (test_release_approval.ReleaseApprovalTests.test_draft_changed_after_readback) ... ok\r",
+        "2026-12-28T10:01:08.0485627Z test_environment_removed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_environment_removed_after_draft_readback) ... ok\r",
+        "2026-12-28T10:01:09.2661333Z test_main_moves_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_main_moves_after_draft_readback) ... ok\r",
+        "2026-12-28T10:01:14.9414167Z test_remote_attempt_changed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_remote_attempt_changed_after_draft_readback) ... ok\r",
+        "2026-12-28T10:01:19.4566170Z test_tag_moves_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_tag_moves_after_draft_readback) ... ok\r",
+        "2026-12-28T10:01:55.4910307Z Ran 457 tests in 103.226s\r",
+        "2026-12-28T10:01:55.4910616Z OK (skipped=1)\r",
+        "2026-12-28T10:01:57.7753441Z 33ce0e699e75145e14b71725877248c0f9683ce3\r",
+        "2026-12-28T10:02:01.2086907Z # tests 20\r",
+        "2026-12-28T10:02:01.2087271Z # pass 20\r",
+        "2026-12-28T10:02:01.8759402Z Source: 167ae4a7a56456c520457348d99d139458ab7416 33ce0e699e75145e14b71725877248c0f9683ce3 581\r",
+        "2026-12-28T10:02:06.9657629Z # tests 9\r",
+        "2026-12-28T10:02:06.9658279Z # pass 9\r"
+      ]
+    },
+    {
+      "job": 161648730393,
+      "lines": [
+        "2026-12-28T10:00:16.0334671Z 33ce0e699e75145e14b71725877248c0f9683ce3\r",
+        "2026-12-28T10:01:14.1970158Z test_approval_changed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_approval_changed_after_draft_readback) ... ok\r",
+        "2026-12-28T10:01:15.5161950Z test_approval_removed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_approval_removed_after_draft_readback) ... ok\r",
+        "2026-12-28T10:01:18.2136408Z test_asset_inventory_changed_after_readback (test_release_approval.ReleaseApprovalTests.test_asset_inventory_changed_after_readback) ... ok\r",
+        "2026-12-28T10:01:19.5363407Z test_candidate_changed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_candidate_changed_after_draft_readback) ... ok\r",
+        "2026-12-28T10:01:23.1406162Z test_draft_changed_after_readback (test_release_approval.ReleaseApprovalTests.test_draft_changed_after_readback) ... ok\r",
+        "2026-12-28T10:01:24.4604298Z test_environment_removed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_environment_removed_after_draft_readback) ... ok\r",
+        "2026-12-28T10:01:25.7874906Z test_main_moves_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_main_moves_after_draft_readback) ... ok\r",
+        "2026-12-28T10:01:32.4734408Z test_remote_attempt_changed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_remote_attempt_changed_after_draft_readback) ... ok\r",
+        "2026-12-28T10:01:39.2634046Z test_tag_moves_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_tag_moves_after_draft_readback) ... ok\r",
+        "2026-12-28T10:02:38.5463012Z Ran 457 tests in 139.630s\r",
+        "2026-12-28T10:02:38.5463741Z OK (skipped=1)\r",
+        "2026-12-28T10:02:45.5718163Z # tests 20\r",
+        "2026-12-28T10:02:45.5718947Z # pass 20\r",
+        "2026-12-28T10:02:46.1951271Z Source: 167ae4a7a56456c520457348d99d139458ab7416 33ce0e699e75145e14b71725877248c0f9683ce3 581\r",
+        "2026-12-28T10:02:53.7968317Z # tests 9\r",
+        "2026-12-28T10:02:53.7970193Z # pass 9\r",
+        "2026-12-28T10:02:56.5007184Z candidate: 1.6.0 167ae4a7a56456c520457348d99d139458ab7416 33ce0e699e75145e14b71725877248c0f9683ce3\r",
+        "2026-12-28T10:02:59.1102407Z candidate: 1.6.0 167ae4a7a56456c520457348d99d139458ab7416 33ce0e699e75145e14b71725877248c0f9683ce3\r",
+        "2026-12-28T10:04:15.6524645Z Source: 167ae4a7a56456c520457348d99d139458ab7416 33ce0e699e75145e14b71725877248c0f9683ce3 581\r"
+      ]
+    },
+    {
+      "job": 161648730782,
+      "lines": [
+        "2026-12-28T10:00:19.6651260Z 33ce0e699e75145e14b71725877248c0f9683ce3",
+        "2026-12-28T10:00:47.3875578Z test_approval_changed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_approval_changed_after_draft_readback) ... ok",
+        "2026-12-28T10:00:47.5434078Z test_approval_removed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_approval_removed_after_draft_readback) ... ok",
+        "2026-12-28T10:00:47.8540426Z test_asset_inventory_changed_after_readback (test_release_approval.ReleaseApprovalTests.test_asset_inventory_changed_after_readback) ... ok",
+        "2026-12-28T10:00:48.0061199Z test_candidate_changed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_candidate_changed_after_draft_readback) ... ok",
+        "2026-12-28T10:00:48.4962807Z test_draft_changed_after_readback (test_release_approval.ReleaseApprovalTests.test_draft_changed_after_readback) ... ok",
+        "2026-12-28T10:00:48.6496283Z test_environment_removed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_environment_removed_after_draft_readback) ... ok",
+        "2026-12-28T10:00:48.8026461Z test_main_moves_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_main_moves_after_draft_readback) ... ok",
+        "2026-12-28T10:00:49.9700848Z test_remote_attempt_changed_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_remote_attempt_changed_after_draft_readback) ... ok",
+        "2026-12-28T10:00:50.8821994Z test_tag_moves_after_draft_readback (test_release_approval.ReleaseApprovalTests.test_tag_moves_after_draft_readback) ... ok",
+        "2026-12-28T10:01:13.1487714Z Ran 457 tests in 50.877s",
+        "2026-12-28T10:01:13.1488121Z OK (skipped=1)",
+        "2026-12-28T10:01:15.3552092Z # tests 20",
+        "2026-12-28T10:01:15.3552829Z # pass 20",
+        "2026-12-28T10:01:15.5383037Z Source: 167ae4a7a56456c520457348d99d139458ab7416 33ce0e699e75145e14b71725877248c0f9683ce3 581",
+        "2026-12-28T10:01:17.4773351Z # tests 9",
+        "2026-12-28T10:01:17.4784268Z # pass 9",
+        "2026-12-28T10:01:18.3983375Z candidate: 1.6.0 167ae4a7a56456c520457348d99d139458ab7416 33ce0e699e75145e14b71725877248c0f9683ce3",
+        "2026-12-28T10:01:19.2994656Z candidate: 1.6.0 167ae4a7a56456c520457348d99d139458ab7416 33ce0e699e75145e14b71725877248c0f9683ce3",
+        "2026-12-28T10:01:26.7835780Z Source: 167ae4a7a56456c520457348d99d139458ab7416 33ce0e699e75145e14b71725877248c0f9683ce3 581"
+      ]
+    }
+  ],
+  "packaged_preflight": {
+    "commit": "3188e5e5fa699f498a6f7c3bcf4ff71c07ba05e1",
+    "run": 52270603042,
+    "distributions_per_host": 7,
+    "qualification": "extracted candidate resource CLI only"
+  },
+  "release_authorized": false,
+  "empirical_sessions": 0
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "baseline": "cc192f28509f4e0f0c440f9556d9b0b5d1c5a607",
+  "scope": "Read-only, no runtime modification. Test whether omitting selected references with only one distinct matched word family in longer unambiguous queries reduces incidental matches, without imposing a fixed reference count. Do not replace omitted references or recompute scores. A one-term match can still be valuable; this is a test, not a general relevance rule.",
+  "policy": {
+    "decisions": [
+      "composition",
+      "direction",
+      "graphics",
+      "motion",
+      "interaction"
+    ],
+    "minimum_request_families": 4,
+    "maximum_match_families": 1,
+    "default_limit": 3,
+    "prohibitions": false,
+    "preservation": false,
+    "explicit_form": false
+  },
+  "cases": [
+    {
+      "id": "funeral-direction",
+      "query": "A funeral home website that feels calm and dignified",
+      "decision": "direction",
+      "review": "Previous unit test documents home-only matches; omit rather than imply appropriate visual direction."
+    },
+    {
+      "id": "community-museum",
+      "query": "Build a local history museum website with visiting hours, admission information and an exhibition gallery.",
+      "decision": "composition",
+      "review": "Separate website structure from decks about museum subjects."
+    },
+    {
+      "id": "single-specialist",
+      "query": "Glassmorphism",
+      "decision": "direction",
+      "review": "A specific short request should retain all existing matches."
+    },
+    {
+      "id": "mixed-specialist",
+      "query": "Design a calm account dashboard with a magnetic button, readable settings and visible focus.",
+      "decision": "interaction",
+      "review": "A single specific technique word can be meaningful in a compound request; inspect any losses."
+    },
+    {
+      "id": "word-family",
+      "query": "Make headline colors shift with a gentle animated gradient.",
+      "decision": "motion",
+      "review": "Preserve ordinary-word matches and relevant typography."
+    },
+    {
+      "id": "constraint-control",
+      "query": "Give headline text flowing gradient colors without JavaScript. Keep the existing typography.",
+      "decision": "motion",
+      "review": "Explicit constraints bypass this experiment."
+    },
+    {
+      "id": "form-control",
+      "query": "Explain the editorial sequencing and chapter structure of a photography studio portfolio; I need guidance, not a finished website.",
+      "decision": "composition",
+      "form": "guide",
+      "review": "Explicit form selection retains its own existing matching guard."
+    }
+  ]
+}

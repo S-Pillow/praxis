@@ -1,0 +1,2419 @@
+{
+ "summary": {
+  "commit": "7cade4947ae11646aeb4b771cf88ec0917389423",
+  "baseline": "2e531a14bde122737266fce36dce0248d6c32271",
+  "totals": {
+   "historical": 48,
+   "creative": 36,
+   "alternate": 14
+  },
+  "known_before": {
+   "historical": 46,
+   "creative": 36,
+   "alternate": 14
+  },
+  "known_after": {
+   "historical": 47,
+   "creative": 36,
+   "alternate": 14
+  },
+  "perturbed_before": {
+   "historical": 10,
+   "creative": 3,
+   "alternate": 1
+  },
+  "perturbed_after": {
+   "historical": 45,
+   "creative": 34,
+   "alternate": 12
+  },
+  "known_lost": [],
+  "perturbed_lost": [],
+  "changed_shortlists": 6,
+  "mixed_groups_before": 23,
+  "mixed_groups_after": 25,
+  "mixed_groups_lost": [],
+  "form_targets_before": 11,
+  "form_targets_after": 12,
+  "form_targets_lost": []
+ },
+ "observations": [
+  {
+   "set": "historical",
+   "query": "editorial minimalism",
+   "perturbed_query": "editorials minimalisms",
+   "decision": "composition",
+   "target": "open-design:templates:web-prototype-taste-editorial",
+   "before": [
+    "open-design:templates:web-prototype-taste-editorial"
+   ],
+   "after": [
+    "open-design:templates:web-prototype-taste-editorial"
+   ],
+   "perturbed_before": [],
+   "perturbed_after": [
+    "open-design:templates:web-prototype-taste-editorial"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "uneven bento grid",
+   "perturbed_query": "unevens bentos grids",
+   "decision": "composition",
+   "target": "open-design:templates:web-prototype-taste-editorial",
+   "before": [
+    "open-design:templates:web-prototype-taste-editorial",
+    "uupm:landing:bento-grid-showcase"
+   ],
+   "after": [
+    "open-design:templates:web-prototype-taste-editorial",
+    "uupm:landing:bento-grid-showcase"
+   ],
+   "perturbed_before": [
+    "open-design:skills:minimalist-skill",
+    "mengto:knowledge:web-design:editorial-tech",
+    "open-design:skills:brutalist-skill"
+   ],
+   "perturbed_after": [
+    "open-design:skills:minimalist-skill",
+    "open-design:templates:web-prototype-taste-editorial",
+    "uupm:landing:bento-grid-showcase"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "Swiss industrial print",
+   "perturbed_query": "Swisss industrials prints",
+   "decision": "composition",
+   "target": "open-design:templates:web-prototype-taste-brutalist",
+   "before": [
+    "open-design:templates:web-prototype-taste-brutalist",
+    "open-design:skills:brutalist-skill",
+    "open-design:examples:web-prototype-taste-brutalist"
+   ],
+   "after": [
+    "open-design:templates:web-prototype-taste-brutalist",
+    "open-design:skills:brutalist-skill",
+    "open-design:examples:web-prototype-taste-brutalist"
+   ],
+   "perturbed_before": [],
+   "perturbed_after": [
+    "open-design:skills:brutalist-skill",
+    "open-design:templates:web-prototype-taste-brutalist",
+    "open-design:examples:web-prototype-taste-brutalist"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "oversized numeral hero",
+   "perturbed_query": "oversizeds numerals heros",
+   "decision": "composition",
+   "target": "open-design:templates:web-prototype-taste-brutalist",
+   "before": [
+    "open-design:templates:web-prototype-taste-brutalist"
+   ],
+   "after": [
+    "open-design:templates:web-prototype-taste-brutalist"
+   ],
+   "perturbed_before": [
+    "open-design:examples:web-prototype-taste-brutalist",
+    "open-design:templates:web-prototype-taste-brutalist"
+   ],
+   "perturbed_after": [
+    "open-design:templates:web-prototype-taste-brutalist",
+    "open-design:examples:web-prototype-taste-brutalist"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "double bezel cards",
+   "perturbed_query": "doubles bezels card",
+   "decision": "composition",
+   "target": "open-design:templates:web-prototype-taste-soft",
+   "before": [
+    "open-design:templates:web-prototype-taste-soft",
+    "open-design:examples:web-prototype-taste-soft"
+   ],
+   "after": [
+    "open-design:templates:web-prototype-taste-soft",
+    "open-design:examples:web-prototype-taste-soft"
+   ],
+   "perturbed_before": [
+    "open-design:skills:card-twitter",
+    "open-design:examples:card-xiaohongshu",
+    "open-design:skills:card-xiaohongshu"
+   ],
+   "perturbed_after": [
+    "open-design:templates:web-prototype-taste-soft",
+    "open-design:examples:web-prototype-taste-soft",
+    "open-design:skills:card-twitter"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "nested card borders",
+   "perturbed_query": "nesteds cards border",
+   "decision": "composition",
+   "target": "open-design:templates:web-prototype-taste-soft",
+   "before": [
+    "open-design:templates:web-prototype-taste-soft",
+    "open-design:examples:web-prototype-taste-soft",
+    "mengto:knowledge:web-design:nested-container-clean-agency"
+   ],
+   "after": [
+    "open-design:templates:web-prototype-taste-soft",
+    "open-design:examples:web-prototype-taste-soft",
+    "mengto:knowledge:web-design:nested-container-frames"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:css-border-gradient",
+    "mengto:knowledge:web-design:liquid-metal-border",
+    "mengto:knowledge:web-design:framed-tech-dark-border-gradient"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:css-border-gradient",
+    "mengto:knowledge:web-design:liquid-metal-border",
+    "open-design:templates:web-prototype-taste-soft"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "drop cap article",
+   "perturbed_query": "drops cap articles",
+   "decision": "composition",
+   "target": "open-design:templates:blog-post",
+   "before": [
+    "open-design:templates:blog-post"
+   ],
+   "after": [
+    "open-design:templates:blog-post"
+   ],
+   "perturbed_before": [
+    "uupm:products:67",
+    "open-design:templates:blog-post",
+    "mengto:knowledge:codex:daily-ui-inspiration-capture"
+   ],
+   "perturbed_after": [
+    "open-design:templates:blog-post",
+    "uupm:products:67"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "narrow reading column",
+   "perturbed_query": "narrows readings columns",
+   "decision": "composition",
+   "target": "open-design:templates:blog-post",
+   "before": [
+    "open-design:templates:blog-post"
+   ],
+   "after": [
+    "open-design:templates:blog-post"
+   ],
+   "perturbed_before": [
+    "open-design:examples:kanban-board",
+    "open-design:templates:kanban-board"
+   ],
+   "perturbed_after": [
+    "open-design:templates:blog-post",
+    "open-design:examples:kanban-board",
+    "open-design:templates:kanban-board"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "native details summary disclosure",
+   "perturbed_query": "natives detail summarys disclosures",
+   "decision": "composition",
+   "target": "open-design:templates:pricing-page",
+   "before": [
+    "open-design:templates:pricing-page",
+    "praxis:examples:caption-reveal"
+   ],
+   "after": [
+    "open-design:templates:pricing-page",
+    "praxis:examples:caption-reveal"
+   ],
+   "perturbed_before": [
+    "open-design:skills:app-detail",
+    "praxis:examples:expanding-gallery",
+    "open-design:templates:gamified-app"
+   ],
+   "perturbed_after": [
+    "open-design:templates:pricing-page",
+    "open-design:skills:app-detail",
+    "praxis:examples:caption-reveal"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "expandable pricing questions",
+   "perturbed_query": "expandables pricings question",
+   "decision": "composition",
+   "target": "open-design:templates:pricing-page",
+   "before": [
+    "open-design:templates:pricing-page"
+   ],
+   "after": [
+    "open-design:templates:pricing-page"
+   ],
+   "perturbed_before": [
+    "uupm:products:184",
+    "uupm:products:121",
+    "open-design:examples:article-sketchnote-editorial"
+   ],
+   "perturbed_after": [
+    "open-design:templates:pricing-page",
+    "uupm:products:184",
+    "uupm:products:121"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "three screen onboarding",
+   "perturbed_query": "threes screen onboardings",
+   "decision": "composition",
+   "target": "open-design:templates:mobile-onboarding",
+   "before": [
+    "open-design:templates:mobile-onboarding",
+    "open-design:examples:mobile-onboarding",
+    "open-design:skills:flow-onboarding"
+   ],
+   "after": [
+    "open-design:templates:mobile-onboarding",
+    "open-design:examples:mobile-onboarding",
+    "open-design:skills:flow-onboarding"
+   ],
+   "perturbed_before": [],
+   "perturbed_after": [
+    "open-design:templates:mobile-onboarding",
+    "open-design:examples:mobile-onboarding",
+    "open-design:skills:flow-onboarding"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "illustrated welcome screens",
+   "perturbed_query": "illustrateds welcomes screens",
+   "decision": "composition",
+   "target": "open-design:templates:mobile-onboarding",
+   "before": [
+    "open-design:templates:mobile-onboarding"
+   ],
+   "after": [
+    "open-design:templates:mobile-onboarding"
+   ],
+   "perturbed_before": [],
+   "perturbed_after": [
+    "open-design:templates:mobile-onboarding"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "CSS custom property controls",
+   "perturbed_query": "CSS customs propertys control",
+   "decision": "composition",
+   "target": "open-design:templates:tweaks",
+   "before": [
+    "open-design:templates:tweaks"
+   ],
+   "after": [
+    "open-design:templates:tweaks",
+    "open-design:examples:tweaks"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:css-alpha-masking",
+    "mengto:knowledge:web-design:css-border-gradient",
+    "praxis:examples:aurora-kinetic-typography"
+   ],
+   "perturbed_after": [
+    "open-design:templates:tweaks",
+    "open-design:examples:tweaks",
+    "mengto:knowledge:web-design:css-alpha-masking"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "interactive density and type scale",
+   "perturbed_query": "interactives densitys and types scales",
+   "decision": "composition",
+   "target": "open-design:templates:tweaks",
+   "before": [
+    "open-design:templates:tweaks",
+    "open-design:examples:tweaks",
+    "open-design:skills:style-tile"
+   ],
+   "after": [
+    "open-design:templates:tweaks",
+    "open-design:examples:tweaks",
+    "open-design:skills:style-tile"
+   ],
+   "perturbed_before": [
+    "open-design:skills:d3-visualization",
+    "mengto:knowledge:web-design:beautiful-shadows",
+    "open-design:templates:html-ppt-zhangzara-long-table"
+   ],
+   "perturbed_after": [
+    "open-design:templates:tweaks",
+    "open-design:skills:d3-visualization",
+    "open-design:examples:tweaks"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "gradient text",
+   "perturbed_query": "gradients texts",
+   "decision": "composition",
+   "target": "open-design:examples:html-ppt-obsidian-claude-gradient",
+   "before": [
+    "praxis:examples:aurora-kinetic-typography",
+    "open-design:templates:html-ppt-obsidian-claude-gradient",
+    "open-design:examples:html-ppt-obsidian-claude-gradient"
+   ],
+   "after": [
+    "praxis:examples:aurora-kinetic-typography",
+    "open-design:templates:html-ppt-obsidian-claude-gradient",
+    "open-design:examples:html-ppt-obsidian-claude-gradient"
+   ],
+   "perturbed_before": [
+    "open-design:skills:minimalist-skill",
+    "mengto:knowledge:web-design:skeuomorphic-ui",
+    "mengto:knowledge:web-design:css-alpha-masking"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:skeuomorphic-ui",
+    "open-design:skills:minimalist-skill",
+    "praxis:examples:aurora-kinetic-typography"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "gradient filled letters",
+   "perturbed_query": "gradients filleds letter",
+   "decision": "composition",
+   "target": "open-design:examples:html-ppt-obsidian-claude-gradient",
+   "before": [
+    "open-design:templates:html-ppt-obsidian-claude-gradient",
+    "open-design:examples:html-ppt-obsidian-claude-gradient",
+    "praxis:examples:aurora-kinetic-typography"
+   ],
+   "after": [
+    "open-design:templates:html-ppt-obsidian-claude-gradient",
+    "open-design:examples:html-ppt-obsidian-claude-gradient",
+    "praxis:examples:aurora-kinetic-typography"
+   ],
+   "perturbed_before": [
+    "open-design:examples:huashu-annual-letter",
+    "uupm:products:186",
+    "open-design:skills:minimalist-skill"
+   ],
+   "perturbed_after": [
+    "open-design:examples:huashu-annual-letter",
+    "open-design:templates:html-ppt-obsidian-claude-gradient",
+    "open-design:examples:html-ppt-obsidian-claude-gradient"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "animated gradient text",
+   "perturbed_query": "animateds gradients texts",
+   "decision": "motion",
+   "target": "open-design:examples:frame-logo-outro",
+   "before": [
+    "praxis:examples:aurora-kinetic-typography",
+    "open-design:examples:frame-logo-outro",
+    "open-design:templates:html-ppt-obsidian-claude-gradient"
+   ],
+   "after": [
+    "praxis:examples:aurora-kinetic-typography",
+    "open-design:examples:frame-logo-outro",
+    "open-design:templates:html-ppt-obsidian-claude-gradient"
+   ],
+   "perturbed_before": [
+    "open-design:skills:minimalist-skill",
+    "mengto:knowledge:web-design:skeuomorphic-ui",
+    "mengto:knowledge:web-design:css-alpha-masking"
+   ],
+   "perturbed_after": [
+    "praxis:examples:aurora-kinetic-typography",
+    "mengto:knowledge:web-design:skeuomorphic-ui",
+    "open-design:examples:frame-logo-outro"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "moving highlight across letters",
+   "perturbed_query": "movings highlights acrosss letter",
+   "decision": "motion",
+   "target": "open-design:examples:frame-logo-outro",
+   "before": [
+    "open-design:examples:frame-logo-outro"
+   ],
+   "after": [
+    "open-design:examples:frame-logo-outro"
+   ],
+   "perturbed_before": [
+    "open-design:examples:huashu-annual-letter",
+    "uupm:products:186",
+    "open-design:templates:motion-frames"
+   ],
+   "perturbed_after": [
+    "open-design:examples:huashu-annual-letter",
+    "open-design:examples:webgl-liquid-metal",
+    "open-design:examples:frame-logo-outro"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "shared element transition",
+   "perturbed_query": "shareds elements transitions",
+   "decision": "interaction",
+   "target": "open-design:examples:webgl-pixel-reveal-gallery",
+   "before": [
+    "uupm:motion:12",
+    "praxis:examples:expanding-gallery",
+    "open-design:examples:webgl-pixel-reveal-gallery"
+   ],
+   "after": [
+    "uupm:motion:12",
+    "praxis:examples:expanding-gallery",
+    "open-design:examples:webgl-pixel-reveal-gallery"
+   ],
+   "perturbed_before": [
+    "uupm:ux-guidelines:119",
+    "uupm:ux-guidelines:29",
+    "uupm:ux-guidelines:31"
+   ],
+   "perturbed_after": [
+    "uupm:motion:12",
+    "uupm:ux-guidelines:119",
+    "praxis:examples:expanding-gallery"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "image expands from grid to fullscreen",
+   "perturbed_query": "images expand from grids to fullscreens",
+   "decision": "interaction",
+   "target": "open-design:examples:webgl-pixel-reveal-gallery",
+   "before": [
+    "open-design:examples:webgl-pixel-reveal-gallery",
+    "praxis:examples:expanding-gallery",
+    "mengto:knowledge:web-design:image-first-grid-layout"
+   ],
+   "after": [
+    "open-design:examples:webgl-pixel-reveal-gallery",
+    "praxis:examples:expanding-gallery",
+    "mengto:knowledge:web-design:image-first-grid-layout"
+   ],
+   "perturbed_before": [
+    "open-design:examples:velar-luxury-real-estate",
+    "praxis:examples:expanding-gallery",
+    "open-design:skills:gpt-tasteskill"
+   ],
+   "perturbed_after": [
+    "open-design:examples:webgl-pixel-reveal-gallery",
+    "open-design:examples:velar-luxury-real-estate",
+    "praxis:examples:expanding-gallery"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "water caustics",
+   "perturbed_query": "waters caustic",
+   "decision": "graphics",
+   "target": "open-design:examples:webgl-caustic-pool",
+   "before": [
+    "open-design:examples:webgl-caustic-pool",
+    "uupm:ui-reasoning:146",
+    "uupm:products:146"
+   ],
+   "after": [
+    "open-design:examples:webgl-caustic-pool",
+    "open-design:examples:webgl-liquid-iridescence",
+    "uupm:ui-reasoning:146"
+   ],
+   "perturbed_before": [
+    "open-design:examples:webgl-caustic-pool",
+    "open-design:examples:webgl-liquid-iridescence"
+   ],
+   "perturbed_after": [
+    "open-design:examples:webgl-caustic-pool",
+    "open-design:examples:webgl-liquid-iridescence"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "shimmering underwater light",
+   "perturbed_query": "shimmerings underwaters lights",
+   "decision": "graphics",
+   "target": "open-design:examples:webgl-caustic-pool",
+   "before": [
+    "open-design:examples:webgl-caustic-pool",
+    "mengto:knowledge:3d:3d-underwater-god-rays"
+   ],
+   "after": [
+    "open-design:examples:webgl-caustic-pool",
+    "mengto:knowledge:3d:3d-underwater-god-rays"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:threejs"
+   ],
+   "perturbed_after": [
+    "open-design:examples:webgl-caustic-pool",
+    "mengto:knowledge:3d:3d-underwater-god-rays",
+    "mengto:knowledge:web-design:threejs"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "SDF ray marching",
+   "perturbed_query": "SDF ray marchings",
+   "decision": "graphics",
+   "target": "open-design:examples:webgl-raymarched-hero",
+   "before": [
+    "open-design:examples:webgl-raymarched-hero",
+    "open-design:skills:shader-dev"
+   ],
+   "after": [
+    "open-design:examples:webgl-raymarched-hero",
+    "open-design:skills:shader-dev"
+   ],
+   "perturbed_before": [
+    "open-design:examples:webgl-raymarched-hero"
+   ],
+   "perturbed_after": [
+    "open-design:examples:webgl-raymarched-hero",
+    "open-design:skills:shader-dev"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "merging liquid blobs",
+   "perturbed_query": "mergings liquids blob",
+   "decision": "graphics",
+   "target": "open-design:examples:webgl-raymarched-hero",
+   "before": [
+    "open-design:examples:webgl-raymarched-hero"
+   ],
+   "after": [
+    "open-design:examples:webgl-raymarched-hero"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:gooey-blob-system",
+    "open-design:skills:export-download-debugging"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:gooey-blob-system",
+    "open-design:examples:webgl-raymarched-hero"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "reveal hover effect",
+   "perturbed_query": "reveals hovers effects",
+   "decision": "interaction",
+   "target": "mengto:knowledge:web-design:reveal-hover-effect",
+   "before": [
+    "mengto:knowledge:web-design:reveal-hover-effect",
+    "praxis:examples:caption-reveal"
+   ],
+   "after": [
+    "mengto:knowledge:web-design:reveal-hover-effect",
+    "praxis:examples:caption-reveal"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:reveal-hover-effect",
+    "uupm:products:127",
+    "mengto:knowledge:web-design:vantajs"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:reveal-hover-effect",
+    "uupm:ux-guidelines:11",
+    "praxis:examples:caption-reveal"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "reveal another image where the pointer moves",
+   "perturbed_query": "reveals anothers images where the pointers move",
+   "decision": "interaction",
+   "target": "mengto:knowledge:web-design:reveal-hover-effect",
+   "before": [
+    "mengto:knowledge:web-design:reveal-hover-effect",
+    "praxis:examples:directional-reveal",
+    "praxis:examples:caption-reveal"
+   ],
+   "after": [
+    "mengto:knowledge:web-design:reveal-hover-effect",
+    "praxis:examples:directional-reveal",
+    "praxis:examples:caption-reveal"
+   ],
+   "perturbed_before": [
+    "uupm:app-interface:31",
+    "open-design:examples:webgl-aurora-veil",
+    "open-design:examples:webgl-depth-gallery"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:reveal-hover-effect",
+    "uupm:app-interface:31",
+    "open-design:examples:webgl-distortion-grain"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "masked staggered word reveals",
+   "perturbed_query": "maskeds staggereds words reveal",
+   "decision": "motion",
+   "target": "mengto:knowledge:web-design:masked-reveal",
+   "before": [
+    "mengto:knowledge:web-design:masked-reveal",
+    "mengto:knowledge:web-design:staggered-word-reveal",
+    "praxis:examples:masked-glyph"
+   ],
+   "after": [
+    "mengto:knowledge:web-design:masked-reveal",
+    "mengto:knowledge:web-design:staggered-word-reveal",
+    "praxis:examples:masked-glyph"
+   ],
+   "perturbed_before": [
+    "uupm:motion:4",
+    "uupm:motion:5",
+    "uupm:motion:6"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:masked-reveal",
+    "mengto:knowledge:web-design:staggered-word-reveal",
+    "praxis:examples:masked-glyph"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "words rise from behind a mask as I scroll",
+   "perturbed_query": "word rises from behinds a masks as I scrolls",
+   "decision": "motion",
+   "target": "mengto:knowledge:web-design:masked-reveal",
+   "before": [
+    "open-design:examples:huashu-takram-soft-tech",
+    "mengto:knowledge:web-design:masked-reveal",
+    "mengto:knowledge:web-design:css-alpha-masking"
+   ],
+   "after": [
+    "mengto:knowledge:web-design:masked-reveal",
+    "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+    "open-design:examples:huashu-takram-soft-tech"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:staggered-word-reveal",
+    "uupm:ui-reasoning:124",
+    "uupm:products:124"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:staggered-word-reveal",
+    "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+    "mengto:knowledge:web-design:masked-reveal"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "scroll scrubbed word reveal",
+   "perturbed_query": "scrolls scrubbeds words reveals",
+   "decision": "motion",
+   "target": "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+   "before": [
+    "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+    "mengto:knowledge:web-design:masked-reveal",
+    "mengto:knowledge:web-design:staggered-word-reveal"
+   ],
+   "after": [
+    "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+    "mengto:knowledge:web-design:masked-reveal",
+    "mengto:knowledge:web-design:staggered-word-reveal"
+   ],
+   "perturbed_before": [
+    "praxis:examples:text-scramble",
+    "open-design:skills:color-expert",
+    "mengto:knowledge:web-design:cinematic-scroll-storytelling"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+    "mengto:knowledge:web-design:cinematic-scroll-storytelling",
+    "mengto:knowledge:web-design:masked-reveal"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "words appear as scrolling progresses",
+   "perturbed_query": "word appears as scrollings progresse",
+   "decision": "motion",
+   "target": "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+   "before": [
+    "open-design:examples:velar-luxury-real-estate",
+    "praxis:examples:text-scramble",
+    "uupm:ux-guidelines:69"
+   ],
+   "after": [
+    "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+    "mengto:knowledge:web-design:scroll-progress-timeline",
+    "open-design:examples:velar-luxury-real-estate"
+   ],
+   "perturbed_before": [
+    "uupm:ui-reasoning:124",
+    "mengto:knowledge:web-design:staggered-word-reveal",
+    "uupm:products:124"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:scroll-scrubbed-word-reveal",
+    "uupm:ui-reasoning:124",
+    "mengto:knowledge:web-design:staggered-word-reveal"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "magnetic cursor follow",
+   "perturbed_query": "magnetics cursors follows",
+   "decision": "motion",
+   "target": "uupm:motion:3",
+   "before": [
+    "uupm:motion:3",
+    "praxis:examples:magnetic-control"
+   ],
+   "after": [
+    "uupm:motion:3",
+    "praxis:examples:magnetic-control"
+   ],
+   "perturbed_before": [
+    "uupm:motion:3",
+    "praxis:examples:magnetic-control",
+    "mengto:knowledge:web-design:cinematic-gsap-lenis-motion-system"
+   ],
+   "perturbed_after": [
+    "uupm:motion:3",
+    "praxis:examples:magnetic-control",
+    "mengto:knowledge:web-design:cinematic-gsap-lenis-motion-system"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "button follows the pointer",
+   "perturbed_query": "buttons follow the pointers",
+   "decision": "motion",
+   "target": "uupm:motion:3",
+   "before": [
+    "praxis:examples:magnetic-control",
+    "uupm:motion:3",
+    "praxis:examples:directional-reveal"
+   ],
+   "after": [
+    "praxis:examples:magnetic-control",
+    "uupm:motion:3",
+    "praxis:examples:directional-reveal"
+   ],
+   "perturbed_before": [
+    "uupm:ux-guidelines:32",
+    "uupm:motion:3",
+    "uupm:app-interface:31"
+   ],
+   "perturbed_after": [
+    "uupm:motion:3",
+    "uupm:ux-guidelines:32",
+    "praxis:examples:magnetic-control"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "stagger list grid entrance",
+   "perturbed_query": "staggers lists grids entrances",
+   "decision": "motion",
+   "target": "uupm:motion:7",
+   "before": [
+    "uupm:motion:7",
+    "uupm:motion:8",
+    "uupm:motion:9"
+   ],
+   "after": [
+    "uupm:motion:7",
+    "uupm:motion:8",
+    "uupm:motion:9"
+   ],
+   "perturbed_before": [
+    "uupm:app-interface:20",
+    "open-design:skills:app-detail",
+    "open-design:skills:minimalist-skill"
+   ],
+   "perturbed_after": [
+    "uupm:motion:7",
+    "uupm:motion:8",
+    "uupm:app-interface:20"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "cards enter one after another",
+   "perturbed_query": "card enters one afters anothers",
+   "decision": "motion",
+   "target": "uupm:motion:7",
+   "before": [
+    "uupm:motion:7"
+   ],
+   "after": [
+    "uupm:motion:7"
+   ],
+   "perturbed_before": [
+    "open-design:skills:card-set",
+    "praxis:examples:caption-reveal",
+    "uupm:motion:7"
+   ],
+   "perturbed_after": [
+    "uupm:motion:7",
+    "open-design:skills:card-set"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "line with confidence band",
+   "perturbed_query": "lines with confidences bands",
+   "decision": "data-visualization",
+   "target": "uupm:charts:9",
+   "before": [
+    "uupm:charts:9"
+   ],
+   "after": [
+    "uupm:charts:9"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:container-lines",
+    "mengto:knowledge:web-design:editorial-tech",
+    "uupm:ux-guidelines:73"
+   ],
+   "perturbed_after": [
+    "uupm:charts:9",
+    "mengto:knowledge:web-design:container-lines",
+    "mengto:knowledge:web-design:editorial-tech"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "show uncertainty around predictions",
+   "perturbed_query": "show uncertaintys arounds prediction",
+   "decision": "data-visualization",
+   "target": "uupm:charts:9",
+   "before": [
+    "uupm:charts:9"
+   ],
+   "after": [
+    "uupm:charts:9"
+   ],
+   "perturbed_before": [
+    "uupm:charts:9",
+    "uupm:products:144"
+   ],
+   "perturbed_after": [
+    "uupm:charts:9"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "waterfall chart",
+   "perturbed_query": "waterfalls charts",
+   "decision": "data-visualization",
+   "target": "uupm:charts:13",
+   "before": [
+    "uupm:charts:13"
+   ],
+   "after": [
+    "uupm:charts:13"
+   ],
+   "perturbed_before": [
+    "open-design:examples:dashboard",
+    "open-design:examples:finance-report",
+    "open-design:skills:frame-data-chart-nyt"
+   ],
+   "perturbed_after": [
+    "uupm:charts:13",
+    "open-design:examples:dashboard"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "positive and negative contributions to a total",
+   "perturbed_query": "positives and negatives contribution to a totals",
+   "decision": "data-visualization",
+   "target": "uupm:charts:13",
+   "before": [
+    "uupm:charts:13"
+   ],
+   "after": [
+    "uupm:charts:13"
+   ],
+   "perturbed_before": [
+    "open-design:examples:invoice",
+    "open-design:templates:invoice",
+    "open-design:templates:html-ppt-zhangzara-pin-and-paper"
+   ],
+   "perturbed_after": [
+    "uupm:charts:13",
+    "open-design:examples:invoice",
+    "open-design:templates:invoice"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "claymorphism",
+   "perturbed_query": "claymorphisms",
+   "decision": "direction",
+   "target": "uupm:styles:claymorphism",
+   "before": [
+    "open-design:design-systems:claymorphism",
+    "uupm:styles:claymorphism",
+    "uupm:styles:claymorphism-mobile"
+   ],
+   "after": [
+    "open-design:design-systems:claymorphism",
+    "uupm:styles:claymorphism",
+    "uupm:styles:claymorphism-mobile"
+   ],
+   "perturbed_before": [],
+   "perturbed_after": [
+    "open-design:design-systems:claymorphism",
+    "uupm:styles:claymorphism",
+    "uupm:styles:claymorphism-mobile"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "chunky toy like soft 3D surfaces",
+   "perturbed_query": "chunkys toy like softs 3D surface",
+   "decision": "direction",
+   "target": "uupm:styles:claymorphism",
+   "before": [
+    "uupm:styles:claymorphism"
+   ],
+   "after": [
+    "uupm:styles:claymorphism"
+   ],
+   "perturbed_before": [
+    "uupm:styles:claymorphism",
+    "hallmark:theme:arcade",
+    "uupm:styles:neumorphism-mobile"
+   ],
+   "perturbed_after": [
+    "uupm:styles:claymorphism"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "editorial magazine",
+   "perturbed_query": "editorials magazines",
+   "decision": "direction",
+   "target": "hallmark:theme:editorial",
+   "before": [
+    "uupm:styles:editorial-grid-magazine",
+    "uupm:typography:35",
+    "uupm:colors:67"
+   ],
+   "after": [
+    "uupm:styles:editorial-grid-magazine",
+    "uupm:typography:35",
+    "uupm:colors:67"
+   ],
+   "perturbed_before": [],
+   "perturbed_after": [
+    "uupm:styles:editorial-grid-magazine",
+    "uupm:typography:35",
+    "uupm:colors:67"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "warm uncoated paper and printed ink",
+   "perturbed_query": "warms uncoateds papers and printeds ink",
+   "decision": "direction",
+   "target": "hallmark:theme:editorial",
+   "before": [
+    "hallmark:theme:editorial",
+    "uupm:styles:e-ink-paper",
+    "hallmark:theme:specimen"
+   ],
+   "after": [
+    "hallmark:theme:editorial",
+    "uupm:styles:e-ink-paper",
+    "hallmark:theme:specimen"
+   ],
+   "perturbed_before": [
+    "uupm:styles:e-ink-paper",
+    "hallmark:theme:ink",
+    "hallmark:theme:wayfind"
+   ],
+   "perturbed_after": [
+    "uupm:styles:e-ink-paper",
+    "hallmark:theme:editorial",
+    "hallmark:theme:ink"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "financial dashboard",
+   "perturbed_query": "financials dashboards",
+   "decision": "direction",
+   "target": "uupm:colors:6",
+   "before": [
+    "uupm:colors:6",
+    "uupm:styles:financial-dashboard",
+    "uupm:typography:31"
+   ],
+   "after": [
+    "uupm:colors:6",
+    "uupm:styles:financial-dashboard",
+    "uupm:typography:31"
+   ],
+   "perturbed_before": [],
+   "perturbed_after": [
+    "uupm:colors:6",
+    "uupm:styles:financial-dashboard",
+    "uupm:typography:31"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "dark background green positive indicators",
+   "perturbed_query": "darks backgrounds greens positives indicator",
+   "decision": "direction",
+   "target": "uupm:colors:6",
+   "before": [
+    "uupm:colors:6",
+    "uupm:colors:187"
+   ],
+   "after": [
+    "uupm:colors:6",
+    "uupm:colors:187"
+   ],
+   "perturbed_before": [
+    "uupm:typography:55",
+    "uupm:colors:164",
+    "uupm:styles:comparative-analysis-dashboard"
+   ],
+   "perturbed_after": [
+    "uupm:colors:6",
+    "uupm:typography:55",
+    "uupm:colors:164"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "news editorial",
+   "perturbed_query": "new editorials",
+   "decision": "typography",
+   "target": "uupm:typography:14",
+   "before": [
+    "uupm:typography:14",
+    "uupm:ui-reasoning:66",
+    "uupm:products:66"
+   ],
+   "after": [
+    "uupm:typography:14",
+    "uupm:ui-reasoning:66",
+    "uupm:products:66"
+   ],
+   "perturbed_before": [],
+   "perturbed_after": [
+    "uupm:typography:4",
+    "uupm:typography:14",
+    "mengto:knowledge:web-design:editorial-tech"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "long form reading typography",
+   "perturbed_query": "longs forms readings typographys",
+   "decision": "typography",
+   "target": "uupm:typography:14",
+   "before": [
+    "uupm:typography:14",
+    "open-design:skills:article-magazine",
+    "uupm:ui-reasoning:135"
+   ],
+   "after": [
+    "uupm:typography:14",
+    "open-design:skills:article-magazine",
+    "uupm:ui-reasoning:135"
+   ],
+   "perturbed_before": [
+    "open-design:skills:pdf",
+    "uupm:products:40",
+    "mengto:knowledge:web-design:orange-clean-paper-saas"
+   ],
+   "perturbed_after": [
+    "uupm:typography:14",
+    "open-design:skills:pdf",
+    "open-design:skills:agent-browser"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "icon context accessibility",
+   "perturbed_query": "icons contexts accessibilitys",
+   "decision": "icons",
+   "target": "uupm:icons:105",
+   "before": [
+    "uupm:icons:105"
+   ],
+   "after": [
+    "uupm:icons:105"
+   ],
+   "perturbed_before": [
+    "uupm:icons:104",
+    "uupm:icons:103",
+    "uupm:icons:101"
+   ],
+   "perturbed_after": [
+    "uupm:icons:105"
+   ]
+  },
+  {
+   "set": "historical",
+   "query": "accessible name for icon button",
+   "perturbed_query": "accessibles names for icons buttons",
+   "decision": "icons",
+   "target": "uupm:icons:105",
+   "before": [
+    "uupm:icons:105"
+   ],
+   "after": [
+    "uupm:icons:105"
+   ],
+   "perturbed_before": [
+    "uupm:icons:104",
+    "uupm:icons:103",
+    "uupm:icons:101"
+   ],
+   "perturbed_after": [
+    "uupm:icons:105"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "hover caption disclosure",
+   "perturbed_query": "hovers captions disclosures",
+   "decision": "interaction",
+   "target": "praxis:examples:caption-reveal",
+   "before": [
+    "praxis:examples:caption-reveal"
+   ],
+   "after": [
+    "praxis:examples:caption-reveal"
+   ],
+   "perturbed_before": [
+    "open-design:skills:youtube-clipper",
+    "open-design:examples:magazine-poster",
+    "uupm:products:127"
+   ],
+   "perturbed_after": [
+    "praxis:examples:caption-reveal"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "show the caption when I point at an image",
+   "perturbed_query": "show the captions when I points at an images",
+   "decision": "interaction",
+   "target": "praxis:examples:caption-reveal",
+   "before": [
+    "praxis:examples:caption-reveal"
+   ],
+   "after": [
+    "praxis:examples:caption-reveal"
+   ],
+   "perturbed_before": [
+    "open-design:skills:youtube-clipper",
+    "open-design:examples:webgl-voronoi-cells",
+    "open-design:examples:webgl-depth-gallery"
+   ],
+   "perturbed_after": [
+    "praxis:examples:caption-reveal",
+    "open-design:skills:youtube-clipper",
+    "open-design:examples:webgl-voronoi-cells"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "masked glyph entrance",
+   "perturbed_query": "maskeds glyphs entrances",
+   "decision": "motion",
+   "target": "praxis:examples:masked-glyph",
+   "before": [
+    "praxis:examples:masked-glyph"
+   ],
+   "after": [
+    "praxis:examples:masked-glyph"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:build-wireframe-scan-reveal",
+    "praxis:examples:lumen-product-showcase"
+   ],
+   "perturbed_after": [
+    "praxis:examples:masked-glyph"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "letters slide up from behind a clipping box",
+   "perturbed_query": "letter slides up from behinds a clippings box",
+   "decision": "motion",
+   "target": "praxis:examples:masked-glyph",
+   "before": [
+    "praxis:examples:masked-glyph"
+   ],
+   "after": [
+    "praxis:examples:masked-glyph"
+   ],
+   "perturbed_before": [
+    "uupm:ui-reasoning:192",
+    "uupm:ui-reasoning:26",
+    "uupm:products:26"
+   ],
+   "perturbed_after": [
+    "praxis:examples:masked-glyph",
+    "uupm:ui-reasoning:192",
+    "uupm:ui-reasoning:26"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "bounded magnetic button",
+   "perturbed_query": "boundeds magnetics buttons",
+   "decision": "interaction",
+   "target": "praxis:examples:magnetic-control",
+   "before": [
+    "praxis:examples:magnetic-control",
+    "uupm:motion:3"
+   ],
+   "after": [
+    "praxis:examples:magnetic-control",
+    "uupm:motion:3"
+   ],
+   "perturbed_before": [
+    "uupm:ux-guidelines:32",
+    "uupm:app-interface:31",
+    "uupm:app-interface:1"
+   ],
+   "perturbed_after": [
+    "praxis:examples:magnetic-control",
+    "uupm:motion:3",
+    "uupm:ux-guidelines:32"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "button moves toward the pointer and springs back",
+   "perturbed_query": "buttons move towards the pointers and spring backs",
+   "decision": "interaction",
+   "target": "praxis:examples:magnetic-control",
+   "before": [
+    "praxis:examples:magnetic-control"
+   ],
+   "after": [
+    "praxis:examples:magnetic-control"
+   ],
+   "perturbed_before": [
+    "uupm:app-interface:31",
+    "uupm:ux-guidelines:32",
+    "open-design:examples:web-prototype-taste-soft"
+   ],
+   "perturbed_after": [
+    "praxis:examples:magnetic-control",
+    "uupm:app-interface:31",
+    "open-design:examples:web-prototype-taste-soft"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "resolving text scramble",
+   "perturbed_query": "resolvings texts scrambles",
+   "decision": "motion",
+   "target": "praxis:examples:text-scramble",
+   "before": [
+    "praxis:examples:text-scramble"
+   ],
+   "after": [
+    "praxis:examples:text-scramble"
+   ],
+   "perturbed_before": [],
+   "perturbed_after": [
+    "praxis:examples:text-scramble"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "letters appear scrambled then settle into words",
+   "perturbed_query": "letter appears scrambleds thens settles into word",
+   "decision": "motion",
+   "target": "praxis:examples:text-scramble",
+   "before": [
+    "praxis:examples:text-scramble",
+    "open-design:examples:velar-luxury-real-estate"
+   ],
+   "after": [
+    "praxis:examples:text-scramble",
+    "open-design:examples:velar-luxury-real-estate"
+   ],
+   "perturbed_before": [
+    "open-design:examples:huashu-annual-letter",
+    "uupm:ui-reasoning:124",
+    "mengto:knowledge:web-design:staggered-word-reveal"
+   ],
+   "perturbed_after": [
+    "uupm:products:124",
+    "open-design:examples:huashu-annual-letter",
+    "praxis:examples:text-scramble"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "pointer origin accent reveal",
+   "perturbed_query": "pointers origins accents reveals",
+   "decision": "interaction",
+   "target": "praxis:examples:directional-reveal",
+   "before": [
+    "praxis:examples:directional-reveal"
+   ],
+   "after": [
+    "praxis:examples:directional-reveal"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:high-contrast-skeuomorphic-clean",
+    "mengto:knowledge:web-design:funky-purple-container-tech",
+    "mengto:knowledge:web-design:cinematic-scroll-storytelling"
+   ],
+   "perturbed_after": [
+    "praxis:examples:directional-reveal"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "color spreads into a card from where the mouse entered",
+   "perturbed_query": "colors spread into a cards from where the mouses entereds",
+   "decision": "interaction",
+   "target": "praxis:examples:directional-reveal",
+   "before": [
+    "praxis:examples:directional-reveal",
+    "mengto:knowledge:web-design:add-mouse-driven-orbit",
+    "open-design:skills:card-twitter"
+   ],
+   "after": [
+    "praxis:examples:directional-reveal",
+    "mengto:knowledge:web-design:add-mouse-driven-orbit",
+    "open-design:skills:card-twitter"
+   ],
+   "perturbed_before": [
+    "open-design:examples:digital-eguide",
+    "uupm:ux-guidelines:37",
+    "uupm:ux-guidelines:36"
+   ],
+   "perturbed_after": [
+    "open-design:examples:digital-eguide",
+    "praxis:examples:directional-reveal",
+    "uupm:ux-guidelines:37"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "shared geometry gallery expansion",
+   "perturbed_query": "shareds geometrys gallerys expansions",
+   "decision": "interaction",
+   "target": "praxis:examples:expanding-gallery",
+   "before": [
+    "praxis:examples:expanding-gallery"
+   ],
+   "after": [
+    "praxis:examples:expanding-gallery"
+   ],
+   "perturbed_before": [],
+   "perturbed_after": [
+    "praxis:examples:expanding-gallery"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "open an image from its thumbnail into an enlarged gallery view",
+   "perturbed_query": "opens an images from its thumbnails into an enlargeds gallerys views",
+   "decision": "interaction",
+   "target": "praxis:examples:expanding-gallery",
+   "before": [
+    "praxis:examples:expanding-gallery"
+   ],
+   "after": [
+    "praxis:examples:expanding-gallery"
+   ],
+   "perturbed_before": [
+    "praxis:examples:expanding-gallery",
+    "open-design:skills:image-to-code-skill",
+    "uupm:products:52"
+   ],
+   "perturbed_after": [
+    "praxis:examples:expanding-gallery"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "atmospheric botanical editorial",
+   "perturbed_query": "atmospherics botanicals editorials",
+   "decision": "direction",
+   "target": "praxis:styles:atmospheric-botanical-editorial",
+   "before": [
+    "praxis:styles:atmospheric-botanical-editorial"
+   ],
+   "after": [
+    "praxis:styles:atmospheric-botanical-editorial"
+   ],
+   "perturbed_before": [
+    "hallmark:theme:hedgerow"
+   ],
+   "perturbed_after": [
+    "praxis:styles:atmospheric-botanical-editorial",
+    "hallmark:theme:hedgerow"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "airy botanical magazine with soft natural colors and editorial type",
+   "perturbed_query": "airys botanicals magazines with softs naturals colors and editorials types",
+   "decision": "direction",
+   "target": "praxis:styles:atmospheric-botanical-editorial",
+   "before": [
+    "praxis:styles:atmospheric-botanical-editorial",
+    "uupm:styles:editorial-grid-magazine",
+    "hallmark:theme:specimen"
+   ],
+   "after": [
+    "praxis:styles:atmospheric-botanical-editorial",
+    "uupm:styles:editorial-grid-magazine",
+    "hallmark:theme:specimen"
+   ],
+   "perturbed_before": [
+    "hallmark:theme:hedgerow"
+   ],
+   "perturbed_after": [
+    "praxis:styles:atmospheric-botanical-editorial",
+    "uupm:styles:editorial-grid-magazine",
+    "hallmark:theme:specimen"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "cinematic product showcase",
+   "perturbed_query": "cinematics product showcases",
+   "decision": "composition",
+   "target": "praxis:examples:lumen-product-showcase",
+   "before": [
+    "praxis:examples:lumen-product-showcase",
+    "open-design:skills:frontend-dev",
+    "open-design:examples:frame-light-leak-cinema"
+   ],
+   "after": [
+    "praxis:examples:lumen-product-showcase",
+    "open-design:skills:frontend-dev",
+    "open-design:examples:frame-light-leak-cinema"
+   ],
+   "perturbed_before": [
+    "open-design:skills:slides"
+   ],
+   "perturbed_after": [
+    "open-design:skills:slides",
+    "praxis:examples:lumen-product-showcase"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "premium product page where visitors customize the finish",
+   "perturbed_query": "premiums product page where visitor customizes the finishs",
+   "decision": "composition",
+   "target": "praxis:examples:lumen-product-showcase",
+   "before": [
+    "uupm:products:159",
+    "praxis:examples:lumen-product-showcase",
+    "uupm:ui-reasoning:33"
+   ],
+   "after": [
+    "uupm:products:159",
+    "praxis:examples:lumen-product-showcase",
+    "uupm:ui-reasoning:33"
+   ],
+   "perturbed_before": [
+    "open-design:templates:html-ppt-zhangzara-biennale-yellow",
+    "open-design:examples:html-ppt-zhangzara-biennale-yellow"
+   ],
+   "perturbed_after": [
+    "open-design:templates:html-ppt-zhangzara-biennale-yellow",
+    "open-design:examples:html-ppt-zhangzara-biennale-yellow",
+    "uupm:products:159"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "expressive creative portfolio",
+   "perturbed_query": "expressives creatives portfolios",
+   "decision": "composition",
+   "target": "praxis:examples:offset-creative-portfolio",
+   "before": [
+    "praxis:examples:offset-creative-portfolio",
+    "open-design:examples:html-ppt-zhangzara-studio",
+    "uupm:products:11"
+   ],
+   "after": [
+    "praxis:examples:offset-creative-portfolio",
+    "open-design:examples:html-ppt-zhangzara-studio",
+    "uupm:products:11"
+   ],
+   "perturbed_before": [
+    "open-design:skills:full-page-screenshot",
+    "open-design:skills:taste-skill",
+    "open-design:skills:brutalist-skill"
+   ],
+   "perturbed_after": [
+    "praxis:examples:offset-creative-portfolio",
+    "open-design:examples:html-ppt-zhangzara-studio",
+    "uupm:products:11"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "artist portfolio with rotating graphics and filterable projects",
+   "perturbed_query": "artists portfolios with rotatings graphic and filterables project",
+   "decision": "composition",
+   "target": "praxis:examples:offset-creative-portfolio",
+   "before": [
+    "praxis:examples:offset-creative-portfolio",
+    "uupm:products:11",
+    "mengto:knowledge:web-design:editorial-portfolio-chapters"
+   ],
+   "after": [
+    "praxis:examples:offset-creative-portfolio",
+    "uupm:products:11",
+    "mengto:knowledge:web-design:editorial-portfolio-chapters"
+   ],
+   "perturbed_before": [
+    "open-design:skills:full-page-screenshot",
+    "open-design:skills:taste-skill",
+    "open-design:skills:brutalist-skill"
+   ],
+   "perturbed_after": [
+    "praxis:examples:offset-creative-portfolio",
+    "mengto:knowledge:web-design:editorial-portfolio-chapters",
+    "open-design:skills:full-page-screenshot"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "procedural SVG landscape illumination",
+   "perturbed_query": "procedurals SVG landscapes illuminations",
+   "decision": "graphics",
+   "target": "praxis:examples:noctiluca-observatory",
+   "before": [
+    "praxis:examples:noctiluca-observatory"
+   ],
+   "after": [
+    "praxis:examples:noctiluca-observatory"
+   ],
+   "perturbed_before": [
+    "open-design:skills:gsap-plugins",
+    "open-design:templates:dashboard",
+    "open-design:examples:frame-data-chart-nyt"
+   ],
+   "perturbed_after": [
+    "praxis:examples:noctiluca-observatory"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "move a pool of light around a nighttime landscape",
+   "perturbed_query": "moves a pools of lights arounds a nighttimes landscapes",
+   "decision": "graphics",
+   "target": "praxis:examples:noctiluca-observatory",
+   "before": [
+    "open-design:examples:webgl-caustic-pool",
+    "praxis:examples:noctiluca-observatory",
+    "mengto:knowledge:web-design:threejs-landscape"
+   ],
+   "after": [
+    "open-design:examples:webgl-caustic-pool",
+    "praxis:examples:noctiluca-observatory",
+    "mengto:knowledge:web-design:threejs-landscape"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:threejs",
+    "praxis:examples:magnetic-control",
+    "open-design:examples:webgl-horizontal-parallax"
+   ],
+   "perturbed_after": [
+    "open-design:examples:webgl-caustic-pool",
+    "mengto:knowledge:web-design:threejs",
+    "praxis:examples:magnetic-control"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "interactive particle advection vector field",
+   "perturbed_query": "interactives particles advections vectors fields",
+   "decision": "graphics",
+   "target": "praxis:examples:undertow-current-field",
+   "before": [
+    "praxis:examples:undertow-current-field"
+   ],
+   "after": [
+    "praxis:examples:undertow-current-field"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:globe-particles",
+    "mengto:knowledge:web-design:ambient-section-particles",
+    "praxis:examples:nebula-order-within-chaos"
+   ],
+   "perturbed_after": [
+    "praxis:examples:undertow-current-field",
+    "mengto:knowledge:web-design:globe-particles",
+    "mengto:knowledge:web-design:ambient-section-particles"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "move the mouse through thousands of flowing dots and ribbons",
+   "perturbed_query": "moves the mouses throughs thousand of flowings dot and ribbon",
+   "decision": "graphics",
+   "target": "praxis:examples:undertow-current-field",
+   "before": [
+    "praxis:examples:undertow-current-field",
+    "open-design:examples:webgl-halftone-drift"
+   ],
+   "after": [
+    "praxis:examples:undertow-current-field",
+    "open-design:examples:webgl-halftone-drift"
+   ],
+   "perturbed_before": [
+    "open-design:examples:webgl-halftone-drift",
+    "praxis:examples:magnetic-control",
+    "open-design:examples:webgl-horizontal-parallax"
+   ],
+   "perturbed_after": [
+    "open-design:examples:webgl-halftone-drift",
+    "praxis:examples:undertow-current-field",
+    "mengto:knowledge:web-design:pointer-trail-emitter"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "chromatic dispersion texture UV displacement",
+   "perturbed_query": "chromatics dispersions textures UV displacements",
+   "decision": "graphics",
+   "target": "praxis:examples:prism-optical-matter",
+   "before": [
+    "praxis:examples:prism-optical-matter"
+   ],
+   "after": [
+    "praxis:examples:prism-optical-matter"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:3d:3d-high-resolution-textures"
+   ],
+   "perturbed_after": [
+    "praxis:examples:prism-optical-matter",
+    "mengto:knowledge:3d:3d-high-resolution-textures"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "make the image bend and split into rainbow colors around my cursor",
+   "perturbed_query": "make the images bends and splits into rainbows colors arounds my cursors",
+   "decision": "graphics",
+   "target": "praxis:examples:prism-optical-matter",
+   "before": [
+    "praxis:examples:prism-optical-matter",
+    "open-design:examples:webgl-distortion-grain",
+    "open-design:examples:webgl-pixel-reveal-gallery"
+   ],
+   "after": [
+    "praxis:examples:prism-optical-matter",
+    "open-design:examples:webgl-distortion-grain",
+    "open-design:examples:webgl-pixel-reveal-gallery"
+   ],
+   "perturbed_before": [
+    "open-design:examples:webgl-depth-gallery",
+    "praxis:examples:prism-optical-matter",
+    "open-design:examples:webgl-liquid-iridescence"
+   ],
+   "perturbed_after": [
+    "praxis:examples:prism-optical-matter",
+    "open-design:examples:webgl-distortion-grain",
+    "open-design:examples:webgl-liquid-iridescence"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "procedural organic shader domain warping",
+   "perturbed_query": "procedurals organics shaders domains warpings",
+   "decision": "graphics",
+   "target": "praxis:examples:vesper-living-atmosphere",
+   "before": [
+    "praxis:examples:vesper-living-atmosphere"
+   ],
+   "after": [
+    "praxis:examples:vesper-living-atmosphere"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:shaders-cursor-ripples",
+    "open-design:examples:webgl-experience"
+   ],
+   "perturbed_after": [
+    "praxis:examples:vesper-living-atmosphere",
+    "mengto:knowledge:web-design:shaders-cursor-ripples"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "create a flowing dreamlike luminous background",
+   "perturbed_query": "create a flowings dreamlikes luminou backgrounds",
+   "decision": "graphics",
+   "target": "praxis:examples:vesper-living-atmosphere",
+   "before": [
+    "mengto:knowledge:web-design:atmosphere-background",
+    "praxis:examples:vesper-living-atmosphere",
+    "praxis:examples:aurora-kinetic-typography"
+   ],
+   "after": [
+    "mengto:knowledge:web-design:atmosphere-background",
+    "praxis:examples:vesper-living-atmosphere",
+    "praxis:examples:aurora-kinetic-typography"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:3d:3d-sky-background",
+    "open-design:examples:webgl-depth-gallery",
+    "mengto:knowledge:web-design:cinematic-scroll-storytelling"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:atmosphere-background",
+    "praxis:examples:vesper-living-atmosphere",
+    "mengto:knowledge:3d:3d-sky-background"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "liquid metal reflective material shader",
+   "perturbed_query": "liquids metals reflectives materials shaders",
+   "decision": "graphics",
+   "target": "praxis:examples:mercury-liquid-surface",
+   "before": [
+    "praxis:examples:mercury-liquid-surface",
+    "open-design:examples:webgl-liquid-metal",
+    "mengto:knowledge:web-design:liquid-metal-border"
+   ],
+   "after": [
+    "praxis:examples:mercury-liquid-surface",
+    "open-design:examples:webgl-liquid-metal",
+    "mengto:knowledge:web-design:liquid-metal-border"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:shaders-cursor-ripples",
+    "open-design:skills:threejs",
+    "mengto:knowledge:web-design:threejs"
+   ],
+   "perturbed_after": [
+    "praxis:examples:mercury-liquid-surface",
+    "open-design:examples:webgl-liquid-metal",
+    "mengto:knowledge:web-design:shaders-cursor-ripples"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "make a shiny metallic surface flow and move the reflections",
+   "perturbed_query": "make a shinys metallics surfaces flows and moves the reflection",
+   "decision": "graphics",
+   "target": "praxis:examples:mercury-liquid-surface",
+   "before": [
+    "praxis:examples:mercury-liquid-surface",
+    "open-design:examples:webgl-liquid-iridescence",
+    "open-design:examples:webgl-holographic-foil"
+   ],
+   "after": [
+    "praxis:examples:mercury-liquid-surface",
+    "open-design:examples:webgl-liquid-iridescence",
+    "open-design:examples:webgl-holographic-foil"
+   ],
+   "perturbed_before": [
+    "uupm:products:100",
+    "open-design:skills:imagegen-frontend-mobile",
+    "praxis:examples:magnetic-control"
+   ],
+   "perturbed_after": [
+    "praxis:examples:mercury-liquid-surface",
+    "uupm:products:100",
+    "open-design:skills:imagegen-frontend-mobile"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "shader painted animated gradient typography",
+   "perturbed_query": "shaders painteds animateds gradients typographys",
+   "decision": "motion",
+   "target": "praxis:examples:aurora-kinetic-typography",
+   "before": [
+    "praxis:examples:aurora-kinetic-typography"
+   ],
+   "after": [
+    "praxis:examples:aurora-kinetic-typography"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:shaders-cursor-ripples",
+    "open-design:skills:minimalist-skill",
+    "mengto:knowledge:web-design:skeuomorphic-ui"
+   ],
+   "perturbed_after": [
+    "praxis:examples:aurora-kinetic-typography",
+    "mengto:knowledge:web-design:shaders-cursor-ripples",
+    "open-design:skills:minimalist-skill"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "make the headline shimmer with flowing colors",
+   "perturbed_query": "make the headlines shimmers with flowings colors",
+   "decision": "motion",
+   "target": "praxis:examples:aurora-kinetic-typography",
+   "before": [
+    "praxis:examples:aurora-kinetic-typography"
+   ],
+   "after": [
+    "praxis:examples:aurora-kinetic-typography"
+   ],
+   "perturbed_before": [
+    "uupm:ux-guidelines:37",
+    "uupm:ux-guidelines:36",
+    "open-design:skills:color-expert"
+   ],
+   "perturbed_after": [
+    "praxis:examples:aurora-kinetic-typography",
+    "uupm:ux-guidelines:37",
+    "uupm:ux-guidelines:36"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "interactive indexed 3D mesh camera orbit",
+   "perturbed_query": "interactives indexeds 3D meshs cameras orbits",
+   "decision": "graphics",
+   "target": "praxis:examples:forma-geometry-of-light",
+   "before": [
+    "praxis:examples:forma-geometry-of-light",
+    "mengto:knowledge:3d:3d-orbit-inspect-demo"
+   ],
+   "after": [
+    "praxis:examples:forma-geometry-of-light",
+    "mengto:knowledge:3d:3d-orbit-inspect-demo"
+   ],
+   "perturbed_before": [
+    "open-design:examples:webgl-particle-galaxy"
+   ],
+   "perturbed_after": [
+    "praxis:examples:forma-geometry-of-light",
+    "mengto:knowledge:3d:3d-orbit-inspect-demo"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "let visitors rotate and inspect an object",
+   "perturbed_query": "let visitor rotates and inspects an objects",
+   "decision": "graphics",
+   "target": "praxis:examples:forma-geometry-of-light",
+   "before": [
+    "praxis:examples:forma-geometry-of-light",
+    "mengto:knowledge:3d:3d-orbit-inspect-demo",
+    "open-design:examples:rfc"
+   ],
+   "after": [
+    "praxis:examples:forma-geometry-of-light",
+    "mengto:knowledge:3d:3d-orbit-inspect-demo",
+    "open-design:examples:rfc"
+   ],
+   "perturbed_before": [
+    "open-design:examples:rfc",
+    "open-design:skills:fal-vision",
+    "open-design:skills:3d-scene"
+   ],
+   "perturbed_after": [
+    "open-design:examples:rfc",
+    "praxis:examples:forma-geometry-of-light",
+    "mengto:knowledge:3d:3d-orbit-inspect-demo"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "vertex shader particle morphing",
+   "perturbed_query": "vertexs shaders particles morphings",
+   "decision": "graphics",
+   "target": "praxis:examples:nebula-order-within-chaos",
+   "before": [
+    "praxis:examples:nebula-order-within-chaos",
+    "open-design:examples:webgl-particle-galaxy",
+    "open-design:examples:webgl-raymarched-hero"
+   ],
+   "after": [
+    "praxis:examples:nebula-order-within-chaos",
+    "open-design:examples:webgl-particle-galaxy",
+    "open-design:examples:webgl-raymarched-hero"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:globe-particles",
+    "mengto:knowledge:web-design:shaders-cursor-ripples",
+    "mengto:knowledge:web-design:ambient-section-particles"
+   ],
+   "perturbed_after": [
+    "praxis:examples:nebula-order-within-chaos",
+    "mengto:knowledge:web-design:globe-particles",
+    "mengto:knowledge:web-design:shaders-cursor-ripples"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "make thousands of particles form different shapes",
+   "perturbed_query": "make thousand of particle forms differents shape",
+   "decision": "graphics",
+   "target": "praxis:examples:nebula-order-within-chaos",
+   "before": [
+    "praxis:examples:nebula-order-within-chaos",
+    "mengto:knowledge:web-design:ambient-section-particles"
+   ],
+   "after": [
+    "praxis:examples:nebula-order-within-chaos",
+    "mengto:knowledge:web-design:ambient-section-particles"
+   ],
+   "perturbed_before": [
+    "praxis:examples:nebula-order-within-chaos",
+    "open-design:examples:webgl-particle-galaxy",
+    "mengto:knowledge:web-design:build-interactive-particle-trail"
+   ],
+   "perturbed_after": [
+    "praxis:examples:nebula-order-within-chaos",
+    "open-design:examples:webgl-particle-galaxy",
+    "mengto:knowledge:web-design:build-interactive-particle-trail"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "cinematic scroll driven particle storytelling",
+   "perturbed_query": "cinematics scrolls drivens particles storytellings",
+   "decision": "composition",
+   "target": "praxis:examples:solstice-field-experience",
+   "before": [
+    "mengto:knowledge:web-design:cinematic-scroll-storytelling",
+    "praxis:examples:solstice-field-experience",
+    "mengto:knowledge:web-design:scroll-world-storytelling"
+   ],
+   "after": [
+    "mengto:knowledge:web-design:cinematic-scroll-storytelling",
+    "praxis:examples:solstice-field-experience",
+    "mengto:knowledge:web-design:scroll-world-storytelling"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:globe-particles",
+    "mengto:knowledge:web-design:ambient-section-particles",
+    "praxis:examples:nebula-order-within-chaos"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:cinematic-scroll-storytelling",
+    "praxis:examples:solstice-field-experience",
+    "mengto:knowledge:web-design:globe-particles"
+   ]
+  },
+  {
+   "set": "creative",
+   "query": "create a cinematic website that transforms as I scroll",
+   "perturbed_query": "create a cinematics website that transform as I scrolls",
+   "decision": "composition",
+   "target": "praxis:examples:solstice-field-experience",
+   "before": [
+    "praxis:examples:solstice-field-experience",
+    "mengto:knowledge:web-design:cinematic-scroll-storytelling",
+    "mengto:knowledge:web-design:cinematic-gsap-lenis-motion-system"
+   ],
+   "after": [
+    "praxis:examples:solstice-field-experience",
+    "mengto:knowledge:web-design:cinematic-scroll-storytelling",
+    "mengto:knowledge:web-design:cinematic-gsap-lenis-motion-system"
+   ],
+   "perturbed_before": [
+    "open-design:skills:brainstorming",
+    "mengto:knowledge:web-design:webgl-3d-object",
+    "praxis:examples:masked-glyph"
+   ],
+   "perturbed_after": [
+    "open-design:skills:brainstorming",
+    "praxis:examples:solstice-field-experience",
+    "mengto:knowledge:web-design:cinematic-scroll-storytelling"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Let me stir a moving field of tiny points and wavy lines with the mouse.",
+   "perturbed_query": "Let me stirs a movings fields of tinys point and wavys line with the mouses.",
+   "decision": "graphics",
+   "target": "praxis:examples:undertow-current-field",
+   "before": [
+    "praxis:examples:undertow-current-field",
+    "open-design:examples:rfc",
+    "mengto:knowledge:web-design:add-mouse-driven-orbit"
+   ],
+   "after": [
+    "praxis:examples:undertow-current-field",
+    "open-design:examples:rfc",
+    "mengto:knowledge:web-design:add-mouse-driven-orbit"
+   ],
+   "perturbed_before": [
+    "open-design:examples:frame-data-chart-nyt",
+    "open-design:examples:rfc",
+    "mengto:illustration:illustration-halftone-line"
+   ],
+   "perturbed_after": [
+    "open-design:examples:frame-data-chart-nyt",
+    "open-design:examples:rfc",
+    "mengto:illustration:illustration-halftone-line"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Make streamlines curl away from the pointer as it passes.",
+   "perturbed_query": "Make streamline curls aways from the pointers as it passe.",
+   "decision": "graphics",
+   "target": "praxis:examples:undertow-current-field",
+   "before": [
+    "praxis:examples:undertow-current-field",
+    "praxis:examples:directional-reveal",
+    "mengto:knowledge:web-design:pointer-trail-emitter"
+   ],
+   "after": [
+    "praxis:examples:undertow-current-field",
+    "praxis:examples:directional-reveal",
+    "mengto:knowledge:web-design:pointer-trail-emitter"
+   ],
+   "perturbed_before": [],
+   "perturbed_after": [
+    "praxis:examples:undertow-current-field",
+    "praxis:examples:directional-reveal",
+    "mengto:knowledge:web-design:pointer-trail-emitter"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Give a patterned surface a movable glass lens with colored fringes.",
+   "perturbed_query": "Gives a patterneds surfaces a movables glasss len with coloreds fringe.",
+   "decision": "graphics",
+   "target": "praxis:examples:prism-optical-matter",
+   "before": [
+    "praxis:examples:prism-optical-matter",
+    "open-design:examples:mockup-device-3d",
+    "open-design:skills:mockup-device-3d"
+   ],
+   "after": [
+    "praxis:examples:prism-optical-matter",
+    "mengto:knowledge:web-design:glass-dark-ui",
+    "open-design:examples:mockup-device-3d"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:css-border-gradient",
+    "mengto:knowledge:web-design:skeuomorphic-ui",
+    "mengto:knowledge:web-design:split-layout-technical"
+   ],
+   "perturbed_after": [
+    "praxis:examples:prism-optical-matter",
+    "mengto:knowledge:web-design:dither-laser-dark-mode",
+    "mengto:knowledge:web-design:css-border-gradient"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Warp the texture under a moving rainbow lens.",
+   "perturbed_query": "Warps the textures unders a movings rainbows len.",
+   "decision": "graphics",
+   "target": "praxis:examples:prism-optical-matter",
+   "before": [
+    "praxis:examples:prism-optical-matter",
+    "praxis:examples:aurora-kinetic-typography"
+   ],
+   "after": [
+    "praxis:examples:prism-optical-matter",
+    "praxis:examples:aurora-kinetic-typography"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:3d:3d-high-resolution-textures"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:3d:3d-high-resolution-textures",
+    "praxis:examples:prism-optical-matter"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Sweep luminous bands through the headline lettering.",
+   "perturbed_query": "Sweeps luminou band throughs the headlines letterings.",
+   "decision": "motion",
+   "target": "praxis:examples:aurora-kinetic-typography",
+   "before": [
+    "praxis:examples:aurora-kinetic-typography",
+    "praxis:examples:text-scramble",
+    "open-design:templates:magazine-poster"
+   ],
+   "after": [
+    "praxis:examples:aurora-kinetic-typography",
+    "praxis:examples:text-scramble",
+    "open-design:templates:magazine-poster"
+   ],
+   "perturbed_before": [
+    "open-design:skills:ad-creative",
+    "open-design:skills:frame-data-chart-nyt",
+    "open-design:examples:social-carousel"
+   ],
+   "perturbed_after": [
+    "open-design:skills:ad-creative",
+    "open-design:skills:frame-data-chart-nyt",
+    "praxis:examples:aurora-kinetic-typography"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Make the title's rainbow fill move across the text.",
+   "perturbed_query": "Make the titles's rainbows fills moves acrosss the texts.",
+   "decision": "motion",
+   "target": "praxis:examples:aurora-kinetic-typography",
+   "before": [
+    "praxis:examples:aurora-kinetic-typography",
+    "open-design:examples:frame-glitch-title",
+    "open-design:examples:frame-logo-outro"
+   ],
+   "after": [
+    "praxis:examples:aurora-kinetic-typography",
+    "open-design:examples:frame-glitch-title",
+    "open-design:examples:frame-logo-outro"
+   ],
+   "perturbed_before": [
+    "praxis:examples:magnetic-control",
+    "mengto:knowledge:web-design:masked-reveal",
+    "open-design:examples:webgl-horizontal-parallax"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:masked-reveal",
+    "praxis:examples:aurora-kinetic-typography",
+    "praxis:examples:magnetic-control"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Drag a sculpture to see it from other sides and zoom closer.",
+   "perturbed_query": "Drags a sculptures to see it from others side and zooms closers.",
+   "decision": "graphics",
+   "target": "praxis:examples:forma-geometry-of-light",
+   "before": [
+    "praxis:examples:forma-geometry-of-light",
+    "open-design:examples:rfc",
+    "uupm:landing:before-after-transformation"
+   ],
+   "after": [
+    "praxis:examples:forma-geometry-of-light",
+    "open-design:examples:rfc",
+    "uupm:landing:before-after-transformation"
+   ],
+   "perturbed_before": [
+    "open-design:examples:rfc",
+    "open-design:examples:tweaks",
+    "uupm:products:139"
+   ],
+   "perturbed_after": [
+    "open-design:examples:rfc",
+    "praxis:examples:forma-geometry-of-light",
+    "open-design:examples:tweaks"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Give visitors a rotatable dimensional model with adjustable relief.",
+   "perturbed_query": "Gives visitor a rotatables dimensionals models with adjustables reliefs.",
+   "decision": "graphics",
+   "target": "praxis:examples:forma-geometry-of-light",
+   "before": [
+    "praxis:examples:forma-geometry-of-light",
+    "open-design:examples:html-ppt-tech-sharing",
+    "praxis:examples:mercury-liquid-surface"
+   ],
+   "after": [
+    "praxis:examples:forma-geometry-of-light",
+    "open-design:examples:html-ppt-tech-sharing",
+    "praxis:examples:mercury-liquid-surface"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:3d:3d-high-poly-models",
+    "open-design:skills:replicate",
+    "open-design:templates:html-ppt-zhangzara-biennale-yellow"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:3d:3d-high-poly-models",
+    "praxis:examples:forma-geometry-of-light",
+    "open-design:skills:replicate"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Scatter a cloud of dots and gather them into a planet or ring.",
+   "perturbed_query": "Scatters a clouds of dot and gathers them into a planets or rings.",
+   "decision": "graphics",
+   "target": "praxis:examples:nebula-order-within-chaos",
+   "before": [
+    "praxis:examples:nebula-order-within-chaos",
+    "mengto:knowledge:web-design:pointer-trail-emitter"
+   ],
+   "after": [
+    "praxis:examples:nebula-order-within-chaos",
+    "mengto:knowledge:web-design:pointer-trail-emitter"
+   ],
+   "perturbed_before": [
+    "open-design:examples:webgl-halftone-drift",
+    "uupm:products:85",
+    "praxis:examples:offset-creative-portfolio"
+   ],
+   "perturbed_after": [
+    "open-design:examples:webgl-halftone-drift",
+    "praxis:examples:nebula-order-within-chaos",
+    "uupm:products:85"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Transition a constellation of points between a ball and a spiral.",
+   "perturbed_query": "Transitions a constellations of point betweens a balls and a spirals.",
+   "decision": "graphics",
+   "target": "praxis:examples:nebula-order-within-chaos",
+   "before": [
+    "mengto:knowledge:web-design:paper-cinder-transition",
+    "praxis:examples:nebula-order-within-chaos"
+   ],
+   "after": [
+    "mengto:knowledge:web-design:paper-cinder-transition",
+    "praxis:examples:nebula-order-within-chaos"
+   ],
+   "perturbed_before": [
+    "uupm:products:174",
+    "open-design:templates:hyperframes",
+    "uupm:products:127"
+   ],
+   "perturbed_after": [
+    "praxis:examples:nebula-order-within-chaos",
+    "open-design:templates:hyperframes",
+    "uupm:products:174"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Tell a story in chapters while a shared space scene evolves down the page.",
+   "perturbed_query": "Tells a storys in chapter while a shareds spaces scenes evolve downs the page.",
+   "decision": "composition",
+   "target": "praxis:examples:solstice-field-experience",
+   "before": [
+    "open-design:examples:huashu-slides",
+    "praxis:examples:solstice-field-experience",
+    "mengto:knowledge:web-design:editorial-portfolio-chapters"
+   ],
+   "after": [
+    "open-design:examples:huashu-slides",
+    "praxis:examples:solstice-field-experience",
+    "mengto:knowledge:web-design:editorial-portfolio-chapters"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:horizontal-scroll-scenes",
+    "uupm:landing:scroll-triggered-storytelling",
+    "mengto:knowledge:web-design:paper-cinder-transition"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:horizontal-scroll-scenes",
+    "uupm:landing:scroll-triggered-storytelling",
+    "praxis:examples:solstice-field-experience"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Keep an artwork pinned as scrolling changes its particle configuration.",
+   "perturbed_query": "Keeps an artworks pinneds as scrollings change its particles configurations.",
+   "decision": "composition",
+   "target": "praxis:examples:solstice-field-experience",
+   "before": [
+    "praxis:examples:solstice-field-experience",
+    "open-design:examples:webgl-particle-galaxy",
+    "mengto:knowledge:web-design:scroll-scrubbed-visual-sequence"
+   ],
+   "after": [
+    "praxis:examples:solstice-field-experience",
+    "open-design:examples:webgl-particle-galaxy",
+    "mengto:knowledge:web-design:scroll-scrubbed-visual-sequence"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:globe-particles",
+    "mengto:knowledge:web-design:ambient-section-particles",
+    "praxis:examples:nebula-order-within-chaos"
+   ],
+   "perturbed_after": [
+    "mengto:knowledge:web-design:globe-particles",
+    "mengto:knowledge:web-design:ambient-section-particles",
+    "praxis:examples:nebula-order-within-chaos"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Let a clicked picture grow out of its thumbnail and return when closed.",
+   "perturbed_query": "Let a clickeds pictures grows out of its thumbnails and returns when closeds.",
+   "decision": "interaction",
+   "target": "praxis:examples:expanding-gallery",
+   "before": [
+    "praxis:examples:expanding-gallery",
+    "open-design:skills:social-youtube-thumbnail",
+    "open-design:examples:rfc"
+   ],
+   "after": [
+    "praxis:examples:expanding-gallery",
+    "open-design:skills:social-youtube-thumbnail",
+    "open-design:examples:rfc"
+   ],
+   "perturbed_before": [
+    "praxis:examples:expanding-gallery",
+    "open-design:examples:rfc",
+    "open-design:examples:adr"
+   ],
+   "perturbed_after": [
+    "praxis:examples:expanding-gallery",
+    "open-design:examples:rfc",
+    "open-design:examples:adr"
+   ]
+  },
+  {
+   "set": "alternate",
+   "query": "Animate a gallery tile into a large detail overlay.",
+   "perturbed_query": "Animates a gallerys tiles into a larges details overlays.",
+   "decision": "interaction",
+   "target": "praxis:examples:expanding-gallery",
+   "before": [
+    "praxis:examples:expanding-gallery",
+    "open-design:examples:style-tile"
+   ],
+   "after": [
+    "praxis:examples:expanding-gallery",
+    "open-design:examples:style-tile"
+   ],
+   "perturbed_before": [
+    "mengto:knowledge:web-design:number-details",
+    "uupm:products:120",
+    "open-design:skills:app-form"
+   ],
+   "perturbed_after": [
+    "praxis:examples:expanding-gallery",
+    "mengto:knowledge:web-design:number-details",
+    "uupm:products:120"
+   ]
+  }
+ ],
+ "limits": [
+  "Known targets are selected references, not exhaustive relevance judgments."
+ ]
+}

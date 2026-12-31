@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "scope": "Research-only reviewed practical roles, not a ranking rule, license clearance, agent mandate or general utility score.",
+  "roles": {
+    "praxis:examples:offset-creative-portfolio": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "c0e24c78339e3c8526eecdae11b78d72c07d44c4",
+      "source_path": "catalog/examples/offset-creative-portfolio.html",
+      "reviewed_blob": "2bb1e72d176bca642f4c0615cda6571564507eb7",
+      "role": "complete_composition",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Study integrated hierarchy, narrative and behavior."
+    },
+    "praxis:examples:lumen-product-showcase": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e67528d589e52625443dee7e5120efe75dc76784",
+      "source_path": "catalog/examples/lumen-product-showcase.html",
+      "reviewed_blob": "079c262fb2fe65cc710f537c81be8d4e0ff6d54f",
+      "role": "complete_composition",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Study integrated hierarchy, narrative and behavior."
+    },
+    "praxis:examples:solstice-field-experience": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "eb8967459b90e0370412f3580cda7399e58e0483",
+      "source_path": "catalog/examples/solstice-field-experience.html",
+      "reviewed_blob": "5651fc8ded0fe6562f70112877e4b25c94c9cdef",
+      "role": "complete_composition",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Study integrated hierarchy, narrative and behavior."
+    },
+    "praxis:examples:noctiluca-observatory": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "7624d73819c58f97cee073314056c4a1e3378def",
+      "source_path": "catalog/examples/noctiluca-observatory.html",
+      "reviewed_blob": "c4c041848a13a658a0fdf9f554f09bd429924766",
+      "role": "complete_composition",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Study integrated hierarchy, narrative and behavior."
+    },
+    "praxis:examples:aurora-kinetic-typography": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "d690e283c0c2c5c08ca36e41f9e577abb805f395",
+      "source_path": "catalog/examples/aurora-kinetic-typography.html",
+      "reviewed_blob": "53b8890fb3b6e0790ef5987b9a7bdd0ee58682f4",
+      "role": "technique_study",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Inspect an isolated typography technique and alternate renderer paths."
+    },
+    "praxis:examples:forma-geometry-of-light": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "e523838f78c3112be63e5e8a0bf881a4699ac0cf",
+      "source_path": "catalog/examples/forma-geometry-of-light.html",
+      "reviewed_blob": "d36887f3f3bcafc43d908103b62b04d15c049d2a",
+      "role": "graphics_study",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Inspect a demonstrated rendering approach and its limitations."
+    },
+    "praxis:examples:mercury-liquid-surface": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "b22ee5b14ca7c906dac8422541c684e112cd9eb3",
+      "source_path": "catalog/examples/mercury-liquid-surface.html",
+      "reviewed_blob": "627052a5db39d7a6abae0b6957f9435510895288",
+      "role": "graphics_study",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Inspect a demonstrated rendering approach and its limitations."
+    },
+    "praxis:examples:prism-optical-matter": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f91f0ee5f74bc8396ada33225a16c2142e220963",
+      "source_path": "catalog/examples/prism-optical-matter.html",
+      "reviewed_blob": "171cb1c18a5266fbf8b5eeb4f5c43ceab764abae",
+      "role": "graphics_study",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Inspect a demonstrated rendering approach and its limitations."
+    },
+    "praxis:examples:nebula-order-within-chaos": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "5b732413cd491dccc7c88a2bbe9c1d1a9bfae36b",
+      "source_path": "catalog/examples/nebula-order-within-chaos.html",
+      "reviewed_blob": "45ce700546cdbba54cd28520c33e5ec00ffb43ba",
+      "role": "graphics_study",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Inspect a demonstrated rendering approach and its limitations."
+    },
+    "praxis:examples:vesper-living-atmosphere": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "c681ccc8f9f6c51d0b3c8b648a80f4dd733eb623",
+      "source_path": "catalog/examples/vesper-living-atmosphere.html",
+      "reviewed_blob": "ecb02a5eb85d689aa179e88001d0ba165b5030bd",
+      "role": "graphics_study",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Inspect a demonstrated rendering approach and its limitations."
+    },
+    "praxis:examples:undertow-current-field": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "0783da5dcbd30cce47018af7988a6c0156b411bb",
+      "source_path": "catalog/examples/undertow-current-field.html",
+      "reviewed_blob": "78f99e38eef4d8a8cd4eb04d9bf8ae54b7b57f84",
+      "role": "graphics_study",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Inspect a demonstrated rendering approach and its limitations."
+    },
+    "praxis:examples:text-scramble": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "source_path": "catalog/examples/expressive-interactions.html#text-scramble",
+      "reviewed_blob": "d7013ed46d9ab5ab2301cf2e66636b11863842f2",
+      "role": "interaction_study",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Inspect a bounded interaction or motion behavior."
+    },
+    "praxis:examples:directional-reveal": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "source_path": "catalog/examples/expressive-interactions.html#directional-reveal",
+      "reviewed_blob": "d7013ed46d9ab5ab2301cf2e66636b11863842f2",
+      "role": "interaction_study",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Inspect a bounded interaction or motion behavior."
+    },
+    "praxis:examples:expanding-gallery": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "source_path": "catalog/examples/expressive-interactions.html#expanding-gallery",
+      "reviewed_blob": "d7013ed46d9ab5ab2301cf2e66636b11863842f2",
+      "role": "interaction_study",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Inspect a bounded interaction or motion behavior."
+    },
+    "praxis:examples:caption-reveal": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+      "source_path": "catalog/examples/p1-interactions.html#caption-reveal",
+      "reviewed_blob": "a2a68b9137745fe86ec53177b117cef33e5f8f2d",
+      "role": "interaction_study",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Inspect a bounded interaction or motion behavior."
+    },
+    "praxis:examples:masked-glyph": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+      "source_path": "catalog/examples/p1-interactions.html#masked-glyph",
+      "reviewed_blob": "a2a68b9137745fe86ec53177b117cef33e5f8f2d",
+      "role": "interaction_study",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Inspect a bounded interaction or motion behavior."
+    },
+    "praxis:examples:magnetic-control": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+      "source_path": "catalog/examples/p1-interactions.html#magnetic-control",
+      "reviewed_blob": "a2a68b9137745fe86ec53177b117cef33e5f8f2d",
+      "role": "interaction_study",
+      "evidence": "Prior inspected first-party exact HTML; role describes the referenced example, not the full shared page for fragment records.",
+      "use": "Inspect a bounded interaction or motion behavior."
+    },
+    "praxis:styles:atmospheric-botanical-editorial": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "source_path": "catalog/art-direction/atmospheric-botanical-editorial.md",
+      "reviewed_blob": "9c4d93d68f6d1b75c198810a79369eefb2ac842a",
+      "role": "art_direction",
+      "evidence": "Pinned source content inspected in this increment.",
+      "use": "Named visual language with authored palette, typography and motion personality."
+    },
+    "mengto:knowledge:web-design:editorial-portfolio-chapters": {
+      "source_repo": "MengTo/Skills",
+      "source_ref": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
+      "source_path": "agent-skills/web-design/editorial-portfolio-chapters/SKILL.md",
+      "reviewed_blob": "db7a77571ecbeea09ccb4fb6d218618071328d15",
+      "role": "technique_guide",
+      "evidence": "Pinned source content inspected in this increment.",
+      "use": "Editorial sequencing and hierarchy guidance; not an independently qualified full portfolio implementation."
+    },
+    "open-design:templates:blog-post": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_path": "packages/content/assets/open-design/design-templates/blog-post/SKILL.md",
+      "reviewed_blob": "2eed0aa73871faa09a21d4f31cfccf206e0039a2",
+      "role": "structural_recipe",
+      "evidence": "Pinned source content inspected in this increment.",
+      "use": "Sections, workflow and output recipe; no claim of locally reusable executable source or cleared rights."
+    },
+    "open-design:templates:pricing-page": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_path": "packages/content/assets/open-design/design-templates/pricing-page/SKILL.md",
+      "reviewed_blob": "f3676adf90f767aaf24623829bedc16925460070",
+      "role": "structural_recipe",
+      "evidence": "Pinned source content inspected in this increment.",
+      "use": "Sections, workflow and output recipe; no claim of locally reusable executable source or cleared rights."
+    },
+    "open-design:templates:mobile-onboarding": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_path": "packages/content/assets/open-design/design-templates/mobile-onboarding/SKILL.md",
+      "reviewed_blob": "f1cfa518a83f01422ad5963b7079146f2ddc97a1",
+      "role": "structural_recipe",
+      "evidence": "Pinned source content inspected in this increment.",
+      "use": "Sections, workflow and output recipe; no claim of locally reusable executable source or cleared rights."
+    },
+    "open-design:examples:html-ppt-zhangzara-broadside": {
+      "source_repo": "feimacode/open-design-agent-kit",
+      "source_ref": "1b3832c3452720f028a96b1bdab805ecc1aa3213",
+      "source_path": "packages/content/assets/open-design/examples/html-ppt-zhangzara-broadside/open-design.json",
+      "reviewed_blob": "85cc4359eeb70badc3dfdd5e4d077cf0efe8b5a6",
+      "role": "presentation_reference",
+      "evidence": "Pinned source content inspected in this increment.",
+      "use": "Pinned manifest explicitly identifies a marketing and GTM deck. Preview behavior not newly qualified."
+    }
+  },
+  "declared_type_roles": {
+    "theme": "direction_reference",
+    "style": "direction_reference",
+    "template": "template_unspecified",
+    "palette": "color_reference",
+    "font_pairing": "typography_reference",
+    "font_family": "typography_reference",
+    "design_system": "system_reference",
+    "example": "example_unspecified",
+    "guideline": "verification_guidance",
+    "anti_pattern": "risk_guidance",
+    "motion_preset": "motion_recipe",
+    "chart_type": "chart_guidance",
+    "illustration_style": "illustration_reference",
+    "design_knowledge": "knowledge_unspecified",
+    "brand_reference": "brand_reference"
+  },
+  "scoped_path": {
+    "catalog_id": "praxis:examples:aurora-kinetic-typography",
+    "path_id": "native-css",
+    "source_ref": "8f7c98978e4fc7b6b2f3566ac7799a2e13be1acd",
+    "source_path": "catalog/examples/aurora-native.html",
+    "sha256": "615fea37cca196f5bd2545a5583843b5dc96833c05e2dbba3436a7f2664caa88",
+    "role": "independent_implementation",
+    "use": "Inspect the independently verified HTML/CSS path, not the dual-renderer parent."
+  }
+}

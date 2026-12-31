@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "baseline": "98b6d222e8438a552369851841db6e0fe3374663",
+  "scope": "Predeclared author-generated focused build repair/new-design controls; no independent judgments or agent execution.",
+  "cases": [
+    {
+      "id": "console",
+      "query": "Fix keyboard focus and contrast in an existing desktop help-desk console. Keep the current theme, component library, and typography.",
+      "decision": "interaction",
+      "focused": true
+    },
+    {
+      "id": "account",
+      "query": "Repair keyboard focus on the account settings form while keeping its established typography and palette.",
+      "decision": "interaction",
+      "focused": true
+    },
+    {
+      "id": "checkout",
+      "query": "Improve keyboard navigation in the checkout. Retain the current font and theme.",
+      "decision": "composition",
+      "focused": true
+    },
+    {
+      "id": "contrast",
+      "query": "Fix contrast and keyboard focus in the existing dashboard. Preserve typography and palette.",
+      "decision": "direction",
+      "focused": true
+    },
+    {
+      "id": "negated-change",
+      "query": "Correct keyboard focus without changing the typography.",
+      "decision": "verification",
+      "focused": true
+    },
+    {
+      "id": "plain-repair",
+      "query": "Fix keyboard focus in the settings form.",
+      "decision": "interaction",
+      "focused": true
+    },
+    {
+      "id": "new-dashboard",
+      "query": "Build a new dashboard with accessible keyboard navigation, typography and a dark theme.",
+      "decision": "composition",
+      "focused": false
+    },
+    {
+      "id": "requested-font",
+      "query": "Fix keyboard focus and choose a new font pairing for the dashboard.",
+      "decision": "typography",
+      "focused": false
+    },
+    {
+      "id": "active-typography",
+      "query": "Fix keyboard focus and adjust typography in the dashboard. Keep the current palette.",
+      "decision": "typography",
+      "focused": false
+    },
+    {
+      "id": "mixed-style",
+      "query": "Fix keyboard focus and refresh typography while keeping the current palette.",
+      "decision": "direction",
+      "focused": false
+    },
+    {
+      "id": "rebrand",
+      "query": "Fix keyboard navigation and rebrand the landing page.",
+      "decision": "composition",
+      "focused": false
+    },
+    {
+      "id": "no-accessibility-intent",
+      "query": "Improve the existing dashboard's reading rhythm. Keep current typography and theme.",
+      "decision": "direction",
+      "focused": false
+    },
+    {
+      "id": "nonvisual",
+      "query": "Fix SQL database migrations. Keep current typography.",
+      "decision": "graphics",
+      "focused": false
+    }
+  ]
+}

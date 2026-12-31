@@ -1,0 +1,369 @@
+{
+  "provenance": {
+    "commit": "79673c00fc3ad9de2a2f430ecf08992b7584faa5",
+    "run": 52269839366,
+    "job": 161643799606,
+    "artifact": 18038473493,
+    "digest": "sha256:59762a5fea045f252fa3677db9f013ecc0261dc86bbc1f842516234bab111064",
+    "runs": [
+      {
+        "id": 52269847023,
+        "name": "Praxis release",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52269846916,
+        "name": "Catalog validation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52269839366,
+        "name": "V17 weak-match omission investigation",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "summary": {
+    "commit": "79673c00fc3ad9de2a2f430ecf08992b7584faa5",
+    "baseline": "cc192f28509f4e0f0c440f9556d9b0b5d1c5a607",
+    "catalog_count": 5518,
+    "word_form_weight": 0.5,
+    "single_counts": {
+      "original": {
+        "total": 98,
+        "before": 97,
+        "trial": 96,
+        "lost": [
+          {
+            "query": "premium product page where visitors customize the finish",
+            "target": "praxis:examples:lumen-product-showcase",
+            "omitted": [
+              {
+                "id": "uupm:products:159",
+                "matched": [
+                  "customize"
+                ],
+                "score": 8.660758,
+                "description": "Category browsing. Preview on device. Daily wallpaper auto-set. Widget matching. Creator uploads. Resolution auto-fit.",
+                "role": null
+              },
+              {
+                "id": "praxis:examples:lumen-product-showcase",
+                "matched": [
+                  "finish"
+                ],
+                "score": 7.060729,
+                "description": "Complete fictional sculptural lighting product showcase: warm dark botanical editorial art direction, original inline SVG lamp hero, chapter-based storytelling, synchronized material finish and glow configurator, expandable detail gallery and optional viewport-triggered entrances. Static content survives without JavaScript.",
+                "role": {
+                  "role": "complete_composition",
+                  "observed": "Working full composition; study hierarchy, narrative and behavior together."
+                }
+              },
+              {
+                "id": "uupm:ui-reasoning:33",
+                "matched": [
+                  "premium"
+                ],
+                "score": 6.834786,
+                "description": "Storytelling + Feature-Rich",
+                "role": null
+              }
+            ]
+          }
+        ],
+        "changed": 13
+      },
+      "mechanical": {
+        "total": 98,
+        "before": 91,
+        "trial": 91,
+        "lost": [],
+        "changed": 36
+      }
+    },
+    "mixed": {
+      "before": 25,
+      "trial": 25,
+      "lost": []
+    },
+    "focuses": {
+      "before": 28,
+      "trial": 28,
+      "lost": []
+    },
+    "fresh": [
+      {
+        "id": "community-service",
+        "before": [
+          "uupm:products:55",
+          "uupm:ui-reasoning:55",
+          "open-design:examples:hps-retro-tv"
+        ],
+        "trial": [
+          "uupm:products:55",
+          "uupm:ui-reasoning:55",
+          "open-design:examples:hps-retro-tv"
+        ],
+        "eligible": true,
+        "omitted": []
+      },
+      {
+        "id": "booking",
+        "before": [
+          "uupm:products:104",
+          "mengto:knowledge:web-design:editorial-service-booking"
+        ],
+        "trial": [
+          "uupm:products:104",
+          "mengto:knowledge:web-design:editorial-service-booking"
+        ],
+        "eligible": true,
+        "omitted": []
+      },
+      {
+        "id": "audio",
+        "before": [
+          "uupm:ux-guidelines:28",
+          "uupm:ux-guidelines:41",
+          "uupm:ux-guidelines:117"
+        ],
+        "trial": [
+          "uupm:ux-guidelines:28",
+          "uupm:ux-guidelines:41",
+          "uupm:ux-guidelines:117"
+        ],
+        "eligible": true,
+        "omitted": []
+      },
+      {
+        "id": "museum",
+        "before": [
+          "open-design:examples:html-ppt-zhangzara-biennale-yellow",
+          "mengto:knowledge:web-design:editorial-portfolio-chapters",
+          "uupm:products:53"
+        ],
+        "trial": [
+          "open-design:examples:html-ppt-zhangzara-biennale-yellow",
+          "mengto:knowledge:web-design:editorial-portfolio-chapters",
+          "uupm:products:53"
+        ],
+        "eligible": true,
+        "omitted": []
+      },
+      {
+        "id": "motion-study",
+        "before": [
+          "praxis:examples:text-scramble",
+          "praxis:examples:masked-glyph"
+        ],
+        "trial": [
+          "praxis:examples:text-scramble",
+          "praxis:examples:masked-glyph"
+        ],
+        "eligible": true,
+        "omitted": []
+      },
+      {
+        "id": "dashboard",
+        "before": [
+          "uupm:ui-reasoning:166",
+          "uupm:landing:real-time-operations-landing",
+          "uupm:products:166"
+        ],
+        "trial": [
+          "uupm:ui-reasoning:166",
+          "uupm:landing:real-time-operations-landing",
+          "uupm:products:166"
+        ],
+        "eligible": true,
+        "omitted": []
+      },
+      {
+        "id": "charts",
+        "before": [
+          "uupm:charts:9",
+          "uupm:charts:13"
+        ],
+        "trial": [
+          "uupm:charts:9",
+          "uupm:charts:13"
+        ],
+        "eligible": false,
+        "omitted": []
+      },
+      {
+        "id": "product",
+        "before": [
+          "praxis:examples:lumen-product-showcase",
+          "praxis:examples:forma-geometry-of-light",
+          "praxis:examples:mercury-liquid-surface"
+        ],
+        "trial": [
+          "praxis:examples:lumen-product-showcase",
+          "praxis:examples:forma-geometry-of-light",
+          "praxis:examples:mercury-liquid-surface"
+        ],
+        "eligible": true,
+        "omitted": []
+      },
+      {
+        "id": "restrained",
+        "before": [
+          "uupm:typography:14",
+          "uupm:colors:162",
+          "uupm:colors:100"
+        ],
+        "trial": [
+          "uupm:typography:14",
+          "uupm:colors:162",
+          "uupm:colors:100"
+        ],
+        "eligible": false,
+        "omitted": []
+      },
+      {
+        "id": "repair",
+        "before": [
+          "uupm:ux-guidelines:28"
+        ],
+        "trial": [
+          "uupm:ux-guidelines:28"
+        ],
+        "eligible": false,
+        "omitted": []
+      },
+      {
+        "id": "backend",
+        "before": [],
+        "trial": [],
+        "eligible": false,
+        "omitted": []
+      },
+      {
+        "id": "funeral-direction",
+        "before": [
+          "uupm:colors:161",
+          "uupm:colors:24",
+          "uupm:colors:55"
+        ],
+        "trial": [],
+        "eligible": true,
+        "omitted": [
+          {
+            "id": "uupm:colors:161",
+            "matched": [
+              "home"
+            ],
+            "score": 9.644969,
+            "description": "Interior warm grey + gold accent",
+            "role": null
+          },
+          {
+            "id": "uupm:colors:24",
+            "matched": [
+              "home"
+            ],
+            "score": 9.480306,
+            "description": "Dark tech + status green",
+            "role": null
+          },
+          {
+            "id": "uupm:colors:55",
+            "matched": [
+              "home"
+            ],
+            "score": 9.411445,
+            "description": "Professional blue + urgent orange [Accent adjusted from #F97316]",
+            "role": null
+          }
+        ]
+      },
+      {
+        "id": "community-museum",
+        "before": [
+          "uupm:products:76",
+          "open-design:examples:html-ppt-zhangzara-biennale-yellow",
+          "uupm:ui-reasoning:76"
+        ],
+        "trial": [
+          "uupm:products:76",
+          "open-design:examples:html-ppt-zhangzara-biennale-yellow",
+          "uupm:ui-reasoning:76"
+        ],
+        "eligible": true,
+        "omitted": []
+      },
+      {
+        "id": "single-specialist",
+        "before": [
+          "open-design:design-systems:glassmorphism",
+          "uupm:styles:glassmorphism",
+          "uupm:styles:modern-dark-cinema-mobile"
+        ],
+        "trial": [
+          "open-design:design-systems:glassmorphism",
+          "uupm:styles:glassmorphism",
+          "uupm:styles:modern-dark-cinema-mobile"
+        ],
+        "eligible": false,
+        "omitted": []
+      },
+      {
+        "id": "mixed-specialist",
+        "before": [
+          "praxis:examples:magnetic-control",
+          "open-design:skills:flow-settings",
+          "uupm:motion:3"
+        ],
+        "trial": [
+          "praxis:examples:magnetic-control",
+          "open-design:skills:flow-settings",
+          "uupm:motion:3"
+        ],
+        "eligible": true,
+        "omitted": []
+      },
+      {
+        "id": "word-family",
+        "before": [
+          "praxis:examples:aurora-kinetic-typography",
+          "praxis:examples:solstice-field-experience"
+        ],
+        "trial": [
+          "praxis:examples:aurora-kinetic-typography",
+          "praxis:examples:solstice-field-experience"
+        ],
+        "eligible": true,
+        "omitted": []
+      },
+      {
+        "id": "constraint-control",
+        "before": [
+          "praxis:examples:aurora-kinetic-typography"
+        ],
+        "trial": [
+          "praxis:examples:aurora-kinetic-typography"
+        ],
+        "eligible": false,
+        "omitted": []
+      },
+      {
+        "id": "form-control",
+        "before": [
+          "mengto:knowledge:web-design:editorial-portfolio-chapters"
+        ],
+        "trial": [
+          "mengto:knowledge:web-design:editorial-portfolio-chapters"
+        ],
+        "eligible": false,
+        "omitted": []
+      }
+    ],
+    "observations": 258,
+    "emptied": 3
+  },
+  "decision": "not adopted; preserve current ranking and proceed to packaged resource preflight"
+}

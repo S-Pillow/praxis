@@ -1,0 +1,13 @@
+# V17-02/03 increment 1 — explicit route navigation
+
+25 December 2026. Isolated development from published v1.6 baseline plus documentation refresh (`630aabaed17a8291625ae4ea2be9345aeab2a7c7`). Owner authorized development, not a new release.
+
+Decision: extend the existing exact-text transport with separate treatment and route stages, selected baseline, companion chapters, role, Chapter 21 control groups, selected treatment and conditional dependencies. Deduplicate only within the new plan; preserve legacy plan identity and native startup. Use deterministic known canonical ranges, not semantic inference or automatic selection. Recovery reports an ordered valid prefix and defects from supplied raw observations; it cannot establish model attention, current authority or retained context. No filesystem state service, new runtime or mandatory report. Full canonical fallback remains binding. Canonical source, manifests, specialist guidance, release tags and main are untouched.
+
+Limits: the first increment does not infer cross-references or determine complete applicability; agents must screen Part 1 and supply all relevant dependencies. It is opt-in development until mechanical and practical evidence support integration into the entry guidance. Human validation later should exercise direct Compact and Managed, distinct Builder with confirmed vs unconfirmed access, lost context, missing/mixed pages, ended authority and legitimate new authorization, with no artificial handoff. Register actual host, fixture and cost allowance before any fresh empirical session. No v1.6 rerun.
+
+Tests: existing standing suite plus focused explicit route, role/group boundaries, range coverage, fallback, identity and recovery checks. CI and actual host behavior are separate. No claim of measured reduction in real agent calls yet.
+
+## Increment 2
+
+First increment exact tree 34d9f98f62c53545b237122f3f54d2bf35fd2956 passed standing Linux/Windows CI [51752415631](https://github.com/S-Pillow/praxis/actions/runs/51752415631): 296 Python, 20 Cursor and 9 VS Code per OS (650 total). Add explicit common families named by Operational entry Step 4, selectable conditional dependency groups and a bounded shared Part 1 locator for non-native hosts. Deliberately do not infer task-sensitive rows from keywords or treat a route as complete semantic closure. Use the same locator function for native startup and command access, preserving exact old packet bytes by design. Existing route plans are development-only and their identities change. Legacy delivery identity remains stable. No entry-point or canonical edits in this increment; evaluate practical usefulness before adopting new defaults.

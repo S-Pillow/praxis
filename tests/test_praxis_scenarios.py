@@ -1,4 +1,5 @@
 """Regression of agent-selected routes, not a natural-language path classifier test."""
+from tests.current_catalog_contract import CURRENT_RECORDS
 import json
 from pathlib import Path
 import subprocess
@@ -36,7 +37,7 @@ class PraxisScenarioTests(unittest.TestCase):
                 result = retrieve(resolve(case['task'], case['chapters']), case['request'], 'web')
                 specialist = result['specialists'][0]
                 self.assertIn(specialist['lookup_status'], {'completed', 'empty'})
-                self.assertEqual(specialist['lookup']['catalog_records_searched'], 5500)
+                self.assertEqual(specialist['lookup']['catalog_records_searched'], CURRENT_RECORDS)
 
     def test_unknown_task_fails_closed(self):
         for task in ('ui-buid', '', 'future-specialist', 'UI-build'):

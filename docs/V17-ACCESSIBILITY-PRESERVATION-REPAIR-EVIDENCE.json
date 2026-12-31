@@ -1,0 +1,701 @@
+{
+  "provenance": {
+    "commit": "822ebc0b5f7f3b7d283e84cb923611e0c10eadd6",
+    "run": 52247295026,
+    "job": 161570198009,
+    "regression": 52247302522,
+    "linux": "success",
+    "windows": "success"
+  },
+  "summary": {
+    "commit": "822ebc0b5f7f3b7d283e84cb923611e0c10eadd6",
+    "baseline": "98b6d222e8438a552369851841db6e0fe3374663",
+    "fresh_total": 13,
+    "fresh_pass": 13,
+    "ordinary_unchanged": 13,
+    "frozen_total": 26,
+    "frozen_changed": [
+      "accessible-console"
+    ],
+    "target_checks": {
+      "expected_scope": true,
+      "only_types": true
+    },
+    "target_before": [
+      "uupm:products:17",
+      "uupm:ui-reasoning:17",
+      "uupm:ux-guidelines:102"
+    ],
+    "target_after": [
+      "uupm:ux-guidelines:102"
+    ],
+    "fresh": [
+      {
+        "case": {
+          "id": "console",
+          "query": "Fix keyboard focus and contrast in an existing desktop help-desk console. Keep the current theme, component library, and typography.",
+          "decision": "interaction",
+          "focused": true
+        },
+        "before": {
+          "scope": "decision_focused",
+          "ids": [
+            "uupm:products:17",
+            "uupm:ui-reasoning:17",
+            "uupm:ux-guidelines:102"
+          ],
+          "types": [
+            "design_knowledge",
+            "design_knowledge",
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": "desktop",
+            "prohibited": [],
+            "preserved_identity": [
+              "direction",
+              "palette",
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "after": {
+          "scope": "focused_accessibility_correction",
+          "ids": [
+            "uupm:ux-guidelines:102"
+          ],
+          "types": [
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": "desktop",
+            "prohibited": [],
+            "preserved_identity": [
+              "direction",
+              "palette",
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "pass": true,
+        "ordinary_unchanged": true
+      },
+      {
+        "case": {
+          "id": "account",
+          "query": "Repair keyboard focus on the account settings form while keeping its established typography and palette.",
+          "decision": "interaction",
+          "focused": true
+        },
+        "before": {
+          "scope": "decision_focused",
+          "ids": [
+            "open-design:skills:flow-settings",
+            "uupm:ux-guidelines:28",
+            "uupm:ux-guidelines:41"
+          ],
+          "types": [
+            "design_knowledge",
+            "guideline",
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "palette",
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "after": {
+          "scope": "focused_accessibility_correction",
+          "ids": [
+            "uupm:ux-guidelines:28"
+          ],
+          "types": [
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "palette",
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "pass": true,
+        "ordinary_unchanged": true
+      },
+      {
+        "case": {
+          "id": "checkout",
+          "query": "Improve keyboard navigation in the checkout. Retain the current font and theme.",
+          "decision": "composition",
+          "focused": true
+        },
+        "before": {
+          "scope": "decision_focused",
+          "ids": [
+            "open-design:skills:theme-factory",
+            "open-design:skills:ppt-keynote",
+            "uupm:ui-reasoning:159"
+          ],
+          "types": [
+            "design_knowledge",
+            "design_knowledge",
+            "design_knowledge"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "direction",
+              "palette",
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "after": {
+          "scope": "focused_accessibility_correction",
+          "ids": [
+            "uupm:ux-guidelines:41"
+          ],
+          "types": [
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "direction",
+              "palette",
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "pass": true,
+        "ordinary_unchanged": true
+      },
+      {
+        "case": {
+          "id": "contrast",
+          "query": "Fix contrast and keyboard focus in the existing dashboard. Preserve typography and palette.",
+          "decision": "direction",
+          "focused": true
+        },
+        "before": {
+          "scope": "decision_focused",
+          "ids": [
+            "uupm:styles:accessible-and-ethical",
+            "uupm:styles:conversion-optimized",
+            "uupm:styles:inclusive-design"
+          ],
+          "types": [
+            "style",
+            "style",
+            "style"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "palette",
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "after": {
+          "scope": "focused_accessibility_correction",
+          "ids": [
+            "uupm:ux-guidelines:102"
+          ],
+          "types": [
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "palette",
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "pass": true,
+        "ordinary_unchanged": true
+      },
+      {
+        "case": {
+          "id": "negated-change",
+          "query": "Correct keyboard focus without changing the typography.",
+          "decision": "verification",
+          "focused": true
+        },
+        "before": {
+          "scope": "decision_focused",
+          "ids": [
+            "uupm:ux-guidelines:41",
+            "uupm:ux-guidelines:28",
+            "uupm:ux-guidelines:101"
+          ],
+          "types": [
+            "guideline",
+            "guideline",
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "after": {
+          "scope": "focused_accessibility_correction",
+          "ids": [
+            "uupm:ux-guidelines:28"
+          ],
+          "types": [
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "pass": true,
+        "ordinary_unchanged": true
+      },
+      {
+        "case": {
+          "id": "plain-repair",
+          "query": "Fix keyboard focus in the settings form.",
+          "decision": "interaction",
+          "focused": true
+        },
+        "before": {
+          "scope": "focused_accessibility_correction",
+          "ids": [
+            "uupm:ux-guidelines:28"
+          ],
+          "types": [
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "after": {
+          "scope": "focused_accessibility_correction",
+          "ids": [
+            "uupm:ux-guidelines:28"
+          ],
+          "types": [
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "pass": true,
+        "ordinary_unchanged": true
+      },
+      {
+        "case": {
+          "id": "new-dashboard",
+          "query": "Build a new dashboard with accessible keyboard navigation, typography and a dark theme.",
+          "decision": "composition",
+          "focused": false
+        },
+        "before": {
+          "scope": "decision_focused",
+          "ids": [
+            "open-design:examples:trading-analysis-dashboard-template",
+            "open-design:templates:trading-analysis-dashboard-template",
+            "open-design:examples:dating-web"
+          ],
+          "types": [
+            "example",
+            "template",
+            "example"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [],
+            "requested_identity": [
+              "direction",
+              "palette",
+              "typography"
+            ],
+            "not_sole_reliance": []
+          }
+        },
+        "after": {
+          "scope": "decision_focused",
+          "ids": [
+            "open-design:examples:trading-analysis-dashboard-template",
+            "open-design:templates:trading-analysis-dashboard-template",
+            "open-design:examples:dating-web"
+          ],
+          "types": [
+            "example",
+            "template",
+            "example"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [],
+            "requested_identity": [
+              "direction",
+              "palette",
+              "typography"
+            ],
+            "not_sole_reliance": []
+          }
+        },
+        "pass": true,
+        "ordinary_unchanged": true
+      },
+      {
+        "case": {
+          "id": "requested-font",
+          "query": "Fix keyboard focus and choose a new font pairing for the dashboard.",
+          "decision": "typography",
+          "focused": false
+        },
+        "before": {
+          "scope": "decision_focused",
+          "ids": [
+            "uupm:ux-guidelines:41",
+            "uupm:ux-guidelines:28",
+            "uupm:ux-guidelines:101"
+          ],
+          "types": [
+            "guideline",
+            "guideline",
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [],
+            "requested_identity": [
+              "typography"
+            ],
+            "not_sole_reliance": []
+          }
+        },
+        "after": {
+          "scope": "decision_focused",
+          "ids": [
+            "uupm:ux-guidelines:41",
+            "uupm:ux-guidelines:28",
+            "uupm:ux-guidelines:101"
+          ],
+          "types": [
+            "guideline",
+            "guideline",
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [],
+            "requested_identity": [
+              "typography"
+            ],
+            "not_sole_reliance": []
+          }
+        },
+        "pass": true,
+        "ordinary_unchanged": true
+      },
+      {
+        "case": {
+          "id": "active-typography",
+          "query": "Fix keyboard focus and adjust typography in the dashboard. Keep the current palette.",
+          "decision": "typography",
+          "focused": false
+        },
+        "before": {
+          "scope": "decision_focused",
+          "ids": [
+            "uupm:ux-guidelines:41",
+            "uupm:ux-guidelines:28",
+            "uupm:ux-guidelines:101"
+          ],
+          "types": [
+            "guideline",
+            "guideline",
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "palette"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "after": {
+          "scope": "decision_focused",
+          "ids": [
+            "uupm:ux-guidelines:41",
+            "uupm:ux-guidelines:28",
+            "uupm:ux-guidelines:101"
+          ],
+          "types": [
+            "guideline",
+            "guideline",
+            "guideline"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "palette"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "pass": true,
+        "ordinary_unchanged": true
+      },
+      {
+        "case": {
+          "id": "mixed-style",
+          "query": "Fix keyboard focus and refresh typography while keeping the current palette.",
+          "decision": "direction",
+          "focused": false
+        },
+        "before": {
+          "scope": "decision_focused",
+          "ids": [
+            "uupm:styles:accessible-and-ethical"
+          ],
+          "types": [
+            "style"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "palette"
+            ],
+            "requested_identity": [
+              "typography"
+            ],
+            "not_sole_reliance": []
+          }
+        },
+        "after": {
+          "scope": "decision_focused",
+          "ids": [
+            "uupm:styles:accessible-and-ethical"
+          ],
+          "types": [
+            "style"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "palette"
+            ],
+            "requested_identity": [
+              "typography"
+            ],
+            "not_sole_reliance": []
+          }
+        },
+        "pass": true,
+        "ordinary_unchanged": true
+      },
+      {
+        "case": {
+          "id": "rebrand",
+          "query": "Fix keyboard navigation and rebrand the landing page.",
+          "decision": "composition",
+          "focused": false
+        },
+        "before": {
+          "scope": "decision_focused",
+          "ids": [
+            "uupm:landing:app-store-style-landing",
+            "open-design:skills:ppt-keynote",
+            "uupm:products:10"
+          ],
+          "types": [
+            "template",
+            "design_knowledge",
+            "design_knowledge"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "after": {
+          "scope": "decision_focused",
+          "ids": [
+            "uupm:landing:app-store-style-landing",
+            "open-design:skills:ppt-keynote",
+            "uupm:products:10"
+          ],
+          "types": [
+            "template",
+            "design_knowledge",
+            "design_knowledge"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "pass": true,
+        "ordinary_unchanged": true
+      },
+      {
+        "case": {
+          "id": "no-accessibility-intent",
+          "query": "Improve the existing dashboard's reading rhythm. Keep current typography and theme.",
+          "decision": "direction",
+          "focused": false
+        },
+        "before": {
+          "scope": "decision_focused",
+          "ids": [],
+          "types": [],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "direction",
+              "palette",
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "after": {
+          "scope": "decision_focused",
+          "ids": [],
+          "types": [],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "direction",
+              "palette",
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "pass": true,
+        "ordinary_unchanged": true
+      },
+      {
+        "case": {
+          "id": "nonvisual",
+          "query": "Fix SQL database migrations. Keep current typography.",
+          "decision": "graphics",
+          "focused": false
+        },
+        "before": {
+          "scope": "decision_focused",
+          "ids": [
+            "uupm:ui-reasoning:183",
+            "uupm:products:183",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "types": [
+            "design_knowledge",
+            "design_knowledge",
+            "example"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "after": {
+          "scope": "decision_focused",
+          "ids": [
+            "uupm:ui-reasoning:183",
+            "uupm:products:183",
+            "praxis:examples:aurora-kinetic-typography"
+          ],
+          "types": [
+            "design_knowledge",
+            "design_knowledge",
+            "example"
+          ],
+          "signals": {
+            "interface_priority": null,
+            "prohibited": [],
+            "preserved_identity": [
+              "typography"
+            ],
+            "requested_identity": [],
+            "not_sole_reliance": []
+          }
+        },
+        "pass": true,
+        "ordinary_unchanged": true
+      }
+    ]
+  }
+}

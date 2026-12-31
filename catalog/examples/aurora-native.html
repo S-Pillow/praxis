@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURORA / Native kinetic type</title>
+<style>
+:root{color-scheme:dark;--bg:#11121c;--paper:#f1ecdf;--muted:#bbbacc;--line:#424353;--accent:#e4f7a9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(24px,6vw,80px)}.eyebrow{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#bdb0f2}h1{font:400 clamp(2rem,6vw,5rem)/1 Georgia,serif;letter-spacing:-.05em;margin:18px 0 24px}p{color:var(--muted);max-width:65ch}.panel{border:1px solid var(--line);border-radius:16px;padding:clamp(18px,5vw,56px);background:#191a28}.choices{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:0 0 28px;padding:0;border:0}.choices legend{margin-bottom:10px;color:var(--muted);font-size:13px}.choices label{display:inline-flex;align-items:center;gap:7px;min-height:44px}.choices input{accent-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.stage{--colors:#d6fda4 0%,#a4e8ff 18%,#c5a4fa 39%,#ffaaa9 60%,#f5e7ae 79%,#d6fda4 100%;padding:clamp(18px,4vw,48px);border-radius:12px;background:radial-gradient(ellipse at 75% 25%,#312b49 0%,transparent 65%),linear-gradient(135deg,#151623,#10111c)}
+.panel:has(#metal:checked) .stage{--colors:#f7f3de 0%,#9197b4 16%,#faf5e0 30%,#737d9a 48%,#f5d4a6 63%,#bdb9d5 80%,#f7f3de 100%}.panel:has(#ember:checked) .stage{--colors:#ffe2a3 0%,#fcae85 20%,#f0b5da 40%,#a8c4f7 62%,#fff0b9 81%,#ffe2a3 100%}
+.specimen{margin:0;font:700 clamp(2.6rem,10vw,9rem)/.98 Georgia,serif;letter-spacing:-.07em;color:#f1ecdf;overflow-wrap:anywhere}.specimen span{display:block}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){.specimen{background-image:linear-gradient(112deg,var(--colors));background-size:175% 100%;background-position:50% 50%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}.panel:has(#animate:checked) .specimen{animation:flow 6s linear infinite alternate}.specimen::selection,.specimen span::selection{background:#e4f7a9;color:#141522;-webkit-text-fill-color:#141522}}
+@keyframes flow{from{background-position:5% 50%}to{background-position:95% 50%}}
+@media(prefers-reduced-motion:reduce){.panel .specimen{animation:none!important}}
+@media(forced-colors:active){.panel .specimen{background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;animation:none!important}}
+@media print{.panel .specimen{background:none!important;color:#000!important;-webkit-text-fill-color:#000!important;animation:none!important}.choices{display:none}}
+</style>
+</head>
+<body><main><p class="eyebrow">AURORA / Native implementation path</p><h1>Color has a voice.</h1><p>A focused adaptation of the original kinetic typography study. Real text, CSS color fields, native controls and no script dependency. The animation starts only when enabled.</p>
+<section class="panel" aria-label="Native gradient type specimen"><fieldset class="choices"><legend>Color treatment and motion</legend><label><input type="radio" name="palette" id="spectrum" checked> Spectrum</label><label><input type="radio" name="palette" id="metal"> Metal</label><label><input type="radio" name="palette" id="ember"> Ember</label><label><input type="checkbox" id="animate"> Animate gradient</label></fieldset><div class="stage"><h2 class="specimen"><span>Light in</span><span>motion.</span></h2></div></section><p>Reduced-motion preferences override animation; forced colors and unsupported text clipping retain readable text. Adapt the color and typography to the existing project.</p></main></body>
+</html>

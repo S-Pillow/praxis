@@ -1,0 +1,47 @@
+name: V17 packaged resource preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev/v17-intelligent-autonomy, dev/v17-creative-toolbox]
+    paths:
+      - 'scripts/audit_packaged_preflight.py'
+      - 'catalog/**'
+      - 'tests/current-catalog-contract.json'
+      - 'scripts/search_catalog.py'
+      - 'scripts/recommend_design.py'
+      - 'framework/**'
+      - 'scripts/framework_delivery.py'
+      - 'scripts/host_initialization.py'
+      - 'scripts/praxis_context.py'
+      - 'scripts/package_*.py'
+      - 'packaging/**'
+      - 'skills/**'
+      - '.github/workflows/v17-packaged-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exercise candidate archives and staged resource roots
+        run: python scripts/audit_packaged_preflight.py --ref HEAD --out packaged-preflight.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v17-packaged-preflight-${{ matrix.os }}-${{ github.sha }}
+          path: packaged-preflight.json
+          if-no-files-found: warn
+      - name: Verify tracked source unchanged
+        run: git diff --exit-code -- .

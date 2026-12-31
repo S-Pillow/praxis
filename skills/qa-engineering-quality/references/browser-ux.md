@@ -10,7 +10,7 @@ Original conditional QA guidance. Examples below are illustrative, not executed 
 
 **Counterexample:** A success banner appears without saving the record, or mouse click works while keyboard focus cannot reach control.
 
-**Observable verification:** Use actual input/key/click, wait for observable readiness, assert visible status and controlled underlying state/request. Capture viewport and evidence scope, not universal accessibility.
+**Observable verification:** Use actual input/key/click, wait for observable readiness, assert visible status and controlled underlying state/request. Capture viewport and evidence scope, not universal accessibility. Fail the step after a commit and confirm the message still reports the stored effect: [worked example](../../../knowledge/engineering-examples/OPERATION-INTEGRITY.md#the-change-committed-but-the-next-step-failed).
 
 **Sources and limits:** QA-S12, QA-S27. Reference-only observations; no upstream runtime, benchmark or blanket rights claim. See source register.
 

@@ -1,6 +1,6 @@
 # Read-only catalog search
 
-The unified catalog contains **5,500 source-preserving records** and supports concise retrieval without loading all entries into an AI context.
+The unified catalog contains **5,557 source-preserving records** and supports concise retrieval without loading all entries into an AI context.
 
 ### Agent-initiated shortlist (preferred for normal UI requests)
 
@@ -21,6 +21,8 @@ The output is a small set of source-linked **candidates**, not automatic design 
 - Audit and `preserve_identity` shortlists add further guidelines up to `--limit` when each scores at least half of the best match.
 - Platform labels are normalized ("iOS/Android/React Native" counts as mobile). Framework-labelled guidance ("React/Next.js") requires the framework to be named in the request.
 - Clearly non-visual work (backend cues and no interface cues) returns no references, with `selection_scope: non_visual_task`. A missing catalog or empty request is an error, never an empty result.
+
+**Bundled samples (v1.7).** A build shortlist may add up to two `runnable_samples` from `catalog/examples/`. `open` is the page's source file and `run` is the command that shows it in a browser, because many samples stay blank when the file is opened directly. "No 3D" excludes 3D samples, including those that only say they use WebGL.
 
 **Refinements (SPECIALIST-UIUX-03, released in v0.3).**
 - A limit on exclusive reliance ("without relying on colour alone", "don't rely solely on color", "no colour-only indicators") is not a prohibition. Colour stays in the query and palettes stay eligible; `task_signals.not_sole_reliance` lists such items. Genuine prohibitions ("do not use red") still apply.
@@ -56,3 +58,24 @@ Outputs JSON including original source ID, pinned commit, original location, lic
 - For direct single-agent execution, distinct Builder transport is N/A; the same bounded authorization/evidence intent applies.
 
 **Quality boundary:** search relevance is a heuristic, not a quality or legal clearance score. Results can have stale, source-incomplete or unverified rights metadata. The owner-approved design system takes precedence over catalog recommendations. Anti-generic diagnostics remain optional. Critique and technical audit remain distinct.
+
+## v1.7 decision-focused and vocabulary-linked resources (development)
+
+The optional `--decision` focuses the existing initial recommendation on a material decision: direction, composition, interaction, motion, graphics, typography, data-visualization, implementation, verification or icons. It does not require an extra lookup or replace agent judgment. See [decision-aware retrieval](../docs/V17-DECISION-AWARE-RETRIEVAL.md) and the [vocabulary pilot](../docs/V17-VOCABULARY-PILOT.md).
+
+The optional `--form guide|example|template|art-direction|criteria` states what kind of resource is wanted from that same lookup, with or without `--decision`. No other kind is substituted, so an empty result is a valid answer. See [resource forms](../docs/V17-RESOURCE-FORMS.md).
+
+```bash
+python scripts/recommend_design.py --decision graphics --platform web -- "shimmering underwater light"
+python scripts/search_catalog.py --id -- "open-design:templates:webgl-experience"
+```
+
+Use exact ID inspection for a materially useful related reference, within the existing lookup allowance. It returns at most one existing record, including its evidence, rights, source, keywords, related IDs and review notes. An unknown ID or conflicting explicit filter returns no record, never an unrelated keyword match. The relevance score is null because no ranking occurred. This is available even for reported-by-upstream inventory records; it does not promote them to recommendations. The native VS Code manual ID filter already supports exact IDs independently. Ordinary keyword search remains unchanged.
+
+Stable technique labels and related links require evidence; see the [source and gap register](../research/v17-design-vocabulary/SOURCE-AND-GAP-REGISTER.md). Do not assume a proposed label is implemented, rendered, or cleared for reuse.
+
+### Advisory card connections
+
+Focused recommendations and exact-ID inspection now return `advisory_context` for source-matched entries with reviewed links in `catalog/relations/advisory-cards.json`. It contains local card IDs, resource-root-relative paths and headings, plus observed implementation evidence and limits. Use the relevant card only if materially useful. This is metadata in the same response, not an automatic additional lookup, a required reading list, or a library selection. An absent mapping means no reviewed link, not no relevant guidance. Ordinary keyword search, legacy recommendations and ranking are unchanged. The native manual filter does not yet join this relation index.
+
+Template-specific search now has an initial evidence-backed vocabulary increment. Use `python scripts/search_catalog.py --type template -- "nested card borders"` to find template recipes directly; follow the related gallery example when useful. Exact-ID and focused outputs disclose whether evidence comes from a separate matching example rather than a standalone template implementation. See [template intelligence](../docs/V17-TEMPLATE-VOCABULARY.md).

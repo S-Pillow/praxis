@@ -1,0 +1,51 @@
+{
+  "npm": {
+    "three": "0.182.0",
+    "three-mesh-bvh": "0.10.1",
+    "three-bvh-csg": "0.0.19",
+    "three.quarks": "0.18.0",
+    "quarks.core": "0.18.0",
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "meshoptimizer": "1.3.0",
+    "property-graph": "4.1.0",
+    "ktx-parse": "1.1.0"
+  },
+  "bundled_in_three_bvh_csg": [
+    "cdt2d@1.0.0",
+    "robust-in-sphere@1.2.1",
+    "robust-orientation@1.2.1",
+    "binary-search-bounds@2.0.5",
+    "two-product@1.0.2",
+    "two-sum@1.0.0",
+    "robust-sum@1.0.0",
+    "robust-scale@1.0.2",
+    "robust-subtract@1.0.0"
+  ],
+  "blobs": {
+    "shared-three-r182/three.module.min.js": "261543eb54d196334b22c22e446734d253e9eb86",
+    "shared-three-r182/three.core.min.js": "db045ec27f549562a59fa5b4697ad9f04f04f782",
+    "shared-three-r182/LICENSE-THREE.txt": "cf781430404b0ae0ba7d8dea3457a3515dd7c9b9",
+    "carve-boolean-solid/lib/three-mesh-bvh.module.js": "3476fbcdbc8de0d5e20822f01f5ae68de711a921",
+    "carve-boolean-solid/lib/three-bvh-csg.module.js": "f3a1d2a2b142374fc959a576e8d7674b46ea1db6",
+    "carve-boolean-solid/LICENSE-MESH-BVH.txt": "1ef1648d29324453fcd04a27bb8c6e385f6807c8",
+    "carve-boolean-solid/LICENSE-BVH-CSG.txt": "8a8c70c7a41d7e1e9c6fa5b7bdcb16fa6872dba3",
+    "carve-boolean-solid/LICENSE-CDT2D-FAMILY.txt": "f9820d7a853cd21aca95b31fbb5fbac3eef25e9c",
+    "wake-particle-trails/lib/three.quarks.module.js": "8c1927ee8e05909d194a7d56ddf89a2c8cb3f822",
+    "wake-particle-trails/lib/quarks.core.module.js": "31e3598eed6a217920cfc29c419b43ddfbae0b3f",
+    "wake-particle-trails/LICENSE-QUARKS.txt": "890b3cad25fc3b6aeeb50c7a1c5d2a21646744f5",
+    "ascent-atmosphere/lib/bruneton-atmosphere.module.js": "70ab45ccaf6724190e37f3b740704f9d422f4915",
+    "ascent-atmosphere/lib/build.mjs": "5d2e51894082244f45495930c695cd6f87932a1c",
+    "ascent-atmosphere/LICENSE-TAKRAM.txt": "90e987ab9a4a06db5891d74f048c41e946d8d7c8",
+    "ascent-atmosphere/LICENSE-BRUNETON.txt": "ceac418bdb6742cf12d102c070863a3964ec37f5",
+    "ascent-atmosphere/LICENSE-TINY-INVARIANT.txt": "f3dcb580722abf344fe352e2ac43c5c7ac0a37cf",
+    "shared-drei-vanilla/drei-subset.module.js": "8f68440bc1f807b2d00b88722d170e4c9152793d",
+    "shared-drei-vanilla/build.mjs": "643e7dc9a2970331e3756ea6923f1a73f03557e1",
+    "shared-drei-vanilla/LICENSE-DREI-VANILLA.txt": "bfcf643396d66ac2e4ab93781eb6b8ad44463340",
+    "tare-model-weight/lib/model-tools.module.js": "a313846878cacc7ded0ac104a742e5ee5b419d38",
+    "tare-model-weight/lib/gltf-loader.module.js": "1730d8cd06be99a7b6069fa248583d5c0fca4b61",
+    "tare-model-weight/lib/build.mjs": "061fb1619d9eae636d031fcb4ee112623b8aa0b3",
+    "tare-model-weight/LICENSES.txt": "4a603b9e8de9a9129e942311956dd457cf41fd4d"
+  }
+}

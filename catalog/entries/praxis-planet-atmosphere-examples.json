@@ -1,0 +1,68 @@
+[
+  {
+    "catalog_id": "praxis:examples:ascent-atmosphere",
+    "entry_type": "example",
+    "original_name": "ASCENT",
+    "normalized_name": "ASCENT ground to space atmosphere",
+    "description": "One continuous view that climbs from 300 metres over a coastline to 20,000 kilometres. Blue sky, sunset, twilight, distance haze and the glowing edge of the planet come from one precomputed light scattering calculation rather than painted gradients. Procedural oceans, fields, woods and beaches, clouds with depth to climb through, night settlements and stars, sun height and cloud controls, and three kinds of air. Reusable atmosphere.mjs adds the planet to an existing Three.js renderer.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/bab0398e912062b7f24a7e4677d14a2dd9bf4eed/catalog/examples/ascent-atmosphere/atmosphere.mjs",
+    "source_path_or_key": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
+    "source_ref": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
+    "verified_at": "2026-12-30",
+    "source_license": "Apache-2.0 original Praxis code; bundled Takram and tiny-invariant code and Three.js under MIT, Bruneton and INRIA scattering code under BSD-3-Clause",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/bab0398e912062b7f24a7e4677d14a2dd9bf4eed/LICENSE",
+    "asset_license_status": "not_applicable",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep LICENSE-TAKRAM.txt, LICENSE-BRUNETON.txt, LICENSE-TINY-INVARIANT.txt and the shared-three-r182 notice. BSD-3-Clause does not allow using the Bruneton or INRIA names to endorse a product.",
+    "upstream_dependencies": [
+      "takram-design-engineering/three-geospatial at b012ad06d858fc035d88aacfd73f092f93c994e4, subset (MIT)",
+      "Precomputed Atmospheric Scattering, Eric Bruneton and INRIA (BSD-3-Clause)",
+      "tiny-invariant 1.3.3 (MIT)",
+      "Three.js r182 (catalog/examples/shared-three-r182; MIT)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/ascent-atmosphere/index.html",
+    "compatibility_restrictions": [
+      "Serve over HTTP and keep the sibling shared-three-r182 folder",
+      "Needs WebGL2 with float render targets; a still diagram is shown without WebGL2",
+      "Pauses to compute tables at start and when the air changes: about 3 seconds on one RX 9070 XT, about a minute in software rendering; ?bounces=2 starts faster",
+      "Below 60 km the clouds make frames about four times heavier in software rendering than the flat clouds used from orbit; sharpness drops while moving on slow devices",
+      "Invented smooth planet for visual work; not scientific, navigation or flight data",
+      "Automated checks use Chromium with software rendering; the owner also ran it once in Firefox on an RX 9070 XT. No Safari, slower graphics card, physical phone or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "atmospheric scattering",
+      "physically based sky",
+      "Rayleigh and Mie scattering",
+      "realistic sunset",
+      "twilight sky",
+      "blue sky",
+      "planet from space",
+      "planetary horizon",
+      "glowing atmosphere edge",
+      "ground to orbit camera",
+      "climb from ground to space",
+      "altitude slider",
+      "aerial perspective",
+      "distance haze",
+      "procedural planet",
+      "procedural clouds",
+      "sun position control",
+      "alien sky",
+      "dust storm sky",
+      "precomputed lookup tables"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:vesper-living-atmosphere",
+      "praxis:examples:landscape-motion-optional"
+    ],
+    "review_notes": "Observed 2026-12-30 in Chromium with software rendering: day sky blue, low sky after sunset red and orbital sky black by pixel measurement; every control, keyboard, drag, opt-in climb with pause, live reduced-motion change, three air types, repeated unmount and mount, lost context, no-WebGL diagram and phone layout. Upstream data tables, star catalog and download addresses are not included.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

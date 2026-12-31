@@ -1,51 +1,51 @@
 {
-  "framework_version": "8.11",
-  "source_filename": "Neutral_AIPF_v8_11.docx",
-  "source_sha256": "5dd85d892c9ad6725aacda763aa567b87b7681cd9c4806537424baa504ba09f6",
+  "framework_version": "8.12",
+  "source_filename": "Neutral_AIPF_v8_12_final.docx",
+  "source_sha256": "ab0254a51dac238adc9c0fb567e21828afd0be8e20f0b76d1af334b9ae4567bf",
   "projection_command": "pandoc -f docx -t gfm --wrap=none",
-  "projection_full_markdown_sha256": "b7fe3fc32e6c2efbeda68af9ca7119bfdf138d16395ad663fcd3c9ba5415e4ba",
+  "projection_full_markdown_sha256": "ed01643faeb850a519e0ec043887417d118b39100af0f47c2f2c4b62b055cb56",
   "files": [
     {
       "path": "overview.md",
       "first_line": 1,
       "last_line": 10,
-      "sha256": "03c2ce9457c1ef718812b7c7bcde77f9aa109deee539260d38e2242624f71d36"
+      "sha256": "6d305ecc53bff4b3541a40d2b6ebed8e38200c2d0a42ec356c1e439c7ed4fdad"
     },
     {
       "path": "operational-entry.md",
       "first_line": 11,
       "last_line": 42,
-      "sha256": "750e5d05bbc8466b05e7edb352a92b928525d9fd638c74b527a7609865ee8c70"
+      "sha256": "4af9ca673b4d5fcd2000acb1712b5343f9ee9326c5703f16ce2ad84a6d2f0c78"
     },
     {
       "path": "maintenance.md",
       "first_line": 43,
       "last_line": 58,
-      "sha256": "0724c0b68bc0b3264cd325968ffbe2b066e97a2750553e69df6c06698a13fd54"
+      "sha256": "3800b9b5e57ad158c8903b29c88924adaba19c43e03ecbcc0d8c3386cfde7ba8"
     },
     {
       "path": "core/sections-1-4.md",
       "first_line": 59,
       "last_line": 207,
-      "sha256": "60028e146b091165b309298efc984c27d35e423f9803ca4d0f96c2117eb12c82"
+      "sha256": "898bc0734dc53e598d9c3153855defaa78f4b0cad928ba07c0a366ce645b25c4"
     },
     {
       "path": "core/sections-5-10.md",
       "first_line": 208,
       "last_line": 589,
-      "sha256": "29c3465461495bc04da1040e542c811ca131195f3db7b46c27b540f617e81e20"
+      "sha256": "43a3317f689631d66354c00773dc3e9678f2a4f9123961537982e8bae3de0065"
     },
     {
       "path": "paths/11-new-application.md",
       "first_line": 590,
       "last_line": 613,
-      "sha256": "106aed898d1e4b87724ff232d45c4209436cdde4f3f080c51b59bf8cbcb76cb3"
+      "sha256": "f0d9d2ef8b0083b29b98358ceea366324a0f4a23a1387261fa65ce0ee0711972"
     },
     {
       "path": "paths/12-existing-application.md",
       "first_line": 614,
       "last_line": 639,
-      "sha256": "d8e08d7be5cfb85c944660b877052655de6b5f16de9473331becebbc3ed4aa4c"
+      "sha256": "6313f7bd333241d01a29cdc9f0cd176b6b04a9ed6c3e80a8907ff3ac5658a5af"
     },
     {
       "path": "paths/13-documentation.md",
@@ -57,13 +57,13 @@
       "path": "paths/14-ui.md",
       "first_line": 695,
       "last_line": 840,
-      "sha256": "2cc29dae4cb241d8a6cc4eec8a633d24aff3a962ca5011f786fb81ad7651dbb0"
+      "sha256": "f3c0fb4f8bf904f8fb9c4a6ab782534085ee68c0f7c4ec67b1c4628e47f0232e"
     },
     {
       "path": "paths/15-evidence-integrity.md",
       "first_line": 841,
       "last_line": 899,
-      "sha256": "3d1e7427559a1aa993b0929669109bcec7f19347a7d615cfd51c59825ca96eb1"
+      "sha256": "36a5d8753886e3fae858e39e0e0660151dcc96dc8e01a73e0cede022b3c28430"
     },
     {
       "path": "paths/16-desktop-packaged.md",
@@ -93,19 +93,19 @@
       "path": "paths/20-release-reconciliation.md",
       "first_line": 1064,
       "last_line": 1115,
-      "sha256": "15bf88779d013236abec2529456b9c617f6acda2b99ed0e8a0c958ab41689433"
+      "sha256": "d65f0fd7b3cdb5372525b6201d01fa6db25c98376812761b04f8d12a170e3942"
     },
     {
       "path": "paths/21-orchestration-capability.md",
       "first_line": 1116,
       "last_line": 1255,
-      "sha256": "1ad287892d1faa9ec25ab6db01f36b753142565d65cf8297ecf2a7e0105fb116"
+      "sha256": "e4e9792a83fd1c6ccc782d2e895ec5c878d9a120dcd62a3dcc35ac611273ba92"
     },
     {
       "path": "shared/preflight.md",
       "first_line": 1256,
       "last_line": 1281,
-      "sha256": "8631baf2f4d3991a5ed36cabf410e30be95b2a292ef9eed5e95b57189d5f69d5"
+      "sha256": "5410898093ec1607157500b96e1579bdc2e4fd2193ed1f13fb519be72f2c127c"
     },
     {
       "path": "shared/project-control-record.md",
@@ -123,7 +123,7 @@
       "path": "shared/templates-t1-t8.md",
       "first_line": 1347,
       "last_line": 1394,
-      "sha256": "085af08312d3403e632f60d2699b73c02b7b9df89931789a888f929bc44dcd0c"
+      "sha256": "33a64f247063c3f70bfebeca8027cac884ca59e57a1439d039e25f7f5140eb20"
     },
     {
       "path": "bottom-line.md",
@@ -134,8 +134,8 @@
     {
       "path": "changelog.md",
       "first_line": 1403,
-      "last_line": 1454,
-      "sha256": "3cb05dbb4e581108180d36c9e57feaca35ae78d10025c2ccb0dd435c0af6f9f9"
+      "last_line": 1455,
+      "sha256": "1f562286480d4d944de45b4da92460c87cd0db0581513dfe829ab1ab1b17bd39"
     }
   ]
 }

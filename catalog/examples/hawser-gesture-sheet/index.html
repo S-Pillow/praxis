@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HAWSER / A harbour you can handle</title>
+<style>
+:root{color-scheme:light;--ink:#1d2b3a;--soft:#4c5d6c;--water:#cfe3e8;--deep:#e9f2f1;--land:#ead9a8;--mark:#b0126f;--sheet:#fbfcfa;--line:#c3cfd2;color:var(--ink);background:var(--water);font:16px/1.45 "Gill Sans","Gill Sans MT","Trebuchet MS",Calibri,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+main{position:fixed;inset:0;overflow:hidden}
+#chart{position:absolute;inset:0;width:100%;height:100%;transform-origin:62% 30%}
+#shade{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none}
+.side{position:absolute;right:clamp(16px,3vw,40px);top:clamp(14px,3vw,34px);width:min(420px,calc(100vw - 32px));display:grid;gap:18px;pointer-events:none}.side>*{pointer-events:auto}.place{text-align:right}
+h1{font-size:clamp(30px,4.6vw,60px);font-weight:400;line-height:1;margin:0;letter-spacing:-.01em}.place p{margin:6px 0 0}
+.tide{background:var(--sheet);border:1px solid var(--ink);overflow:hidden}
+.tide output{display:flex;justify-content:space-between;padding:8px 14px 0;font-size:15px}.tide output b{font-weight:600;font-variant-numeric:tabular-nums}
+#strip{position:relative;height:84px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}#strip:active{cursor:grabbing}#strip svg{position:absolute;left:50%;top:0;height:84px;overflow:visible;will-change:transform}
+#strip:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--mark);z-index:1}
+#sheet{position:absolute;left:clamp(0px,3vw,40px);bottom:-160px;width:min(430px,100vw);background:var(--sheet);border:1px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;display:flex;flex-direction:column;will-change:transform}
+#handle{flex:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;padding:10px 20px 14px}#handle:active{cursor:grabbing}
+#grip{display:block;width:100%;border:0;background:none;padding:6px 0 10px;cursor:inherit;touch-action:none}#grip span{display:block;width:52px;height:5px;border-radius:3px;background:var(--soft);margin:auto}
+#handle h2{font-size:24px;font-weight:400;line-height:1.15;margin:0}#handle p{margin:2px 0 0;color:var(--soft)}
+#body{overflow:auto;overscroll-behavior:contain;padding:0 20px 20px;border-top:1px solid var(--line)}
+ul{position:relative;list-style:none;margin:0;padding:0}li{position:relative;touch-action:pan-y;padding:14px 0;border-bottom:1px solid var(--line);background:var(--sheet);cursor:grab;user-select:none;-webkit-user-select:none;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+li strong{font-weight:600;font-size:18px}li span{color:var(--soft);grid-column:1}li button{grid-column:2;grid-row:1/3}
+button{font:inherit;color:inherit}li button,.foot button{min-height:44px;padding:8px 16px;border:1px solid var(--soft);border-radius:6px;background:none;cursor:pointer}
+.foot{display:flex;gap:10px;flex-wrap:wrap;padding-top:18px}#hold{position:relative;overflow:hidden;border-color:var(--mark);color:var(--mark);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#hold i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;background:var(--mark);color:#fff;clip-path:inset(0 100% 0 0);transition:clip-path .2s cubic-bezier(.23,1,.32,1)}#hold[data-holding] i{clip-path:inset(0);transition:clip-path var(--hold) linear}
+button:disabled{opacity:.45;cursor:default}#say{min-height:1.5em;margin:14px 0 0;color:var(--soft)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}#strip:focus-visible,#grip:focus-visible{outline-offset:-3px}
+@media (max-width:760px){.place p{display:none}#sheet{left:0}.side{gap:8px}}
+</style></head><body><main>
+<svg id="chart" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Chart of an invented harbour. The sandbanks cover and uncover as the tide changes.">
+<rect width="1200" height="800" fill="#cfe3e8"/><path fill="#e9f2f1" d="M250 0C300 150 240 260 360 340S700 380 760 520 980 700 1200 690V0Z" opacity=".75"/>
+<g id="banks" fill="#a9c79a" stroke="#1d2b3a" stroke-dasharray="3 5"></g>
+<g fill="#ead9a8" stroke="#1d2b3a" stroke-width="1.6"><path d="M0 0H170C210 90 130 170 190 250S330 330 300 430 120 520 150 640 90 760 60 800H0Z"/><path d="M1200 210C1120 190 1090 260 1010 250S900 330 940 400 1060 430 1090 520 1160 560 1200 550Z"/><path d="M560 640c40-34 110-20 120 14s-60 60-104 44-46-32-16-58Z"/></g>
+<g fill="none" stroke="#6c98a5"><path d="M330 0C370 160 320 240 430 310S770 350 840 490 1040 640 1200 630"/><path d="M450 0C480 130 450 200 540 250S860 300 920 430 1080 570 1200 575"/></g>
+<g fill="#1d2b3a" font-size="15" id="depths"></g>
+<g stroke="#b0126f" fill="none"><path stroke-dasharray="14 7" d="M420 800C470 640 560 540 700 470S800 260 700 0"/><circle cx="560" cy="180" r="92"/><circle cx="560" cy="180" r="80" stroke-dasharray="1 5.98" stroke-width="7"/><path d="M560 76V284M456 180H664"/></g>
+<g fill="#b0126f"><path d="M952 372l10-34 10 34a10 10 0 1 1-20 0Z"/><path d="M640 634l8-28 8 28a8 8 0 1 1-16 0Z"/></g>
+</svg><div id="shade"></div>
+<div class="side"><div class="place"><h1>Sallow Haven</h1><p>Throw the tide strip. Pull up the sheet.<br>Swipe a boat away.</p></div>
+<section class="tide" aria-label="Tide"><output id="tideText" for="strip"><span id="clock"></span><b id="height"></b></output>
+<div id="strip" tabindex="0" role="slider" aria-label="Time of day" aria-valuemin="0" aria-valuemax="24"><svg width="1920" height="84" aria-hidden="true"><path id="wave" fill="#cfe3e8" stroke="#1d2b3a"/><g id="hours" font-size="13" fill="#1d2b3a" text-anchor="middle"></g></svg></div></section></div>
+<section id="sheet" aria-labelledby="title"><div id="handle"><button id="grip" type="button" aria-controls="body" aria-expanded="true" aria-label="Arrivals sheet. Press to open or close, arrow keys to resize."><span></span></button><h2 id="title">Arrivals</h2><p id="count"></p></div>
+<div id="body"><ul id="boats"></ul><div class="foot"><button id="undo" type="button" disabled>Undo</button><button id="hold" type="button"><span>Hold to clear all</span><i aria-hidden="true">Hold to clear all</i></button></div><p id="say" role="status"></p></div></section>
+</main><noscript><p style="position:fixed;bottom:0;background:#fff;padding:1em">This study needs JavaScript.</p></noscript><script type="module" src="./app.mjs"></script></body></html>

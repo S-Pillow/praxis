@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MELD / Shapes that flow together</title>
+<style>
+:root{color-scheme:light;--ink:#18231f;--wall:#c4ccc4;--mark:#1f3fbf;background:var(--wall);color:var(--ink);font:16px/1.4 Optima,Candara,"Noto Sans",source-sans-pro,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;display:grid;grid-template-columns:264px minmax(0,1fr)}
+.stage{position:relative;min-height:100vh;overflow:hidden;order:2}canvas,.still{position:absolute;inset:0;width:100%;height:100%;display:block}canvas{cursor:grab;touch-action:pinch-zoom}canvas:active{cursor:grabbing}
+#dot{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--mark);border:2px solid #fff;pointer-events:none}
+#status:not(:empty){position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:min(42ch,calc(100% - 32px));padding:18px 22px;background:#fff;margin:0}
+fieldset{border:0;margin:0;padding:28px 24px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ink);border:1px solid var(--ink)}.pick label{position:relative;background:var(--wall)}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:block;padding:9px 4px;text-align:center}.pick input:checked+span{background:var(--ink);color:#fff}.pick.five label:nth-child(-n+3){grid-row:1}.pick.five{grid-template-columns:repeat(6,1fr)}.pick.five label{grid-column:span 2}.pick.five label:nth-child(n+4){grid-column:span 3}
+.slide{display:grid;gap:2px}input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--mark)}output{float:right}
+.tick{display:flex;gap:10px;align-items:center;min-height:30px}.tick input{width:20px;height:20px;margin:0;accent-color:var(--mark)}
+button{padding:10px 14px;border:1px solid var(--ink);border-radius:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.pick input:focus-visible+span,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--mark);outline-offset:2px}canvas:focus-visible{outline-offset:-4px}
+@media(max-width:760px){body{grid-template-columns:1fr}.stage{order:0;min-height:58vh}fieldset{padding:18px}}
+</style>
+<script type="importmap">{"imports":{"three":"../shared-three-r182/three.module.min.js"}}</script>
+</head><body>
+<main class="stage">
+<svg id="still" class="still" viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a smooth white sculpture made of rounded shapes that run together"><path fill="#c4ccc4" d="M0 0h800v700H0z"/><ellipse cx="430" cy="585" rx="230" ry="34" fill="#a3aca3"/><path fill="#f1efe8" d="M250 585c-30-70 0-120 60-130 0-60 20-90 50-110-40-60-20-150 50-160 80-6 110 70 90 130 10-40 50-60 74-30 22 32 6 140-10 190 10 60-24 110-94 110z"/><circle cx="412" cy="262" r="34" fill="#c4ccc4"/><circle cx="430" cy="462" r="52" fill="#cfcdc4"/></svg>
+<canvas id="view" tabindex="0" hidden role="img" aria-label="A sculpture of rounded shapes. Drag a piece to move it, or use arrow keys. Hold Shift with arrow keys to look around."></canvas><span id="dot" hidden></span>
+<p id="status" role="status">Loading. This study needs WebGL2 and must be opened through a local web server.</p>
+</main>
+<fieldset id="controls" disabled>
+<div class="pick five" role="radiogroup" aria-label="Piece to work on"><label><input type="radio" name="piece" value="0" checked><span>Ball</span></label><label><input type="radio" name="piece" value="1"><span>Ring</span></label><label><input type="radio" name="piece" value="2"><span>Block</span></label><label><input type="radio" name="piece" value="3"><span>Rod</span></label><label><input type="radio" name="piece" value="4"><span>Hollow</span></label></div>
+<label class="slide"><span>Its size</span><input id="size" type="range" min="25" max="120" value="100"></label>
+<label class="tick"><input id="carve" type="checkbox"> Carve it out instead of adding</label>
+<label class="slide"><span>Seams <output id="softOut"></output></span><input id="soft" type="range" min="0" max="140" value="45"></label>
+<div class="pick" role="radiogroup" aria-label="Material"><label><input type="radio" name="look" value="porcelain" checked><span>Porcelain</span></label><label><input type="radio" name="look" value="wax"><span>Wax</span></label><label><input type="radio" name="look" value="bronze"><span>Bronze</span></label></div>
+<label class="slide"><span>Walk around <output id="turnOut"></output></span><input id="turn" type="range" min="-180" max="180" value="18"></label>
+<button id="motion" type="button">Let it drift</button><button id="reset" type="button">Start over</button>
+</fieldset>
+<script type="module" src="./scene.mjs"></script></body></html>

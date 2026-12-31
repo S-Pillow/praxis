@@ -1,6 +1,6 @@
 # **Chapter 20 - Release Evidence and Ground-State Reconciliation Path**
 
-When to use: Section 8 Release and reconciliation state activates this chapter: release, formal acceptance, external delivery, a demo used as acceptance/release evidence, or mixed-source evidence; a board, report, artifact stamp, release note, or claim may be stale; an operator-only gate remains; or explicit ground-state reconciliation is required. Routine implementation, informal sprint/demo feedback, and ordinary handoff do not activate the full chapter solely because they contain a completion claim. They still use Blocks B1-B3 and the verification fields in T1/T6 as applicable.
+When to use: apply Section 8 Order 5 Release and reconciliation state. Mixed-source evidence is assessed under that rule; ordinary implementation, informal sprint/demo feedback, and ordinary handoff still use Blocks B1-B3 and the verification fields in T1/T6 as applicable.
 
 Companion chapters: composes with every releasing work path in Chapters 11-18.
 
@@ -10,7 +10,7 @@ When this chapter activates, define each material gate with: observable by (agen
 
 The canonical evidence ledger records per material gate: claim or gate, status, Block B1 attribution, evidence source/provenance, verification method, verification result, acceptance interpretation, owner, Block B3 identity, retained location, and recheck trigger. For carried evidence, also record verified surface, controlling dependencies, environment or artifact identity, invalidation conditions, recheck method, and transferability. When the Section 7 verification-independence rule applies, record the independent observer/surface or the explicit reason self-observed evidence is sufficient.
 
-Artifact proportionality. A compact known-pattern change records only the affected evidence row or rows in the Project Control Record or handoff. A full observability matrix is required when multiple observers, mixed evidence, release acceptance, stale claims, or operator-only gates make ownership or closure non-obvious. Do not create empty ledger rows for unaffected gates.
+Artifact proportionality. A compact known-pattern change records only the affected evidence row or rows in the Project Control Record or handoff. A full observability matrix is required when material gate ownership or closure is non-obvious under the activated Chapter 20 controls (for example, multiple observers, mixed-source evidence meeting Section 8 Order 5, release acceptance, stale claims, or operator-only gates). Do not create empty ledger rows for unaffected gates.
 
 Verified surface means the smallest user-, operator-, integration-, artifact-, or system-observable behavior the evidence supports, including material environment and dependency assumptions; it is not automatically the file implementing that behavior. Invalidate evidence only when the current authorization unit changes that behavior, a controlling dependency/configuration, the containing artifact, an environment assumption, or the factual claim supported.
 
