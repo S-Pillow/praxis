@@ -1,9 +1,9 @@
 {
   "version": 1,
   "parent": "c1a109d480f73f1601153133ed507d00fabca864",
-  "source_commit": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+  "source_commit": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
   "source_path": "catalog/examples/p1-interactions.html",
-  "source_blob_sha1": "a2a68b9137745fe86ec53177b117cef33e5f8f2d",
+  "source_blob_sha1": "4b6ffe1aa0b4350c8e7fe8bda9341e7c590a49e7",
   "source_license": "Apache-2.0",
   "scope": "Three original local reference studies; not imported components or production application approval.",
   "local_browser_check": {

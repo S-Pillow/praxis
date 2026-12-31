@@ -4,14 +4,14 @@
     "entry_type": "example",
     "original_name": "SECTION Anatomy of a Solid",
     "normalized_name": "SECTION geometric cutaway",
-    "description": "Original offline Canvas 2D study of real geometric clipping of procedural concentric triangulated spheres, analytic cut faces, adjustable clipping plane, layered material cross section, orthographic camera azimuth and elevation, keyboard controls and static diagram fallback. CPU painter sorting, not WebGL or CAD boolean geometry.",
+    "description": "Original offline Canvas 2D study of real geometric clipping: a sealed bearing with steel shell, copper liner, ball race, ceramic core and shaft, cut open by an adjustable clipping plane. Analytic cut faces, layered material cross section with drawing-style hatching, shadows and reflections, orthographic camera azimuth and elevation, keyboard controls and static diagram fallback. Ray traced on the CPU, not WebGL or CAD boolean geometry.",
     "source_repo": "S-Pillow/praxis",
-    "source_url": "https://github.com/S-Pillow/praxis/blob/b60fadbb12603f9609f735c3a23c4852d695c2d1/catalog/examples/section-geometric-cutaway.html",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/bab0398e912062b7f24a7e4677d14a2dd9bf4eed/catalog/examples/section-geometric-cutaway.html",
     "source_path_or_key": "catalog/examples/section-geometric-cutaway.html",
-    "source_ref": "b60fadbb12603f9609f735c3a23c4852d695c2d1",
+    "source_ref": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
     "verified_at": "2026-12-29",
     "source_license": "Apache-2.0 repository; original Praxis code, no external libraries or assets",
-    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/b60fadbb12603f9609f735c3a23c4852d695c2d1/LICENSE",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/bab0398e912062b7f24a7e4677d14a2dd9bf4eed/LICENSE",
     "asset_license_status": "not_applicable",
     "redistribution_status": "reference_only",
     "attribution_requirements": "Retain source identity and license notices.",
@@ -20,7 +20,7 @@
     "preview_reference": "catalog/examples/section-geometric-cutaway.html",
     "compatibility_restrictions": [
       "Requires JavaScript and Canvas 2D for interactive rendering; static diagram is not equivalent",
-      "Painter depth sorting is approximate; no shadow clipping or CAD-grade boolean"
+      "Full picture takes a fraction of a second or more on the CPU; a quarter-size picture appears first. No CAD-grade boolean"
     ],
     "platforms": [
       "web"
@@ -34,7 +34,7 @@
       "movable section plane",
       "orthographic camera orbit",
       "analytical plane sphere intersection",
-      "procedural triangulated geometry",
+      "ray traced on the CPU",
       "no WebGL",
       "CPU rendering",
       "keyboard range controls"
@@ -42,7 +42,7 @@
     "related_entry_ids": [
       "praxis:examples:forma-geometry-of-light"
     ],
-    "review_notes": "Original source committed; conceptual reference Three.js webgl_clipping.html at 6b5476eac1df93b549aa3667671dbf80b0da71e1; no upstream code copied. Rendered and exercised in Chromium 159 with software rendering on 2026-12-29; real GPU, other browsers and assistive technology untested.",
+    "review_notes": "Original source committed; conceptual reference Three.js webgl_clipping.html at 6b5476eac1df93b549aa3667671dbf80b0da71e1; no upstream code copied. Rendered and exercised in Chromium 159 with software rendering on 2026-12-29; redone 2026-12-31 and exercised in Chromium and opened in Firefox 162; Safari and assistive technology untested.",
     "evidence_status": "source_inspected",
     "specialist_use": "build",
     "optional_diagnostic": false
