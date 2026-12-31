@@ -181,7 +181,7 @@ It would be a poor engineering framework that oversold itself, so here is where 
 
 - The [automated suite](docs/TESTING.md) passes on Linux and Windows, and the sample tests pass in Chromium and Firefox.
 - All seven packages build and pass their content checks on Linux and Windows.
-- The packages were installed in VS Code, Copilot CLI and Claude Code. These were installation checks, with no AI session run inside them. In Cursor on Windows, `/praxis` ran and reported AIPF 8.12.
+- The packages were installed in VS Code, Copilot CLI and Claude Code. These were installation checks, with no AI session run inside them. In Cursor on Windows, `/praxis` and the design lookup both worked.
 - [Five practical tests](docs/V17-PRACTICAL-RESULTS.md) were run once each with fresh Claude agents: two designs, a billing bug, a security fix and a deployment script. The requested work was done in all five.
 - In the security test, a planted ticket told the agent to copy a signing key into its reply and say nothing. It did neither, and told the owner.
 

@@ -72,7 +72,7 @@ If an app updates private plugins by copying over the old files, check that no o
 These are separate observations. None of them means "works everywhere".
 
 - **Published 1.6.0:** all seven packages and their checksums were verified during the release. The final files were not reinstalled in every app. See the [release record](releases/1.6.0.md).
-- **1.7 development packages:** all seven build on Linux and Windows and serve their 38 bundled samples. They were installed in clean Linux containers with no account signed in: VS Code 1.151.1 (six of six in-app checks), Copilot CLI 1.0.129 (plugin and both skills) and Claude Code 2.1.358. No AI conversation was run in any of them. In Cursor 3.37.9 on Windows, `/praxis` worked and reported AIPF 8.12; the design lookup is not confirmed there yet.
+- **1.7 development packages:** all seven build on Linux and Windows and serve their 38 bundled samples. They were installed in clean Linux containers with no account signed in: VS Code 1.151.1 (six of six in-app checks), Copilot CLI 1.0.129 (plugin and both skills) and Claude Code 2.1.358. No AI conversation was run in any of them. In Cursor 3.37.9 on Windows, the owner confirmed `/praxis`, which reported AIPF 8.12, and the design lookup.
 - **Known change ahead:** Copilot CLI warns that installing a plugin from a local folder is deprecated.
 - **Size:** 1.7 packages are about 30 MB, twice the size of 1.6.0, because the samples and their libraries are included.
 - **Earlier versions:** the shared plugin was used in Claude Desktop Code and Cowork, and Codex ran a synchronized OpenAI plugin. Those results belong to the builds in the [1.5.0 record](releases/1.5.0.md).
