@@ -53,6 +53,10 @@ The compiling came from switching a clipping plane on and off. The camera now st
 - Phone-sized window in Chromium for the four new looks.
 - The DOORWAY crossing check now averages 16-pixel blocks, so grass cancels out, and compares the step through the door with an ordinary step of the same length. An ordinary step differs by about 2.7 levels. Three deliberate faults each failed it: a 25 cm sideways shift (5.6), a 50 cm leap ahead (8.3) and 12 percent more brightness (7.1).
 
+## Tried by Steven
+
+On 2026-12-31 Steven tried the five refined samples on their own PC in Firefox and reported that they all run very well. On a phone, all but DOORWAY ran without a stutter. DOORWAY's fix has not been tried on the phone yet.
+
 ## Not established
 
-Real graphics card speed, Safari and screen readers. Which phone and browser Steven used is not recorded.
+Measured frame rates on a graphics card or phone, Safari and screen readers. Which phone and browser Steven used is not recorded.
