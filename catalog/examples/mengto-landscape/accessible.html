@@ -232,8 +232,29 @@ const starLayers=[];
 /* ------------------------------------------------------------------ *
  * 4.  terrain — a polar grid so resolution follows the lens
  * ------------------------------------------------------------------ */
-const AN=620,RN=48,R0=1.6,R1=760;
+const AN=620,RN=72,R0=1.6,R1=760;
 const terrainMat=new T.MeshLambertMaterial({vertexColors:true});
+/* Praxis: upstream never saw its ground, so it had no texture and was too pale.
+   Soil and dry grass are mixed per pixel, darkest under the blades. */
+
+terrainMat.onBeforeCompile=sh=>{
+  
+  sh.vertexShader='varying vec3 vSpot;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvSpot=position;');
+  sh.fragmentShader=`varying vec3 vSpot;
+    float sH(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+    float sN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(sH(i),sH(i+vec2(1,0)),f.x),mix(sH(i+vec2(0,1)),sH(i+vec2(1,1)),f.x),f.y);}
+  `+sh.fragmentShader.replace('#include <color_fragment>',`
+    #include <color_fragment>
+    float away=length(vSpot.xz);
+    /* each layer fades out before it gets finer than a pixel */
+    float grain=mix(.5,sN(vSpot.xz*7.),1.-smoothstep(60.,150.,length(vViewPosition)));
+    float patchy=sN(vSpot.xz*.55)*.6+sN(vSpot.xz*1.7+9.)*.4, broad=sN(vSpot.xz*.035+4.)*.6+sN(vSpot.xz*.11)*.4;
+    vec3 soil=mix(vec3(.52,.40,.27),vec3(.50,.60,.27),smoothstep(.34,.62,patchy+(grain-.5)*.5));
+    soil*=.62+.62*grain;
+    diffuseColor.rgb*=mix(mix(vec3(.42,.52,.26),vec3(.95,.86,.58),smoothstep(.3,.72,broad)),soil,1.-smoothstep(70.,190.,away));
+  `);
+};
 const ROCK=new T.Color(0x8a8272),GRASS=new T.Color(0x66703c),
       SAND=new T.Color(0xbcae86),DARK=new T.Color(0x4a5230);
 const terrain=(function(){
@@ -262,9 +283,12 @@ const terrain=(function(){
   for(let r=0;r<RN;r++)for(let a=0;a<AN;a++){
     const a1=(a+1)%AN;
     const a0=r*AN+a, b0=r*AN+a1, a2=(r+1)*AN+a, b2=(r+1)*AN+a1;
-    /* wind it this way round or you see the sky through the ground */
-    idx.push(a0,b2,b0, a0,a2,b2);
+    /* Praxis: upstream winds these the other way, which hides the ground from above and shows the sky through it */
+    idx.push(a0,b0,b2, a0,b2,a2);
   }
+  /* Praxis: close the small hole the first ring leaves around the center */
+  pos.push(0,landH(0,0),0);col.push(col[0],col[1],col[2]);
+  for(let a=0;a<AN;a++)idx.push((RN+1)*AN,(a+1)%AN,a);
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
   g.setAttribute('color',new T.Float32BufferAttribute(col,3));
@@ -461,7 +485,7 @@ function applyState(A,B,t){
   scene.fog.color.copy(CUR.fog.copy(A.fog).lerp(B.fog,t));
   scene.fog.near=lerpN(A.fogN,B.fogN,t);scene.fog.far=lerpN(A.fogF,B.fogF,t);
   terrainMat.color.copy(CUR.ground.copy(A.ground).lerp(B.ground,t));
-  stoneMat.color.copy(CUR.ground).multiplyScalar(0.50);
+  stoneMat.color.copy(CUR.ground).multiplyScalar(0.27);
   grassMesh.material.color.copy(CUR.grass.copy(A.grass).lerp(B.grass,t));
   for(let i=0;i<6;i++)CUR.sky[i].copy(A.sky[i]).lerp(B.sky[i],t);
   paintSky(CUR.sky);

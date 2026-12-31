@@ -88,10 +88,16 @@ jobs:
           path: release-artifacts/
           if-no-files-found: error
           retention-days: 30
+  # A pull request to main runs these through sample-tests.yml itself.
+  samples:
+    if: github.event_name != 'pull_request'
+    uses: ./.github/workflows/sample-tests.yml
+    with:
+      ref: ${{ format('refs/tags/{0}', github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name) }}
   # Read-only. Shows the owner exactly what the next job is asking to publish.
   candidate:
     if: github.event_name != 'pull_request'
-    needs: validate
+    needs: [validate, samples]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:

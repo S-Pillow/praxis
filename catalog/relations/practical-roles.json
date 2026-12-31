@@ -288,30 +288,30 @@
     },
     "praxis:examples:caption-reveal": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+      "source_ref": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
       "catalog_source_path": "catalog/examples/p1-interactions.html#caption-reveal",
       "role": "interaction_study",
       "observed": "Working study of one interaction.",
       "inspected_source_path": "catalog/examples/p1-interactions.html",
-      "inspected_source_blob": "a2a68b9137745fe86ec53177b117cef33e5f8f2d"
+      "inspected_source_blob": "4b6ffe1aa0b4350c8e7fe8bda9341e7c590a49e7"
     },
     "praxis:examples:directional-reveal": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "source_ref": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
       "catalog_source_path": "catalog/examples/expressive-interactions.html#directional-reveal",
       "role": "interaction_study",
       "observed": "Working study of one interaction.",
       "inspected_source_path": "catalog/examples/expressive-interactions.html",
-      "inspected_source_blob": "d7013ed46d9ab5ab2301cf2e66636b11863842f2"
+      "inspected_source_blob": "01d7ba4727ad8fffc02bb805e2fec9802d057ccc"
     },
     "praxis:examples:expanding-gallery": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "source_ref": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
       "catalog_source_path": "catalog/examples/expressive-interactions.html#expanding-gallery",
       "role": "interaction_study",
       "observed": "Working study of one interaction.",
       "inspected_source_path": "catalog/examples/expressive-interactions.html",
-      "inspected_source_blob": "d7013ed46d9ab5ab2301cf2e66636b11863842f2"
+      "inspected_source_blob": "01d7ba4727ad8fffc02bb805e2fec9802d057ccc"
     },
     "praxis:examples:forma-geometry-of-light": {
       "source_repo": "S-Pillow/praxis",
@@ -324,30 +324,30 @@
     },
     "praxis:examples:lumen-product-showcase": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "e67528d589e52625443dee7e5120efe75dc76784",
+      "source_ref": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
       "catalog_source_path": "catalog/examples/lumen-product-showcase.html",
       "role": "complete_composition",
       "observed": "Working full composition; study hierarchy, narrative and behavior together.",
       "inspected_source_path": "catalog/examples/lumen-product-showcase.html",
-      "inspected_source_blob": "079c262fb2fe65cc710f537c81be8d4e0ff6d54f"
+      "inspected_source_blob": "2fc22077b7b9b984ef0b2cc03acc83a353fdd8da"
     },
     "praxis:examples:magnetic-control": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+      "source_ref": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
       "catalog_source_path": "catalog/examples/p1-interactions.html#magnetic-control",
       "role": "interaction_study",
       "observed": "Working study of one interaction.",
       "inspected_source_path": "catalog/examples/p1-interactions.html",
-      "inspected_source_blob": "a2a68b9137745fe86ec53177b117cef33e5f8f2d"
+      "inspected_source_blob": "4b6ffe1aa0b4350c8e7fe8bda9341e7c590a49e7"
     },
     "praxis:examples:masked-glyph": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "f89e8134f7b0d3c4d8bbd644d8ec4735df730f96",
+      "source_ref": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
       "catalog_source_path": "catalog/examples/p1-interactions.html#masked-glyph",
       "role": "interaction_study",
       "observed": "Working study of one interaction.",
       "inspected_source_path": "catalog/examples/p1-interactions.html",
-      "inspected_source_blob": "a2a68b9137745fe86ec53177b117cef33e5f8f2d"
+      "inspected_source_blob": "4b6ffe1aa0b4350c8e7fe8bda9341e7c590a49e7"
     },
     "praxis:examples:mercury-liquid-surface": {
       "source_repo": "S-Pillow/praxis",
@@ -405,12 +405,12 @@
     },
     "praxis:examples:text-scramble": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7",
+      "source_ref": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
       "catalog_source_path": "catalog/examples/expressive-interactions.html#text-scramble",
       "role": "interaction_study",
       "observed": "Working study of one interaction.",
       "inspected_source_path": "catalog/examples/expressive-interactions.html",
-      "inspected_source_blob": "d7013ed46d9ab5ab2301cf2e66636b11863842f2"
+      "inspected_source_blob": "01d7ba4727ad8fffc02bb805e2fec9802d057ccc"
     },
     "praxis:examples:undertow-current-field": {
       "source_repo": "S-Pillow/praxis",
@@ -441,12 +441,12 @@
     },
     "praxis:examples:section-geometric-cutaway": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "b60fadbb12603f9609f735c3a23c4852d695c2d1",
+      "source_ref": "55b0cb7576312ef0328321a49370d19b9947b1c5",
       "catalog_source_path": "catalog/examples/section-geometric-cutaway.html",
       "role": "graphics_study",
       "observed": "Source implements a focused geometric clipping study with projected triangular surfaces and analytic section disks. Painter sorting is approximate; not a full composition, WebGL renderer, or CAD boolean. Rendered and exercised in Chromium 159 with software rendering on 2026-12-29; real GPU, other browsers and assistive technology untested.",
       "inspected_source_path": "catalog/examples/section-geometric-cutaway.html",
-      "inspected_source_blob": "796ac0bc510acad807cdf1057193e6313d223e08"
+      "inspected_source_blob": "1407b7e62df4f0fc81f7d92f62826409c05096bd"
     },
     "mengto:examples:threejs-landscape": {
       "source_repo": "MengTo/Skills",
@@ -486,28 +486,28 @@
     },
     "praxis:examples:landscape-motion-optional": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "4ac4f34286bcea7a6b1c83e0fc3966cd6582efdf",
+      "source_ref": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
       "catalog_source_path": "catalog/examples/mengto-landscape/accessible.html",
       "inspected_source_path": "catalog/examples/mengto-landscape/accessible.html",
-      "inspected_source_blob": "8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc",
+      "inspected_source_blob": "9d7084f5e5ced6e8750e9dd47ea520f254c6ac07",
       "role": "graphics_study",
       "observed": "Self-contained landscape with opt-in motion, on-demand drawing and keyboard control; not a complete website and not an accessibility certification."
     },
     "praxis:examples:ascent-atmosphere": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "bd7ee032822dddbdb698d834096e0d7896869eba",
+      "source_ref": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
       "catalog_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
       "inspected_source_path": "catalog/examples/ascent-atmosphere/atmosphere.mjs",
-      "inspected_source_blob": "73715bdfe71c76126615e3894cdb92f8e9467a0d",
+      "inspected_source_blob": "cd18fa34afb790f159dc6b7e9630075f375bf20e",
       "role": "graphics_study",
       "observed": "Focused atmosphere and planet study with a reusable module; not a complete website, globe viewer or scientific tool."
     },
     "praxis:examples:doorway-portal": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/doorway-portal/doorway.mjs",
       "inspected_source_path": "catalog/examples/doorway-portal/doorway.mjs",
-      "inspected_source_blob": "4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63",
+      "inspected_source_blob": "cf5fb4814d7ff4283c0e866eb5fcdda1eb5ec87d",
       "role": "graphics_study",
       "observed": "Focused two-world doorway study with a reusable module; not a complete website, game or level system."
     },
@@ -522,7 +522,7 @@
     },
     "praxis:examples:filament-procedural-lamp": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
       "inspected_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
       "inspected_source_blob": "54d8edbec9396b370f80527052479c5e1313f72b",
@@ -702,7 +702,7 @@
     },
     "praxis:examples:hawser-gesture-sheet": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "958aa963d29678a4c5cb5fa5478c695e3a067195",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/hawser-gesture-sheet/app.mjs",
       "inspected_source_path": "catalog/examples/hawser-gesture-sheet/app.mjs",
       "inspected_source_blob": "975c7f7181400a375ff8b9a92643d9debeca245d",
@@ -711,7 +711,7 @@
     },
     "praxis:examples:relay-shared-continuity": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "958aa963d29678a4c5cb5fa5478c695e3a067195",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/relay-shared-continuity/app.mjs",
       "inspected_source_path": "catalog/examples/relay-shared-continuity/app.mjs",
       "inspected_source_blob": "e12338067e67c576de9c0c3a61867b5e34e618c6",
@@ -720,7 +720,7 @@
     },
     "praxis:examples:overture-timeline-scene": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "958aa963d29678a4c5cb5fa5478c695e3a067195",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/overture-timeline-scene/score.mjs",
       "inspected_source_path": "catalog/examples/overture-timeline-scene/score.mjs",
       "inspected_source_blob": "9982748c2eaef4b5875ccc6bc972a5296021bf56",
@@ -729,7 +729,7 @@
     },
     "praxis:examples:reversal-interruption-bench": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "958aa963d29678a4c5cb5fa5478c695e3a067195",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/reversal-interruption-bench/app.mjs",
       "inspected_source_path": "catalog/examples/reversal-interruption-bench/app.mjs",
       "inspected_source_blob": "d9ead5fc38b947590a521b50a4f8f52eb436b4b0",
@@ -738,10 +738,10 @@
     },
     "praxis:examples:cumulus-volumetric-clouds": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
       "inspected_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
-      "inspected_source_blob": "93bb39445145e47213ed07b3a87f3a8aa912e6d2",
+      "inspected_source_blob": "66f5d3aafa0bbe826cf8982130087e677e58ad9d",
       "role": "graphics_study",
       "observed": "Focused cloud study with a reusable module; not a weather simulation, complete website or globe viewer."
     },
@@ -765,7 +765,7 @@
     },
     "praxis:examples:seachange-environment-transition": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "e11f14a639a3613e5cbe752002e1e56b679ec8c4",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
       "inspected_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
       "inspected_source_blob": "1f372716cf51e5b5793b8267bc226f7470058d64",

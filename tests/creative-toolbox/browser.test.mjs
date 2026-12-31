@@ -82,13 +82,15 @@ const still = {reducedMotion: 'reduce'};
 
 test('SECTION: every control changes the cut, by mouse or keyboard', {skip}, async () => {
   const {page, faults, close} = await open('section-geometric-cutaway.html');
-  const first = await shot(page, '#view', 'section');
+  // It draws a rough picture at once and then sharpens it, so compare finished pictures only.
+  const finished = () => page.waitForFunction(() => { const v = id => document.getElementById(id); return v('view').dataset.done === ['depth', 'orbit', 'tilt'].map(id => v(id).value).join() + v('section').checked; }, null, {polling: 100});
+  await finished(); const first = await shot(page, '#view', 'section');
   for (const [id, value] of [['depth', -.6], ['orbit', -40], ['tilt', -20]]) {
-    const old = await shot(page, '#view'); await slide(page, id, value);
+    const old = await shot(page, '#view'); await slide(page, id, value); await finished();
     assert.ok(await changed(old, await shot(page, '#view')) > .01, id);
   }
   await page.click('#reset'); assert.ok(await changed(first, await shot(page, '#view')) < .001, 'reset');
-  await page.focus('#depth'); await page.keyboard.press('Home'); await page.waitForTimeout(200);
+  await page.focus('#depth'); await page.keyboard.press('Home'); await page.waitForTimeout(200); await finished();
   assert.ok(await changed(first, await shot(page, '#view')) > .01, 'keyboard');
   assert.deepEqual(faults, []); await close();
   const small = await open('section-geometric-cutaway.html', phone); assert.ok(await noOverflow(small.page)); await small.close();
@@ -239,7 +241,7 @@ test('phones: a finger on the picture drives it in every direction, and there is
     const found = await page.evaluate(() => {
       const view = document.getElementById('view'), still = document.getElementById('still'), end = document.documentElement.scrollHeight - innerHeight;
       view.hidden = false; if (still) still.style.display = 'none';
-      window.seen = {}; for (const type of ['pointermove', 'pointercancel', 'pointerup']) view.addEventListener(type, () => { seen[type] = (seen[type] || 0) + 1; });
+      window.seen = {}; for (const type of ['pointermove', 'pointercancel', 'pointerup']) view.addEventListener(type, e => { (seen[type] ||= []).push(Math.round(e.clientY)); });
       const scrolls = e => { for (; e; e = e.parentElement) if (!/auto|pan-y|manipulation/.test(getComputedStyle(e).touchAction)) return false; return true; };
       let room = 1;
       for (let top = 0; top <= end; top += 40) {
@@ -256,7 +258,9 @@ test('phones: a finger on the picture drives it in every direction, and there is
     assert.equal(found.touch, 'pinch-zoom', name); assert.ok(found.end === 0 || found.room > .2, `${name}: ${found.room} left to scroll with`); assert.ok(found.at, name);
     if (chromiumOnly) {
       await swipe(page, found.at, [0, -6]);
-      assert.deepEqual(await page.evaluate(() => ({...seen, scrolled: scrollY - top0})), {pointermove: 10, pointerup: 1, scrolled: 0}, name);
+      // Every place the finger went must reach the picture. The browser may report one more in between, so the places count, not the number of reports.
+      const {pointermove = [], pointerup = [], pointercancel = [], scrolled} = await page.evaluate(() => ({...seen, scrolled: scrollY - top0})), path = Array.from({length: 10}, (_, i) => found.at[1] - 6 * (i + 1));
+      assert.deepEqual({missed: path.filter(y => !pointermove.includes(y)), last: pointermove.at(-1), lifted: pointerup.length, cancelled: pointercancel.length, scrolled}, {missed: [], last: path[9], lifted: 1, cancelled: 0, scrolled: 0}, `${name}: ${pointermove}`);
     }
     await context.close();
   }
@@ -372,6 +376,14 @@ const edges = async (sample, name) => {
   const small = await open(sample, {init: FRAME_BY_FRAME, ...phone, deviceScaleFactor: 1}); await step(small.page, 2); assert.ok(await noOverflow(small.page)); await shot(small.page, 'body', name); assert.deepEqual(small.faults, []); await small.close();
 };
 
+// How far two pictures differ once each 16-pixel block is averaged. Blades of grass cancel out; a shifted or recolored view does not.
+const drift = (a, b) => judge.evaluate(async pair => {
+  const [p, q] = await Promise.all(pair.map(async s => {
+    const i = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), g = new OffscreenCanvas(i.width, i.height).getContext('2d'); g.drawImage(i, 0, 0);
+    const {data} = g.getImageData(0, 0, i.width, i.height), w = i.width >> 4, h = i.height >> 4, sum = new Float64Array(w * h * 3); for (let y = 0; y < h * 16; y++) for (let x = 0; x < w * 16; x++) for (let k = 0; k < 3; k++) sum[((y >> 4) * w + (x >> 4)) * 3 + k] += data[(y * i.width + x) * 4 + k] / 256; return sum;
+  }));
+  return p.reduce((all, v, i) => all + Math.abs(v - q[i]), 0) / p.length;
+}, [a, b]);
 test('DOORWAY: another world shows only through the door, and you can walk through and look back', {skip}, async () => {
   const sample = 'doorway-portal/index.html', {page, faults, close} = await open(sample, {init: FRAME_BY_FRAME, viewport: {width: 640, height: 520}});
   const w = watcher(page), first = await w.begin('doorway'), where = () => page.textContent('#whereOut');
@@ -386,8 +398,12 @@ test('DOORWAY: another world shows only through the door, and you can walk throu
   await w.choose('night'); await w.slide('soft', 80); await w.slide('soft', 0); await w.choose('meadow');
   await w.slide('walk', 300); assert.equal(await where(), 'in the snow');
   // Crossing: the picture just before the door and just after it must nearly match.
-  await page.locator('#walk').fill('493'); await step(page, 2); const before = await shot(page, '#view'); await page.locator('#walk').fill('500'); await step(page, 2); const inside = await shot(page, '#view'); await page.locator('#walk').fill('507'); await step(page, 2); w.state.last = await shot(page, '#view', 'doorway-meadow');
-  assert.ok(await changed(before, inside) < .25 && await changed(inside, w.state.last) < .25, 'no jump at the door'); assert.equal(await where(), 'in the meadow');
+  await page.evaluate(() => { const gl = document.getElementById('view').getContext('webgl2'), link = gl.linkProgram; window.compiled = 0; gl.linkProgram = function (p) { window.compiled++; return link.call(this, p); }; });
+  await page.locator('#walk').fill('493'); await step(page, 2); const before = await shot(page, '#view'); await page.locator('#walk').fill('500'); await step(page, 2); const inside = await shot(page, '#view'); await page.locator('#walk').fill('507'); await step(page, 2); const after = w.state.last = await shot(page, '#view', 'doorway-meadow');
+  assert.equal(await page.evaluate(() => window.compiled), 0, 'no material compiles again at the door, which would show as a stutter');
+  // Compare with another step of the same length, clear of the door. Checked by hand: a sideways shift, a leap ahead and a change of brightness at the door each fail.
+  await page.locator('#walk').fill('514'); await step(page, 2); const past = await shot(page, '#view'), usual = await drift(w.state.last, past); w.state.last = past;
+  for (const d of [await drift(before, inside), await drift(inside, after)]) assert.ok(d < usual * 1.35, `no jump at the door: ${d} against ${usual}`); assert.equal(await where(), 'in the meadow');
   await w.slide('walk', 640); await w.answers('turn', () => page.click('#turn')); await shot(page, '#view', 'doorway-looking-back');
   await page.focus('#view'); for (const key of ['ArrowLeft', 'ArrowUp']) await w.answers(key, () => page.keyboard.press(key), .01);
   await w.answers('drag', async () => { await page.mouse.move(300, 200); await page.mouse.down(); await page.mouse.move(380, 190, {steps: 4}); await page.mouse.up(); });

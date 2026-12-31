@@ -157,17 +157,17 @@ def source_identity(files, commit, tree, version, state):
                         'praxis:examples:magnetic-control'}
         if (len(local) != 3 or {row['catalog_id'] for row in local} != expected_ids
                 or any(row['source_repo'] != 'S-Pillow/praxis'
-                       or row['source_ref'] != 'f89e8134f7b0d3c4d8bbd644d8ec4735df730f96'
+                       or row['source_ref'] != 'bab0398e912062b7f24a7e4677d14a2dd9bf4eed'
                        or row['redistribution_status'] != 'reference_only'
                        for row in local)
-                or blob_sha(files['catalog/examples/p1-interactions.html']) != 'a2a68b9137745fe86ec53177b117cef33e5f8f2d'):
+                or blob_sha(files['catalog/examples/p1-interactions.html']) != '4b6ffe1aa0b4350c8e7fe8bda9341e7c590a49e7'):
             raise ValueError('P1 first-party reference inventory or source identity mismatch')
         expected_count += 3
     art_path = 'catalog/entries/praxis-art-direction.json'
     expressive_path = 'catalog/entries/praxis-expressive-examples.json'
-    expressive_ref = ('ad47a3d6cd0b3f3cfd49d59317ac17dbaabc5bd7' if art_path in files
+    expressive_ref = ('bab0398e912062b7f24a7e4677d14a2dd9bf4eed' if art_path in files
                       else '2dedab045709bd68cb465f3bfc9df6f9ac81f332')
-    expressive_blob = ('d7013ed46d9ab5ab2301cf2e66636b11863842f2' if art_path in files
+    expressive_blob = ('01d7ba4727ad8fffc02bb805e2fec9802d057ccc' if art_path in files
                        else '946aaa83dc5a5241505574b7752101a6bc3e6a51')
     if expressive_path in files:
         expressive = json.loads(files[expressive_path])
@@ -200,9 +200,9 @@ def source_identity(files, commit, tree, version, state):
                 or showcase[0]['catalog_id'] != 'praxis:examples:lumen-product-showcase'
                 or showcase[0]['entry_type'] != 'example'
                 or showcase[0]['source_repo'] != 'S-Pillow/praxis'
-                or showcase[0]['source_ref'] != 'e67528d589e52625443dee7e5120efe75dc76784'
+                or showcase[0]['source_ref'] != 'bab0398e912062b7f24a7e4677d14a2dd9bf4eed'
                 or showcase[0]['redistribution_status'] != 'reference_only'
-                or blob_sha(files['catalog/examples/lumen-product-showcase.html']) != '079c262fb2fe65cc710f537c81be8d4e0ff6d54f'):
+                or blob_sha(files['catalog/examples/lumen-product-showcase.html']) != '2fc22077b7b9b984ef0b2cc03acc83a353fdd8da'):
             raise ValueError('LUMEN showcase inventory or source identity mismatch')
         expected_count += 1
     portfolio_path = 'catalog/entries/praxis-portfolio-examples.json'
@@ -330,11 +330,11 @@ def source_identity(files, commit, tree, version, state):
         rows = json.loads(files[section_path])
         if (len(rows) != 1 or rows[0]['catalog_id'] != 'praxis:examples:section-geometric-cutaway'
                 or rows[0]['source_repo'] != 'S-Pillow/praxis'
-                or rows[0]['source_ref'] != 'b60fadbb12603f9609f735c3a23c4852d695c2d1'
+                or rows[0]['source_ref'] != '55b0cb7576312ef0328321a49370d19b9947b1c5'
                 or rows[0]['source_path_or_key'] != 'catalog/examples/section-geometric-cutaway.html'
                 or rows[0]['entry_type'] != 'example'
                 or rows[0]['redistribution_status'] != 'reference_only'
-                or blob_sha(files['catalog/examples/section-geometric-cutaway.html']) != '796ac0bc510acad807cdf1057193e6313d223e08'):
+                or blob_sha(files['catalog/examples/section-geometric-cutaway.html']) != '1407b7e62df4f0fc81f7d92f62826409c05096bd'):
             raise ValueError('SECTION reference inventory or source identity mismatch')
         expected_count += 1
     landscape_path = 'catalog/entries/mengto-landscape-examples.json'
@@ -345,7 +345,7 @@ def source_identity(files, commit, tree, version, state):
             'catalog/examples/mengto-landscape/assets/three.min.js': '4494cf4e8d37049896b6051da6edfe44a83355af',
             'catalog/examples/mengto-landscape/LICENSE-MENGTO.txt': 'b3a5f823a69b4b010f92930ac09e8a776daf65c6',
             'catalog/examples/mengto-landscape/LICENSE-THREE.txt': 'd07e209686512b9ac93d7df5481a4a6f622093e7',
-            'catalog/examples/mengto-landscape/README.md': 'da179359720ea91588d71b92decc02e120e8917a',
+            'catalog/examples/mengto-landscape/README.md': '5fdba416973206ae1e77faa2128dd17d32300997',
         }
         if (section_path not in files or len(rows) != 1
                 or rows[0]['catalog_id'] != 'mengto:examples:threejs-landscape'
@@ -366,12 +366,12 @@ def source_identity(files, commit, tree, version, state):
         if (landscape_path not in files or len(rows) != 1
                 or rows[0]['catalog_id'] != 'praxis:examples:landscape-motion-optional'
                 or rows[0]['source_repo'] != 'S-Pillow/praxis'
-                or rows[0]['source_ref'] != '4ac4f34286bcea7a6b1c83e0fc3966cd6582efdf'
+                or rows[0]['source_ref'] != 'bab0398e912062b7f24a7e4677d14a2dd9bf4eed'
                 or rows[0]['source_path_or_key'] != source
                 or rows[0]['preview_reference'] != source
                 or rows[0]['entry_type'] != 'example'
                 or rows[0]['redistribution_status'] != 'approved_for_bundle'
-                or source not in files or blob_sha(files[source]) != '8f3a75bcaff79b3bc6bc9ed68640b60aae672bdc'):
+                or source not in files or blob_sha(files[source]) != '9d7084f5e5ced6e8750e9dd47ea520f254c6ac07'):
             raise ValueError('Landscape adaptation inventory or source identity mismatch')
         expected_count += 1
     underwater_path = 'catalog/entries/mengto-underwater-examples.json'
@@ -380,9 +380,10 @@ def source_identity(files, commit, tree, version, state):
         expected_blobs = {
             'catalog/examples/mengto-underwater/underwater-light.mjs': '21296c0b26daa8a277db01ca80eceb874114e0a5',
             'catalog/examples/mengto-underwater/LICENSE-MENGTO.txt': 'b3a5f823a69b4b010f92930ac09e8a776daf65c6',
-            'catalog/examples/mengto-underwater/README.md': '06b141e037a782e6b2ac4e013a41966768778f72',
-            'catalog/examples/mengto-underwater/host.mjs': '6ced991b31d984806af39d680f5832573e508438',
-            'catalog/examples/mengto-underwater/index.html': '9cdbd7db979293924fbb69f925780a37969c3631',
+            'catalog/examples/mengto-underwater/README.md': '2dec94c288fc66504066b72bdc9a624d412f8902',
+            'catalog/examples/mengto-underwater/host.mjs': 'a73e613bd9964867c1b807b54c4b9a79ad950999',
+            'catalog/examples/mengto-underwater/sea-life.mjs': 'd68eba64f92ef18664ffd1678e6641874402351b',
+            'catalog/examples/mengto-underwater/index.html': 'd426de266232a1ded110c642da3aa7448c4567e9',
             'catalog/examples/mengto-landscape/assets/three.min.js': '4494cf4e8d37049896b6051da6edfe44a83355af',
             'catalog/examples/mengto-landscape/LICENSE-THREE.txt': 'd07e209686512b9ac93d7df5481a4a6f622093e7',
         }
@@ -408,14 +409,14 @@ def source_identity(files, commit, tree, version, state):
     source_refs = {
         'praxis-particle-trail-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
         'praxis-boolean-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
-        'praxis-volumetric-cloud-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
+        'praxis-volumetric-cloud-examples': '04199f36a6e19f2961a15d7127958f6011fcf79e',
         'praxis-light-shaft-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
         'praxis-distance-field-examples': 'ec63faa366748165f50cc5856e2db386fda73d6d',
-        'praxis-environment-transition-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
-        'praxis-planet-atmosphere-examples': 'bd7ee032822dddbdb698d834096e0d7896869eba',
-        'praxis-portal-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
+        'praxis-environment-transition-examples': '04199f36a6e19f2961a15d7127958f6011fcf79e',
+        'praxis-planet-atmosphere-examples': 'bab0398e912062b7f24a7e4677d14a2dd9bf4eed',
+        'praxis-portal-examples': '04199f36a6e19f2961a15d7127958f6011fcf79e',
         'praxis-glass-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
-        'praxis-procedural-object-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
+        'praxis-procedural-object-examples': '04199f36a6e19f2961a15d7127958f6011fcf79e',
         'praxis-reference-object-examples': 'ec63faa366748165f50cc5856e2db386fda73d6d',
         'praxis-soundscape-examples': '92e0c12384493dba82d100bf1c8db9d8a006add0',
         'praxis-interface-sound-examples': '92e0c12384493dba82d100bf1c8db9d8a006add0',
@@ -438,10 +439,15 @@ def source_identity(files, commit, tree, version, state):
         'shared-rapier-0-21/rapier.mjs': 'd5f311bcc987cd451b6e8ced77532a2fb0166ef7',
         'shared-rapier-0-21/stage.mjs': '74a915d0abcf54e7c75154c0ed9cb5a1144bc659',
     }
+    # Original outdoor scenery and surface patterns shared by DOORWAY, SEACHANGE, OVERTURE and FILAMENT.
+    nature_kit = {
+        'shared-nature-kit/README.md': 'dde83c89a0dfd673e172450ab48a1e28c5389317',
+        'shared-nature-kit/nature.mjs': '0446af44cf0c10edb43105b454e0e23bca84fcb8',
+    }
     # Original volume drawing steps shared by CUMULUS and NAVE.
     volume_pass = {
-        'shared-volume-pass/README.md': 'f0eac8c525e3467221d419624ed8c960f55c61d8',
-        'shared-volume-pass/volume.mjs': '3a661b57ee2cd74290687d215b78d12ddce676e2',
+        'shared-volume-pass/README.md': 'efc9f704eaab233d681374cd02e71dbf2d258cdf',
+        'shared-volume-pass/volume.mjs': 'a1a8c0883ebeaec3659f9d7ecd6a3b885495cb18',
     }
     for name, catalog_id, source, blobs in (
         ('praxis-boolean-examples', 'praxis:examples:carve-boolean-solid', 'carve-boolean-solid/solid.mjs', {
@@ -468,19 +474,20 @@ def source_identity(files, commit, tree, version, state):
             'ascent-atmosphere/LICENSE-BRUNETON.txt': 'ceac418bdb6742cf12d102c070863a3964ec37f5',
             'ascent-atmosphere/LICENSE-TAKRAM.txt': '90e987ab9a4a06db5891d74f048c41e946d8d7c8',
             'ascent-atmosphere/LICENSE-TINY-INVARIANT.txt': 'f3dcb580722abf344fe352e2ac43c5c7ac0a37cf',
-            'ascent-atmosphere/README.md': '45336f17c55a8e9f0dfa43957a0bedce4ed604cf',
-            'ascent-atmosphere/atmosphere.mjs': '73715bdfe71c76126615e3894cdb92f8e9467a0d',
+            'ascent-atmosphere/README.md': '6a38e7e7439506782b29f8f3a24a8380c41c338c',
+            'ascent-atmosphere/atmosphere.mjs': 'cd18fa34afb790f159dc6b7e9630075f375bf20e',
             'ascent-atmosphere/index.html': '9d7740da38937c7f2f6a60904f1376b57d53d88e',
             'ascent-atmosphere/lib/bruneton-atmosphere.module.js': '70ab45ccaf6724190e37f3b740704f9d422f4915',
             'ascent-atmosphere/lib/build.mjs': '5d2e51894082244f45495930c695cd6f87932a1c',
-            'ascent-atmosphere/scene.mjs': 'e6c61bc6303a8c39c6e6ae4354ec6f1faf7bcf41',
+            'ascent-atmosphere/scene.mjs': '5dbed322b856c7d744966d4a0d38cd01a551783c',
         }),
         ('praxis-portal-examples', 'praxis:examples:doorway-portal', 'doorway-portal/doorway.mjs', {
-            'doorway-portal/README.md': '5951fecd1eb09a5e3f15dc66536abeb639c5a880',
-            'doorway-portal/doorway.mjs': '4c64d7f182dd7e125ee6cdd4b5d58fb1a3cd2d63',
+            **nature_kit,
+            'doorway-portal/README.md': '80d8715fde2c9658c4ba9613578ff2ebb0ebc781',
+            'doorway-portal/doorway.mjs': 'cf5fb4814d7ff4283c0e866eb5fcdda1eb5ec87d',
             'doorway-portal/index.html': '1ec70561546bdf559d17945c3ba8fc3e58ebf9f2',
-            'doorway-portal/scene.mjs': 'bb2e170839f057ee16e5448884966b0c9f1e20d2',
-            'doorway-portal/worlds.mjs': 'd22664ec832c8548c6ef9b505036e0b037e6553e',
+            'doorway-portal/scene.mjs': 'd8fee0417bb8c3299516c433232c0311abf322b1',
+            'doorway-portal/worlds.mjs': '61ccf215b2477b78c2918f40361b76dfe9c5104a',
             'shared-drei-vanilla/LICENSE-DREI-VANILLA.txt': 'bfcf643396d66ac2e4ab93781eb6b8ad44463340',
             'shared-drei-vanilla/README.md': '13dcb9bb916325dd31c2678a41d8f08a07bd23eb',
             'shared-drei-vanilla/build.mjs': '643e7dc9a2970331e3756ea6923f1a73f03557e1',
@@ -494,10 +501,12 @@ def source_identity(files, commit, tree, version, state):
         }),
         ('praxis-procedural-object-examples', 'praxis:examples:filament-procedural-lamp', 'filament-procedural-lamp/lamp.mjs', {
             **object_kit,
-            'filament-procedural-lamp/README.md': 'c127838669d572d7c365e58d6491179023d0f821',
+            **nature_kit,
+            'filament-procedural-lamp/README.md': '9e6cc1c9c6e11cc989166c3876f8766d9740bd22',
             'filament-procedural-lamp/index.html': 'e127dbbc280073d90d44ee930a6fc15f2e5eeaaa',
             'filament-procedural-lamp/lamp.mjs': '54d8edbec9396b370f80527052479c5e1313f72b',
-            'filament-procedural-lamp/scene.mjs': '0414ff4c3f539a015115a3b5586b1bdd4aa7b167',
+            'filament-procedural-lamp/room.mjs': '717285e9219c62b50e76ee1c0989461a670f4a5d',
+            'filament-procedural-lamp/scene.mjs': 'c353205ec445474ee8bd4c6f7d9d7eb3d0d52240',
         }),
         ('praxis-reference-object-examples', 'praxis:examples:trace-reference-object', 'trace-reference-object/trace.mjs', {
             **object_kit,
@@ -574,10 +583,10 @@ def source_identity(files, commit, tree, version, state):
         }),
         ('praxis-volumetric-cloud-examples', 'praxis:examples:cumulus-volumetric-clouds', 'cumulus-volumetric-clouds/clouds.mjs', {
             **volume_pass,
-            'cumulus-volumetric-clouds/README.md': '643fa32c1df56f2caf5ba983b58efa198511fafa',
-            'cumulus-volumetric-clouds/clouds.mjs': '93bb39445145e47213ed07b3a87f3a8aa912e6d2',
+            'cumulus-volumetric-clouds/README.md': '86c5a4a75f9e2b943caa39d1cd836ee4d0ad59dd',
+            'cumulus-volumetric-clouds/clouds.mjs': '66f5d3aafa0bbe826cf8982130087e677e58ad9d',
             'cumulus-volumetric-clouds/index.html': '2b0095063a0711e382bc7a3c3e238805aec17261',
-            'cumulus-volumetric-clouds/scene.mjs': 'b21833dba2169f7d4efc6f26bc72a7496c5da9cf',
+            'cumulus-volumetric-clouds/scene.mjs': '7135f3b33638f05c713f47d1ccf893161edbdaf3',
         }),
         ('praxis-light-shaft-examples', 'praxis:examples:nave-light-shafts', 'nave-light-shafts/shafts.mjs', {
             **volume_pass,
@@ -594,11 +603,12 @@ def source_identity(files, commit, tree, version, state):
             'meld-distance-sculpture/sculpt.mjs': 'ace8c7849f9a85277df87d6193ecc05e7a8f346d',
         }),
         ('praxis-environment-transition-examples', 'praxis:examples:seachange-environment-transition', 'seachange-environment-transition/passage.mjs', {
-            'seachange-environment-transition/README.md': '1b3a0d5f9800b46ffbd5c8914fe7194436e3809e',
+            **nature_kit,
+            'seachange-environment-transition/README.md': '32d864495b950c5427a50d029df58e0d745ce713',
             'seachange-environment-transition/index.html': '015a29be6a90445f9c8dca8bf0df7af893edf848',
             'seachange-environment-transition/passage.mjs': '1f372716cf51e5b5793b8267bc226f7470058d64',
-            'seachange-environment-transition/places.mjs': '9eeff9b500190df8e1e7dcbbc6333724f3eb7cc6',
-            'seachange-environment-transition/scene.mjs': 'b7aba222c2379045a7343704e7567d58403ff6b3',
+            'seachange-environment-transition/places.mjs': '3c58e476f418c0a5d5478026305d45d59184c8bd',
+            'seachange-environment-transition/scene.mjs': 'e55329a2bd8959c0ea3969b19fcbb68f3952b59c',
         }),
     ):
         entry_path = 'catalog/entries/' + name + '.json'
@@ -811,10 +821,12 @@ def source_identity(files, commit, tree, version, state):
             'relay-shared-continuity/app.mjs': 'e12338067e67c576de9c0c3a61867b5e34e618c6',
             'relay-shared-continuity/index.html': 'a5093dcba6c35cf5a5b8e86c84f0bf156e950508',
             'relay-shared-continuity/moths.mjs': '08971c08722a30456ef76a3fd1d53ed0a747090b',
-            'overture-timeline-scene/README.md': '354aac421c64b361c1592843f35039980b05422b',
-            'overture-timeline-scene/app.mjs': '8911ecb331ac2bc0fbb82db49c91dc7e604ef170',
+            'shared-nature-kit/README.md': 'dde83c89a0dfd673e172450ab48a1e28c5389317',
+            'shared-nature-kit/nature.mjs': '0446af44cf0c10edb43105b454e0e23bca84fcb8',
+            'overture-timeline-scene/README.md': '45c23300fcd9a772ce958b2dc6baaf5297c1afda',
+            'overture-timeline-scene/app.mjs': '8c75ae90614627b6a749785f4f098da5308fd53c',
             'overture-timeline-scene/index.html': 'f860edde66b1c9d7092cd415e2d9e6e10f6a1d48',
-            'overture-timeline-scene/pavilion.mjs': '8b483f6135305bc5d7a49109ec487dd75e7da74c',
+            'overture-timeline-scene/pavilion.mjs': '85607d431246977dd08478234fe6f47d11dcd049',
             'overture-timeline-scene/score.mjs': '9982748c2eaef4b5875ccc6bc972a5296021bf56',
             'reversal-interruption-bench/README.md': 'f5c14e8be39f08b9e65a6a7820defebb6f504390',
             'reversal-interruption-bench/app.mjs': 'd9ead5fc38b947590a521b50a4f8f52eb436b4b0',
@@ -827,7 +839,7 @@ def source_identity(files, commit, tree, version, state):
             'praxis:examples:reversal-interruption-bench': 'catalog/examples/reversal-interruption-bench/app.mjs',
         }
         if (list(rows) != list(sources) or len(json.loads(files[motion_path])) != len(sources)
-                or any(row['source_repo'] != 'S-Pillow/praxis' or row['source_ref'] != '958aa963d29678a4c5cb5fa5478c695e3a067195'
+                or any(row['source_repo'] != 'S-Pillow/praxis' or row['source_ref'] != '04199f36a6e19f2961a15d7127958f6011fcf79e'
                        or row['source_path_or_key'] != sources[cid]
                        or row['preview_reference'] != sources[cid].rsplit('/', 1)[0] + '/index.html'
                        or row['entry_type'] != 'example' or row['redistribution_status'] != 'approved_for_bundle'

@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 p = Path(__file__).resolve().parents[2] / 'catalog/examples/p1-interactions.html'
 data = p.read_bytes()
-assert hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest() == 'a2a68b9137745fe86ec53177b117cef33e5f8f2d'
+assert hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest() == '4b6ffe1aa0b4350c8e7fe8bda9341e7c590a49e7'
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.environ.get('PRAXIS_CHROMIUM'),
                                  args=['--no-sandbox'])

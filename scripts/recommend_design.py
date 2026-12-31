@@ -29,6 +29,17 @@ big
 '''.split())
 # Two-letter words are mostly noise, but these name what is wanted.
 SHORT_TERMS = frozenset({'2d', '3d'})
+NOT_3D = ((re.compile(r'\bthree[- ]dimensional\b'), '3d'), (re.compile(r'\bnon[- ]3d\b|\b3d[- ]free\b'), 'without 3d;'),
+          (re.compile(r'\b(?:instead of|rather than|skip|omit|leave out|nothing|hates?|dislikes?|zero)(?: (?:the|any|all|in))* 3d\b'), 'without 3d'),
+          (re.compile(r"\b3d((?: \w+)?) (?:(?:is|are) (?:not|never)|isn't|aren't) (?:allowed|permitted|wanted|needed|welcome|an option)\b"), r'without 3d\1;'),
+          (re.compile(r'\b3d((?: \w+)?) (?:is|are) (?:forbidden|banned|off the table)\b'), r'without 3d\1;'),
+          (re.compile(r'\bkeep 3d out\b(?: of \w+)?'), 'without 3d;'))
+# "No 3D on the homepage" names where the page is, not a kind of 3D. "No 3D in the charts" does name a kind.
+PLACE_3D = re.compile(r'\b(3d(?: \w+)?) (?:on|in|for|at|across|throughout|anywhere)\b(?!(?: \w+){0,2} (?:charts?|graphs?|icons?|logos?|text|lettering)\b)(?: (?!(?:and|or|nor|but|while|because)\b)\w+){0,6}')
+NOT_JUST = re.compile(r'^(?:just|merely|simply)\b')
+# "No 3D graphics" rules out 3D as a whole; "no 3D charts" rules out only 3D charts.
+WHOLE_3D = frozenset('''3d animation animations asset assets content effect effects element elements
+graphics model models object objects render renders rendering scene scenes stuff things visuals'''.split())
 # Platform context ("a web app") is not topical evidence; platform fit is handled by --platform.
 PLATFORM_CONTEXT = frozenset({'web'})
 # Words that name an interface feature only in interface context ("help center", "support chat");
@@ -191,6 +202,10 @@ def technology_exclusions(signals):
     return {p[0] for p in signals.get("prohibited", ()) if len(p) == 1 and p[0] in TECHNOLOGY_NAMES}
 
 
+def rules_out_3d(signals):
+    return any('3d' in item and set(item) <= WHOLE_3D for item in signals.get('prohibited', ()))
+
+
 def technology_overlap(excluded, present):
     if excluded & present:
         return True
@@ -318,6 +333,10 @@ def negation_scopes(text):
     """
     prohibited, reliance = [], []
     text = RESOURCE_DISCLAIMER.sub(';', text.lower())
+    for phrase, plain in NOT_3D:
+        text = phrase.sub(plain, text)
+    if len(re.findall(r'\b3d\b', text)) == 1:  # "a 3D hero, no 3D on the checkout page" wants both
+        text = PLACE_3D.sub(r'\1', text)
     for match in NEGATION.finditer(LOOK_AND_FEEL.sub('look_and_feel', normalize_technology_spelling(text.lower()))):
         preserving = False
         for part in re.split(r',|\bor\b|\bnor\b|\band\b', match.group('scope')):
@@ -335,7 +354,10 @@ def negation_scopes(text):
                 # Something absent ("no existing brand") or a stated alternative ("only flat surfaces").
                 continue
             words = [t for t in terms(part) if t not in FILLER and t not in NEGATED_FILLER
-                     and len(t) > 2 and not EXCLUSIVE_RELIANCE.fullmatch(t)]
+                     and (len(t) > 2 or t in SHORT_TERMS) and not EXCLUSIVE_RELIANCE.fullmatch(t)]
+            if NOT_JUST.match(part):
+                # "not just 3D" wants more than 3D; it does not rule 3D out.
+                words = [t for t in words if t not in SHORT_TERMS]
             if words:
                 (reliance if EXCLUSIVE_RELIANCE.search(part) else prohibited).append(tuple(words))
     return prohibited, reliance
@@ -543,6 +565,11 @@ def conflicts_with_task(entry, signals, focused=False, technology_requirements=N
         if technology_conflict(entry, signals, technology_requirements or {}):
             return True
         present = {norm(t) for t in terms(_positive_text(entry))}
+        # Most 3D samples describe their subject, not the word "3D". Reviewed WebGL use
+        # stands in for it: a missed flat shader costs less than an unwanted 3D scene.
+        if rules_out_3d(signals) and ('3d' in present or any(
+                t.startswith('webgl') for t in reviewed_technology_presence(entry, technology_requirements or {}))):
+            return True
         for item in signals['prohibited']:
             if len(item) == 1 and item[0] in TECHNOLOGY_NAMES:
                 continue  # handled by version-aware technology evidence
@@ -1031,7 +1058,7 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
                      and bool(FONT_CHOICE.search(task or '')))
     pool = []
     paths = load_implementation_paths() if signals.get('prohibited') else {}
-    requirements = load_technology_requirements() if technology_exclusions(signals) else {}
+    requirements = load_technology_requirements() if technology_exclusions(signals) or rules_out_3d(signals) else {}
     for e in entries:
         kind = e.get('entry_type')
         icon = e.get('catalog_id', '').startswith(ICON_PREFIXES)
@@ -1108,6 +1135,12 @@ def decision_references(decision, entries, mode, platform, signals, words, limit
     return selected
 
 
+def start_command(preview):
+    """The launcher command for a bundled page. Most pages stay blank when the file is opened directly."""
+    name = preview.removeprefix('catalog/examples/').removesuffix('.html').removesuffix('/index')
+    return f'python catalog/examples/start.py {name}'
+
+
 def runnable_samples(task, entries, mode, platform, signals, words, limit=2):
     """Name bundled working samples beside an unfocused build shortlist.
 
@@ -1132,7 +1165,7 @@ def runnable_samples(task, entries, mode, platform, signals, words, limit=2):
         # A complete page beside a single effect says more than a second effect.
         found = found[:limit - 1] + matching(('template',))[:1]
     return [{**{key: item[key] for key in ('catalog_id', 'entry_type', 'original_name', 'description')},
-             'open': item['preview_reference'], 'matched_terms': item['matched_terms'],
+             'open': item['preview_reference'], 'run': start_command(item['preview_reference']), 'matched_terms': item['matched_terms'],
              **({'practical_role': item['practical_role']} if 'practical_role' in item else {})}
             for item in found]
 
@@ -1241,7 +1274,7 @@ def recommend(task, entries, mode='build', platform=None, limit=3, decision=None
         fill = (not focused_a11y_fix and len(groups) == 1
                 and groups[0][0] in ('usability_reference', 'check_reference'))
         fields = contextual_fields(signals, words)
-        requirements = load_technology_requirements() if technology_exclusions(signals) else {}
+        requirements = load_technology_requirements() if technology_exclusions(signals) or rules_out_3d(signals) else {}
         for role, types in groups:
             if role == 'usability_reference':
                 uses = {'audit', 'critique', 'multiple'}

@@ -2,6 +2,7 @@
 import * as T from 'three';
 import {buildLamp, fromSeed, DEFAULTS, LIMITS, POSE, POSE_LIMITS, COLORS} from './lamp.mjs';
 import {toGLB} from '../shared-object-kit/glb.mjs';
+import {buildRoom} from './room.mjs';
 
 const $ = id => document.getElementById(id), canvas = $('view'), status = $('status');
 const VIEW = {yaw: .5, pitch: .2}, percent = v => Math.round(v * 100) + '%', cm = v => (v * 100).toFixed(1) + ' cm', mm = v => (v * 1000).toFixed(1) + ' mm', degrees = v => Math.round(v) + '°';
@@ -31,17 +32,16 @@ function start() {
   let done = false, lost = false, frame = 0, lamp, spec = {...DEFAULTS}, seed = 0, rebuild = true, picked = null;
   const view = {...VIEW};
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
   renderer.toneMapping = T.ACESFilmicToneMapping;
 
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, .05, 20);
   const environment = room(); scene.environment = environment.texture;
-  const table = new T.Mesh(new T.CircleGeometry(4, 64), new T.MeshStandardMaterial({color: 0x54433a, roughness: .55})); table.rotation.x = -Math.PI / 2; table.receiveShadow = true;
-  const wall = new T.Mesh(new T.PlaneGeometry(9, 5), new T.MeshStandardMaterial({color: 0x6d858b, roughness: .95})); wall.position.set(0, 2.5, -.62); wall.receiveShadow = true;
-  const sun = new T.DirectionalLight(0xdfe9ff, 1); sun.position.set(-1.2, 1.7, 1.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0002; sun.shadow.normalBias = .002; sun.shadow.radius = 4;
-  Object.assign(sun.shadow.camera, {left: -.8, right: .8, top: .8, bottom: -.8, near: .5, far: 4});
+  const place = buildRoom(), {wall} = place;
+  const sun = new T.DirectionalLight(0xdfe9ff, 1); sun.position.set(-1.5, 1.55, 1.9); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0002; sun.shadow.normalBias = .002; sun.shadow.radius = 4;
+  Object.assign(sun.shadow.camera, {left: -1.7, right: 1.7, top: 1.7, bottom: -1.7, near: .1, far: 6});
   const beam = new T.SpotLight(0xffc98a, 1, 3, .95, 1, 1.6); beam.castShadow = true; beam.shadow.mapSize.set(1024, 1024); beam.shadow.bias = -.0006; beam.shadow.normalBias = .002; beam.shadow.camera.near = .03;
-  scene.add(table, wall, sun, sun.target, beam, beam.target);
+  scene.add(place.object, sun, sun.target, beam, beam.target);
 
   const show = () => {
     for (const [id, [, write]] of Object.entries(SHAPE)) { $(id).value = spec[id]; $(id + 'Out').textContent = write(spec[id]); }
@@ -59,7 +59,7 @@ function start() {
     $('why').textContent = `About ${b.mass.toFixed(1)} kg. Its balance point is ${Math.abs(b.margin * 100).toFixed(1)} cm ${stands ? 'inside' : 'past'} the edge of the base. A rough estimate, not a safety check.`;
     lamp.explode(apart);
     $('apartOut').textContent = percent(apart); $('dayOut').textContent = percent(day);
-    sun.intensity = 3.2 * day; scene.environmentIntensity = .3 + .7 * day; renderer.toneMappingExposure = 1.15;
+    sun.intensity = 5 * day; place.light(2.6 * (1 - apart * .7), lamp); scene.environmentIntensity = .3 + .7 * day; renderer.toneMappingExposure = 1.15;
     scene.background = new T.Color(0x2b3b40).multiplyScalar(.35 + day * .8);
     lamp.root.updateMatrixWorld(true);
     lamp.glow.getWorldPosition(beam.position); beam.target.position.copy(new T.Vector3(0, -1, 0).applyQuaternion(lamp.glow.getWorldQuaternion(new T.Quaternion())).add(beam.position));
@@ -111,7 +111,7 @@ function start() {
 
   return () => {
     if (done) return; done = true; life.abort(); observer.disconnect(); cancelAnimationFrame(frame);
-    mark(null); lamp?.dispose(); for (const m of [table, wall]) { m.geometry.dispose(); m.material.dispose(); }
+    mark(null); lamp?.dispose(); place.dispose();
     sun.shadow.dispose(); beam.shadow.dispose(); environment.dispose(); renderer.dispose(); renderer = null;
     canvas.hidden = true; $('still').style.display = ''; $('controls').disabled = true;
   };

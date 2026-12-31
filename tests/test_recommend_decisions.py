@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from scripts.praxis_context import ROOT, resolve, retrieve
 from scripts.recommend_design import (DECISION_TYPES, INCIDENTAL_WORDS, SUBJECT_WORDS, identity_evidence,
-                                      named_subject, recommend)
+                                      named_subject, recommend, start_command)
 from scripts.search_catalog import load_catalog
 
 
@@ -217,6 +217,47 @@ class DecisionFocusTests(unittest.TestCase):
         flat = recommend('gallery visitors can walk through', self.rows, platform='web')['references']
         solid = recommend('3D gallery visitors can walk through', self.rows, platform='web')['references']
         self.assertEqual(names(flat), names(solid))
+
+    def test_ruling_out_3d_never_suggests_a_3d_sample(self):
+        from scripts.recommend_design import load_technology_requirements
+        technologies = load_technology_requirements()
+        webgl = lambda i: any(t.startswith('webgl') for t in technologies.get(i, {}).get('technologies_present', ()))
+        for task in ('Create large lettering for a hero, no 3D', 'Build a museum website with a gallery, without 3D',
+                     'Build a scroll storytelling page. Do not use 3D.', 'Build a festival landing page, no 3D effects',
+                     'Build a hero with glass refraction and light shafts, no 3D graphics',
+                     'Landing page for a clinic without 3D or video', 'Build a non-3D hero with large lettering',
+                     'Large hero lettering, flat rather than 3D', 'Large hero lettering, no three-dimensional effects',
+                     'Night sky website but skip the 3D stuff', 'Museum gallery page, 3D is not allowed',
+                     'Particles that follow the cursor, nothing three-dimensional',
+                     "Lettering for a bakery, we don't want any 3D on the homepage",
+                     'Large lettering, no 3D effects in the hero', 'Museum gallery site. The client hates 3D'):
+            for options in ({}, {'decision': 'graphics'}):
+                found = recommend(task, self.rows, platform='web', **options)
+                shown = [s['catalog_id'] for s in found.get('runnable_samples', []) + found['references']]
+                self.assertEqual([i for i in shown if webgl(i)], [], task)
+                self.assertTrue(any('3d' in p for p in found['task_signals']['prohibited']), task)
+        # Dropping the place keeps the next prohibition.
+        found = recommend('Lettering for a bakery, no 3D on the homepage and no video', self.rows, platform='web')
+        self.assertEqual(found['task_signals']['prohibited'], ['3d', 'video'])
+        # Only 3D charts are ruled out here, and "not just" rules out nothing.
+        for task in ('Create 3D lettering for a hero, no 3D charts', 'Create lettering for a hero, not just 3D',
+                     'Create lettering for a hero, no 3D in the charts',
+                     'Create 3D lettering for a hero, no 3D on the checkout page'):
+            shown = recommend(task, self.rows, platform='web').get('runnable_samples', [])
+            self.assertIn('praxis:examples:monolith-lettering', [s['catalog_id'] for s in shown], task)
+
+    def test_each_named_sample_says_how_to_open_it(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('starter', ROOT / 'catalog/examples/start.py')
+        starter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(starter)
+        pages = starter.pages()
+        for row in self.rows:
+            page = str(row.get('preview_reference') or '')
+            if row['redistribution_status'] == 'approved_for_bundle' and page.endswith('.html'):
+                name = start_command(page).removeprefix('python catalog/examples/start.py ')
+                self.assertEqual(starter.matches(pages, name), [name])
+                self.assertEqual('catalog/examples/' + pages[name], page)
 
     def test_size_word_is_not_a_subject(self):
         for decision in ('typography', 'graphics'):

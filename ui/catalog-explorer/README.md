@@ -2,7 +2,7 @@
 
 **Status:** local research tool in the Praxis repository; not deployed or installed as a service.
 
-The Design Index uses the **existing** Praxis catalog and search script. It shows all 5,500 source-linked entries via search, category filters and **Show more references** pagination, with original source links, available design tokens, and locally saved references. It creates no new catalog, database, dependencies, or AIPF rules.
+The Design Index uses the **existing** Praxis catalog and search script. It shows all 5,557 source-linked entries via search, category filters and **Show more references** pagination, with original source links, available design tokens, and locally saved references. It creates no new catalog, database, dependencies, or AIPF rules.
 
 ## Open it
 
@@ -24,7 +24,7 @@ Search by product or style, choose one of the common category chips or the *Othe
 
 Open **Saved references**, describe your actual UI task, and click **Copy instructions for AI**. Paste the brief into an AI coding conversation with access to your application. The brief includes up to the first three saved catalog references, exact provenance and a small set of available source tokens; it retains redistribution limits and makes no changes automatically. If clipboard permission is unavailable, the same brief appears in a selectable text field for manual copy. This is a local export, **not** an AI connection, skill installation, or permission to reuse third-party assets.
 
-Records may be reference-only or metadata-only. Links to third-party sources and displayed token values are not permission to redistribute photographs, fonts, icon files, examples or branded assets. Art on cards is original CSS illustration, not copied upstream media. The optional UI/UX specialist remains subordinate to AIPF v8.11 and approved project scope.
+Records may be reference-only or metadata-only. Links to third-party sources and displayed token values are not permission to redistribute photographs, fonts, icon files, examples or branded assets. Art on cards is original CSS illustration, not copied upstream media. The optional UI/UX specialist remains subordinate to AIPF v8.12 and approved project scope.
 
 ## Tests and evidence
 
@@ -34,6 +34,6 @@ From the repository root:
 python -m unittest discover -s tests -v
 ```
 
-`tests/test_catalog_explorer.py` verifies all 5,500 IDs can be reached through pagination, category filtering covers all catalog entry types, search and saved references behave, real source metadata and tokens remain intact, and local HTTP routes serve correctly. The GitHub Actions catalog-validation workflow is configured to run the test suite on matching changes; remote workflow execution for the accepted candidate remains unverified.
+`tests/test_catalog_explorer.py` verifies all 5,557 IDs can be reached through pagination, category filtering covers all catalog entry types, search and saved references behave, real source metadata and tokens remain intact, and local HTTP routes serve correctly. The GitHub Actions catalog-validation workflow is configured to run the test suite on matching changes; remote workflow execution for the accepted candidate remains unverified.
 
 Automated tests prove the tested functionality only. Responsive screenshots and browser behavior should be inspected using an actual running copy on desktop and mobile. No design-quality advantage over AIPF alone or a different model has been established.

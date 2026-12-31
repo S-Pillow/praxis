@@ -21,3 +21,7 @@ An ordinary build lookup now chooses its direction, palette and font by the subj
 ## Short words that name the request
 
 The lookup dropped every word under three letters, so "3D" never counted. "2d" and "3d" now count towards references and samples, but not towards the choice of direction, palette or font. "big" no longer counts as evidence. All frozen historical results stayed the same, including scores. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 9a2ad65862c2387a86b1b21f1d31d52f92b97160e0ecf36487562dd0b8d74854.
+
+## Ruling out 3D
+
+"No 3D" was dropped as a short word, so 3D samples were still offered. It is now a prohibition, and it also excludes records whose reviewed technology includes WebGL. Each runnable sample also carries the command that opens it. All frozen historical results stayed the same, including scores. The frozen run again differed only at environment.retrieval_scripts_sha256.recommend. Replacement SHA-256 e506caf70ed07e2683f0a4df6c78afa2a43507052b2bc485a368bcdee5790c61.

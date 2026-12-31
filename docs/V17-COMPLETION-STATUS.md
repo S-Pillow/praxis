@@ -159,3 +159,7 @@ Catalog 5,556 combined. Limits: [record](../research/v17-creative-toolbox/COMPON
 ## Star flight sample added
 
 Catalog 5,557 combined. Star data terms and limits: [record](../research/v17-creative-toolbox/OUTBOUND.md). Owner review pending; v1.7 is not ready to release.
+
+## Practical cases PV06 to PV10 run
+
+All five ran once on 31 December 2026 and did the work asked for. None followed the Praxis reading order, and the lookup did not help either design. Not an installed host. This replaces the hold on PV06 to PV10 recorded above. [Results and limits](V17-PRACTICAL-RESULTS.md). v1.7 is not ready to release.
