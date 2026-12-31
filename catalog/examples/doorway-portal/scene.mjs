@@ -11,7 +11,7 @@ let renderer = null, active = null;
 export function unmount() { active?.(); active = null; }
 export function mount() {
   unmount();
-  try { renderer = new T.WebGLRenderer({canvas, antialias: true}); }
+  try { renderer = new T.WebGLRenderer({canvas, antialias: false}); /* the doorway smooths its own edges */ }
   catch (error) { status.textContent = 'This browser could not start WebGL2, so the diagram is shown instead.'; return unmount; }
   active = start();
   return unmount;
@@ -25,7 +25,7 @@ function start() {
   const camera = new T.PerspectiveCamera(55, 1, .02, 90), doorway = createDoorway(renderer, {material: doorStone()}), home = doorway.shadowIn(buildWorld('winter'));
   const picked = () => document.querySelector('input[name=world]:checked').value;
   let name = picked(), away = doorway.shadowIn(buildWorld(name)), frame = 0, last = 0, walking = false, lost = false, disposed = false, place = Number($('walk').value);
-  const look = {yaw: 0, pitch: 0}, tempo = pacer(renderer); let grip = null;
+  const look = {yaw: 0, pitch: 0}, tempo = pacer(renderer, {cap: matchMedia('(max-width: 600px)').matches ? 1.5 : 2}); let grip = null;
 
   function draw(now) {
     frame = 0;

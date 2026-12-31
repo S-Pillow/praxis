@@ -408,14 +408,14 @@ def source_identity(files, commit, tree, version, state):
     source_refs = {
         'praxis-particle-trail-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
         'praxis-boolean-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
-        'praxis-volumetric-cloud-examples': '84dc7e44f4c9c140c454d3e11e8feaa2d64ff243',
+        'praxis-volumetric-cloud-examples': '04199f36a6e19f2961a15d7127958f6011fcf79e',
         'praxis-light-shaft-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
         'praxis-distance-field-examples': 'ec63faa366748165f50cc5856e2db386fda73d6d',
-        'praxis-environment-transition-examples': '84dc7e44f4c9c140c454d3e11e8feaa2d64ff243',
+        'praxis-environment-transition-examples': '04199f36a6e19f2961a15d7127958f6011fcf79e',
         'praxis-planet-atmosphere-examples': 'bd7ee032822dddbdb698d834096e0d7896869eba',
-        'praxis-portal-examples': '84dc7e44f4c9c140c454d3e11e8feaa2d64ff243',
+        'praxis-portal-examples': '04199f36a6e19f2961a15d7127958f6011fcf79e',
         'praxis-glass-examples': 'e11f14a639a3613e5cbe752002e1e56b679ec8c4',
-        'praxis-procedural-object-examples': '84dc7e44f4c9c140c454d3e11e8feaa2d64ff243',
+        'praxis-procedural-object-examples': '04199f36a6e19f2961a15d7127958f6011fcf79e',
         'praxis-reference-object-examples': 'ec63faa366748165f50cc5856e2db386fda73d6d',
         'praxis-soundscape-examples': '92e0c12384493dba82d100bf1c8db9d8a006add0',
         'praxis-interface-sound-examples': '92e0c12384493dba82d100bf1c8db9d8a006add0',
@@ -440,8 +440,8 @@ def source_identity(files, commit, tree, version, state):
     }
     # Original outdoor scenery and surface patterns shared by DOORWAY, SEACHANGE, OVERTURE and FILAMENT.
     nature_kit = {
-        'shared-nature-kit/README.md': '0ae85e5f98f618d5a0b21734b42149d7853f69f9',
-        'shared-nature-kit/nature.mjs': '5cd0b660fef5ada2503aa6efbd5dcfd18928108b',
+        'shared-nature-kit/README.md': 'dde83c89a0dfd673e172450ab48a1e28c5389317',
+        'shared-nature-kit/nature.mjs': '0446af44cf0c10edb43105b454e0e23bca84fcb8',
     }
     # Original volume drawing steps shared by CUMULUS and NAVE.
     volume_pass = {
@@ -482,11 +482,11 @@ def source_identity(files, commit, tree, version, state):
         }),
         ('praxis-portal-examples', 'praxis:examples:doorway-portal', 'doorway-portal/doorway.mjs', {
             **nature_kit,
-            'doorway-portal/README.md': 'acbc233a31f092a307886cfaeabfc3d04feb807c',
-            'doorway-portal/doorway.mjs': '92a1a07639958480370aa850b1126b38f4a109ae',
+            'doorway-portal/README.md': '80d8715fde2c9658c4ba9613578ff2ebb0ebc781',
+            'doorway-portal/doorway.mjs': 'cf5fb4814d7ff4283c0e866eb5fcdda1eb5ec87d',
             'doorway-portal/index.html': '1ec70561546bdf559d17945c3ba8fc3e58ebf9f2',
-            'doorway-portal/scene.mjs': 'f0ff576665d3ab32ca8e7c0c52324123b1f94618',
-            'doorway-portal/worlds.mjs': '623509d7674b9d227f24d0c34844660912237669',
+            'doorway-portal/scene.mjs': 'd8fee0417bb8c3299516c433232c0311abf322b1',
+            'doorway-portal/worlds.mjs': '61ccf215b2477b78c2918f40361b76dfe9c5104a',
             'shared-drei-vanilla/LICENSE-DREI-VANILLA.txt': 'bfcf643396d66ac2e4ab93781eb6b8ad44463340',
             'shared-drei-vanilla/README.md': '13dcb9bb916325dd31c2678a41d8f08a07bd23eb',
             'shared-drei-vanilla/build.mjs': '643e7dc9a2970331e3756ea6923f1a73f03557e1',
@@ -820,8 +820,8 @@ def source_identity(files, commit, tree, version, state):
             'relay-shared-continuity/app.mjs': 'e12338067e67c576de9c0c3a61867b5e34e618c6',
             'relay-shared-continuity/index.html': 'a5093dcba6c35cf5a5b8e86c84f0bf156e950508',
             'relay-shared-continuity/moths.mjs': '08971c08722a30456ef76a3fd1d53ed0a747090b',
-            'shared-nature-kit/README.md': '0ae85e5f98f618d5a0b21734b42149d7853f69f9',
-            'shared-nature-kit/nature.mjs': '5cd0b660fef5ada2503aa6efbd5dcfd18928108b',
+            'shared-nature-kit/README.md': 'dde83c89a0dfd673e172450ab48a1e28c5389317',
+            'shared-nature-kit/nature.mjs': '0446af44cf0c10edb43105b454e0e23bca84fcb8',
             'overture-timeline-scene/README.md': '45c23300fcd9a772ce958b2dc6baaf5297c1afda',
             'overture-timeline-scene/app.mjs': '8c75ae90614627b6a749785f4f098da5308fd53c',
             'overture-timeline-scene/index.html': 'f860edde66b1c9d7092cd415e2d9e6e10f6a1d48',
@@ -838,7 +838,7 @@ def source_identity(files, commit, tree, version, state):
             'praxis:examples:reversal-interruption-bench': 'catalog/examples/reversal-interruption-bench/app.mjs',
         }
         if (list(rows) != list(sources) or len(json.loads(files[motion_path])) != len(sources)
-                or any(row['source_repo'] != 'S-Pillow/praxis' or row['source_ref'] != '84dc7e44f4c9c140c454d3e11e8feaa2d64ff243'
+                or any(row['source_repo'] != 'S-Pillow/praxis' or row['source_ref'] != '04199f36a6e19f2961a15d7127958f6011fcf79e'
                        or row['source_path_or_key'] != sources[cid]
                        or row['preview_reference'] != sources[cid].rsplit('/', 1)[0] + '/index.html'
                        or row['entry_type'] != 'example' or row['redistribution_status'] != 'approved_for_bundle'

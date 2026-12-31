@@ -220,7 +220,14 @@ void main() {`).replace('#include <color_fragment>', `#include <color_fragment>
 
 // ---------- Placing ----------
 // Many copies of one shape. Each spot is {x, y, z, size (number or [w, h, d]), turn, lean, roll, color}.
-export function plant(scene, geometry, material, spots, {cast = true, receive = true} = {}) {
+// Heavy plantings are split into squares, so the ones behind you or off to the side cost nothing.
+const SQUARE = 12, MANY = 300, HEAVY = 20000; // meters, copies and triangles
+export function plant(scene, geometry, material, spots, {cast = true, receive = true, whole = false} = {}) {
+  const heavy = (geometry.index ?? geometry.attributes.position).count / 3 * spots.length > HEAVY;
+  if (!whole && spots.length > 4 && (heavy || (!cast && spots.length > MANY))) {
+    const squares = new Map(), bed = new T.Group(), wide = cast ? SQUARE * 2 : SQUARE; for (const s of spots) { const k = `${Math.floor(s.x / wide)} ${Math.floor(s.z / wide)}`; squares.has(k) ? squares.get(k).push(s) : squares.set(k, [s]); }
+    for (const part of squares.values()) plant(bed, geometry, material, part, {cast, receive, whole: true}); scene.add(bed); return bed;
+  }
   const mesh = new T.InstancedMesh(geometry, material, Math.max(1, spots.length)), o = new T.Object3D(), c = new T.Color(); mesh.count = spots.length;
   spots.forEach((s, i) => { o.position.set(s.x, s.y ?? 0, s.z); o.rotation.set(s.lean ?? 0, s.turn ?? 0, s.roll ?? 0, 'YXZ'); if (Array.isArray(s.size)) o.scale.set(...s.size); else o.scale.setScalar(s.size ?? 1); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix); if (s.color !== undefined) mesh.setColorAt(i, c.set(s.color)); });
   mesh.castShadow = cast; mesh.receiveShadow = receive; if (!cast && receive) mesh.userData.all = spots.length; /* grass and flowers: `pacer` may draw fewer */ mesh.computeBoundingSphere(); scene.add(mesh); return mesh;

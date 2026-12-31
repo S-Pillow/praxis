@@ -396,7 +396,9 @@ test('DOORWAY: another world shows only through the door, and you can walk throu
   await w.choose('night'); await w.slide('soft', 80); await w.slide('soft', 0); await w.choose('meadow');
   await w.slide('walk', 300); assert.equal(await where(), 'in the snow');
   // Crossing: the picture just before the door and just after it must nearly match.
+  await page.evaluate(() => { const gl = document.getElementById('view').getContext('webgl2'), link = gl.linkProgram; window.compiled = 0; gl.linkProgram = function (p) { window.compiled++; return link.call(this, p); }; });
   await page.locator('#walk').fill('493'); await step(page, 2); const before = await shot(page, '#view'); await page.locator('#walk').fill('500'); await step(page, 2); const inside = await shot(page, '#view'); await page.locator('#walk').fill('507'); await step(page, 2); const after = w.state.last = await shot(page, '#view', 'doorway-meadow');
+  assert.equal(await page.evaluate(() => window.compiled), 0, 'no material compiles again at the door, which would show as a stutter');
   // Compare with another step of the same length, clear of the door. Checked by hand: a sideways shift, a leap ahead and a change of brightness at the door each fail.
   await page.locator('#walk').fill('514'); await step(page, 2); const past = await shot(page, '#view'), usual = await drift(w.state.last, past); w.state.last = past;
   for (const d of [await drift(before, inside), await drift(inside, after)]) assert.ok(d < usual * 1.35, `no jump at the door: ${d} against ${usual}`); assert.equal(await where(), 'in the meadow');

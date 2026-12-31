@@ -4,7 +4,7 @@
 
 **Surfaces.** `dress(material, code, {sun, thin})` adds detail to an ordinary Three.js standard material, which keeps its lights, shadows and fog. Ready-made `code`: `BARK`, `STONE`, `LICHEN`, `MOSS`, `SNOWY`, `SNOW`, `TURF`, `SAND`, `STRATA`, `PLASTER` and `wood(size, seed)`. Join strings to layer them, such as `STONE + MOSS`. Pass `sun` (the direction to it) with `thin` so leaves and grass glow when lit from behind.
 
-**Shapes.** `tree`, `bareTree`, `fir`, `tuft`, `flower`, `rock` and `cactus` return geometry and repeat exactly for the same seed. `plant(scene, geometry, material, spots)` draws many copies in one step. `sky` is a mesh, so it can be changed or covered like anything else. `clear(scene)` frees everything.
+**Shapes.** `tree`, `bareTree`, `fir`, `tuft`, `flower`, `rock` and `cactus` return geometry and repeat exactly for the same seed. `plant(scene, geometry, material, spots)` draws many copies in one step. Large or heavy plantings are split into squares and come back as a group, so whatever is out of view is skipped. `sky` is a mesh, so it can be changed or covered like anything else. `clear(scene)` frees everything.
 
 **Cost.** Grass and leaves are the expensive part. Use `tuft(..., {light: true})` away from the camera, `tree(seed, {twigs: false})` for the background and a lower `detail` for small rocks. Work out shadows once if nothing moves.
 

@@ -17,7 +17,13 @@ function base({toward, sunColor, sunPower, above, below, ambient, fog, hills = 1
   const land = new T.PlaneGeometry(2, 2, 200, 200).rotateX(-Math.PI / 2), q = land.attributes.position, open = v => Math.sign(v) * (Math.abs(v) * 9 + Math.abs(v) ** 3 * 57);
   const height = (x, z) => { const d = Math.abs(x - bend(z)), rough = Math.sin(x * 1.9 + z * .7) * Math.sin(z * 1.6 - x * .4) * .045; return wave(x, z) * hills * smooth(d, 2.2, 16) + smooth(Math.hypot(x, z), 24, 60) * hills * far + rough * smooth(d, .3, 1.5) - dish * (1 - smooth(d, .25, .9)); };
   for (let i = 0; i < q.count; i++) { const x = open(q.getX(i)), z = open(q.getZ(i)); q.setXYZ(i, x, height(x, z), z); }
-  land.computeVertexNormals(); const floor = new T.Mesh(land, ground(sun)); floor.receiveShadow = true; scene.add(floor);
+  land.computeVertexNormals(); 
+  // Tiles that share one set of points, so ground behind you is skipped.
+  const soil = ground(sun), side = 201, tiles = 8, step = 200 / tiles, corner = new T.Vector3(); for (let a = 0; a < tiles; a++) for (let b = 0; b < tiles; b++) {
+    const tile = new T.BufferGeometry(), index = [], box = new T.Box3(); for (const k of ['position', 'normal', 'uv']) tile.setAttribute(k, land.attributes[k]);
+    for (let j = b * step; j < (b + 1) * step; j++) for (let i = a * step; i < (a + 1) * step; i++) { const p = j * side + i, n = p + side; index.push(p, n, p + 1, n, n + 1, p + 1); for (const v of [p, n, p + 1, n + 1]) box.expandByPoint(corner.fromBufferAttribute(q, v)); }
+    tile.setIndex(index); tile.boundingBox = box; tile.boundingSphere = box.getBoundingSphere(new T.Sphere()); const floor = new T.Mesh(tile, soil); floor.receiveShadow = true; scene.add(floor);
+  }
   return {scene, height, sun};
 }
 // `count` places between two distances, off the path. `need` can turn a place down.

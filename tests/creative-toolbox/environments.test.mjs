@@ -63,3 +63,8 @@ test('a device that falls behind gets a lighter picture while things move, and a
   run(40, 40); assert.equal(tempo.level, 2); tempo.before([scene]); assert.deepEqual([ratio, grass.count], [1, 100]);
   tempo.size(390, 700); tempo.before([scene]); assert.equal(grass.count, 60, 'fewer plants on a narrow screen');
 });
+test('a large planting is split so unseen parts are skipped, with every copy still in its place', async () => {
+  const {plant} = await import(new URL('shared-nature-kit/nature.mjs', base)), spots = Array.from({length: 900}, (_, i) => ({x: i % 30 * 2 - 30, z: (i / 30 | 0) * 2 - 30})), at = (list, m = new T.Matrix4()) => list.flatMap(o => Array.from({length: o.count}, (_, i) => { o.getMatrixAt(i, m); return m.elements[12] + ' ' + m.elements[14]; })).sort();
+  const bed = plant(new T.Scene(), new T.BoxGeometry(), new T.MeshBasicMaterial(), spots, {cast: false}); assert.ok(bed.children.length > 8); assert.deepEqual(at(bed.children), spots.map(s => s.x + ' ' + s.z).sort());
+  for (const o of bed.children) assert.ok(o.boundingSphere.radius < 11 && o.userData.all === o.count);
+});
