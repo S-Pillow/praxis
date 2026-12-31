@@ -1,7 +1,7 @@
 name: Creative Toolbox development verification
 on:
   push:
-    branches: [dev/v17-creative-toolbox, claude/project-thread-ccfl8x, claude/project-thread-l449ol, claude/project-thread-z7gxde]
+    branches: [dev/v17-creative-toolbox, claude/project-thread-ccfl8x, claude/project-thread-l449ol, claude/project-thread-z7gxde, claude/project-thread-gwjq1o]
 permissions:
   contents: read
 # A newer push replaces the run of an older one on the same branch.

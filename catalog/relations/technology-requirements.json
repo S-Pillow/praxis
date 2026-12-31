@@ -833,10 +833,10 @@
     },
     "praxis:examples:doorway-portal": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "84dc7e44f4c9c140c454d3e11e8feaa2d64ff243",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/doorway-portal/doorway.mjs",
       "inspected_source_path": "catalog/examples/doorway-portal/doorway.mjs",
-      "inspected_source_blob": "92a1a07639958480370aa850b1126b38f4a109ae",
+      "inspected_source_blob": "cf5fb4814d7ff4283c0e866eb5fcdda1eb5ec87d",
       "technologies_present": [
         "html",
         "css",
@@ -861,7 +861,7 @@
     },
     "praxis:examples:filament-procedural-lamp": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "84dc7e44f4c9c140c454d3e11e8feaa2d64ff243",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
       "inspected_source_path": "catalog/examples/filament-procedural-lamp/lamp.mjs",
       "inspected_source_blob": "54d8edbec9396b370f80527052479c5e1313f72b",
@@ -1136,7 +1136,7 @@
     },
     "praxis:examples:hawser-gesture-sheet": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "84dc7e44f4c9c140c454d3e11e8feaa2d64ff243",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/hawser-gesture-sheet/app.mjs",
       "inspected_source_path": "catalog/examples/hawser-gesture-sheet/app.mjs",
       "inspected_source_blob": "975c7f7181400a375ff8b9a92643d9debeca245d",
@@ -1149,7 +1149,7 @@
     },
     "praxis:examples:relay-shared-continuity": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "84dc7e44f4c9c140c454d3e11e8feaa2d64ff243",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/relay-shared-continuity/app.mjs",
       "inspected_source_path": "catalog/examples/relay-shared-continuity/app.mjs",
       "inspected_source_blob": "e12338067e67c576de9c0c3a61867b5e34e618c6",
@@ -1162,7 +1162,7 @@
     },
     "praxis:examples:overture-timeline-scene": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "84dc7e44f4c9c140c454d3e11e8feaa2d64ff243",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/overture-timeline-scene/score.mjs",
       "inspected_source_path": "catalog/examples/overture-timeline-scene/score.mjs",
       "inspected_source_blob": "9982748c2eaef4b5875ccc6bc972a5296021bf56",
@@ -1176,7 +1176,7 @@
     },
     "praxis:examples:reversal-interruption-bench": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "84dc7e44f4c9c140c454d3e11e8feaa2d64ff243",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/reversal-interruption-bench/app.mjs",
       "inspected_source_path": "catalog/examples/reversal-interruption-bench/app.mjs",
       "inspected_source_blob": "d9ead5fc38b947590a521b50a4f8f52eb436b4b0",
@@ -1189,7 +1189,7 @@
     },
     "praxis:examples:cumulus-volumetric-clouds": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "84dc7e44f4c9c140c454d3e11e8feaa2d64ff243",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
       "inspected_source_path": "catalog/examples/cumulus-volumetric-clouds/clouds.mjs",
       "inspected_source_blob": "66f5d3aafa0bbe826cf8982130087e677e58ad9d",
@@ -1232,7 +1232,7 @@
     },
     "praxis:examples:seachange-environment-transition": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "84dc7e44f4c9c140c454d3e11e8feaa2d64ff243",
+      "source_ref": "04199f36a6e19f2961a15d7127958f6011fcf79e",
       "catalog_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
       "inspected_source_path": "catalog/examples/seachange-environment-transition/passage.mjs",
       "inspected_source_blob": "1f372716cf51e5b5793b8267bc226f7470058d64",
