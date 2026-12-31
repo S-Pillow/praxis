@@ -55,7 +55,7 @@ The compiling came from switching a clipping plane on and off. The camera now st
 
 ## Tried by Steven
 
-On 2026-12-31 Steven tried the five refined samples on their own PC in Firefox and reported that they all run very well. On a phone, all but DOORWAY ran without a stutter. DOORWAY's fix has not been tried on the phone yet.
+On 2026-12-31 Steven tried the five refined samples on their own PC in Firefox and reported that they all run very well. On a phone, all but DOORWAY ran without a stutter, and with the fix above DOORWAY "runs great on mobile now".
 
 ## Not established
 
