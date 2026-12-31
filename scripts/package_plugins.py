@@ -18,6 +18,9 @@ TEMPLATES = {
     'RESOURCE-MAP.md.in': 'praxis/skills/praxis/references/RESOURCE-MAP.md',
     'openai.yaml': 'praxis/skills/praxis/agents/openai.yaml',
     'praxis-icon.svg': 'praxis/assets/praxis-icon.svg',
+    # Codex installs local plugins only through a marketplace file. Keep it inside praxis/:
+    # OpenAI rejects uploads that have anything beside the plugin folder.
+    'marketplace.json': 'praxis/.agents/plugins/marketplace.json',
 }
 VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+')
 

@@ -697,6 +697,13 @@ class CommittedPackageQualification(unittest.TestCase):
         self.assertIn(b'allow_implicit_invocation: false', self.chatgpt['praxis/skills/praxis/agents/openai.yaml'])
         self.assertIn(self.commit.encode(), self.chatgpt['praxis/skills/praxis/SKILL.md'])
 
+    def test_openai_package_installs_in_codex_and_keeps_one_upload_root(self):
+        market = json.loads(self.chatgpt['praxis/.agents/plugins/marketplace.json'])
+        self.assertEqual((market['name'], [row['name'] for row in market['plugins']]), ('praxis', ['praxis']))
+        self.assertEqual(market['plugins'][0]['source'], {'source': 'local', 'path': './'})
+        self.assertEqual({name.split('/')[0] for name in self.chatgpt}, {'praxis'})
+        self.assertIn('praxis/plugin.json', self.chatgpt)
+
     def test_untagged_commit_not_a_release(self):
         with self.assertRaisesRegex(ValueError, 'exact matching version tag'):
             p.package(ROOT, self.commit)
