@@ -11,7 +11,7 @@ From the full repository, with Python 3.12 and Node.js (the versions in [CI](../
 | `python -m unittest discover -s tests -v` | Framework integrity, routing, lookups, catalog, documentation contracts, packages |
 | `node --test tests/cursor/validator.test.mjs` | The Cursor adapter's validator |
 | `node scripts/validate-cursor-plugin.mjs` | The Cursor adapter itself |
-| `python scripts/audit_packaged_preflight.py` | Builds all seven packages and opens every bundled sample from each |
+| `python scripts/audit_packaged_preflight.py --ref HEAD --out ../praxis-preflight` | Builds all seven packages and opens every bundled sample from each |
 
 While working, run one file: `python -m unittest discover -s tests -p test_NAME.py -v`. Use `discover`; naming the module directly makes some imports fail.
 
