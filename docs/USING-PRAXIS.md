@@ -27,6 +27,8 @@ You don't need special wording. Four things make the biggest difference:
 
 You can leave out which specialist to use, which chapter applies and which scripts to run. If you have a requirements document, point to it. If you don't, a small job doesn't need one.
 
+**The verb matters.** "Build a 3D hero" gets you a page. "Look up a 3D hero" gets you references and links, with no files changed. Both are correct answers to what was asked, so if you want to see something move, say "build" or "open a sample".
+
 Taste is welcome. "Loud, like a gig poster" and "so calm you forget it is there" are both useful instructions.
 
 ## Requests to copy
