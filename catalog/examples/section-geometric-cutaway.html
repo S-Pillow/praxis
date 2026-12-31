@@ -187,7 +187,7 @@ function render(){
  job=setTimeout(slice,home?90:0);
 }
 for(const id of ['depth','orbit','tilt','section'])get(id).addEventListener('input',render);
-get('reset').addEventListener('click',()=>{get('depth').value='.02';get('orbit').value='28';get('tilt').value='18';get('section').checked=true;render();});
+get('reset').addEventListener('click',()=>{get('depth').value='0.02';get('orbit').value='28';get('tilt').value='18';get('section').checked=true;render();});
 canvas.hidden=false;get('fallback').hidden=true;get('controls').disabled=false;render();
 })();
 </script>

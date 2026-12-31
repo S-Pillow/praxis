@@ -82,13 +82,15 @@ const still = {reducedMotion: 'reduce'};
 
 test('SECTION: every control changes the cut, by mouse or keyboard', {skip}, async () => {
   const {page, faults, close} = await open('section-geometric-cutaway.html');
-  const first = await shot(page, '#view', 'section');
+  // It draws a rough picture at once and then sharpens it, so compare finished pictures only.
+  const finished = () => page.waitForFunction(() => { const v = id => document.getElementById(id); return v('view').dataset.done === ['depth', 'orbit', 'tilt'].map(id => v(id).value).join() + v('section').checked; }, null, {polling: 100});
+  await finished(); const first = await shot(page, '#view', 'section');
   for (const [id, value] of [['depth', -.6], ['orbit', -40], ['tilt', -20]]) {
-    const old = await shot(page, '#view'); await slide(page, id, value);
+    const old = await shot(page, '#view'); await slide(page, id, value); await finished();
     assert.ok(await changed(old, await shot(page, '#view')) > .01, id);
   }
   await page.click('#reset'); assert.ok(await changed(first, await shot(page, '#view')) < .001, 'reset');
-  await page.focus('#depth'); await page.keyboard.press('Home'); await page.waitForTimeout(200);
+  await page.focus('#depth'); await page.keyboard.press('Home'); await page.waitForTimeout(200); await finished();
   assert.ok(await changed(first, await shot(page, '#view')) > .01, 'keyboard');
   assert.deepEqual(faults, []); await close();
   const small = await open('section-geometric-cutaway.html', phone); assert.ok(await noOverflow(small.page)); await small.close();
