@@ -267,14 +267,25 @@ class WorkflowBoundaryTests(unittest.TestCase):
                 self.assertEqual(writes, ['contents'] if path.name == 'release.yml' else [])
         text = (SOURCE / g.WORKFLOW).read_text(encoding='utf-8')
         jobs = dict(re.findall(r'(?ms)^  (\w+):\n(.*?)(?=^  \w+:\n|^  #|\Z)', text.split('\njobs:\n')[1]))
-        self.assertEqual(set(jobs), {'validate', 'candidate', 'publish'})
+        self.assertEqual(set(jobs), {'validate', 'samples', 'candidate', 'publish'})
         self.assertIn('contents: write', jobs['publish'])
         self.assertIn('environment: ' + g.APPROVAL_ENVIRONMENT, jobs['publish'])
         self.assertIn('needs: [validate, candidate]', jobs['publish'])
         self.assertIn('--approved-candidate', jobs['publish'])
-        for job in ('validate', 'candidate'):
+        self.assertIn('needs: [validate, samples]', jobs['candidate'])
+        self.assertIn('uses: ./.github/workflows/sample-tests.yml', jobs['samples'])
+        self.assertIn("ref: ${{ format('refs/tags/{0}'", jobs['samples'])
+        for job in ('validate', 'samples', 'candidate'):
             self.assertNotIn('environment:', jobs[job])
             self.assertNotIn('release_guard.py publish', jobs[job])
+
+    def test_every_sample_suite_runs_before_a_release(self):
+        text = (SOURCE / '.github/workflows/sample-tests.yml').read_text(encoding='utf-8')
+        listed = set(re.search(r'(?m)^\s+suite: \[(.+)\]$', text).group(1).split(', '))
+        listed |= set(re.findall(r'tests/creative-toolbox/([\w.-]+)\.test\.mjs', text))
+        suites = {p.name.removesuffix('.test.mjs') for p in (SOURCE / 'tests/creative-toolbox').glob('*.test.mjs')}
+        self.assertEqual(listed, suites)
+        self.assertIn('engine: [chromium, firefox]', text)
 
 
 if __name__ == '__main__':

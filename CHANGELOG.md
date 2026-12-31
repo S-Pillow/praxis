@@ -10,6 +10,12 @@ In development, not ready to release. See the [work log](docs/V17-WORK-LOG.md).
 - Design lookup matches singular and plural wording, keeps requirements that follow a prohibition, needs a named framework before giving framework-specific advice, and can be asked for one kind of resource.
 - A request that rules out WebGL now also excludes 18 guides that depend on it.
 - Focused design results show which words matched, what the reference is, and what a review found it does not do.
+- A creative toolbox. With the references below, 38 cataloged samples and website templates now run offline, covering 3D objects and environments, physics, motion, typography, audio, interface components and lighter 3D files. `python catalog/examples/start.py` lists and opens them.
+- An ordinary build lookup names up to two matching samples, with the command that opens each one. Directions, palettes and fonts now follow the subject of the request.
+- "3D" counts as a word in design lookups, and "no 3D" keeps 3D samples out.
+- The sample libraries and fonts are listed in the [third-party notices](THIRD_PARTY_NOTICES.md).
+- Every sample is tested in Chromium and Firefox before a release can be approved.
+- Includes AIPF v8.12.
 - Seventeen original interactive references, recovered catalog descriptions and small additions to motion guidance.
 
 ## v1.6.0 — Published 2026-12-23
