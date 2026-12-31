@@ -30,7 +30,7 @@ Extract the whole `praxis/` folder into one of these places. Don't overwrite an 
 
 `SKILL.md` should end up at `.../skills/praxis/SKILL.md`. Open the project itself, not the skill folder, start a new chat and select `/praxis`. In PowerShell you can check the path with `Test-Path "C:\PX\Test\.github\skills\praxis\SKILL.md"`.
 
-The Copilot skill can't be started by the model on its own. The universal skill uses the standard's minimal format, so another host may load it automatically, but its instructions forbid activation unless Praxis is selected. Some hosts also search subfolders and list the bundled copies as separate skills. Codex CLI 0.180.0 does, so [use another route there](https://github.com/S-Pillow/praxis/blob/main/docs/PLUGIN-DISTRIBUTION.md#codex).
+The Copilot skill can't be started by the model on its own. The universal skill uses the standard's minimal format, so another host may load it automatically, but its instructions forbid activation unless Praxis is selected. Some hosts also search subfolders and list the bundled copies as separate skills. In Codex CLI 0.180.0, the copies in 1.6.0 may also start unasked; from 1.7 they don't. For Codex, [use the route in the installation guide](https://github.com/S-Pillow/praxis/blob/main/docs/PLUGIN-DISTRIBUTION.md#codex).
 
 ## Check it, and remove it
 

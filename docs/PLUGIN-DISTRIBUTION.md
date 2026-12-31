@@ -30,12 +30,21 @@ Before installing, compare the file with the [published checksums](https://githu
 
 ### Codex
 
-Neither package is a clean fit for Codex CLI yet:
+**With 1.6.0,** use the repository. The OpenAI plugin ZIP can't be installed in Codex CLI. The universal skill is found, but Codex also lists six bundled copies of the skills inside it, which may start in work where you never selected Praxis.
 
-- **The OpenAI plugin ZIP** can't be installed as it is. Codex installs plugins from a marketplace folder, which the ZIP does not contain.
-- **The universal skill** is found, but Codex also lists six bundled copies of the skills inside it. Those are not limited to starting on request, so they may activate in work where you never selected Praxis.
+**From 1.7,** both are fixed, and the OpenAI plugin ZIP is the route to use:
 
-Reading the repository avoids both problems.
+1. Extract the whole ZIP somewhere it can stay. Codex remembers the path, so don't move or delete the folder.
+2. Run these two commands, with the full path to the extracted `praxis` folder:
+
+   ```text
+   codex plugin marketplace add <path-to-the-extracted-praxis-folder>
+   codex plugin add praxis@praxis
+   ```
+
+3. Start a new chat, type `@` and pick Praxis.
+
+1.7 is not released, so there is no 1.7 download yet.
 
 **What you need.** Reading the guides needs nothing extra. The ranked design lookup and the bundled samples need Python 3 on the machine where the assistant runs commands. Whether your app accepts custom plugins depends on its version, your account and your organization's policy.
 
@@ -82,7 +91,7 @@ These are separate observations. None of them means "works everywhere".
 
 - **Published 1.6.0:** all seven packages and their checksums were verified during the release. The final files were not reinstalled in every app. See the [release record](releases/1.6.0.md).
 - **1.7 development packages:** all seven build on Linux and Windows and serve their 38 bundled samples. They were installed in clean Linux containers with no account signed in: VS Code 1.151.1 (six of six in-app checks), Copilot CLI 1.0.129 (plugin and both skills) and Claude Code 2.1.358. No AI conversation was run in any of them. In Cursor 3.37.9 on Windows, the owner confirmed `/praxis`, which reported AIPF 8.12, and the design lookup.
-- **Codex:** Codex CLI 0.180.0 installs plugins from a marketplace folder, which the OpenAI ZIP does not contain. With one added for the test, it installed the plugin and listed one skill. From the universal package it listed seven, six of them bundled copies that it may start unasked. No AI conversation was run in that check. On 31 December 2026 the owner used that prepared 1.7 plugin package in Codex on Windows: it reported AIPF 8.12 and the design lookup returned results.
+- **Codex, 1.7 development packages:** the OpenAI ZIP installs in Codex CLI 0.180.0 on Linux as shipped. The universal skill still shows its six bundled copies by name there, but no longer offers them unless you select them. No AI conversation was run in those checks. Separately, on 31 December 2026, the owner used an earlier, hand-prepared 1.7 package in Codex on Windows: it reported AIPF 8.12, and the design lookup returned results. The ZIP as shipped has not been tried on Windows, in the Codex desktop app or as a ChatGPT upload.
 - **Known change ahead:** Copilot CLI warns that installing a plugin from a local folder is deprecated.
 - **Size:** 1.7 packages are about 30 MB, twice the size of 1.6.0, because the samples and their libraries are included.
 - **Earlier versions:** the shared plugin was used in Claude Desktop Code and Cowork, and Codex ran a synchronized OpenAI plugin. Those results belong to the builds in the [1.5.0 record](releases/1.5.0.md).
