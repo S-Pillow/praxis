@@ -22,7 +22,7 @@ Install **one** package per app. Two copies make `/praxis` appear twice, and you
 | Codex | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_OpenAI_Plugin_v1.6.0.zip) or [universal skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Agent_Skill_v1.6.0.zip) | Import the plugin if your version supports it. Otherwise extract the skill into `.agents/skills/` in your project |
 | VS Code | [Extension](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_ForgeForward_v1.6.0.vsix) | Extensions > Install from VSIX. [Guide](VSCODE-MARKETPLACE.md) |
 | GitHub Copilot | [Plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Plugin_v1.6.0.zip) or [skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Skill_v1.6.0.zip) | [Guide](AGENT-SKILLS.md) |
-| Cursor | [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) | Extract into the local plugin folder. [Guide](PLUGIN-CURSOR.md) |
+| Cursor | [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) | Extract everything into the local plugin folder. [Guide](PLUGIN-CURSOR.md) |
 | Anything else that supports Agent Skills | [Universal skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Agent_Skill_v1.6.0.zip) | Extract the `praxis/` folder into the app's skills directory |
 | Any assistant that can read a folder | This repository | Give it access and ask it to read `skills/praxis/SKILL.md` |
 
@@ -62,6 +62,7 @@ If an app updates private plugins by copying over the old files, check that no o
 | Extraction fails on Windows | Extract to a short path such as `C:\PX`. Don't skip files |
 | `/praxis` does not appear | Check that `SKILL.md` sits at the exact path in your app's guide, that you opened the project folder itself, and that policy allows custom skills |
 | It reads the guides but can't run a lookup | Use the mode that can run commands (Agent mode in Copilot) and check Python. In the ChatGPT session we tested, files could be read but not run |
+| Cursor lists Praxis, but no commands or guides are found | Usually only the `.cursor-plugin` folder was copied. [Check the folder](PLUGIN-CURSOR.md#listed-in-cursor-but-nothing-works) |
 | Two Praxis entries | Remove one |
 | It says required rules are missing | That stop is deliberate. Reinstall from a verified download |
 

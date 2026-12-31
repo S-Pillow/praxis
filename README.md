@@ -79,7 +79,7 @@ Pick **one** row. Each package contains everything, so you do not need to clone 
 | ChatGPT or Codex | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_OpenAI_Plugin_v1.6.0.zip) | Import it where custom plugins are allowed |
 | VS Code | [Extension (VSIX)](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_ForgeForward_v1.6.0.vsix) | Extensions → Install from VSIX. [Details](docs/VSCODE-MARKETPLACE.md) |
 | GitHub Copilot | [Plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Plugin_v1.6.0.zip) or [skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Skill_v1.6.0.zip) | Extract, then follow the [Copilot guide](docs/AGENT-SKILLS.md) |
-| Cursor | [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) | Extract into the local plugin folder. [Details](docs/PLUGIN-CURSOR.md) |
+| Cursor | [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) | Extract everything into the local plugin folder. [Details](docs/PLUGIN-CURSOR.md) |
 | Another assistant that supports Agent Skills | [Universal skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Agent_Skill_v1.6.0.zip) | Extract the `praxis/` folder into its skills directory |
 <!-- /release-downloads -->
 

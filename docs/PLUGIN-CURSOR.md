@@ -9,13 +9,51 @@ The plugin adds one skill and two commands. It has no server, hook, token or dep
 
 1. Download the [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) and compare it with the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/SHA256SUMS.txt).
 2. If you already have Praxis in Cursor, move the old copy outside the `plugins` folder as a backup. Turn off any other Praxis plugin.
-3. Extract the complete archive into a new folder, so that `README.md` sits directly inside it:
+3. Extract the ZIP, then put **everything** from it into a new folder named `praxis`:
    - macOS and Linux: `~/.cursor/plugins/local/praxis/`
    - Windows: `%USERPROFILE%\.cursor\plugins\local\praxis\`
-4. Reload Cursor and look for Praxis under Customize.
-5. Start a **local** chat (This PC). Cloud mode has not been qualified.
+
+   The ZIP contains a small folder called `.cursor-plugin`. That is only the label Cursor reads, not the plugin. Don't copy it, or its contents, on its own.
+4. Compare the result with this. These all sit directly inside `praxis`, beside other files and folders:
+
+   ```text
+   praxis/
+     .cursor-plugin/
+       plugin.json
+     catalog/
+     commands/
+     framework/
+     knowledge/
+     packaging/
+     rules/
+     scripts/
+     skills/
+     PRAXIS.md
+     README.md
+   ```
+
+5. Reload Cursor and look for Praxis under Customize.
+6. Start a **local** chat (This PC). Cloud mode has not been qualified.
+
+On Windows, PowerShell can do step 3 for you. Change the first path to where you saved the ZIP:
+
+```powershell
+Expand-Archive "$HOME\Downloads\Praxis_Cursor_Plugin_v1.6.0.zip" "$HOME\.cursor\plugins\local\praxis"
+```
 
 Use a real folder there, not a link to a checkout somewhere else. Your organization's policy may restrict local plugins.
+
+### Listed in Cursor, but nothing works?
+
+Seeing Praxis under Customize only proves that Cursor found the label. Look inside the `praxis` folder:
+
+| You see | What happened | Fix |
+| --- | --- | --- |
+| `plugin.json` directly inside, and no `skills` or `framework` folder | Only the contents of `.cursor-plugin` were copied | Empty the folder and copy everything from the ZIP |
+| Only `.cursor-plugin` | Only that folder was copied | The same |
+| One folder with everything inside it | It was extracted one level too deep | Move the contents up into `praxis` |
+
+Then reload Cursor and run the check below.
 
 ## Use
 
