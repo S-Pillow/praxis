@@ -32,6 +32,20 @@ Milliseconds to draw one moving frame at 640 by 480 in Chromium with software re
 
 The new scenes cost about 3 to 4 times more to draw at full detail. When DOORWAY, SEACHANGE or OVERTURE falls behind while moving, it lowers sharpness and thins its grass, then returns to full detail at rest. In the same software test at one pixel per point, that brought DOORWAY's walk from about 430 to 300 ms and a SEACHANGE change from about 1010 to 660 ms. Windows under 600 pixels wide start with 60 percent of the grass; in pictures at phone size the difference is hard to see. CUMULUS also draws its clouds smaller in flight when frames take longer than about 26 ms, then returns to full detail at rest. OVERTURE took 37 ms after; its old version was not timed.
 
+## DOORWAY on a phone
+
+On 2026-12-31 Steven kept all five looks, tried on a phone, and saw a stutter only in DOORWAY. Measured at 390 by 844 with software rendering:
+
+| | Before | After |
+|---|---|---|
+| Materials compiled again while crossing | 8, in two steps right at the door | 0 |
+| Triangles a frame, walking up | about 813,000 | about 315,000 |
+| Triangles a frame, past the door | about 813,000 | 120,000 to 175,000 |
+| Full-size smoothed pictures kept | 2, plus a smoothed canvas | 1 with a clean edge |
+| Milliseconds a frame, walking up | 340 to 463 | 214 to 264 |
+
+The compiling came from switching a clipping plane on and off. The camera now starts at the opening instead. The clean-edged opening is drawn in one picture, scenery out of view is skipped, and a narrow screen draws at up to 1.5 pixels per point rather than 2. Pictures at desktop size differ from the old ones in at most 12 pixels. A soft edge still uses a second picture.
+
 ## Checked
 
 - Chromium suites covering the five changed samples and NAVE pass.
@@ -41,4 +55,4 @@ The new scenes cost about 3 to 4 times more to draw at full detail. When DOORWAY
 
 ## Not established
 
-Real graphics card and phone speed, Safari and screen readers. Steven has not yet judged these looks.
+Real graphics card speed, Safari and screen readers. Which phone and browser Steven used is not recorded.
