@@ -47,6 +47,16 @@ class AgentSkillsDistribution(unittest.TestCase):
                     self.assertNotIn('praxis/mcp.json', files)
                     self.assertNotIn('praxis/hooks.json', files)
 
+    def test_nested_skills_do_not_start_unasked(self):
+        """Codex also finds the bundled source skills, so each needs its own explicit-only policy."""
+        for name, files, prefix in self.layouts():
+            nested = [k for k in files if k.startswith(prefix + 'references/release/skills/') and k.endswith('/SKILL.md')]
+            self.assertEqual(len(nested), 6)
+            for skill in nested + [prefix + 'SKILL.md']:
+                with self.subTest(name=name, skill=skill):
+                    policy = files[skill.removesuffix('SKILL.md') + 'agents/openai.yaml']
+                    self.assertIn(b'allow_implicit_invocation: false', policy)
+
     def test_reproducible_and_candidate_labeled(self):
         _, again = p.build(ROOT, self.identity['source_commit'])
         self.assertEqual(self.assets, again)
