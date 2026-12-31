@@ -69,12 +69,13 @@ Full list: [changelog](CHANGELOG.md) and [draft 1.7.0 release notes](docs/releas
 
 ### 1. Install it
 
-Pick **one** row. Each package contains everything, so you do not need to clone this repository as well.
+Pick **one** row. Each package contains everything, so you do not need to clone this repository as well, except for Claude Code in a terminal.
 
 <!-- release-downloads: change this table when 1.7.0 is published. See docs/RELEASING.md. -->
 | You use | Download (1.6.0) | Then |
 | --- | --- | --- |
-| Claude Desktop, Claude Code or Cowork | [Claude plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Claude_v1.6.0.plugin) | Import it under Customize → Plugins |
+| Claude Desktop (Code) or Cowork | [Claude plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Claude_v1.6.0.plugin) | Import it under Customize → Plugins |
+| Claude Code in a terminal | This repository, at tag `v1.6.0` | Add it with `/plugin`. [Steps](docs/PLUGIN-DISTRIBUTION.md#choose-one-installation-path) |
 | ChatGPT or Codex | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_OpenAI_Plugin_v1.6.0.zip) | Import it where custom plugins are allowed |
 | VS Code | [Extension (VSIX)](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_ForgeForward_v1.6.0.vsix) | Extensions → Install from VSIX. [Details](docs/VSCODE-MARKETPLACE.md) |
 | GitHub Copilot | [Plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Plugin_v1.6.0.zip) or [skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Skill_v1.6.0.zip) | Extract, then follow the [Copilot guide](docs/AGENT-SKILLS.md) |

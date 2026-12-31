@@ -12,7 +12,7 @@
 
 ## Choose one installation path
 
-Install **one** package per app. Two copies make `/praxis` appear twice, and you can't tell which one answered. Each package contains all of Praxis, so you don't need this repository too.
+Install **one** package per app. Two copies make `/praxis` appear twice, and you can't tell which one answered. Each package contains all of Praxis, so you only need this repository where the table says so.
 
 | App | Package | How |
 | --- | --- | --- |
