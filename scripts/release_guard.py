@@ -22,7 +22,7 @@ ROOT = core.ROOT
 APPROVAL_ENVIRONMENT = "release"
 APPROVERS = frozenset({"S-Pillow"})
 WORKFLOW = ".github/workflows/release.yml"
-POLICY_FILES = (WORKFLOW, "scripts/release_guard.py", "scripts/package_plugins.py",
+POLICY_FILES = (WORKFLOW, ".github/workflows/sample-tests.yml", "scripts/release_guard.py", "scripts/package_plugins.py",
                 "scripts/package_agent_skills.py", "scripts/package_distributions.py", "scripts/package_vscode.py")
 
 
@@ -161,7 +161,8 @@ def describe_candidate(tag, linux, windows):
     record, identity = candidate(tag, linux, windows)
     lines = [f"## Release candidate {tag}", "", "Approving publishes exactly this and nothing else.", "",
              f"- Candidate: `{identity}`", f"- Commit: `{record['source_commit']}`", f"- Tree: `{record['source_tree']}`",
-             "- Linux and Windows regression, repeat builds and package checks passed in this run", "",
+             "- Linux and Windows regression, repeat builds and package checks passed in this run",
+             "- Every bundled sample passed its Chromium and Firefox tests in this run", "",
              "| Asset | SHA-256 |", "| --- | --- |"]
     lines += [f"| {name} | `{value}` |" for name, value in sorted(record["linux_sha256"].items())]
     for variable, text in (("GITHUB_STEP_SUMMARY", "\n".join(lines) + "\n"), ("GITHUB_OUTPUT", f"candidate={identity}\n")):

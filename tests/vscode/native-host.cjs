@@ -4,6 +4,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vscode=require('vscode');
+// Same contract as the staged runtime test, so the catalog can grow without this file going stale.
+const {current_records: CURRENT_RECORDS}=require('../current-catalog-contract.json');
 async function run(){
   const dest=process.env.PRAXIS_NATIVE_REPORT;
   if(!dest) throw new Error('PRAXIS_NATIVE_REPORT was not supplied');
@@ -20,7 +22,7 @@ async function run(){
       return {id:ext.id,version:ext.packageJSON.version,extensionPath:actual};
     });
     await check('Explicit command activation and Doctor',async()=>{
-      const r=await vscode.commands.executeCommand('praxis.doctor');assert.ok(r&&r.ok,JSON.stringify(r));assert.equal(r.verifiedFiles,Number(process.env.PRAXIS_EXPECTED_FILE_COUNT));assert.equal(r.framework,'8.11');assert.equal(r.catalogRecords,5500);assert.equal(r.sourceCommit,process.env.PRAXIS_EXPECTED_SOURCE_COMMIT);assert.ok(ext.isActive);return r;
+      const r=await vscode.commands.executeCommand('praxis.doctor');assert.ok(r&&r.ok,JSON.stringify(r));assert.equal(r.verifiedFiles,Number(process.env.PRAXIS_EXPECTED_FILE_COUNT));assert.equal(r.framework,'8.12');assert.equal(r.catalogRecords,CURRENT_RECORDS);assert.equal(r.sourceCommit,process.env.PRAXIS_EXPECTED_SOURCE_COMMIT);assert.ok(ext.isActive);return r;
     });
     await check('Verify Installation and command registration',async()=>{
       const ids=await vscode.commands.getCommands(true);for(const c of ext.packageJSON.contributes.commands)assert.ok(ids.includes(c.command),c.command);
@@ -31,7 +33,7 @@ async function run(){
       for(const [id,v] of Object.entries(expected)){const r=await vscode.commands.executeCommand('praxis.browseSpecialists',id);assert.ok(r.ok);assert.equal(r.specialist.id,id);assert.equal(r.specialist.version,v);assert.ok(r.guide.length>100);results.push({id,version:v,guideCharacters:r.guide.length});}return results;
     });
     await check('Financial dashboard catalog search with provenance',async()=>{
-      const r=await vscode.commands.executeCommand('praxis.searchDesignCatalog','financial dashboard');assert.ok(r.ok);assert.equal(r.total,5);assert.ok(r.records.some(x=>x.catalog_id==='uupm:colors:6'));assert.ok(r.records.every(x=>x.source_url&&x.source_ref&&x.redistribution_status));return r.records.map(x=>({id:x.catalog_id,source:x.source_url,redistribution:x.redistribution_status}));
+      const r=await vscode.commands.executeCommand('praxis.searchDesignCatalog','financial dashboard');assert.ok(r.ok);assert.equal(r.total,6);assert.ok(r.records.some(x=>x.catalog_id==='uupm:colors:6'));assert.ok(r.records.every(x=>x.source_url&&x.source_ref&&x.redistribution_status));return r.records.map(x=>({id:x.catalog_id,source:x.source_url,redistribution:x.redistribution_status}));
     });
     await check('Exact ID and empty-result control',async()=>{
       const r=await vscode.commands.executeCommand('praxis.searchDesignCatalog','uupm:colors:6');assert.ok(r.ok);assert.equal(r.total,1);assert.equal(r.records[0].catalog_id,'uupm:colors:6');const miss=await vscode.commands.executeCommand('praxis.searchDesignCatalog','qzxqpraxismissing123');assert.ok(miss.ok);assert.equal(miss.total,0);return {exact:r.records[0].catalog_id,missing:miss.total};

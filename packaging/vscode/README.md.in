@@ -8,7 +8,7 @@ Praxis brings the AI Prompt-First Development Framework (AIPF v8.12) and five ad
 
 - Canonical AIPF v8.12, including its path selector, authorization, evidence and release controls.
 - UI/UX & Design Intelligence, Architecture, Security & Privacy, QA & Engineering Quality, and DevOps & Reliability specialists.
-- Shared documentation and repository-quality knowledge, the 5,500-record design catalog, and existing Python retrieval helpers.
+- Shared documentation and repository-quality knowledge, the 5,557-record design catalog with 38 runnable samples and templates, and existing Python retrieval helpers.
 - Conditional motion and interactive graphics, mobile engineering, mobile AI/health and writing guidance, with strengthened QA, security, dependency and evidence decisions.
 - Exact v8.12 rule delivery and fallback for selected readers; native Codex startup is optional and not assumed in VS Code.
 - Complete pinned source snapshot, provenance, license and third-party notices.

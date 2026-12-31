@@ -103,7 +103,7 @@ class PopulatedCatalogTests(unittest.TestCase):
                 expected = '5a2a3620bfa6805f19f2dd19e7479ff1a6c11a6c' if x["catalog_id"] == 'praxis:examples:atrium-walkable-gallery' else '6366ca6696ed86d61cbdfd06cf78525f13e8c122'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] in {'praxis:examples:hawser-gesture-sheet', 'praxis:examples:relay-shared-continuity', 'praxis:examples:overture-timeline-scene', 'praxis:examples:reversal-interruption-bench'}:
-                expected = '958aa963d29678a4c5cb5fa5478c695e3a067195'
+                expected = '04199f36a6e19f2961a15d7127958f6011fcf79e'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:examples:pressing-audio-print':
                 expected = 'dd4c0bf17a85800bcf23e7225ab306ecb8ecd733'
@@ -117,8 +117,11 @@ class PopulatedCatalogTests(unittest.TestCase):
             if x["catalog_id"] == 'praxis:examples:landscape-motion-optional':
                 expected = '4ac4f34286bcea7a6b1c83e0fc3966cd6582efdf'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
-            if x["catalog_id"] in {'praxis:examples:carve-boolean-solid', 'praxis:examples:cumulus-volumetric-clouds', 'praxis:examples:doorway-portal', 'praxis:examples:filament-procedural-lamp', 'praxis:examples:glasswork-refraction', 'praxis:examples:nave-light-shafts', 'praxis:examples:seachange-environment-transition', 'praxis:examples:wake-particle-trails'}:
+            if x["catalog_id"] in {'praxis:examples:carve-boolean-solid', 'praxis:examples:glasswork-refraction', 'praxis:examples:nave-light-shafts', 'praxis:examples:wake-particle-trails'}:
                 expected = 'e11f14a639a3613e5cbe752002e1e56b679ec8c4'
+                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
+            if x["catalog_id"] in {'praxis:examples:cumulus-volumetric-clouds', 'praxis:examples:doorway-portal', 'praxis:examples:filament-procedural-lamp', 'praxis:examples:seachange-environment-transition'}:
+                expected = '04199f36a6e19f2961a15d7127958f6011fcf79e'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:examples:ascent-atmosphere':
                 expected = 'bd7ee032822dddbdb698d834096e0d7896869eba'

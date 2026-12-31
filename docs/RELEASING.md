@@ -19,7 +19,7 @@ The owner needs authenticated GitHub CLI with repository contents write access; 
 
 ## Owner approval (from v1.7)
 
-Creating the tag starts validation. It no longer publishes by itself. After both platforms pass, a read-only `candidate` job lists the exact commit, tree, nine SHA-256 values and one candidate identity in the run summary. The `publish` job then waits for the owner.
+Creating the tag starts validation. It no longer publishes by itself. After both platforms and the bundled sample tests (every sample, in Chromium and Firefox) pass, a read-only `candidate` job lists the exact commit, tree, nine SHA-256 values and one candidate identity in the run summary. The `publish` job then waits for the owner.
 
 **One-time setup, owner only:** GitHub → Settings → Environments → New environment → name it `release` → tick *Required reviewers* → add `S-Pillow` → clear *Allow administrators to bypass configured protection rules* → save. Leave *Prevent self-review* off, because the owner is the only reviewer. No assistant should do this on the owner's behalf. Until it exists, a release stops during preflight with "Environment 'release' is not configured" and writes nothing.
 
@@ -33,7 +33,7 @@ The guard checks the decision again instead of trusting the wait. It stops, befo
 - the tag or main moved while waiting;
 - the artifacts, workflow, guard or packaging scripts differ from the candidate that was shown.
 
-After a stop **before draft creation**, start a new run only if the prerequisites and authorization still hold; do not re-run an approved one. After draft creation, stop and reconcile that exact draft with the owner; no automatic retry, deletion or publication. The receipt records who approved, the run and the candidate identity.
+After a stop **before draft creation**, start a new run only if the prerequisites and authorization still hold; do not re-run an approved one. A browser job that fails for no reason in the code also needs a new run, by manual dispatch with the same tag, because the guard rejects re-runs. After draft creation, stop and reconcile that exact draft with the owner; no automatic retry, deletion or publication. The receipt records who approved, the run and the candidate identity.
 
 **Limits:** this controls the repository's release workflow. Someone holding the owner's own GitHub credentials could still approve or publish as the owner, so do not give assistants or tools a token that can. A tag ruleset limiting `v*` creation to the owner is a useful second control. The gate is tested offline against a disposable repository and simulated GitHub responses; its first live use is the next real release.
 

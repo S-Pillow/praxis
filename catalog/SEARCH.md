@@ -1,6 +1,6 @@
 # Read-only catalog search
 
-The unified catalog contains **5,500 source-preserving records** and supports concise retrieval without loading all entries into an AI context.
+The unified catalog contains **5,557 source-preserving records** and supports concise retrieval without loading all entries into an AI context.
 
 ### Agent-initiated shortlist (preferred for normal UI requests)
 
@@ -21,6 +21,8 @@ The output is a small set of source-linked **candidates**, not automatic design 
 - Audit and `preserve_identity` shortlists add further guidelines up to `--limit` when each scores at least half of the best match.
 - Platform labels are normalized ("iOS/Android/React Native" counts as mobile). Framework-labelled guidance ("React/Next.js") requires the framework to be named in the request.
 - Clearly non-visual work (backend cues and no interface cues) returns no references, with `selection_scope: non_visual_task`. A missing catalog or empty request is an error, never an empty result.
+
+**Bundled samples (v1.7).** A build shortlist may add up to two `runnable_samples` from `catalog/examples/`. `open` is the page's source file and `run` is the command that shows it in a browser, because many samples stay blank when the file is opened directly. "No 3D" excludes 3D samples, including those that only say they use WebGL.
 
 **Refinements (SPECIALIST-UIUX-03, released in v0.3).**
 - A limit on exclusive reliance ("without relying on colour alone", "don't rely solely on color", "no colour-only indicators") is not a prohibition. Colour stays in the query and palettes stay eligible; `task_signals.not_sole_reliance` lists such items. Genuine prohibitions ("do not use red") still apply.

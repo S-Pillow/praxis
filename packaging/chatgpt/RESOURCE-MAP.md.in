@@ -16,7 +16,8 @@ All paths below are relative to `references/release/` (the exact selected source
 | DevOps & Reliability v0.1 | `skills/devops-reliability/SKILL.md`, `skills/devops-reliability/INDEX.md` |
 | Shared capability index | `knowledge/capabilities/INDEX.md` |
 | Shared Repository Quality | `knowledge/repository-quality/INDEX.md` |
-| Full design catalog | `catalog/entries/` (30 production JSON files; 5,500 unique catalog IDs; separate 9-record illustrative starter retained) |
+| Full design catalog | `catalog/entries/` (72 production JSON files; 5,557 unique catalog IDs; separate 9-record illustrative starter retained) |
+| Runnable samples and templates | `catalog/examples/` (38 cataloged pages, opened with `catalog/examples/start.py`; license files sit beside bundled libraries and fonts) |
 | Catalog provenance and schema | `catalog/provenance/`, `catalog/schema/`, `catalog/mappings/`, `catalog/relations/` |
 | Optional command-line helpers | `scripts/praxis_context.py`, `scripts/recommend_design.py`, `scripts/search_catalog.py`, `scripts/check_contrast.py` |
 | Verified delivery and optional Codex startup preparation | `docs/FRAMEWORK-DELIVERY.md`, `scripts/framework_delivery.py`, `scripts/host_initialization.py` (only with suitable authorized tools) |

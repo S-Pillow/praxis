@@ -1,6 +1,7 @@
 // Host page for SEACHANGE: choosing a place, the view and the controls. Original Praxis code.
 import * as T from 'three';
 import {createPassage} from './passage.mjs';
+import {pacer} from '../shared-nature-kit/nature.mjs';
 import {buildPlace, disposePlace, ground} from './places.mjs';
 
 const $ = id => document.getElementById(id), canvas = $('view'), status = $('status');
@@ -19,9 +20,9 @@ mount();
 
 function start() {
   const lifetime = new AbortController(), on = (target, type, handler) => target.addEventListener(type, handler, {signal: lifetime.signal});
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = true; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
   const camera = new T.PerspectiveCamera(52, 1, .1, 220), passage = createPassage(), places = Object.fromEntries(NAMES.map(n => [n, passage.adopt(buildPlace(n))])), calm = matchMedia('(prefers-reduced-motion: reduce)'), shadowed = new Set();
-  const view = {yaw: .5, pitch: .16}, picked = name => document.querySelector(`input[name=${name}]:checked`).value, origin = new T.Vector3();
+  const view = {yaw: .5, pitch: .16}, picked = name => document.querySelector(`input[name=${name}]:checked`).value, origin = new T.Vector3(), tempo = pacer(renderer); let grip = null;
   let from = picked('place'), to = NAMES[(NAMES.indexOf(from) + 1) % 3], next = null, amount = 0, way = 0, frame = 0, last = 0, lost = false, disposed = false;
 
   function draw(now) {
@@ -35,7 +36,7 @@ function start() {
     passage.set({way: picked('way'), from: origin, glow: GLOW[to]});
     // Nothing in these places moves, so each one's shadows are worked out once.
     for (const name of [amount < 1 && from, amount > 0 && to]) if (name) places[name].traverse(o => { if (o.isDirectionalLight) { o.shadow.autoUpdate = false; if (!shadowed.has(name)) { o.shadow.needsUpdate = true; shadowed.add(name); } } });
-    passage.render(renderer, places[from], places[to], camera, ease(amount));
+    tempo.before([places[from], places[to]], !!way || !!grip, way ? now : 0); passage.render(renderer, places[from], places[to], camera, ease(amount));
     $('change').value = amount * 100;
     if (way) redraw();
   }
@@ -55,9 +56,9 @@ function start() {
   // A tap chooses where Spread begins; a drag looks around.
   const caster = new T.Raycaster(), spot = new T.Vector2(); let moved = 0;
   // Firefox reports no movementX for a finger, so the distance comes from the position. A second finger is left to pinch-zoom.
-  let grip = null;
   on(canvas, 'pointerdown', e => { if (!e.isPrimary) return; canvas.setPointerCapture(e.pointerId); grip = [e.clientX, e.clientY]; moved = 0; });
   on(canvas, 'pointermove', e => { if (e.isPrimary && canvas.hasPointerCapture(e.pointerId)) { const dx = e.clientX - grip[0], dy = e.clientY - grip[1]; grip = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy); if (moved > 4) turn(dx * -.005, dy * .004); } });
+  for (const end of ['pointerup', 'pointercancel']) on(canvas, end, e => { if (e.isPrimary) { grip = null; if (tempo.level) redraw(); } }); // sharp again once let go
   on(canvas, 'pointerup', e => {
     if (moved > 4 || way) return; const box = canvas.getBoundingClientRect(); caster.setFromCamera(spot.set((e.clientX - box.left) / box.width * 2 - 1, 1 - (e.clientY - box.top) / box.height * 2), camera);
     for (let t = 1; t < 70; t += .1) { caster.ray.at(t, origin); if (origin.y < ground(origin.x, origin.z)) break; }
@@ -73,7 +74,7 @@ function start() {
   on(canvas, 'webglcontextlost', e => { e.preventDefault(); lost = true; way = 0; $('controls').disabled = true; status.textContent = 'The graphics context was lost. Reload the page to continue.'; });
   const resize = () => {
     const box = canvas.parentElement.getBoundingClientRect(), w = Math.max(1, box.width), h = Math.max(1, box.height);
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = camera.aspect < 1 ? 62 : 52; camera.updateProjectionMatrix(); redraw();
+    tempo.size(w, h); camera.aspect = w / h; camera.fov = camera.aspect < 1 ? 62 : 52; camera.updateProjectionMatrix(); redraw();
   };
   canvas.hidden = false; $('still').style.display = 'none'; $('controls').disabled = false; status.textContent = '';
   const observer = new ResizeObserver(resize); observer.observe(canvas.parentElement); resize();
