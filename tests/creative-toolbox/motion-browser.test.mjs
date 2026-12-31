@@ -54,8 +54,19 @@ test('HAWSER sheet: follows the hand, settles, and can be caught while moving', 
   await shot(page, 'hawser'); const half = await top(), title = await middle(page.locator('#title')); title.x -= 60;
   await drag(page, title, {x: 0, y: -100}, {up: false, rest: 90, steps: 10}); assert.ok(Math.abs(half - await top() - 90) < 1.5, 'moves exactly with the pointer, less the 10 px that decided it was a drag');
   await page.mouse.up(); assert.equal(await settled(page, top), half, 'a rested hand with a short drag goes back');
-  await drag(page, title, {x: 0, y: -160}, {steps: 3}); await page.waitForTimeout(30);
-  const moving = await middle(page.locator('#title')); await page.mouse.move(moving.x, moving.y); await page.mouse.down(); const caught = await top(); await page.waitForTimeout(200); assert.ok(Math.abs(await top() - caught) < 1, 'stops under the finger'); await page.mouse.up();
+  // The sheet moves on between reading where it is and pressing, so a press can land below the handle. Such a press
+  // never touched the sheet and proves nothing: go back and throw again. So does a throw that a stalled machine turned
+  // into a rested hand (over 50 ms). A press that lands on a thrown sheet must stop it, first time. Aim at the handle's
+  // left edge: the grip in its middle is a button, where letting go is a click.
+  await page.evaluate(() => { let moved = 0; const on = (type, f) => addEventListener(type, f, true);
+    on('pointermove', e => { moved = e.timeStamp; }); on('pointerup', e => { window.thrown = e.timeStamp - moved <= 50; }); on('pointerdown', e => { window.onHandle = !!e.target.closest('#handle'); }); });
+  for (let tries = 0, hit = false; !hit; tries++) {
+    assert.ok(tries < 12, 'the moving sheet was never hit');
+    if (tries) { await page.mouse.up(); await settled(page, top); await page.focus('#grip'); await page.keyboard.press('ArrowDown'); assert.equal(await settled(page, top), half); }
+    await drag(page, title, {x: 0, y: -160}, {steps: 3}); await page.waitForTimeout(30);
+    const b = await page.locator('#handle').boundingBox(); await page.mouse.move(b.x + 8, b.y + 8); await page.mouse.down(); hit = await page.evaluate(() => window.onHandle && window.thrown);
+  }
+  const caught = await top(); await page.waitForTimeout(200); assert.ok(Math.abs(await top() - caught) < 1, 'stops under the finger'); await page.mouse.up();
   const full = await settled(page, top); assert.ok(full < half - 100, 'then finishes the journey'); assert.ok(+await page.locator('#shade').evaluate(e => e.style.opacity) > .3, 'the chart answers');
   await page.focus('#grip'); await page.keyboard.press('ArrowDown'); assert.equal(await settled(page, top), half);
   await page.keyboard.press('Escape'); assert.ok(await settled(page, top) > half + 100); assert.equal(await page.getAttribute('#grip', 'aria-expanded'), 'false'); assert.ok(await page.locator('#body').evaluate(e => e.inert), 'hidden list cannot be reached');
