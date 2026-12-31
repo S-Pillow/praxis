@@ -1,27 +1,30 @@
-# Praxis — AI-assisted development governance
+# Praxis for VS Code
 
 **ForgeForward** · [Project repository](https://github.com/S-Pillow/praxis) · [Publisher website](https://forgeforward.biz)
 
-Praxis brings the AI Prompt-First Development Framework (AIPF v8.12) and five advisory engineering specialists into GitHub Copilot in Visual Studio Code. It helps the assistant choose appropriate development procedures, consult task-specific engineering knowledge, and distinguish implementation from verification and release.
+Your AI assistant can already write code. Praxis helps it act like an engineer: stay inside what you asked for, consult the right expertise, and report what was really checked.
+
+This extension adds the Praxis skill to GitHub Copilot chat, plus four commands that work without AI.
 
 ## What is included
 
-- Canonical AIPF v8.12, including its path selector, authorization, evidence and release controls.
-- UI/UX & Design Intelligence, Architecture, Security & Privacy, QA & Engineering Quality, and DevOps & Reliability specialists.
-- Shared documentation and repository-quality knowledge, the 5,557-record design catalog with 38 runnable samples and templates, and existing Python retrieval helpers.
-- Conditional motion and interactive graphics, mobile engineering, mobile AI/health and writing guidance, with strengthened QA, security, dependency and evidence decisions.
-- Exact v8.12 rule delivery and fallback for selected readers; native Codex startup is optional and not assumed in VS Code.
-- Complete pinned source snapshot, provenance, license and third-party notices.
+- **AIPF v8.12**, the framework for scope, authorization, evidence and release decisions, complete and unchanged.
+- **Five specialists:** UI/UX, Architecture, Security & Privacy, QA & Engineering Quality, and DevOps & Reliability.
+- **A design catalog** of 5,557 records with 38 runnable samples and templates, from 3D scenes to complete websites.
+- **Shared guidance** on motion and graphics, mobile, mobile AI and health, documentation and writing.
+- The complete source at one pinned commit, with licenses and third-party notices.
 
-## Use Praxis
+## Use Praxis with Copilot
 
-Install the extension in VS Code (1.109 or later is the declared API floor). For AI-assisted use, you need GitHub Copilot access, a Copilot agent chat session, and permission to use Agent Skills. The offline commands below do not require Copilot. Open a new chat and select `/praxis` from the skill menu. If the menu is missing, check the Chat customizations Skills view, the selected Copilot harness, account and organizational policy. Actual host compatibility must be confirmed by installation testing.
+You need VS Code 1.109 or later and Copilot access that allows Agent Skills. Open a new chat in Agent mode, choose `/praxis` and describe your task:
 
-Try: **Use Praxis to assess this software development task and identify the next authorized action.**
+> /praxis Find out why saved filters disappear after a refresh. Fix the cause and add a regression test. Don't push anything.
 
-Praxis governance activates only when selected by the user or an authorized project. The extension contributes one entry skill and four explicit local commands. It does not install dependencies, modify project settings, enable automatic governance, grant tool permissions, or perform background work. It uses the host's actual authorized tools. Python is optional for reading the resources but required for the ranked design-catalog helper. If required exact canonical resources are missing, use the verified canonical fallback or stop affected governed work. If the optional ranked lookup cannot execute, report that limitation and proceed only where approved context suffices. See the bundled `docs/FRAMEWORK-DELIVERY.md` under the exact source snapshot. A distinct Builder follows its authorized payload; no automatic agent initialization or new authority is implied.
+If `/praxis` is missing, check the Skills view in the chat customization settings, your Copilot account and your organization's policy. Compatibility depends on your versions.
 
-Remove or disable the extension using the standard Extensions view. Avoid simultaneously installing other copies of the Praxis skill in the same workspace to prevent ambiguous discovery. The extension does not create persistent user data.
+Praxis works only when you or an authorized project selects it. It installs no dependencies, changes no settings, runs nothing in the background and grants no permissions. Reading the guides needs nothing else. The design lookup and the samples need Python 3; without it, the assistant should say so and continue only where your project gives it enough to go on. If required framework text can't be read, governed work stops. See `docs/FRAMEWORK-DELIVERY.md` in the bundled source.
+
+Remove or disable the extension in the Extensions view. Don't install another copy of Praxis in the same workspace, or it will appear twice. The extension keeps no user data.
 
 ## Offline native commands
 

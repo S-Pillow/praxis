@@ -1,6 +1,21 @@
-# Praxis — ChatGPT skills-only plugin
+# Praxis for ChatGPT and Codex
 
-Praxis v@VERSION@ with AIPF v8.12, five specialist disciplines, and complete selected engineering knowledge and design catalog, including conditional motion/graphics, mobile engineering, mobile AI/health, writing quality and strengthened QA, security and architecture guidance. If your ChatGPT environment permits custom plugin installation, import the ZIP and explicitly select Praxis, then ask it to work on a concrete software development task. The single discoverable skill progressively loads the canonical framework, registered specialists and relevant guidance. It does not make five autonomous agents or introduce new approval authority.
+Praxis v@VERSION@ with AIPF v8.12. It helps your assistant stay inside what you asked for, consult the right expertise, and report what was really checked.
+
+If your environment allows custom plugins, import the ZIP, select Praxis and give it a concrete task:
+
+> Use Praxis. Find out why saved filters disappear after a refresh, fix the cause and add a regression test.
+
+In Codex CLI, extract the whole ZIP to a folder that can stay where it is, then run:
+
+```text
+codex plugin marketplace add <path-to-the-extracted-praxis-folder>
+codex plugin add praxis@praxis
+```
+
+Start a new chat, type `@` and pick Praxis.
+
+It is one skill. It loads the framework, five specialists, shared guidance and the design catalog, with 38 runnable samples and templates, as they are needed. It does not create five separate agents or any new authority.
 
 - Release list (verify publication separately): https://github.com/S-Pillow/praxis/releases
 - Package state: `@STATE@` (a candidate is not a published release).
@@ -9,6 +24,10 @@ Praxis v@VERSION@ with AIPF v8.12, five specialist disciplines, and complete sel
 - [Resource map](skills/praxis/references/RESOURCE-MAP.md) and [identity](skills/praxis/references/PACKAGE-IDENTITY.json).
 - [Source license](skills/praxis/references/release/LICENSE), [notice](skills/praxis/references/release/NOTICE), [third-party notices](skills/praxis/references/release/THIRD_PARTY_NOTICES.md) and source-specific licenses in the original snapshot.
 
-This is a GitHub-distributed skills-only package, not a hosted app, public plugin listing, MCP server or guarantee of repository/shell access. Catalog retrieval and implementation require actual accessible resources, available tools and authorization. All @FILE_COUNT@ selected source files are retained byte-for-byte under `skills/praxis/references/release/`. The canonical source DOCX itself is not distributed by the original release; its canonical projection and recorded identity are preserved. The source's original optional local UI and CI workflow files are not launched or installed by the plugin. No additional server, permissions, credentials, dependency installation or automatic execution is introduced.
+## Limits
 
-For selected readers use the exact v8.12 Operational entry and the actual host resource reader; see the bundled `skills/praxis/references/release/docs/FRAMEWORK-DELIVERY.md`. No executable runner or native Codex startup is assumed in ChatGPT. Missing mandatory canonical text blocks affected governed work. Optional specialist/lookup failure may fall back only when approved context and available craft suffice. A separate Builder uses its authorized payload; discovery is not activation.
+This is a skills-only package from GitHub. It is not a hosted app, a public listing or an MCP server, and it does not guarantee access to a repository or shell. It adds no server, permission, credential or automatic execution.
+
+The design lookup and the samples need a place to run Python. Where files can only be read, the assistant should say that no lookup ran and continue only if approved context is enough. If required framework text can't be read, governed work stops. See `skills/praxis/references/release/docs/FRAMEWORK-DELIVERY.md`. A separate builder follows the brief it was authorized to use; finding this skill does not activate it.
+
+All @FILE_COUNT@ source files are kept byte for byte under `skills/praxis/references/release/`. The original framework DOCX is not distributed, but its exact text and recorded identity are.

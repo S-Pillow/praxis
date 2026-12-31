@@ -1,6 +1,14 @@
-# Security reporting
+# Security
 
-Praxis is repository-based guidance and local tooling. It does not operate a hosted execution service, authentication system, or automatic deployment pipeline. The optional Design Index binds to loopback; do not expose it publicly without separately reviewing and authorizing that change.
+## Report a problem
+
+Use [GitHub Security Advisories](https://github.com/S-Pillow/praxis/security/advisories) and select **Report a vulnerability**. That reaches the maintainers privately. Please don't open a public issue.
+
+"Praxis let an assistant do something I hadn't authorized" is a valid report.
+
+## Details
+
+Praxis is repository-based guidance and local tooling. It does not operate a hosted execution service, authentication system, or automatic deployment pipeline. The optional Design Index and the sample server listen only on your own machine; do not expose it publicly without separately reviewing and authorizing that change.
 
 Report suspected vulnerabilities or unintended authority expansion privately. Use [GitHub Security Advisories](https://github.com/S-Pillow/praxis/security/advisories) and select **Report a vulnerability** to send a private report to the maintainers. The repository owner confirmed enabling private vulnerability reporting on November 27, 2026. Sign in to GitHub if required. If the private reporting option is unavailable, do not disclose sensitive details publicly; use an existing authorized private channel if available. Do not post exploit details, private project data, credentials, API keys, cookies or tokens in public issues or pull requests.
 

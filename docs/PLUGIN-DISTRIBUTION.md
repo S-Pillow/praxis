@@ -1,31 +1,106 @@
-# Praxis distribution and installation
+# Install Praxis
 
-**Current release:** [Praxis v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) includes AIPF v8.11. All seven packages and checksums were verified in the release runner. Historical host observations below remain bound to their tested versions; final native reinstall was not established. See [release evidence](releases/1.6.0.md).
+<!-- release-status -->
+**Version:** the downloads below are the published [Praxis 1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0), released on December 23, 2026 with AIPF v8.11. Praxis 1.7 with AIPF v8.12 is not released yet. Praxis is distributed on GitHub only and is not listed in any marketplace.
 
-Praxis is maintained in one Git repository and distributed through host-specific plugins, standalone Agent Skills and a VS Code extension. [Praxis v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) was published on December 23, 2026. All seven packages and two verification files are available; Marketplace publication is separate. [Releasing Praxis](RELEASING.md) documents the automated release process.
+- [Choose your package](#choose-one-installation-path)
+- [Check that it works](#activate-and-check-your-installation)
+- [Update, remove or go back](#update-uninstall-and-recovery)
+- [Fix a problem](#troubleshooting)
+- [What has been tested](#what-has-been-tested)
+- [Build the packages yourself](#build-and-verify-candidate-distributions)
 
 ## Choose one installation path
 
-Download the appropriate package from [v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) and verify it against the [SHA-256 checksum index](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/SHA256SUMS.txt). The [distribution identity](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/DISTRIBUTION-IDENTITY.json) binds the packages to the exact source. Keep only one Praxis installation in each host/scope. A separate repository checkout is optional for packaged routes. The following installation options retain their host-dependent limits; see [qualification and publication evidence](releases/1.6.0.md).
+Install **one** package per app. Two copies make `/praxis` appear twice, and you can't tell which one answered. Each package contains all of Praxis, so you only need this repository where the table says so.
 
-| Host | Distribution and installation |
-| --- | --- |
-| Claude Code (standalone CLI) | Optional repository route: clone and pin `v1.6.0`; use `/plugin marketplace add <absolute-path-to-checkout>` and `/plugin install praxis@praxis`. Standalone CLI marketplace installation remains unqualified. A moving repository is not a pinned release. |
-| Claude Desktop Code / Cowork | [Claude plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Claude_v1.6.0.plugin). Where custom plugin uploads are allowed, import it through Customize > Plugins. Shared plugin use was exercised in both environments on the candidate. |
-| OpenAI / ChatGPT | Download the [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_OpenAI_Plugin_v1.6.0.zip) (the historical standalone builder uses the name `Praxis_ChatGPT_Plugin_*.zip`). Where custom plugin import is available and allowed, import the archive and select Praxis explicitly. No hosted app, MCP or public-directory approval is required by the package. |
-| Codex | Use the full self-contained [Universal Agent Skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Agent_Skill_v1.6.0.zip) with a host-supported Agent Skill discovery directory, such as `.agents/skills/` in a test project, or explicitly load the canonical repository entry. Codex synchronized OpenAI plugin execution was observed; exact standalone archive identity/discovery remains unverified. The OpenAI ZIP is a portable plugin; only use a plugin import route if supported by the specific host. |
-| VS Code desktop | Install the verified official [ForgeForward.praxis VSIX](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_ForgeForward_v1.6.0.vsix) using Extensions > Install from VSIX or `code --install-extension <path-to-vsix>`. The staging directory is not a VSIX. No Marketplace listing was published as part of v1.5.0. See [VS Code details](VSCODE-MARKETPLACE.md). |
-| GitHub Copilot in VS Code | Verify and extract the [Copilot plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Plugin_v1.6.0.zip), then select its inner `praxis/` folder via Chat: Install Plugin from Source. Or place the entire `praxis/` directory from the [Copilot standalone skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Skill_v1.6.0.zip) in `.github/skills/` in a test workspace or `~/.copilot/skills/` for a supported personal installation. See [Copilot and skill details](AGENT-SKILLS.md). |
-| Cursor | Verify and extract the complete [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) into a new `praxis` directory; use the host's local plugin directory `~/.cursor/plugins/local/praxis/` (Windows: `%USERPROFILE%\.cursor\plugins\local\praxis\`). Reload and inspect Customize. Do not overwrite an existing plugin. See [Cursor details](PLUGIN-CURSOR.md). |
-| Other Agent Skill-compatible hosts | Verify and extract the complete `praxis/` directory from the Universal Agent Skill linked above into the host's documented skill directory. If the host has no compatible import, use the canonical entry in a readable pinned repository. |
+| App | Package | How |
+| --- | --- | --- |
+| Claude Desktop (Code) and Cowork | [Claude plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Claude_v1.6.0.plugin) | Customize > Plugins, then import the file |
+| Claude Code in a terminal | This repository | Clone it at the tag `v1.6.0`, then `/plugin marketplace add <full-path-to-the-clone>` and `/plugin install praxis@praxis` |
+| ChatGPT | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_OpenAI_Plugin_v1.6.0.zip) | Import it where custom plugins are allowed, then select Praxis |
+| Codex | This repository, at tag `v1.6.0` | Give it access and ask it to read `skills/praxis/SKILL.md`. [Why not a package](#codex) |
+| VS Code | [Extension](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_ForgeForward_v1.6.0.vsix) | Extensions > Install from VSIX. [Guide](VSCODE-MARKETPLACE.md) |
+| GitHub Copilot | [Plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Plugin_v1.6.0.zip) or [skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Skill_v1.6.0.zip) | [Guide](AGENT-SKILLS.md) |
+| Cursor | [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) | Extract everything into the local plugin folder. [Guide](PLUGIN-CURSOR.md) |
+| Anything else that supports Agent Skills | [Universal skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Agent_Skill_v1.6.0.zip) | Extract the `praxis/` folder into the app's skills directory |
+| Any assistant that can read a folder | This repository | Give it access and ask it to read `skills/praxis/SKILL.md` |
 
-Python is not required to read the framework, but is required for the optional canonical ranked lookup. VS Code's four standalone desktop commands use local Node.js extension-host APIs without Copilot or Python. Other assistants require their own authorized host capabilities and account access. Do not install additional dependencies or grant permissions merely to discover a skill.
+Before installing, compare the file with the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/SHA256SUMS.txt): `sha256sum <file>` on Linux, `shasum -a 256 <file>` on a Mac, or `Get-FileHash <file>` in PowerShell. The [distribution identity](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/DISTRIBUTION-IDENTITY.json) ties each package to its exact source.
+
+### Codex
+
+**With 1.6.0,** use the repository. The OpenAI plugin ZIP can't be installed in Codex CLI. The universal skill is found, but Codex also lists six bundled copies of the skills inside it, which may start in work where you never selected Praxis.
+
+**From 1.7,** both are fixed, and the OpenAI plugin ZIP is the route to use:
+
+1. Extract the whole ZIP somewhere it can stay. Codex remembers the path, so don't move or delete the folder.
+2. Run these two commands, with the full path to the extracted `praxis` folder:
+
+   ```text
+   codex plugin marketplace add <path-to-the-extracted-praxis-folder>
+   codex plugin add praxis@praxis
+   ```
+
+3. Start a new chat, type `@` and pick Praxis.
+
+1.7 is not released, so there is no 1.7 download yet.
+
+**What you need.** Reading the guides needs nothing extra. The ranked design lookup and the bundled samples need Python 3 on the machine where the assistant runs commands. Whether your app accepts custom plugins depends on its version, your account and your organization's policy.
 
 ## Activate and check your installation
 
-Select Praxis explicitly. For a first-use check or a changed host environment, in a fresh disposable workspace ask the assistant to identify the bundled source commit, exact incorporated framework version, five specialists and shared knowledge from actual resources. Published v1.6.0 uses v8.11 and must establish the exact required Operational entry prerequisites before target observation. See [framework delivery](FRAMEWORK-DELIVERY.md). Authorize a bounded financial-dashboard lookup, then inspect the actual tool activity and results. Verify unrelated-task nonactivation, and distinguish host inference failure from Praxis resource or packaging failure. Do not infer execution from a discovered skill. Use verified canonical fallback for an unavailable selective framework view; stop affected work if required exact governance remains unavailable. For unavailable optional specialist resources or tools, use verified approved context and available craft only where sufficient. Catalog suggestions do not grant asset reuse or design approval. A separate Builder follows its authorized payload; optional access to Praxis grants no authority.
+Praxis does nothing until you select it. Open a new chat in a scratch folder and send:
 
-For host-specific reference and exact qualification steps, consult the linked adapter documents and official host documentation: [Claude marketplace](https://code.claude.com/docs/en/plugins/create-marketplace), [Claude plugin manifest](https://code.claude.com/docs/en/plugins/manifest-reference), [Claude app plugins](https://support.claude.com/en/articles/13837440-use-plugins-in-claude), [VS Code plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins), [VS Code Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills), [Agent Skills standard](https://agentskills.io/specification), and [Cursor plugins](https://cursor.com/docs/reference/plugins). Host policy and installed version determine availability.
+> Use Praxis. Tell me which framework version, source commit and specialists you actually loaded. Change nothing.
+
+A 1.6.0 installation should name AIPF v8.11 and five specialists. Then try the design lookup:
+
+> Use Praxis. Run one design lookup for a financial dashboard and show me the command and the results.
+
+Look at what the assistant ran, not only what it says it did. Finally, ask something unrelated in a fresh chat. Praxis should stay out of it.
+
+[Working with Praxis](USING-PRAXIS.md) covers what to ask next.
+
+## Update, uninstall and recovery
+
+**Update.** Note the version you have and keep its file. Remove the old copy, install the new one, then repeat the check above. Nothing updates by itself.
+
+**Remove.** Use the same plugin or extension screen you installed from. For a folder you copied by hand, delete only that folder. Claude Desktop Code and Cowork share one installation, so check both.
+
+**Go back.** Reinstall the file you kept. The [1.5.0 release](https://github.com/S-Pillow/praxis/releases/tag/v1.5.0) with AIPF v8.10.1 also remains available. Going back this way has not been rehearsed in every app. Don't use a moving branch as your fallback.
+
+If an app updates private plugins by copying over the old files, check that no old files are left behind.
+
+## Troubleshooting
+
+| Problem | Try |
+| --- | --- |
+| Praxis is still listed after you removed it | Close the app completely and reopen it. Reloading the window wasn't enough in Claude Desktop and VS Code |
+| Extraction fails on Windows | Extract to a short path such as `C:\PX`. Don't skip files |
+| `/praxis` does not appear | Check that `SKILL.md` sits at the exact path in your app's guide, that you opened the project folder itself, and that policy allows custom skills |
+| It reads the guides but can't run a lookup | Use the mode that can run commands (Agent mode in Copilot) and check Python. In the ChatGPT session we tested, files could be read but not run |
+| Cursor lists Praxis, but no commands or guides are found | Usually only the `.cursor-plugin` folder was copied. [Check the folder](PLUGIN-CURSOR.md#listed-in-cursor-but-nothing-works) |
+| Cursor shows a red Git error | You don't need **Add plugin source**. [Why](PLUGIN-CURSOR.md#listed-in-cursor-but-nothing-works) |
+| Two Praxis entries | Remove one |
+| It says required rules are missing | That stop is deliberate. Reinstall from a verified download |
+
+## What has been tested
+
+These are separate observations. None of them means "works everywhere".
+
+- **Published 1.6.0:** all seven packages and their checksums were verified during the release. The final files were not reinstalled in every app. See the [release record](releases/1.6.0.md).
+- **1.7 development packages:** all seven build on Linux and Windows and serve their 38 bundled samples. They were installed in clean Linux containers with no account signed in: VS Code 1.151.1 (six of six in-app checks), Copilot CLI 1.0.129 (plugin and both skills) and Claude Code 2.1.358. No AI conversation was run in any of them. In Cursor 3.37.9 on Windows, the owner confirmed `/praxis`, which reported AIPF 8.12, and the design lookup.
+- **Codex, 1.7 development packages:** the OpenAI ZIP installs in Codex CLI 0.180.0 on Linux as shipped. The universal skill still shows its six bundled copies by name there, but no longer offers them unless you select them. No AI conversation was run in those checks. Separately, on 31 December 2026, the owner used an earlier, hand-prepared 1.7 package in Codex on Windows: it reported AIPF 8.12, and the design lookup returned results. The ZIP as shipped has not been tried on Windows, in the Codex desktop app or as a ChatGPT upload.
+- **Known change ahead:** Copilot CLI warns that installing a plugin from a local folder is deprecated.
+- **Size:** 1.7 packages are about 30 MB, twice the size of 1.6.0, because the samples and their libraries are included.
+- **Earlier versions:** the shared plugin was used in Claude Desktop Code and Cowork, and Codex ran a synchronized OpenAI plugin. Those results belong to the builds in the [1.5.0 record](releases/1.5.0.md).
+
+Official documentation: [Claude marketplaces](https://code.claude.com/docs/en/plugins/create-marketplace), [Claude app plugins](https://support.claude.com/en/articles/13837440-use-plugins-in-claude), [VS Code plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins), [Agent Skills](https://agentskills.io/specification), [Cursor plugins](https://cursor.com/docs/reference/plugins).
+
+---
+
+The rest of this page is for maintainers.
 
 ## Build and verify candidate distributions
 
@@ -61,16 +136,3 @@ python scripts/package_distributions.py --ref v1.6.0 --release --vsix ../Praxis_
 ```
 
 The final asset directory contains six archives, the supplied verified VSIX, identity and checksum index (no staging files). Verify every checksum. Release mode does not create tags or establish publication. Retain official VSCE build provenance separately; byte verification does not prove tool origin or publisher signature. Claude and Cursor preserve the raw source-root layout, bound to the external identity and checksums. Do not rename candidate assets or substitute an unsigned trial VSIX.
-
-## Update, uninstall and recovery
-
-Keep a record of the installed source commit, version, archive/VSIX checksum, host version and scope. Qualify a new version in an isolated profile or disposable workspace before replacing a working installation. Use the same host's plugin or extension manager to remove or disable only Praxis. For manually installed skills or local plugins, remove only the directory you installed; do not delete a workspace or another plugin. Reload and verify that the entry is gone, and restore the verified prior package if needed. If a cached skill or slash command remains, fully exit and restart the host (observed in Claude Desktop Code and VS Code). Claude Code and Cowork shared the installed plugin; check both after removal. In ChatGPT/Codex, disable state appeared synchronized, but disabled UI does not prove inaccessible resources. Disable, uninstall and delete owned plugin are distinct. Private update tooling may overlay files and regenerate managed manifests; preserve prior releases and verify inventory. Installed-product rollback was not rehearsed in the historical v1.5.0 qualification; the combined candidate passed isolated source-tree reversal, which is not installed rollback evidence.
-
-On Windows, extract into a short root such as `C:\PX`; never skip files on extraction errors. Verify complete inventory. Open the actual workspace root and use the exact skill layout in [Agent Skills](AGENT-SKILLS.md). Ask mode may permit reads but not command execution. Use authorized Agent mode where supported. ChatGPT resource-reader access did not expose an executable resource root in the tested session; use the documented fallback without claiming ranked results. Do not use a moving branch as rollback identity. v1.5.0 remains the previous recovery anchor; v1.6.0 is the current released distribution. Earlier native evidence applies only to the specific tested artifacts. Preserve source and third-party notices and restrictions. No automatic updater or persistent service is supplied.
-
-See [v1.6.0 qualification and release closure](releases/1.6.0.md), [v1.5.0 qualification and release closure](releases/1.5.0.md) and [historical v1.4.1 scope](releases/1.4.1.md). The GitHub release was completed with owner-accepted native limitations; final artifact verification did not include a new native installation on every host. Further host qualification and Marketplace publication require separate decisions.
-
-Current v1.6.0 package and publication evidence: [verified release record](releases/1.6.0.md). Prior native observations do not establish a new installation or universal host support.
-
-
-For an unreleased v1.7 development candidate adopting v8.12, use the actual candidate identity and current [framework delivery](FRAMEWORK-DELIVERY.md); published v1.6.0 still uses v8.11. Do not infer installed-host qualification from extracted-package preflight.

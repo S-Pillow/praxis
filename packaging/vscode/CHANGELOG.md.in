@@ -1,7 +1,8 @@
 # Changelog
 
-## @VERSION@ — VS Code extension
+## @VERSION@ (VS Code extension)
 
-- Include AIPF v8.12 and the consolidated motion, mobile, mobile AI/health, QA/security, architecture/orchestration, writing and instruction improvements.
-- Retain the existing explicit-use `chatSkills` contribution, five specialist identities and four read-only desktop commands; preserve the complete selected source, catalog and notices.
-- No new external dependencies, background service or tool permissions. Build state: `@STATE@`; publication and native host behavior must be verified separately.
+- Includes AIPF v8.12 and 38 runnable samples and templates in the design catalog.
+- Design lookups follow the subject of the request, respect exclusions such as "no 3D", and can name up to two samples to open.
+- Same skill entry, five specialists and four offline commands. No new dependency, background service or permission.
+- Build state: `@STATE@`. Publication and behavior in your version of VS Code are verified separately.

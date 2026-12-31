@@ -1,6 +1,14 @@
-# Framework delivery — Praxis v1.6.0
+# Framework delivery
 
-For the full consolidated release-preparation sequence and host-specific evidence, see [release plan](RELEASE-PLAN.md). The optional startup stage is a project-local preparation, not a new plugin or a requirement for every host.
+This page is for assistants and integrators. It explains how the exact AIPF text reaches an agent without loading all of it at once.
+
+- **Most hosts:** [progressive delivery](#progressive-delivery-all-accessible-command-hosts), one checked page at a time.
+- **Text still in context:** [reuse it](#reuse-of-text-still-in-context---held) instead of reading it again.
+- **Codex Desktop, optional:** [prepared startup](#explicit-codex-startup-preparation).
+
+In five practical tests of 1.7, no agent followed the prescribed reading order; they read in large parallel pieces. Expect that, and check what was actually read. Simplifying this is planned for after 1.7.
+
+The optional startup stage is a project-local preparation, not a new plugin or a requirement for every host.
 
 The v8.12 Operational entry is authoritative for the current development candidate. Delivery, activation, consultation, permission and preflight are distinct. The independent Builder receives only its payload. The helper does not inspect target state, decide a path, install anything, or grant authority. Published Praxis v1.6.0 incorporates v8.11; v1.5.0 remains the v8.10.1 recovery anchor.
 

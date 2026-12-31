@@ -1,8 +1,35 @@
 # Praxis development roadmap
 
-**Current status (25 December 2026):** [Praxis v1.6.0 published and verified](releases/1.6.0.md) on 23 December, AIPF v8.11, all seven GitHub-only distributions. 26 empirical sessions closed; G10 remains NOT MET as historical qualification evidence with owner-accepted residual risk. Release workflow passed and all nine assets verified. v1.5.0 retained for recovery. v1.7 Intelligent Autonomy is the next development horizon, not a published release.
+**Updated 31 December 2026.** This is direction, not permission to implement or publish. Requirements are in the [PRD](PRD.md).
 
-Updated 25 December 2026. This is planning direction, not an implementation, qualification or publication authorization. Approved requirements remain in [PRD](PRD.md); see the [detailed implementation plan](IMPLEMENTATION-PLAN-v1.6-v1.7.md), [R02 evidence ledger](R02-QUALIFICATION.md) and [release plan](RELEASE-PLAN.md).
+| Horizon | State |
+| --- | --- |
+| **1.6.0** | Published 23 December 2026. [Record](releases/1.6.0.md) |
+| **1.7** | Built and merged on `dev/v17-creative-toolbox`. **Not released.** [Draft notes](releases/1.7.0.md) |
+| **After 1.7** | Simplify how the rules are read. More below |
+
+### Left before 1.7 can be released
+
+1. The one-time GitHub `release` environment, set up by the owner. [Steps](RELEASING.md#owner-approval-from-v17).
+2. The owner's approval to release. Then the version number, documentation switch, merge to `main` and tag, as in [Releasing](RELEASING.md).
+
+The approval step has never run against live GitHub. The first real release is its first real use.
+
+### After 1.7
+
+- **Simpler rule reading.** Every agent in the [practical tests](V17-PRACTICAL-RESULTS.md) did the work, and none followed the prescribed reading order. An instruction nobody follows needs a redesign, not a louder voice. The owner chose to do this after 1.7.
+- **A fair comparison.** We have good results with Praxis and no matched run without it. Until there is one, we can't say how much of the result is Praxis.
+- **Deferred:** Review Parity and additional specialists. No commitment.
+
+---
+
+# Development record
+
+What follows is the running log from 1.6 and 1.7, oldest first. Phrases like "current status", "CI pending" and "next" were true on the day they were written.
+
+**Status recorded 25 December 2026:** [Praxis v1.6.0 published and verified](releases/1.6.0.md) on 23 December, AIPF v8.11, all seven GitHub-only distributions. 26 empirical sessions closed; G10 remains NOT MET as historical qualification evidence with owner-accepted residual risk. Release workflow passed and all nine assets verified. v1.5.0 retained for recovery. v1.7 Intelligent Autonomy is the next development horizon, not a published release.
+
+Written 25 December 2026. This is planning direction, not an implementation, qualification or publication authorization. Approved requirements remain in [PRD](PRD.md); see the [detailed implementation plan](IMPLEMENTATION-PLAN-v1.6-v1.7.md), [R02 evidence ledger](R02-QUALIFICATION.md) and [release plan](RELEASE-PLAN.md).
 
 | Horizon | Work | State |
 | --- | --- | --- |

@@ -1,8 +1,14 @@
-# Praxis — Architecture
+# Praxis architecture
 
-**Current-source addendum:** the owner-approved logical architecture below remains the baseline. The consolidated candidate retains the five specialist registry identities and exact incorporated AIPF v8.12. The source navigation and delivery adapters implement the [Operational entry](../framework/references/operational-entry.md), not a second framework. No canonical rule text is modified. The numbered workflow below describes logical responsibilities, not a permission to inspect target state before v8.12 prerequisites. See [v8.12 adoption](V17-AIPF-812-ADOPTION.md); earlier candidate records are historical.
+**In one sentence:** Praxis is a set of files. A framework decides *whether and how* work may proceed, specialists advise on *how to do it well*, and the assistant you already use does the work.
 
-Version: 0.1 | Status: Owner-approved logical architecture (2026-11-24); v1.4.0 integration description reconciled 2026-11-27
+Three choices explain most of the design:
+
+1. **Advice and permission never mix.** A specialist can say an approach is better. Only the framework, applied to what you authorized, can say it may be done. This is why the parts are separate.
+2. **Nothing has to be running.** There is no server, queue or agent swarm. Any assistant that can read files can use Praxis, and there is little to break.
+3. **Load only what the decision needs.** The full text is large, so rules arrive in stages, specialists open by question, and the design lookup is limited to one search and one follow-up.
+
+This describes the 1.7 development candidate with AIPF v8.12. The logical architecture was approved by the owner on 2026-11-24 and still holds. The workflow in section 3 describes responsibilities. It is not permission to look at a target before the v8.12 [Operational entry](../framework/references/operational-entry.md) prerequisites.
 
 ## 1. Logical architecture
 
@@ -15,6 +21,7 @@ flowchart TD
   R --> S[Specialist Modules: UI/UX + Architecture + Security & Privacy + QA + DevOps]
   S --- K[Knowledge Catalogs and Specialist Tools]
   K --- Q[Shared Documentation and Repository Quality]
+  K --- T[Runnable samples and templates]
   C --> P[Prompt Agent synthesis]
   S --> P
   G --> P
@@ -26,7 +33,7 @@ flowchart TD
   H --> V
 ```
 
-These are logical capabilities, not separate servers or mandatory running services. UI/UX was the only registered specialist in v1.0.0. The v1.1.0 source adds Software Architecture & Engineering Design; v1.2.0 source adds [Security & Privacy](PRD.md#13-security-and-privacy-specialist). The v1.3.0 source adds [QA & Engineering Quality](PRD.md#14-qa--engineering-quality-specialist). The v1.4.0 source adds [DevOps & Reliability and shared Repository Quality](PRD.md#15-devops--reliability-and-shared-documentation--repository-quality), accepted in B4. Review Parity remains deferred in the [specialist roadmap](PRD.md#6-specialist-expansion-roadmap).
+These are logical capabilities, not servers or services you have to run. Review Parity remains deferred in the [specialist roadmap](PRD.md#6-specialist-expansion-roadmap).
 
 ## 2. Responsibilities and boundaries
 
@@ -66,11 +73,59 @@ The user need not separately invoke AIPF, the UI/UX specialist or retrieval scri
 | Output expectations | Useful guidance and evidence |
 | Fallback behavior | Handle unavailable capabilities |
 
-Future specialists should primarily be added by implementing and registering them. Governing integration may evolve when necessary. The v1.4.0 source registers UI/UX v0.3, Architecture v0.1, Security & Privacy v0.1, QA & Engineering Quality v0.1 and DevOps & Reliability v0.1; see [release preparation and qualification](releases/1.4.0.md). Shared repository quality is not a registered specialist. No placeholder specialists are required. Missing specialist capabilities must be reported transparently, with a suitable bounded fallback where feasible. Missing required governance cannot be silently bypassed.
+Future specialists should primarily be added by implementing and registering them. Governing integration may evolve when necessary. The registry holds UI/UX v0.3, Architecture v0.1, Security & Privacy v0.1, QA & Engineering Quality v0.1 and DevOps & Reliability v0.1. Shared repository quality is not a registered specialist. No placeholder specialists are required. Missing specialist capabilities must be reported transparently, with a suitable bounded fallback where feasible. Missing required governance cannot be silently bypassed.
 
 For future integration, specialize in domain knowledge and practical engineering judgment rather than adding parallel governance. The Prompt Agent (or direct executing agent) selects and synthesizes relevant advice into concrete decisions, constraints, implementation guidance and verification implications. No mandatory specialist access, additional agent, retrieval engine or catalog is presumed for the Builder. Existing architecture and appropriate implementation discretion remain protected.
 
 Potential Review Parity-derived assurance belongs in the cross-cutting verification/evidence capability rather than an independent domain specialist or new approval authority. Its integration is deferred and subject to separate qualification. These are forward-looking design principles under [DEC-004](decisions/PRAXIS-DEC-004-specialist-expansion.md), not implemented architecture.
+
+### The creative toolbox
+
+`catalog/examples/` holds runnable samples and templates. Each has a catalog record in the same schema as every other record, so there is one catalog and one lookup, not two. A build lookup may name up to two samples and the command that opens each. Samples run offline: their libraries and fonts are bundled once in shared folders with their licenses. They are source to learn from and adapt, not a component library with a stable interface. See the [guide](CREATIVE-TOOLBOX.md).
+
+### Delivering the rules (1.7)
+
+`scripts/framework_delivery.py` delivers the exact framework text in checked pages. In 1.7 it works in stages and can skip text that the assistant confirms is still in its context. It proves which bytes were sent, not that anyone understood them. See [framework delivery](FRAMEWORK-DELIVERY.md).
+
+### Publishing (1.7)
+
+A version tag starts validation. It no longer publishes by itself: the owner approves the exact build first. See [releasing](RELEASING.md#owner-approval-from-v17).
+
+## 5. Repository layout
+
+```text
+praxis/
+  README.md          What Praxis is and how to start
+  AGENTS.md          Where an assistant starts in this repository
+  PRAXIS.md          Routing and integration for assistants
+  framework/         AIPF 8.12, exact text and navigation index
+  skills/            The Praxis entry skill, five specialists and the registry
+  catalog/           Design records, search contract and relations
+    entries/         The records
+    examples/        Runnable samples, templates and shared libraries
+  knowledge/         Capabilities, repository quality and failure examples
+  scripts/           Lookups, delivery, packaging and release checks
+  commands/          Commands used by the plugins
+  ui/                The Design Index, a local catalog browser
+  packaging/         Adapters for each host
+  .agents/           Discovery adapters for repository-aware assistants
+  .claude-plugin/    Claude manifest
+  .cursor-plugin/    Cursor manifest
+  .github/           Tests and the release workflow
+  tests/             Regression, integration, package and sample tests
+  docs/              Guides, requirements, decisions and release records
+  research/          Sources and evidence behind the guides
+```
+
+Every host package is built from one commit of this tree, with a thin adapter on top. No package contains a private copy of the rules.
+
+## 6. Verification
+
+Verify standalone framework loading, path-dependent activation, unrelated/minor task non-activation, single and distinct agent workflows (including a Builder without governing-context access and a Builder with optional access), portable payload completeness and protected scope, specialist unavailability, unchanged retrieval behavior and regression coverage. Distinguish static integration tests from observed real-world agent discovery and activation; the latter requires independent validation. The release criteria are maintained in [PRD.md](PRD.md).
+
+## 7. How each part was added
+
+This is history. The version names say when each part arrived.
 
 ### Implemented v1.1.0 integration
 
@@ -88,32 +143,7 @@ QA consults `skills/qa-engineering-quality/` for material plan, diagnose and rev
 
 DevOps consults `skills/devops-reliability/` for material plan, diagnose and review across applicable canonical Chapters 11–21; the optional helper resolves explicit task IDs without a subprocess. Shared `knowledge/repository-quality/` is independently available to all relevant disciplines. Both are original advisory knowledge: no service, external API, mandatory tool or additional authority. The Prompt Agent resolves overlapping advice against approved constraints and synthesizes one decision or portable T1. See [PRD Section 15](PRD.md#15-devops--reliability-and-shared-documentation--repository-quality).
 
-## 5. Repository layout
-
-```text
-praxis/
-  README.md       Product overview and usage
-  AGENTS.md       Agent discovery and instructions
-  PRAXIS.md       Unified system entry and integration
-  framework/      Incorporated AIPF framework
-  skills/         Praxis and specialist skill modules
-  catalog/        Curated specialist knowledge
-  knowledge/      Shared capabilities and repository-quality guidance
-  scripts/        Retrieval and supporting tools
-  .agents/        Agent-specific discovery adapters
-  tests/          Regression and integration tests
-  docs/           Product PRD and architecture
-  research/       Research and historical evidence
-  CHANGELOG.md    Product evolution
-```
-
-Retain working repository structure where practical. Do not move components merely for cosmetic restructuring. No runtime orchestration service, mandatory external APIs or additional specialists in initial scope.
-
-## 6. Verification
-
-Verify standalone framework loading, path-dependent activation, unrelated/minor task non-activation, single and distinct agent workflows (including a Builder without governing-context access and a Builder with optional access), portable payload completeness and protected scope, specialist unavailability, unchanged retrieval behavior and regression coverage. Distinguish static integration tests from observed real-world agent discovery and activation; the latter requires independent validation. The release criteria are maintained in [PRD.md](PRD.md).
-
-## Consolidated candidate integration (P2–P5)
+### Consolidated candidate integration (P2–P5)
 
 Required governance text is delivered from a verified canonical projection; the navigation index identifies exact ranges, not semantic dependency closure. Selected readers establish prerequisites before target observation, then screen and load applicable rule dependencies at each decision; recovery reconciles current authority and state. `scripts/framework_delivery.py` provides bounded pages and byte verification; `scripts/host_initialization.py` prepares an optional local startup packet in a new directory. Neither is an authority or evidence of model attention. Native startup is not assumed across hosts.
 

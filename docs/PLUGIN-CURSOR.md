@@ -1,23 +1,88 @@
-# Praxis Cursor plugin
+# Praxis in Cursor
 
-**Current release:** [Praxis v1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) includes AIPF v8.11. All seven packages and checksums were verified in the release runner. Historical host observations below remain bound to their tested versions; final native reinstall was not established. See [release evidence](releases/1.6.0.md).
+<!-- release-status -->
+**Version:** the downloads below are the published [Praxis 1.6.0](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0) with AIPF v8.11. Praxis 1.7 with AIPF v8.12 is not released yet.
 
-The native Cursor plugin is available in the [published Praxis v1.6.0 release](https://github.com/S-Pillow/praxis/releases/tag/v1.6.0). Download the [Cursor plugin ZIP](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) and verify it against the [SHA-256 checksum index](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/SHA256SUMS.txt). GitHub distribution is not a Cursor Marketplace listing. See the [unified installation guide](PLUGIN-DISTRIBUTION.md). The published v1.6.0 expands advisory guidance and uses v8.11; exact source and package identity determine which version is installed. No separate service, MCP server, hook, token or dependency installation is supplied.
+The plugin adds one skill and two commands. It has no server, hook, token or dependency to install, and does nothing until you select it.
 
-## Source validation
+## Install
 
-From the reviewed checkout, use Node.js to run `node scripts/validate-cursor-plugin.mjs` and `node --test tests/cursor/validator.test.mjs`. The validator checks this adapter's required inventory, version parity, explicit skill discovery and activation settings, relative component paths, frontmatter, and resource presence. It is not an official Cursor validator, native activation test or publisher signature check. Use the existing Praxis regression and source-integrity checks for canonical resources.
+1. Download the [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) and compare it with the [published checksums](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/SHA256SUMS.txt).
+2. If you already have Praxis in Cursor, move the old copy outside the `plugins` folder as a backup. Turn off any other Praxis plugin.
+3. Extract the ZIP, then put **everything** from it into a new folder named `praxis`:
+   - macOS and Linux: `~/.cursor/plugins/local/praxis/`
+   - Windows: `%USERPROFILE%\.cursor\plugins\local\praxis\`
 
-## Install and use locally
+   The ZIP contains a small folder called `.cursor-plugin`. That is only the label Cursor reads, not the plugin. Don't copy it, or its contents, on its own.
+4. Compare the result with this. These all sit directly inside `praxis`, beside other files and folders:
 
-Use the verified complete Cursor archive or a pinned, reviewed, complete checkout, not the overlay by itself. Copy the complete plugin directory into `~/.cursor/plugins/local/praxis/` (Windows: `%USERPROFILE%\.cursor\plugins\local\praxis\`). Do not overwrite an existing installation; keep a recovery copy and remove duplicate marketplace/local installations before installation or an isolated qualification test. Do not symlink to a checkout outside the local plugin directory. Reload Cursor and inspect Customize. Select This PC (local) in the tested environment; cloud mode was not qualified. Local import availability depends on the host and organization policy.
+   ```text
+   praxis/
+     .cursor-plugin/
+       plugin.json
+     catalog/
+     commands/
+     framework/
+     knowledge/
+     packaging/
+     rules/
+     scripts/
+     skills/
+     PRAXIS.md
+     README.md
+   ```
 
-- Select `/praxis` explicitly and verify actual framework and registry reads from the installed root, then one authorized ranked design lookup. The manifest points to a dedicated explicit-only skill adapter; canonical specialist guides remain resources, not separately registered Cursor plugin skills. Do not infer native behavior from the static configuration.
-- Select `/builder-payload` for a distinct Builder handoff, or `/recommend-design` for an authorized read-only lookup. The lookup uses the actual mode and platform, omitting an unspecified platform. Python is optional for reading the framework but is needed for the ranked script.
-- For qualification of a changed host or package, in a fresh unrelated session confirm no Praxis governance, rule or lookup runs. Record actual skill/command activity, the exact source revision, Cursor version, scope and observed failures. Remove only the installed Praxis plugin directory to uninstall; reload and confirm it is gone. Fully restart the host if discovery remains cached.
+5. Reload Cursor and look for Praxis under Customize. Cursor loads this folder by itself, so there is nothing to add there. Don't use **Add plugin source > From Local Repository**: it expects a Git repository.
+6. Start a **local** chat (This PC). Cloud mode has not been qualified.
 
-## Qualification and publication
+On Windows, PowerShell can do step 3 for you. Change the first path to where you saved the ZIP:
 
-Candidate local discovery, explicit skill and recommend-design execution and removal passed with notes; builder-payload was not exercised and cloud execution remains unqualified. See [candidate evidence](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7274568383). The final tagged archive was built and verified ([release closure](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7286302368)); no fresh native reinstall of that artifact is asserted. Marketplace submission remains a separate owner-authorized decision; none was performed for v1.5.0. References: [Cursor plugin reference](https://cursor.com/docs/reference/plugins), [local plugin testing](https://cursor.com/docs/plugins), [explicit skill invocation](https://cursor.com/docs/skills).
+```powershell
+Expand-Archive "$HOME\Downloads\Praxis_Cursor_Plugin_v1.6.0.zip" "$HOME\.cursor\plugins\local\praxis"
+```
 
-Current v1.6.0 package and publication evidence: [verified release record](releases/1.6.0.md). Prior native observations do not establish a new installation or universal host support.
+Use a real folder there, not a link to a checkout somewhere else. Your organization's policy may restrict local plugins.
+
+### Listed in Cursor, but nothing works?
+
+Seeing Praxis under Customize only proves that Cursor found the label. Look inside the `praxis` folder:
+
+| You see | What happened | Fix |
+| --- | --- | --- |
+| `plugin.json` directly inside, and no `skills` or `framework` folder | Only the contents of `.cursor-plugin` were copied | Empty the folder and copy everything from the ZIP |
+| Only `.cursor-plugin` | Only that folder was copied | The same |
+| The right files, but a red error such as `Failed to resolve git ref "HEAD"` | You used **From Local Repository** on an unpacked ZIP | Skip that screen. The folder in `plugins/local` is enough |
+| One folder with everything inside it | It was extracted one level too deep | Move the contents up into `praxis` |
+
+Then reload Cursor and run the check below.
+
+## Use
+
+| Command | For |
+| --- | --- |
+| `/praxis` | Any task you want done with Praxis |
+| `/recommend-design` | A read-only design catalog lookup |
+| `/builder-payload` | A self-contained brief for a separate agent |
+
+To check the installation, run `/praxis` and ask: *"Which framework version is loaded? Change nothing."* Then try one `/recommend-design` request. It needs Python; the rest does not. [Working with Praxis](USING-PRAXIS.md) has requests to copy.
+
+## Remove
+
+Uninstall the entry marked **Local** in Cursor, or delete the `praxis` folder yourself, then reload. **Uninstalling a Local entry makes Cursor delete that folder**, so keep the ZIP and never keep your only copy of anything there. If the commands are still listed, close Cursor completely and open it again.
+
+## For maintainers
+
+From the repository, run:
+
+```bash
+node scripts/validate-cursor-plugin.mjs
+node --test tests/cursor/validator.test.mjs
+```
+
+These check the adapter's files, versions, activation settings and paths. They are not an official Cursor validator, a test of the real app or a signature check.
+
+When a package or Cursor version changes, also confirm in the real app: actual framework and registry reads from the installed folder, one ranked lookup, and that nothing from Praxis runs in a fresh, unrelated chat. Record the source revision, Cursor version, scope and any failure.
+
+**Evidence.** Candidate local discovery, explicit skill and recommend-design execution and removal passed with notes; builder-payload was not exercised and cloud execution remains unqualified. See [candidate evidence](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7274568383). The final tagged archive was built and verified ([release closure](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7286302368)); no fresh native reinstall of that artifact is asserted. Marketplace submission remains a separate owner-authorized decision; none was performed for v1.5.0. For the 1.7 candidate, the static checks pass, and on 31 December 2026 the owner confirmed `/praxis`, which reported AIPF 8.12, and `/recommend-design` in Cursor 3.37.9 on Windows. `/builder-payload` has not been tried there.
+
+References: [Cursor plugin reference](https://cursor.com/docs/reference/plugins), [local plugin testing](https://cursor.com/docs/plugins), [explicit skill invocation](https://cursor.com/docs/skills).

@@ -2,7 +2,7 @@
 
 ## Unreleased — v1.7 Intelligent Autonomy
 
-In development, not ready to release. See the [work log](docs/V17-WORK-LOG.md).
+Built, not released. See the [draft release notes](docs/releases/1.7.0.md) and the [work log](docs/V17-WORK-LOG.md).
 
 - Publishing now waits for the owner to approve the exact release candidate. A tag alone no longer publishes.
 - Rules are read in stages, and text still in context is not sent again.
@@ -15,7 +15,9 @@ In development, not ready to release. See the [work log](docs/V17-WORK-LOG.md).
 - "3D" counts as a word in design lookups, and "no 3D" keeps 3D samples out.
 - The sample libraries and fonts are listed in the [third-party notices](THIRD_PARTY_NOTICES.md).
 - Every sample is tested in Chromium and Firefox before a release can be approved.
+- The OpenAI plugin ZIP installs in Codex CLI, and bundled specialist skills no longer offer themselves to Codex unasked.
 - Includes AIPF v8.12.
+- Documentation rewritten: README, installation and app guides, architecture and testing, plus new guides to [working with Praxis](docs/USING-PRAXIS.md) and the [creative toolbox](docs/CREATIVE-TOOLBOX.md), and a [documentation map](docs/README.md).
 - Seventeen original interactive references, recovered catalog descriptions and small additions to motion guidance.
 
 ## v1.6.0 — Published 2026-12-23
