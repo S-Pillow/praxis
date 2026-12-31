@@ -69,7 +69,7 @@ Full list: [changelog](CHANGELOG.md) and [draft 1.7.0 release notes](docs/releas
 
 ### 1. Install it
 
-Pick **one** row. Each package contains everything, so you do not need to clone this repository as well, except for Claude Code in a terminal.
+Pick **one** row. Each package contains everything, so you do not need to clone this repository as well, except for Codex and Claude Code in a terminal.
 
 <!-- release-downloads: change this table when 1.7.0 is published. See docs/RELEASING.md. -->
 | You use | Download (1.6.0) | Then |
@@ -77,7 +77,7 @@ Pick **one** row. Each package contains everything, so you do not need to clone 
 | Claude Desktop (Code) or Cowork | [Claude plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Claude_v1.6.0.plugin) | Import it under Customize → Plugins |
 | Claude Code in a terminal | This repository, at tag `v1.6.0` | Add it with `/plugin`. [Steps](docs/PLUGIN-DISTRIBUTION.md#choose-one-installation-path) |
 | ChatGPT | [OpenAI plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_OpenAI_Plugin_v1.6.0.zip) | Import it where custom plugins are allowed |
-| Codex | [Universal skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Agent_Skill_v1.6.0.zip) | Extract the `praxis/` folder into `.agents/skills/` in your project |
+| Codex | This repository, at tag `v1.6.0` | Give it access and ask it to read `skills/praxis/SKILL.md`. [Why](docs/PLUGIN-DISTRIBUTION.md#codex) |
 | VS Code | [Extension (VSIX)](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_ForgeForward_v1.6.0.vsix) | Extensions → Install from VSIX. [Details](docs/VSCODE-MARKETPLACE.md) |
 | GitHub Copilot | [Plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Plugin_v1.6.0.zip) or [skill](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Copilot_Skill_v1.6.0.zip) | Extract, then follow the [Copilot guide](docs/AGENT-SKILLS.md) |
 | Cursor | [Cursor plugin](https://github.com/S-Pillow/praxis/releases/download/v1.6.0/Praxis_Cursor_Plugin_v1.6.0.zip) | Extract everything into the local plugin folder. [Details](docs/PLUGIN-CURSOR.md) |
