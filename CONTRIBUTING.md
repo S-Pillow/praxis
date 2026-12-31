@@ -1,6 +1,6 @@
 # Contributing to Praxis
 
-Praxis is a quality-first AI development system. Contributions should improve its practical usefulness without weakening the incorporated AIPF governance or conflating evidence with claims.
+Contributions should make Praxis more useful in practice, without weakening the rules it incorporates or claiming more than the evidence shows.
 
 ## Boundaries
 
@@ -10,24 +10,40 @@ Praxis is a quality-first AI development system. Contributions should improve it
 - Preserve existing tests and historical evidence. Add targeted positive and negative regression scenarios for changed behavior; do not weaken assertions or overwrite the original evidence to obtain a pass.
 - Do not include credentials, private application data, unreviewed personal paths, or third-party materials without appropriate rights. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
-## Review workflow
+## Make a change
 
-Use a branch from the verified accepted repository baseline for authorized changes. Keep changes reviewable and separate implementation, verification and release. Submit changes for owner review before merging; follow the actual repository permissions and release authorization.
+1. Branch from the branch your work belongs to. Published work is on `main`; 1.7 is on `dev/v17-creative-toolbox` until it is released.
+2. Keep the change small enough to review. Implementation, verification and release are separate steps.
+3. Run the tests from the full repository root. Commit first, because the packaging tests read the last commit.
 
-From the full repository root:
+   ```bash
+   python -m unittest discover -s tests -v
+   ```
 
-```bash
-python -m unittest discover -s tests -v
-```
+4. Open a pull request for the owner's review. Say what you checked and what you could not.
 
-See [testing strategy](docs/TESTING.md) for impact-triggered tests and independent agent/browser observations. Optional browser tests use existing development tooling; they are not a new product dependency. A missing observer or capability must remain explicit, not be replaced with a fabricated success.
+The [testing guide](docs/TESTING.md) lists the other suites and the files whose exact content is pinned. If you can't run a check, say so.
 
-### Catalog enrichment
+## Add a sample
+
+Samples live in `catalog/examples/`, each with a record in `catalog/entries/`. A new one needs to:
+
+- run offline from its own folder, reusing the shared libraries where they fit;
+- work with a keyboard, respect reduced motion where it moves, and fail with a readable message when a feature such as WebGL is missing;
+- keep the license and source of anything it includes, and appear in [third-party notices](THIRD_PARTY_NOTICES.md);
+- have a browser test, and be opened and looked at. A passing test can't tell you that it's ugly;
+- appear in the [toolbox guide](docs/CREATIVE-TOOLBOX.md).
+
+Some catalog records point to the commit that introduced their sample, so merge that work with a merge commit, not a squash or rebase.
+
+## Catalog enrichment
 
 The four enrichment workflows are manually dispatched verification jobs. They check out the pinned upstream source, regenerate metadata in an ephemeral checkout, run the regression suite, and fail if tracked content differs. They do not commit or push. A drift failure is a review signal, not authorization to update catalog data. Reproduce the relevant enrichment script locally using the pinned upstream checkout specified in its workflow, review provenance, rights, the exact diff and regression results, and submit any intended catalog changes through a pull request. No automatic enrichment writes to `main` are permitted.
 
 ## Documentation and history
 
-Update the appropriate in-repository guide when behavior changes. Keep approved historical requirements, decisions and release evidence identifiable; distinguish current state from historical checkpoints. Do not invent future specialists, native host support, or release status. See [current release preparation](docs/RELEASE-PLAN.md) and [historical v1.0.0 evidence](docs/releases/1.0.0.md).
+Update the matching guide in the same change as the behavior. The [documentation map](docs/README.md) separates current guides from records. Correct a guide freely. Leave a record as it was, and add a dated note if it needs one.
 
-For suspected security issues, see [SECURITY.md](SECURITY.md). This guide does not create new access, publication or licensing permission.
+Say plainly what is released and what is not. Don't describe planned specialists, untested apps or unproven benefits as fact.
+
+For a suspected security issue, follow [SECURITY.md](SECURITY.md). This guide does not create access, publication or licensing permission.

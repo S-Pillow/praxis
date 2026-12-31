@@ -17,6 +17,16 @@ gh api --method POST repos/S-Pillow/praxis/git/refs -f ref=refs/tags/VERSION -f 
 
 The owner needs authenticated GitHub CLI with repository contents write access; never request tokens in chat. Tag creation starts the release run, which then waits for owner approval; it is not a dry run. Do not force-update/delete tags, recreate existing tags, overwrite prior releases, or bypass checks.
 
+### Switch the documentation to the new version
+
+Do this in the release candidate, before the tag, so that the tagged source describes itself correctly. The download links will not work until publication, so merge and publish in one sitting, or expect a short gap.
+
+1. `README.md`: update the two marked blocks, `release-status` and `release-downloads`, and remove the "try before release" section and the "not released" wording.
+2. `docs/PLUGIN-DISTRIBUTION.md`, `docs/AGENT-SKILLS.md`, `docs/PLUGIN-CURSOR.md`, `docs/VSCODE-MARKETPLACE.md`: update the `release-status` line, every download link and the framework version. Find leftovers with `grep -rn "1\.6\.0" README.md PRAXIS.md docs/*.md framework/README.md`.
+3. `docs/releases/VERSION.md`: replace the draft banner. The release guard stops if this file is missing.
+4. `CHANGELOG.md`, `docs/README.md`, `docs/ROADMAP.md`, `PRAXIS.md`, `CONTRIBUTING.md`, `framework/README.md`: replace "not released" and branch names.
+5. After publication, add the verified release ID, digests and links to the release record.
+
 ## Owner approval (from v1.7)
 
 Creating the tag starts validation. It no longer publishes by itself. After both platforms and the bundled sample tests (every sample, in Chromium and Firefox) pass, a read-only `candidate` job lists the exact commit, tree, nine SHA-256 values and one candidate identity in the run summary. The `publish` job then waits for the owner.
