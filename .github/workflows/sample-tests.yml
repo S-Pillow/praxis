@@ -34,6 +34,7 @@ jobs:
       - name: Sample source, lifecycle and solid-geometry checks
         run: |
           node --check catalog/examples/mengto-underwater/host.mjs
+          node --check catalog/examples/mengto-underwater/sea-life.mjs
           node --check catalog/examples/carve-boolean-solid/scene.mjs
           node --check catalog/examples/wake-particle-trails/scene.mjs
           node --check catalog/examples/ascent-atmosphere/scene.mjs

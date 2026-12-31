@@ -7,7 +7,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 data = (Path(__file__).resolve().parents[2] / 'catalog/examples/lumen-product-showcase.html').read_bytes()
-assert hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest() == '079c262fb2fe65cc710f537c81be8d4e0ff6d54f'
+assert hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest() == '2fc22077b7b9b984ef0b2cc03acc83a353fdd8da'
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.environ.get('PRAXIS_CHROMIUM'), args=['--no-sandbox'])
     page = browser.new_page(viewport={'width':1280,'height':900}, reduced_motion='reduce')
@@ -17,12 +17,12 @@ with sync_playwright() as pw:
     assert page.locator('#controls').is_visible()
     page.locator('[data-finish=rose]').click()
     assert page.locator('[data-finish=rose]').get_attribute('aria-pressed') == 'true'
-    assert page.locator('.shade').evaluate('e=>getComputedStyle(e).fill') == 'rgb(177, 139, 137)'
+    assert set(page.locator('.shade').evaluate_all('all=>all.map(e=>getComputedStyle(e).fill)')) == {'rgb(177, 139, 137)'}
     assert page.locator('.mini').evaluate("e=>getComputedStyle(e).getPropertyValue('--shell').trim()") == '#b18b89'
     page.locator('#brightness').focus()
     page.keyboard.press('Home')
     assert page.locator('#level').inner_text() == '0%'
-    assert page.locator('.beam').evaluate('e=>getComputedStyle(e).opacity') == '0'
+    assert set(page.locator('.beam, .glow').evaluate_all('all=>all.map(e=>getComputedStyle(e).opacity)')) == {'0'}
     page.locator('[data-tone=neutral]').click()
     assert page.locator('[data-tone=neutral]').get_attribute('aria-pressed') == 'true'
     page.locator('#reset').click()
