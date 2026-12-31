@@ -8,13 +8,13 @@ const loader = `export async function resolve(s,c,n){return s==='three'?{url:${J
 export async function load(u,c,n){return u.includes('/catalog/examples/')?n(u,{...c,format:'module'}):n(u,c)}`;
 register('data:text/javascript,' + encodeURIComponent(loader));
 const T = await import(three), {cloudNoise, daylight} = await import(new URL('cumulus-volumetric-clouds/clouds.mjs', base)), sculpt = await import(new URL('meld-distance-sculpture/sculpt.mjs', base)), {ground} = await import(new URL('seachange-environment-transition/places.mjs', base));
-const FOLDERS = ['cumulus-volumetric-clouds', 'nave-light-shafts', 'meld-distance-sculpture', 'seachange-environment-transition', 'shared-volume-pass'];
+const FOLDERS = ['cumulus-volumetric-clouds', 'nave-light-shafts', 'meld-distance-sculpture', 'seachange-environment-transition', 'shared-volume-pass', 'shared-nature-kit'];
 
 test('nothing is downloaded, and modules import only Three.js and named siblings', () => {
   for (const folder of FOLDERS) for (const f of fs.readdirSync(new URL(folder, base))) {
     assert.match(f, /\.(mjs|html|md)$/); const text = fs.readFileSync(new URL(folder + '/' + f, base), 'utf8'); if (f.endsWith('.md')) continue;
     assert.doesNotMatch(text, /\bfetch\(|TextureLoader|\/home\/|\/tmp\/|shadertoy|https?:/i, folder + '/' + f);
-    for (const [, from] of text.matchAll(/from '([^']+)'/g)) assert.match(from, /^(three|\.\/[a-z]+\.mjs|\.\.\/shared-volume-pass\/volume\.mjs)$/, folder + '/' + f);
+    for (const [, from] of text.matchAll(/from '([^']+)'/g)) assert.match(from, /^(three|\.\/[a-z]+\.mjs|\.\.\/shared-volume-pass\/volume\.mjs|\.\.\/shared-nature-kit\/nature\.mjs)$/, folder + '/' + f);
   }
 });
 test('cloud noise is repeatable, varied and joins at its edges', () => {
@@ -41,4 +41,25 @@ test('sculpture distances never overreport, so no drawing step can pass through 
 test('the clearing where the stones stand is nearly level, with hills around it', () => {
   for (let a = 0; a < 6.3; a += .1) assert.ok(Math.abs(ground(Math.sin(a) * 5, Math.cos(a) * 5)) < .2);
   assert.ok(ground(0, 60) > 2);
+});
+test('the nature kit repeats itself, and makes shapes with no broken numbers or normals', async () => {
+  const kit = await import(new URL('shared-nature-kit/nature.mjs', base)), {wood: trunk, leaves} = kit.tree(3), other = kit.tree(4);
+  const made = {trunk, leaves, bare: kit.bareTree(2), fir: kit.fir(1), tuft: kit.tuft(5), flower: kit.flower(0xffffff), rock: kit.rock(7), slab: kit.rock(7, {box: true}), cactus: kit.cactus(3)};
+  for (const [name, made1] of Object.entries(made)) for (const g of made1.isBufferGeometry ? [made1] : Object.values(made1).filter(g => g?.isBufferGeometry)) {
+    const p = g.attributes.position, n = g.attributes.normal; assert.ok(p.count > 20, name); assert.ok(p.array.every(Number.isFinite), name + ' positions'); assert.ok(n.array.every(Number.isFinite), name + ' normals');
+    g.computeBoundingSphere(); assert.ok(g.boundingSphere.radius < 9, `${name} stays in one piece: ${g.boundingSphere.radius}`);
+    if (g.index) assert.ok(g.index.array.every(i => i < p.count), name + ' index');
+  }
+  assert.deepEqual(kit.tree(3).wood.attributes.position.array, trunk.attributes.position.array); assert.notDeepEqual(other.wood.attributes.position.array, trunk.attributes.position.array);
+  assert.deepEqual(kit.rock(7).attributes.position.array, made.rock.attributes.position.array);
+});
+test('a device that falls behind gets a lighter picture while things move, and all of it back at rest', async () => {
+  const {pacer, plant} = await import(new URL('shared-nature-kit/nature.mjs', base)), scene = new T.Scene(), spots = Array.from({length: 100}, (_, x) => ({x, z: 0}));
+  const grass = plant(scene, new T.BoxGeometry(), new T.MeshBasicMaterial(), spots, {cast: false}), tree = plant(scene, new T.BoxGeometry(), new T.MeshBasicMaterial(), spots);
+  let ratio = 0; const tempo = pacer({setPixelRatio(v) { ratio = v; }, setSize() {}}); tempo.size(1200, 800); let now = 1000; const run = (n, gap) => { for (let i = 0; i < n; i++) tempo.before([scene], true, now += gap); };
+  run(60, 16); assert.equal(tempo.level, 0); assert.deepEqual([ratio, grass.count, tree.count], [1, 100, 100]);
+  for (let i = 0; i < 20; i++) { run(3, 40); run(1, 16); } assert.equal(tempo.level, 0, 'a few late frames change nothing');
+  run(9, 40); assert.equal(tempo.level, 1); assert.ok(ratio < 1 && grass.count === 70 && tree.count === 100);
+  run(40, 40); assert.equal(tempo.level, 2); tempo.before([scene]); assert.deepEqual([ratio, grass.count], [1, 100]);
+  tempo.size(390, 700); tempo.before([scene]); assert.equal(grass.count, 60, 'fewer plants on a narrow screen');
 });

@@ -3,7 +3,7 @@ import * as T from 'three';
 import {createClouds, daylight} from './clouds.mjs';
 
 const $ = id => document.getElementById(id), canvas = $('view'), status = $('status');
-const DEFAULTS = {height: 285, cover: 58, sun: 10}, RING = 7.5, SPEED = .11; // kilometres, and kilometres a second
+const DEFAULTS = {height: 285, cover: 58, sun: 10}, DETAIL = [.5, .36, .26], FULL = DETAIL[0], RING = 7.5, SPEED = .11; // kilometres, and kilometres a second
 let renderer = null, active = null;
 
 export function unmount() { active?.(); active = null; }
@@ -67,12 +67,19 @@ function start() {
   function draw(now) {
     frame = 0;
     if (disposed || lost || document.hidden) return;
-    if (flying) { const dt = last ? Math.min((now - last) / 1000, .1) : 0; last = now; along += dt * SPEED; wind += dt; dirty = true; }
+    if (flying) { const gap = last ? Math.max(0, now - last) : 0, dt = Math.min(gap / 1000, .1); last = now; pace(gap); along += dt * SPEED; wind += dt; dirty = true; }
     if (dirty) place(); clouds.render(scene, camera, dirty); dirty = false;
-    if (flying || !clouds.settled) frame = requestAnimationFrame(draw);
+    if (!flying && clouds.detail !== FULL) { clouds.detail = FULL; dirty = true; } // standing still, there is time for all of it
+    if (flying || dirty || !clouds.settled) frame = requestAnimationFrame(draw);
+  }
+  // In flight, watch how long frames take. Too slow for a while: a smaller cloud picture. Easy for a good while: a larger one again.
+  let slow = 0, easy = 0, ceiling = 0;
+  function pace(gap) {
+    if (!gap || gap > 1000) return; if (gap > 26) { slow++; easy = 0; } else { slow = Math.max(0, slow - .5); easy++; }
+    const at = DETAIL.indexOf(clouds.detail); if (slow > 9 && at < DETAIL.length - 1) { clouds.detail = DETAIL[at + 1]; ceiling = at + 1; slow = easy = 0; } else if (easy > 600 && at > ceiling - 1 && at > 0) { clouds.detail = DETAIL[at - 1]; easy = 0; ceiling = at; }
   }
   const redraw = () => { dirty = true; if (!disposed && !lost && !document.hidden) frame ||= requestAnimationFrame(draw); };
-  const fly = go => { flying = go; last = 0; $('motion').textContent = go ? 'Hold here' : 'Fly'; redraw(); };
+  const fly = go => { flying = go; last = slow = easy = 0; $('motion').textContent = go ? 'Hold here' : 'Fly'; redraw(); };
   for (const id of Object.keys(DEFAULTS)) on($(id), 'input', redraw);
   on($('motion'), 'click', () => fly(!flying));
   on($('reset'), 'click', () => { fly(false); along = wind = 0; for (const [id, v] of Object.entries(DEFAULTS)) $(id).value = v; Object.assign(look, {yaw: 0, pitch: 0}); redraw(); });

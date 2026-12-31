@@ -4,7 +4,7 @@ Mountain peaks stand out of a sea of cloud. Sink through it, look up at it from 
 
 **Run:** `python catalog/examples/start.py cumulus` from the repository root. Keep the sibling `shared-three-r182` and `shared-volume-pass` folders.
 
-**Reuse:** `clouds.mjs` has no page code. `createClouds(renderer, {bottom, top, scale, steps})` gives you `set`, `setSize`, `render(scene, camera, changed)`, `settled` and `dispose`. Lengths are kilometres. Pass your own scene, lit as you like; `daylight(degrees)` supplies matching sun and sky colors. Call `render` with `true` after a change, then with `false` until `settled`, which cleans up the grain. For a slow graphics card, lower `scale` or `steps` first.
+**Reuse:** `clouds.mjs` has no page code. `createClouds(renderer, {bottom, top, scale, steps})` gives you `set`, `setSize`, `render(scene, camera, changed)`, `settled` and `dispose`. Lengths are kilometres. Pass your own scene, lit as you like; `daylight(degrees)` supplies matching sun and sky colors. Call `render` with `true` after a change, then with `false` until `settled`, which cleans up the grain. For a slow graphics card, lower `scale` or `steps` first. `detail` changes the scale while running: this page lowers it in flight when frames take longer than about 26 ms, and returns to full detail at rest.
 
 **How true is it?** Light loss, sideways glow and shading follow the usual cloud equations, with repeated bounces approximated. The sky behind is a simple color blend; ASCENT computes a real one. Weather, mountains and sizes are invented. No rain, storms or cloud that changes form over time, only drift and slow churn.
 

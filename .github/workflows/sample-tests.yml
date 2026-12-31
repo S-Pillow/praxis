@@ -41,6 +41,11 @@ jobs:
           node --check catalog/examples/tare-model-weight/scene.mjs
           node --check catalog/examples/glasswork-refraction/scene.mjs
           node --check catalog/examples/filament-procedural-lamp/scene.mjs
+          node --check catalog/examples/filament-procedural-lamp/room.mjs
+          node --check catalog/examples/shared-nature-kit/nature.mjs
+          node --check catalog/examples/doorway-portal/worlds.mjs
+          node --check catalog/examples/seachange-environment-transition/places.mjs
+          node --check catalog/examples/overture-timeline-scene/pavilion.mjs
           node --check catalog/examples/trace-reference-object/scene.mjs
           node --check catalog/examples/detent-interface-sounds/timer.mjs
           node --check catalog/examples/detent-interface-sounds/ui-sound.mjs

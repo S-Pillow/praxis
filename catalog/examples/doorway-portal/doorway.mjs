@@ -4,24 +4,34 @@
 // The trick: draw the other world from the same camera, then show that picture only
 // through the opening. Because both worlds share one set of coordinates, the view shifts
 // correctly as you move, and stepping through is just swapping which world is "here".
-import {ExtrudeGeometry, Group, HalfFloatType, Mesh, MeshStandardMaterial, OrthographicCamera, Path, Plane, PlaneGeometry, ShaderMaterial, Shape, ShapeGeometry, Vector2, Vector3, WebGLRenderTarget} from 'three';
+import {BoxGeometry, ExtrudeGeometry, Group, HalfFloatType, Mesh, MeshBasicMaterial, MeshStandardMaterial, OrthographicCamera, Path, Plane, PlaneGeometry, ShaderMaterial, Shape, ShapeGeometry, Vector2, Vector3, WebGLRenderTarget} from 'three';
 import {MeshPortalMaterial, meshPortalMaterialApplySDF} from '../shared-drei-vanilla/drei-subset.module.js';
 
 const arch = (path, w, h) => path.moveTo(-w / 2, 0).lineTo(-w / 2, h - w / 2).absarc(0, h - w / 2, w / 2, Math.PI, 0, true).lineTo(w / 2, 0).closePath();
 
 // The opening stands at z = 0, its base at y = 0, facing along Z.
-export function createDoorway(renderer, {width = 2.2, height = 3.5, samples = 4} = {}) {
+export function createDoorway(renderer, {width = 2.2, height = 3.5, samples = 4, material: stone = new MeshStandardMaterial({color: 0x4a4038, roughness: .8})} = {}) {
   const shape = new Shape(); arch(shape, width, height);
   const geometry = new ShapeGeometry(shape, 48), uv = geometry.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / width + .5, uv.getY(i) / height); // the soft edge needs 0 to 1
   const material = new MeshPortalMaterial({transparent: true, side: 2});
   const opening = new Mesh(geometry, material);
 
-  const outer = new Shape(), t = .2; arch(outer, width + t * 2, height + t);
-  const hole = new Path(); arch(hole, width - .2, height - .1); outer.holes.push(hole);
-  const frameGeometry = new ExtrudeGeometry(outer, {depth: .3, bevelEnabled: true, bevelSize: .035, bevelThickness: .035, curveSegments: 48}); frameGeometry.translate(0, 0, -.15);
-  const frame = new Mesh(frameGeometry, new MeshStandardMaterial({color: 0x4a4038, roughness: .8})); frame.castShadow = frame.receiveShadow = true;
-  const object = new Group(); object.add(frame, opening);
+  const outer = new Shape(), t = .26; arch(outer, width + t * 2, height + t);
+  const hole = new Shape(); arch(hole, width - .2, height - .1); outer.holes.push(new Path(hole.getPoints(48).reverse())); // a hole must run the other way round, or its inner walls are not drawn
+  const frameGeometry = new ExtrudeGeometry(outer, {depth: .4, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, curveSegments: 48}); frameGeometry.translate(0, 0, -.2);
+  const frame = new Mesh(frameGeometry, stone), stepGeometry = new BoxGeometry(width + .9, .5, .9).translate(0, -.235, 0), sill = new Mesh(stepGeometry, stone); frame.receiveShadow = sill.receiveShadow = true;
+  const object = new Group(); object.add(frame, sill, opening);
+  // An unseen copy of the frame that only casts a shadow. It stays in each world, so a world's shadows can be
+  // worked out once and kept, whichever side of the door you are on.
+  const unseen = new MeshBasicMaterial({colorWrite: false, depthWrite: false}), corner = new Vector3(), box = {x: 0, y: 0, w: 0, h: 0};
+  // The part of the picture the opening covers, in pixels. Nothing outside it needs the other world.
+  const cover = camera => {
+    let x0 = 1, x1 = -1, y0 = 1, y1 = -1;
+    for (const x of [-width / 2, width / 2]) for (const y of [0, height]) { corner.set(x, y, 0).applyMatrix4(camera.matrixWorldInverse); if (corner.z > -camera.near) { corner.set(0, 0, 0); x0 = y0 = -1; x1 = y1 = 1; continue; } corner.applyMatrix4(camera.projectionMatrix); x0 = Math.min(x0, corner.x); x1 = Math.max(x1, corner.x); y0 = Math.min(y0, corner.y); y1 = Math.max(y1, corner.y); }
+    x0 = Math.max(0, Math.floor((x0 * .5 + .5) * size.x) - 2); x1 = Math.min(size.x, Math.ceil((x1 * .5 + .5) * size.x) + 2); y0 = Math.max(0, Math.floor((y0 * .5 + .5) * size.y) - 2); y1 = Math.min(size.y, Math.ceil((y1 * .5 + .5) * size.y) + 2);
+    box.x = x0; box.y = y0; box.w = x1 - x0; box.h = y1 - y0; return box.w > 0 && box.h > 0;
+  };
 
   // Distance-to-edge picture, made once. It needs a plain renderer state.
   const target = renderer.getRenderTarget(), tone = renderer.toneMapping; renderer.toneMapping = 0;
@@ -42,6 +52,8 @@ export function createDoorway(renderer, {width = 2.2, height = 3.5, samples = 4}
   let disposed = false;
   return {
     object, frame,
+    // Call once for each world whose lights cast shadows.
+    shadowIn(scene) { const m = new Mesh(frameGeometry, unseen); m.castShadow = true; scene.add(m); return scene; },
     // 0 is a clean edge; 1 dissolves toward the middle.
     set softness(value) { material.blur = value * .6; },
     // `near` is the world on the +Z side, `far` the world on the -Z side.
@@ -57,10 +69,10 @@ export function createDoorway(renderer, {width = 2.2, height = 3.5, samples = 4}
       // Hide whatever stands between the camera and the opening on the other side.
       clip.normal.z = inFront ? -1 : 1;
       const planes = renderer.clippingPlanes; renderer.clippingPlanes = [clip];
-      renderer.setRenderTarget(view); renderer.render(there, camera);
+      if (cover(camera)) { view.scissorTest = true; view.scissor.set(box.x, box.y, box.w, box.h); renderer.setRenderTarget(view); renderer.render(there, camera); }
       renderer.clippingPlanes = planes;
       here.add(object); show(here, camera);
     },
-    dispose() { if (disposed) return; disposed = true; object.removeFromParent(); material.sdf?.dispose(); view.dispose(); picture.dispose(); screen.geometry.dispose(); screen.material.dispose(); geometry.dispose(); material.dispose(); frameGeometry.dispose(); frame.material.dispose(); },
+    dispose() { if (disposed) return; disposed = true; object.removeFromParent(); material.sdf?.dispose(); view.dispose(); picture.dispose(); screen.geometry.dispose(); screen.material.dispose(); geometry.dispose(); material.dispose(); frameGeometry.dispose(); stepGeometry.dispose(); unseen.dispose(); stone.dispose(); },
   };
 }
