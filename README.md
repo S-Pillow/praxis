@@ -27,7 +27,7 @@ Generating code is the easy part. The expensive mistakes happen around it: build
 
 - **It knows its limits.** Work stays inside what you authorized. Having access to something is not permission to change it.
 - **It asks the right expert.** Design, architecture, security, testing and operations guides are consulted when a decision needs them, and left alone when it doesn't.
-- **It has something to build with.** A searchable design catalog, plus 38 working samples and website templates it can run, read and adapt.
+- **It has something to build with.** A searchable design catalog, plus 39 working samples and website templates it can run, read and adapt.
 - **It reports what really happened.** What was checked, what was not, and what is still open.
 
 It is not a model, an editor, a hosted service or a swarm of agents. It is files. There is no Praxis account, API key or server, and it stays out of the way until you select it.
@@ -49,8 +49,8 @@ The point is the range. A pharmacist at 9 a.m. does not need a star field.
 | --- | --- |
 | **A development framework** | [AIPF 8.12](framework/README.md), the AI Prompt-First Development Framework, included complete and unchanged. It covers scope, permission, verification and when to stop. |
 | **Five specialists** | [Design](skills/aipf-ui-ux/SKILL.md), [architecture](skills/architecture/SKILL.md), [security and privacy](skills/security-privacy/SKILL.md), [testing and quality](skills/qa-engineering-quality/SKILL.md), [operations and reliability](skills/devops-reliability/SKILL.md). |
-| **A creative toolbox** | 38 cataloged samples and templates: 3D scenes, physics, motion, typography, sound, interface parts and whole websites. [See them all](docs/CREATIVE-TOOLBOX.md). |
-| **A design catalog** | 5,557 source-linked records of styles, palettes, type, components and guidance, searched by the assistant or [browsed by you](ui/catalog-explorer/README.md). |
+| **A creative toolbox** | 39 cataloged samples and templates: 3D scenes, physics, motion, typography, sound, interface parts and whole websites. [See them all](docs/CREATIVE-TOOLBOX.md). |
+| **A design catalog** | 5,558 source-linked records of styles, palettes, type, components and guidance, searched by the assistant or [browsed by you](ui/catalog-explorer/README.md). |
 | **Decision guides** | 140 short cards across architecture, security, testing and operations. Each covers when it applies, the alternatives, a counterexample and how to check the result. |
 | **Shared knowledge** | [Technologies and services](knowledge/capabilities/INDEX.md), mobile, motion, [documentation quality](knowledge/repository-quality/INDEX.md) and four [runnable failure examples](knowledge/engineering-examples/OPERATION-INTEGRITY.md). |
 
@@ -118,7 +118,7 @@ python catalog/examples/start.py doorway    # open one in your browser
 
 ## The creative toolbox
 
-Every sample below runs offline, and every library, font and data file it needs is in the repository. Click through for all 38, what each teaches, and how to reuse the code.
+Every sample below runs offline, and every library, font and data file it needs is in the repository. Click through for all 39, what each teaches, and how to reuse the code.
 
 | | | |
 | :---: | :---: | :---: |

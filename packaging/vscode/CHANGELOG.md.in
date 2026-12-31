@@ -2,7 +2,7 @@
 
 ## @VERSION@ (VS Code extension)
 
-- Includes AIPF v8.12 and 38 runnable samples and templates in the design catalog.
+- Includes AIPF v8.12 and 39 runnable samples and templates in the design catalog.
 - Design lookups follow the subject of the request, respect exclusions such as "no 3D", and can name up to two samples to open.
 - Same skill entry, five specialists and four offline commands. No new dependency, background service or permission.
 - Build state: `@STATE@`. Publication and behavior in your version of VS Code are verified separately.

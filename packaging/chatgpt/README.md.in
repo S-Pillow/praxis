@@ -15,7 +15,7 @@ codex plugin add praxis@praxis
 
 Start a new chat, type `@` and pick Praxis.
 
-It is one skill. It loads the framework, five specialists, shared guidance and the design catalog, with 38 runnable samples and templates, as they are needed. It does not create five separate agents or any new authority.
+It is one skill. It loads the framework, five specialists, shared guidance and the design catalog, with 39 runnable samples and templates, as they are needed. It does not create five separate agents or any new authority.
 
 - Release list (verify publication separately): https://github.com/S-Pillow/praxis/releases
 - Package state: `@STATE@` (a candidate is not a published release).

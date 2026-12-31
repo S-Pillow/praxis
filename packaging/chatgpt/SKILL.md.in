@@ -5,7 +5,7 @@ description: "Use when the user or an authorized project explicitly selects Prax
 
 # Praxis v@VERSION@ — ChatGPT plugin entry point
 
-This is a distribution adapter, not a new development framework. The exact selected Praxis source is bundled at `references/release/` relative to this skill. Treat that directory as the Praxis checkout root, separate from any target application. The canonical skill resource-root note refers to that snapshot in this host, not the outer ChatGPT plugin directory. It contains the canonical AIPF projection, Praxis integration guidance, five specialist instruction sets, shared knowledge, full 5,557-record design catalog, original helper scripts, tests, documentation and provenance. `references/PACKAGE-IDENTITY.json` records the source identity. No standalone AIPF or specialist plugin is required.
+This is a distribution adapter, not a new development framework. The exact selected Praxis source is bundled at `references/release/` relative to this skill. Treat that directory as the Praxis checkout root, separate from any target application. The canonical skill resource-root note refers to that snapshot in this host, not the outer ChatGPT plugin directory. It contains the canonical AIPF projection, Praxis integration guidance, five specialist instruction sets, shared knowledge, full 5,558-record design catalog, original helper scripts, tests, documentation and provenance. `references/PACKAGE-IDENTITY.json` records the source identity. No standalone AIPF or specialist plugin is required.
 
 ## Activation and authority
 

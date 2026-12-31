@@ -7,7 +7,7 @@ A distinct Builder receiving a current payload is not required to load Praxis, t
 The existing standalone specialist remains available separately for material UI/UX work; when Praxis is selected, follow its governance and routing first. Do not use the specialist adapter as a substitute for the integrated entry.
 
 
-This repository contains the optional UI/UX Specialist and its 5,557-entry, read-only design catalog.
+This repository contains the optional UI/UX Specialist and its 5,558-entry, read-only design catalog.
 
 - For a material user-facing UI build, improvement, critique, or audit task **in this repository**, when acting as Prompt Agent or direct executing agent (or using the standalone specialist independently), use the discoverable `.agents/skills/aipf-ui-ux/SKILL.md` skill. Its short loader points to the single authoritative specialist file at `skills/aipf-ui-ux/SKILL.md`.
 - The coding agent, not the user, performs any relevant catalog lookup using `scripts/recommend_design.py` when the repository and Python are available. No Design Index, local server, prompt copying, or manual Python command is required.

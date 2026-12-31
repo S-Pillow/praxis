@@ -804,6 +804,28 @@ def source_identity(files, commit, tree, version, state):
                 or any(path not in files or blob_sha(files[path]) != sha for path, sha in expected_blobs.items())):
             raise ValueError('OUTBOUND inventory, source, star data, library, font or license identity mismatch')
         expected_count += 1
+    diorama_path = 'catalog/entries/praxis-diorama-examples.json'
+    if diorama_path in files:
+        # BEACON ISLAND is complete in its own folder.
+        rows = json.loads(files[diorama_path])
+        folder = 'catalog/examples/beacon-island-diorama/'
+        blobs = {
+            'README.md': 'c0146b28a914647d34bbb32290033961ea9d7e82',
+            'diorama.js': '9f88efd43ce66504a5a48618c2e3459719cf918d',
+            'index.html': '2f32ceb8081e86252c4307744598dbdf873e7887',
+            'island.js': '8fcdf55157d7572d1bfc38bafbba2b25132903e8',
+            'page.js': '6f4d0b8e0ac9618a3b339faaa3944eb5f2678e5b',
+        }
+        if (len(rows) != 1 or rows[0]['catalog_id'] != 'praxis:examples:beacon-island-diorama'
+                or rows[0]['source_repo'] != 'S-Pillow/praxis'
+                or rows[0]['source_ref'] != 'b6bb080567b63ee721c4ae10d0ded35fa390a00b'
+                or rows[0]['source_path_or_key'] != folder + 'index.html'
+                or rows[0]['preview_reference'] != folder + 'index.html'
+                or rows[0]['redistribution_status'] != 'approved_for_bundle'
+                or {path for path in files if path.startswith(folder)} != {folder + name for name in blobs}
+                or any(blob_sha(files[folder + name]) != sha for name, sha in blobs.items())):
+            raise ValueError('BEACON ISLAND inventory or source identity mismatch')
+        expected_count += 1
     motion_path = 'catalog/entries/praxis-motion-examples.json'
     if motion_path in files:
         # Four samples and the modules they share are one unit: all present, or none.

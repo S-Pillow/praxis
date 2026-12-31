@@ -1,6 +1,6 @@
 # The creative toolbox
 
-Praxis 1.7 comes with working samples, not just advice about them. There are 38 cataloged samples and templates here. Each is a page you can open, a piece of source you can read, and usually a module you can reuse.
+Praxis 1.7 comes with working samples, not just advice about them. There are 39 cataloged samples and templates here. BEACON ISLAND was added after 1.7.0, so the 1.7.0 downloads hold the other 38. Each is a page you can open, a piece of source you can read, and usually a module you can reuse.
 
 They exist to raise the ceiling. An assistant that can only describe a doorway into another world will probably give you a gradient. One that has read a working doorway can build yours.
 
@@ -65,6 +65,7 @@ Things you can turn, cut, take apart and save.
 | | Sample | What it does | To reuse it |
 | --- | --- | --- | --- |
 | <img src="assets/samples/filament.webp" alt="Yellow desk lamp beside sliders for its dimensions" width="240" /> | **[FILAMENT](../catalog/examples/filament-procedural-lamp/)**<br />`filament-procedural-lamp` | A desk lamp of 28 named parts, built from eight dimensions and a color. Change a number and it still fits together. | `lamp.mjs` has no page code. Saves as a `.glb` file. |
+| <img src="assets/samples/beacon.webp" alt="Toy lighthouse, cottage and tugboat on a square block of sea beside the words Beacon Island" width="240" /> | **[BEACON ISLAND](../catalog/examples/beacon-island-diorama/)**<br />`beacon-island-diorama` | A landing-page hero with a toy island to turn, in day, sunset and night. It needs no WebGL and opens straight from disk. | `diorama.js` draws any small flat-colored scene on a 2D canvas. |
 | <img src="assets/samples/trace.webp" alt="Picture of a blue vase beside the 3D version made from it" width="240" /> | **[TRACE](../catalog/examples/trace-reference-object/)**<br />`trace-reference-object` | Turns one picture of an object on a plain backdrop into an editable 3D object. | It tells you what it had to assume. A single picture cannot show the back. |
 | <img src="assets/samples/glasswork.webp" alt="Glass ball bending a red and white cloth" width="240" /> | **[GLASSWORK](../catalog/examples/glasswork-refraction/)**<br />`glasswork-refraction` | Glass that bends what is behind it and focuses light inside its own shadow. | `glass.mjs`. Add your own closed shape. |
 | <img src="assets/samples/meld.webp" alt="Smooth white sculpture made of joined shapes" width="240" /> | **[MELD](../catalog/examples/meld-distance-sculpture/)**<br />`meld-distance-sculpture` | Five simple shapes that flow into one sculpture, from sharp joints to fully melted. | `sculpt.mjs` sits in an ordinary Three.js scene. |
