@@ -63,6 +63,7 @@ If an app updates private plugins by copying over the old files, check that no o
 | `/praxis` does not appear | Check that `SKILL.md` sits at the exact path in your app's guide, that you opened the project folder itself, and that policy allows custom skills |
 | It reads the guides but can't run a lookup | Use the mode that can run commands (Agent mode in Copilot) and check Python. In the ChatGPT session we tested, files could be read but not run |
 | Cursor lists Praxis, but no commands or guides are found | Usually only the `.cursor-plugin` folder was copied. [Check the folder](PLUGIN-CURSOR.md#listed-in-cursor-but-nothing-works) |
+| Cursor shows a red Git error | You don't need **Add plugin source**. [Why](PLUGIN-CURSOR.md#listed-in-cursor-but-nothing-works) |
 | Two Praxis entries | Remove one |
 | It says required rules are missing | That stop is deliberate. Reinstall from a verified download |
 
@@ -71,7 +72,7 @@ If an app updates private plugins by copying over the old files, check that no o
 These are separate observations. None of them means "works everywhere".
 
 - **Published 1.6.0:** all seven packages and their checksums were verified during the release. The final files were not reinstalled in every app. See the [release record](releases/1.6.0.md).
-- **1.7 development packages:** all seven build on Linux and Windows and serve their 38 bundled samples. They were installed in clean Linux containers with no account signed in: VS Code 1.151.1 (six of six in-app checks), Copilot CLI 1.0.129 (plugin and both skills) and Claude Code 2.1.358. No AI conversation was run in any of them. The Cursor package passes its static check only.
+- **1.7 development packages:** all seven build on Linux and Windows and serve their 38 bundled samples. They were installed in clean Linux containers with no account signed in: VS Code 1.151.1 (six of six in-app checks), Copilot CLI 1.0.129 (plugin and both skills) and Claude Code 2.1.358. No AI conversation was run in any of them. In Cursor 3.37.9 on Windows, `/praxis` worked and reported AIPF 8.12; the design lookup is not confirmed there yet.
 - **Known change ahead:** Copilot CLI warns that installing a plugin from a local folder is deprecated.
 - **Size:** 1.7 packages are about 30 MB, twice the size of 1.6.0, because the samples and their libraries are included.
 - **Earlier versions:** the shared plugin was used in Claude Desktop Code and Cowork, and Codex ran a synchronized OpenAI plugin. Those results belong to the builds in the [1.5.0 record](releases/1.5.0.md).

@@ -10,7 +10,7 @@
 
 ### Left before 1.7 can be released
 
-1. A test in the real Cursor app.
+1. The design lookup in the real Cursor app. `/praxis` already works there (3.37.9, Windows).
 2. The one-time GitHub `release` environment, set up by the owner. [Steps](RELEASING.md#owner-approval-from-v17).
 3. The owner's approval to release. Then the version number, documentation switch, merge to `main` and tag, as in [Releasing](RELEASING.md).
 

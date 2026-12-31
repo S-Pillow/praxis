@@ -32,7 +32,7 @@ The plugin adds one skill and two commands. It has no server, hook, token or dep
      README.md
    ```
 
-5. Reload Cursor and look for Praxis under Customize.
+5. Reload Cursor and look for Praxis under Customize. Cursor loads this folder by itself, so there is nothing to add there. Don't use **Add plugin source > From Local Repository**: it expects a Git repository.
 6. Start a **local** chat (This PC). Cloud mode has not been qualified.
 
 On Windows, PowerShell can do step 3 for you. Change the first path to where you saved the ZIP:
@@ -51,6 +51,7 @@ Seeing Praxis under Customize only proves that Cursor found the label. Look insi
 | --- | --- | --- |
 | `plugin.json` directly inside, and no `skills` or `framework` folder | Only the contents of `.cursor-plugin` were copied | Empty the folder and copy everything from the ZIP |
 | Only `.cursor-plugin` | Only that folder was copied | The same |
+| The right files, but a red error such as `Failed to resolve git ref "HEAD"` | You used **From Local Repository** on an unpacked ZIP | Skip that screen. The folder in `plugins/local` is enough |
 | One folder with everything inside it | It was extracted one level too deep | Move the contents up into `praxis` |
 
 Then reload Cursor and run the check below.
@@ -67,7 +68,7 @@ To check the installation, run `/praxis` and ask: *"Which framework version is l
 
 ## Remove
 
-Delete only the `praxis` folder you installed, then reload. If the commands are still listed, close Cursor completely and open it again.
+Uninstall the entry marked **Local** in Cursor, or delete the `praxis` folder yourself, then reload. **Uninstalling a Local entry makes Cursor delete that folder**, so keep the ZIP and never keep your only copy of anything there. If the commands are still listed, close Cursor completely and open it again.
 
 ## For maintainers
 
@@ -82,6 +83,6 @@ These check the adapter's files, versions, activation settings and paths. They a
 
 When a package or Cursor version changes, also confirm in the real app: actual framework and registry reads from the installed folder, one ranked lookup, and that nothing from Praxis runs in a fresh, unrelated chat. Record the source revision, Cursor version, scope and any failure.
 
-**Evidence.** Candidate local discovery, explicit skill and recommend-design execution and removal passed with notes; builder-payload was not exercised and cloud execution remains unqualified. See [candidate evidence](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7274568383). The final tagged archive was built and verified ([release closure](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7286302368)); no fresh native reinstall of that artifact is asserted. Marketplace submission remains a separate owner-authorized decision; none was performed for v1.5.0. For 1.7, the static checks pass; a test in the real Cursor app has not been recorded yet.
+**Evidence.** Candidate local discovery, explicit skill and recommend-design execution and removal passed with notes; builder-payload was not exercised and cloud execution remains unqualified. See [candidate evidence](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7274568383). The final tagged archive was built and verified ([release closure](https://github.com/S-Pillow/praxis/pull/21#issuecomment-7286302368)); no fresh native reinstall of that artifact is asserted. Marketplace submission remains a separate owner-authorized decision; none was performed for v1.5.0. For the 1.7 candidate, the static checks pass, and on 31 December 2026 `/praxis` worked in Cursor 3.37.9 on Windows and reported AIPF 8.12. `/recommend-design` has not been confirmed there, and `/builder-payload` has not been tried.
 
 References: [Cursor plugin reference](https://cursor.com/docs/reference/plugins), [local plugin testing](https://cursor.com/docs/plugins), [explicit skill invocation](https://cursor.com/docs/skills).

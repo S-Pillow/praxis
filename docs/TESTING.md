@@ -34,7 +34,7 @@ The VS Code runtime test needs a staged extension. See the [VS Code guide](VSCOD
 - **Automated:** at `e22aeaf`, the complete development candidate before this documentation update, every GitHub check passed, on Linux and Windows for the regression suite and in Chromium and Firefox for the samples.
 - **Packages:** see [what has been tested](PLUGIN-DISTRIBUTION.md#what-has-been-tested).
 - **Practical:** five fresh agents each completed a real task, and none read the rules in the prescribed order. Each case ran once, with no comparison run without Praxis. [Results](V17-PRACTICAL-RESULTS.md).
-- **Not tested:** Safari, the real Cursor app, and most real graphics cards and phones.
+- **Not tested:** Safari, the design lookup inside Cursor, and most real graphics cards and phones.
 
 ## Tests that pin exact content
 
