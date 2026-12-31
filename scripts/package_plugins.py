@@ -330,11 +330,11 @@ def source_identity(files, commit, tree, version, state):
         rows = json.loads(files[section_path])
         if (len(rows) != 1 or rows[0]['catalog_id'] != 'praxis:examples:section-geometric-cutaway'
                 or rows[0]['source_repo'] != 'S-Pillow/praxis'
-                or rows[0]['source_ref'] != 'bab0398e912062b7f24a7e4677d14a2dd9bf4eed'
+                or rows[0]['source_ref'] != '55b0cb7576312ef0328321a49370d19b9947b1c5'
                 or rows[0]['source_path_or_key'] != 'catalog/examples/section-geometric-cutaway.html'
                 or rows[0]['entry_type'] != 'example'
                 or rows[0]['redistribution_status'] != 'reference_only'
-                or blob_sha(files['catalog/examples/section-geometric-cutaway.html']) != '116cb2a75a311f15b06f2bc23d49b53d81e6e38f'):
+                or blob_sha(files['catalog/examples/section-geometric-cutaway.html']) != '1407b7e62df4f0fc81f7d92f62826409c05096bd'):
             raise ValueError('SECTION reference inventory or source identity mismatch')
         expected_count += 1
     landscape_path = 'catalog/entries/mengto-landscape-examples.json'

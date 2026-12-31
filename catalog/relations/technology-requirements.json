@@ -732,10 +732,10 @@
     },
     "praxis:examples:section-geometric-cutaway": {
       "source_repo": "S-Pillow/praxis",
-      "source_ref": "bab0398e912062b7f24a7e4677d14a2dd9bf4eed",
+      "source_ref": "55b0cb7576312ef0328321a49370d19b9947b1c5",
       "catalog_source_path": "catalog/examples/section-geometric-cutaway.html",
       "inspected_source_path": "catalog/examples/section-geometric-cutaway.html",
-      "inspected_source_blob": "116cb2a75a311f15b06f2bc23d49b53d81e6e38f",
+      "inspected_source_blob": "1407b7e62df4f0fc81f7d92f62826409c05096bd",
       "technologies_present": [
         "html",
         "css",
