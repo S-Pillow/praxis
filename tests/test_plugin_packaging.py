@@ -22,7 +22,7 @@ BASE_TREES = {
     'docs/PRD.md': '36e7805c78d800e11220002d4e40002f66996a3c',
 }
 BASE_SKILLS = {
-    'aipf-ui-ux': '77d8999f03a048acf16deb9d280a9ebb9e85b9b9',
+    'aipf-ui-ux': '6f1726b351100dd9fbad3fbdf7a06c686b476758',
     'architecture': '9438329597799f8262390727efe4b3ef07b7a88f',
     'devops-reliability': 'f59c2cbcf73fabb48b344ca76e10c3ab076e91e7',
     'praxis': 'e17e842bdfd618e29681604d269b24d6ee8ca1c2',
