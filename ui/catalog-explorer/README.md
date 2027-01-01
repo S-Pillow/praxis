@@ -2,7 +2,7 @@
 
 Browse the Praxis design catalog yourself, in your browser, on your own machine. You never need it to use Praxis, because the assistant searches the catalog directly. It is for when you want to look around.
 
-The Design Index uses the **existing** Praxis catalog and search script. It shows all 5,558 source-linked entries via search, category filters and **Show more references** pagination, with original source links, available design tokens, and locally saved references. It creates no new catalog, database, dependencies, or AIPF rules.
+The Design Index uses the **existing** Praxis catalog and search script. It shows all 5,559 source-linked entries via search, category filters and **Show more references** pagination, with original source links, available design tokens, and locally saved references. It creates no new catalog, database, dependencies, or AIPF rules.
 
 ## Open it
 
@@ -36,6 +36,6 @@ From the repository root:
 python -m unittest discover -s tests -v
 ```
 
-`tests/test_catalog_explorer.py` verifies all 5,558 IDs can be reached through pagination, category filtering covers all catalog entry types, search and saved references behave, real source metadata and tokens remain intact, and local HTTP routes serve correctly. The same suite runs on GitHub.
+`tests/test_catalog_explorer.py` verifies all 5,559 IDs can be reached through pagination, category filtering covers all catalog entry types, search and saved references behave, real source metadata and tokens remain intact, and local HTTP routes serve correctly. The same suite runs on GitHub.
 
 Automated tests prove the tested functionality only. Responsive screenshots and browser behavior should be inspected using an actual running copy on desktop and mobile. No design-quality advantage over AIPF alone or a different model has been established.

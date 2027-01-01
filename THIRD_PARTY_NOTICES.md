@@ -64,6 +64,7 @@ The samples in `catalog/examples/` (v1.7) include the third-party code, data and
 | Literata font, in the long-read template | OFL-1.1, 2017 The Literata Project Authors | [template-margin-longread/fonts/LICENSE-LITERATA.txt](catalog/examples/template-margin-longread/fonts/LICENSE-LITERATA.txt) |
 | Big Shoulders Display font | OFL-1.1, 2019 The Big Shoulders Project Authors | [template-loudfield-festival/fonts/LICENSE-BIG-SHOULDERS.txt](catalog/examples/template-loudfield-festival/fonts/LICENSE-BIG-SHOULDERS.txt) |
 | Young Serif font | OFL-1.1, 2023 The Young Serif Project Authors | [template-tidehouse-restaurant/fonts/LICENSE-YOUNG-SERIF.txt](catalog/examples/template-tidehouse-restaurant/fonts/LICENSE-YOUNG-SERIF.txt) |
+| Atkinson Hyperlegible Next font | OFL-1.1, 2020-2024 The Atkinson Hyperlegible Next Project Authors | [orion-living-face/fonts/LICENSE-ATKINSON.txt](catalog/examples/orion-living-face/fonts/LICENSE-ATKINSON.txt) |
 
 ## DevOps and repository-quality reference material
 

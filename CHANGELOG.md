@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- New sample: BEACON ISLAND, a landing-page hero with a 3D island to turn, in day, sunset and night. It needs no WebGL and no library. The catalog now has 5,558 records and 39 bundled samples.
+- New sample: BEACON ISLAND, a landing-page hero with a 3D island to turn, in day, sunset and night. It needs no WebGL and no library.
+- New sample: ORION, a living face for an assistant. It looks around, listens, thinks, reads, talks, asks permission and sleeps, drawn by one shader with no model file. The catalog now has 5,559 records and 40 bundled samples.
 
 ## v1.7.0 — 2026-12-31
 

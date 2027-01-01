@@ -22,7 +22,7 @@ BASE_TREES = {
     'docs/PRD.md': '36e7805c78d800e11220002d4e40002f66996a3c',
 }
 BASE_SKILLS = {
-    'aipf-ui-ux': '8ad1b5271c351b29a05e0a395832010fbb208fd7',
+    'aipf-ui-ux': '6f1726b351100dd9fbad3fbdf7a06c686b476758',
     'architecture': '9438329597799f8262390727efe4b3ef07b7a88f',
     'devops-reliability': 'f59c2cbcf73fabb48b344ca76e10c3ab076e91e7',
     'praxis': 'e17e842bdfd618e29681604d269b24d6ee8ca1c2',
@@ -206,6 +206,14 @@ def assert_catalog_extension(test, root, commit):
         'examples/beacon-island-diorama/index.html',
         'examples/beacon-island-diorama/island.js',
         'examples/beacon-island-diorama/page.js',
+        'entries/praxis-living-face-examples.json',
+        'examples/orion-living-face/README.md',
+        'examples/orion-living-face/face.js',
+        'examples/orion-living-face/fonts/LICENSE-ATKINSON.txt',
+        'examples/orion-living-face/fonts/atkinson-hyperlegible-next.woff2',
+        'examples/orion-living-face/index.html',
+        'examples/orion-living-face/page.js',
+        'examples/orion-living-face/sky.js',
         'entries/praxis-immersive-template.json',
         'examples/template-adit-descent/README.md',
         'examples/template-adit-descent/index.html',
@@ -317,7 +325,7 @@ def assert_catalog_extension(test, root, commit):
     relations = {b'relations/technology-requirements.json', b'relations/practical-roles.json'}
     # The search guide describes the current catalog. This is its reviewed v1.7 text.
     test.assertEqual(new.pop(b'SEARCH.md'), old.pop(b'SEARCH.md').replace(
-        b'2204155379a4107639c70a876518bb5408ac3699', b'31474bb55a0aaf7efd7233b2758a9cc83a43fd26'))
+        b'2204155379a4107639c70a876518bb5408ac3699', b'1f95a7c24efb06d00f554444ddf40f41a2504b84'))
     # The three v1.6 pages redrawn in the v1.7 looks review, and their entries, pinned exactly.
     redrawn = {
         'entries/praxis-expressive-examples.json': '485df2d9a0f880d310984a8fc00010e14753ed27',
@@ -433,6 +441,9 @@ def assert_catalog_extension(test, root, commit):
         item = after['records'].pop(cid)
         test.assertEqual(item['inspected_source_blob'], blob)
         test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript'])
+    item = after['records'].pop('praxis:examples:orion-living-face')
+    test.assertEqual(item['inspected_source_blob'], 'eb1b4238af227f8f016d303727a0b8bdba149ff7')
+    test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d', 'webgl'])
     item = after['records'].pop('praxis:examples:beacon-island-diorama')
     test.assertEqual(item['inspected_source_blob'], '2f32ceb8081e86252c4307744598dbdf873e7887')
     test.assertEqual(item['technologies_present'], ['html', 'css', 'javascript', 'canvas2d'])
@@ -544,6 +555,9 @@ def assert_catalog_extension(test, root, commit):
     item = after['records'].pop('praxis:examples:atrium-walkable-gallery')
     test.assertEqual(item['inspected_source_blob'], '5c8d87ee2fb1bb1e296c34280f7d112e1826d4c2')
     test.assertEqual(item['role'], 'complete_composition')
+    item = after['records'].pop('praxis:examples:orion-living-face')
+    test.assertEqual(item['inspected_source_blob'], 'eb1b4238af227f8f016d303727a0b8bdba149ff7')
+    test.assertEqual(item['role'], 'interaction_study')
     item = after['records'].pop('praxis:examples:beacon-island-diorama')
     test.assertEqual(item['inspected_source_blob'], '2f32ceb8081e86252c4307744598dbdf873e7887')
     test.assertEqual(item['role'], 'graphics_study')

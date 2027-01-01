@@ -100,6 +100,9 @@ class PopulatedCatalogTests(unittest.TestCase):
             if x["catalog_id"] == 'praxis:examples:outbound-star-flight':
                 expected = '41bf22e638917e96590b37109bd252f624380046'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")
+            if x["catalog_id"] == 'praxis:examples:orion-living-face':
+                expected = '6c93c74085b5bb1b9183537f2bfa27d1303bfa11'
+                self.assertEqual(x["source_repo"], "S-Pillow/praxis")
             if x["catalog_id"] == 'praxis:examples:beacon-island-diorama':
                 expected = 'b6bb080567b63ee721c4ae10d0ded35fa390a00b'
                 self.assertEqual(x["source_repo"], "S-Pillow/praxis")

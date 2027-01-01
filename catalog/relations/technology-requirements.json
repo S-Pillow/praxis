@@ -1286,6 +1286,21 @@
         "canvas2d"
       ],
       "observation": "Classic scripts that draw 3D shapes on a 2D canvas in software. No WebGL and no library; the text stays readable without JavaScript."
+    },
+    "praxis:examples:orion-living-face": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "6c93c74085b5bb1b9183537f2bfa27d1303bfa11",
+      "catalog_source_path": "catalog/examples/orion-living-face/index.html",
+      "inspected_source_path": "catalog/examples/orion-living-face/index.html",
+      "inspected_source_blob": "eb1b4238af227f8f016d303727a0b8bdba149ff7",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d",
+        "webgl"
+      ],
+      "observation": "Classic scripts. One WebGL1 fragment shader draws the face, a 2D canvas the stars and SVG the ring. No library; the text stays readable without WebGL or JavaScript."
     }
   }
 }
