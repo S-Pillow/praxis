@@ -1,0 +1,72 @@
+[
+  {
+    "catalog_id": "praxis:examples:orion-living-face",
+    "entry_type": "example",
+    "original_name": "ORION",
+    "normalized_name": "ORION living face for an AI assistant",
+    "description": "Reusable animated face for an AI assistant, voice assistant or companion: a sculpted dark head with glowing eyes that looks around, blinks, follows the pointer, listens, thinks, reads, talks, waits for permission and sleeps. Eyes lead and the head follows on a spring. Drawn by one WebGL shader with no model file and no library, and shown in a chat screen with a status ring and a permission card. Adaptable to a chatbot avatar, robot, kiosk host, game character or other talking character.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/6c93c74085b5bb1b9183537f2bfa27d1303bfa11/catalog/examples/orion-living-face/index.html",
+    "source_path_or_key": "catalog/examples/orion-living-face/index.html",
+    "source_ref": "6c93c74085b5bb1b9183537f2bfa27d1303bfa11",
+    "verified_at": "2027-01-01",
+    "source_license": "Apache-2.0 original Praxis code; OFL-1.1 bundled Atkinson Hyperlegible Next font",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/6c93c74085b5bb1b9183537f2bfa27d1303bfa11/LICENSE",
+    "asset_license_status": "clear",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the Praxis LICENSE and NOTICE with copied code, and fonts/LICENSE-ATKINSON.txt with the font.",
+    "upstream_dependencies": [
+      "Atkinson Hyperlegible Next font (OFL-1.1, bundled)"
+    ],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/orion-living-face/index.html",
+    "compatibility_restrictions": [
+      "Needs JavaScript and WebGL for the face; without WebGL the chat and states still work, without JavaScript the words remain",
+      "A heavy shader for every pixel of the face: about 30 pictures a second, softened on devices that cannot keep up",
+      "The mouth opens and closes with loudness; no lip shapes, speech recognition or assistant is included",
+      "Checked in desktop browsers with software rendering, including phone-sized windows; no physical phone, Safari or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "face",
+      "avatar",
+      "ai assistant",
+      "voice assistant",
+      "companion",
+      "chatbot",
+      "character",
+      "talking head",
+      "robot",
+      "eyes",
+      "blink",
+      "eye contact",
+      "gaze",
+      "expression",
+      "emotion",
+      "listening",
+      "thinking",
+      "speaking",
+      "assistant states",
+      "status ring",
+      "permission",
+      "chat",
+      "conversation",
+      "orion",
+      "stars",
+      "observatory",
+      "sdf",
+      "raymarching",
+      "shader"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:meld-distance-sculpture",
+      "praxis:examples:outbound-star-flight"
+    ],
+    "review_notes": "Observed 2027-01-01: seven states, two finishes, gaze on the pointer and on typed text, typed message to reply, permission card, Hold still, reduced motion, lost graphics context, no WebGL, no JavaScript, and 320, 390, 844 and 1100 px layouts in Chromium; states, typed message and bundled font in Firefox.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]

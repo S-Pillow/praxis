@@ -2,7 +2,7 @@
   "schema_version": 1,
   "baseline_catalog_tree": "0078d3edfe7d7a36011a46a98bc6a210816cd75b",
   "baseline_records": 5518,
-  "current_records": 5558,
+  "current_records": 5559,
   "datasets": {
     "mengto-landscape-examples.json": 1,
     "praxis-cutaway-examples.json": 1,
@@ -76,7 +76,8 @@
     "praxis-environment-transition-examples.json": 1,
     "praxis-immersive-template.json": 1,
     "praxis-star-flight-examples.json": 1,
-    "praxis-diorama-examples.json": 1
+    "praxis-diorama-examples.json": 1,
+    "praxis-living-face-examples.json": 1
   },
   "approved_bundle_ids": [
     "mengto:examples:threejs-landscape",
@@ -117,8 +118,9 @@
     "praxis:examples:seachange-environment-transition",
     "praxis:templates:adit-descent",
     "praxis:examples:outbound-star-flight",
-    "praxis:examples:beacon-island-diorama"
+    "praxis:examples:beacon-island-diorama",
+    "praxis:examples:orion-living-face"
   ],
-  "technology_records": 93,
-  "practical_role_records": 87
+  "technology_records": 94,
+  "practical_role_records": 88
 }

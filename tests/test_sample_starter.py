@@ -34,7 +34,7 @@ class SampleStarterTests(unittest.TestCase):
         for name in choices:
             self.assertEqual(starter.matches(choices, name.upper()), [name])
         for text in ("ascent", "carve", "wake", "underwater", "doorway", "glasswork", "nave", "cumulus",
-                     "seachange", "meld", "tare", "adit", "outbound", "beacon", "accessible"):
+                     "seachange", "meld", "tare", "adit", "outbound", "beacon", "orion", "accessible"):
             self.assertEqual(len(starter.matches(choices, text)), 1, text)
 
     def test_every_file_a_sample_loads_is_served(self):

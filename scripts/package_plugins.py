@@ -826,6 +826,30 @@ def source_identity(files, commit, tree, version, state):
                 or any(blob_sha(files[folder + name]) != sha for name, sha in blobs.items())):
             raise ValueError('BEACON ISLAND inventory or source identity mismatch')
         expected_count += 1
+    face_path = 'catalog/entries/praxis-living-face-examples.json'
+    if face_path in files:
+        # ORION is complete in its own folder, font and font license included.
+        rows = json.loads(files[face_path])
+        folder = 'catalog/examples/orion-living-face/'
+        blobs = {
+            'README.md': 'c90bf5dee6c0144ad7b2551f39de0d419f58a723',
+            'face.js': '55191da9d26722eff7449ae4622a44c7cf337464',
+            'fonts/LICENSE-ATKINSON.txt': '88955733b80000358ef3e5521f3369b276e066a9',
+            'fonts/atkinson-hyperlegible-next.woff2': '924a22bab7322667ab90a127a2be34f8a609b519',
+            'index.html': 'eb1b4238af227f8f016d303727a0b8bdba149ff7',
+            'page.js': '7a5488276e10bf4de5e1f7b0fc07706422319c39',
+            'sky.js': 'fab5ff9ec1920d6c500d618a8b048a93fa2c7bd8',
+        }
+        if (len(rows) != 1 or rows[0]['catalog_id'] != 'praxis:examples:orion-living-face'
+                or rows[0]['source_repo'] != 'S-Pillow/praxis'
+                or rows[0]['source_ref'] != '6c93c74085b5bb1b9183537f2bfa27d1303bfa11'
+                or rows[0]['source_path_or_key'] != folder + 'index.html'
+                or rows[0]['preview_reference'] != folder + 'index.html'
+                or rows[0]['redistribution_status'] != 'approved_for_bundle'
+                or {path for path in files if path.startswith(folder)} != {folder + name for name in blobs}
+                or any(blob_sha(files[folder + name]) != sha for name, sha in blobs.items())):
+            raise ValueError('ORION inventory, source, font or license identity mismatch')
+        expected_count += 1
     motion_path = 'catalog/entries/praxis-motion-examples.json'
     if motion_path in files:
         # Four samples and the modules they share are one unit: all present, or none.

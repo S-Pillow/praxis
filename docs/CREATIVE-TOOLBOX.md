@@ -1,6 +1,6 @@
 # The creative toolbox
 
-Praxis 1.7 comes with working samples, not just advice about them. There are 39 cataloged samples and templates here. BEACON ISLAND was added after 1.7.0, so the 1.7.0 downloads hold the other 38. Each is a page you can open, a piece of source you can read, and usually a module you can reuse.
+Praxis 1.7 comes with working samples, not just advice about them. There are 40 cataloged samples and templates here. BEACON ISLAND and ORION were added after 1.7.0, so the 1.7.0 downloads hold the other 38. Each is a page you can open, a piece of source you can read, and usually a module you can reuse.
 
 They exist to raise the ceiling. An assistant that can only describe a doorway into another world will probably give you a gradient. One that has read a working doorway can build yours.
 
@@ -124,6 +124,7 @@ Real controls that work with a keyboard, a finger or a mouse.
 | --- | --- | --- | --- |
 | <img src="assets/samples/tactile.webp" alt="Lever, rotary knob, stop button and key caps" width="240" /> | **[TACTILE](../catalog/examples/components-tactile-controls/)**<br />`components-tactile-controls` | Eight controls that feel like objects, from a lever switch to a guarded stop button. | Copy one numbered block of CSS and its markup. |
 | <img src="assets/samples/working-parts.webp" alt="Before and after slider beside a list that can be reordered" width="240" /> | **[WORKING PARTS](../catalog/examples/components-working-parts/)**<br />`components-working-parts` | Before-and-after slider, hold to confirm, undo notices, reorder, command search and a billing switch. | Six functions, no dependencies. |
+| <img src="assets/samples/orion.webp" alt="Dark hooded head with glowing blue eyes inside a ring, beside a chat" width="240" /> | **[ORION](../catalog/examples/orion-living-face/)**<br />`orion-living-face` | A living face for an assistant. He looks at you, listens, thinks, reads, talks, waits for your permission and sleeps. | `face.js` has no page code: choose a mood, a direction and a loudness. |
 
 ## Single-file studies
 

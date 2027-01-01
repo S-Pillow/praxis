@@ -798,6 +798,15 @@
       "inspected_source_blob": "2f32ceb8081e86252c4307744598dbdf873e7887",
       "role": "graphics_study",
       "observed": "One landing-page hero with a 3D island to turn, three light settings and a full view; no further page sections."
+    },
+    "praxis:examples:orion-living-face": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "6c93c74085b5bb1b9183537f2bfa27d1303bfa11",
+      "catalog_source_path": "catalog/examples/orion-living-face/index.html",
+      "inspected_source_path": "catalog/examples/orion-living-face/index.html",
+      "inspected_source_blob": "eb1b4238af227f8f016d303727a0b8bdba149ff7",
+      "role": "interaction_study",
+      "observed": "One assistant screen with an expressive face, seven states, a made-up chat and a permission card; the menu does not navigate and no assistant is connected."
     }
   }
 }
