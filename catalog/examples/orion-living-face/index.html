@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORION: a living face for an assistant</title>
+<meta name="description" content="A sculpted dark head with glowing eyes that looks around, listens, thinks, reads, talks, waits for permission and sleeps. A Praxis sample.">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:'Atkinson Hyperlegible Next';src:url(fonts/atkinson-hyperlegible-next.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--bg:#101316;--pan:#1d2226;--ink:#f3f6f7;--mute:#b3bec4;--cy:#8adff0;--am:#ffbe5c}
+*{box-sizing:border-box;min-width:0}
+html:not(.js) :is(.try,.say,.hi),[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.5 'Atkinson Hyperlegible Next',system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+
+.try{display:flex;flex-wrap:wrap;gap:2px 20px;padding:6px 24px;background:var(--pan);align-items:center}
+.try fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.try legend{float:left;padding:0;margin-right:8px;color:var(--mute);line-height:44px}
+.looks{display:contents}
+.try button{min-height:44px;padding:0 11px;border:0;border-radius:8px;background:none;font-size:16px;white-space:nowrap}
+.try button:hover{background:#2a3137}
+.try button[aria-pressed=true]{background:var(--cy);color:#062028;font-weight:700}
+
+.app{position:relative;flex:1;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.back{position:absolute;inset:-24px;z-index:-1}
+.back canvas,.back svg{position:absolute;inset:0;width:100%;height:100%}
+.back canvas,.back svg{transition:opacity .6s}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,#101316d9 52%,#101316e6)}
+.app header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:12px 40px}
+.app header h1{margin:0;font-size:24px;line-height:36px}
+.app header span{color:var(--mute);line-height:40px}
+.app header .on{color:var(--ink);font-weight:700;border-bottom:2px solid var(--cy)}
+.cols{flex:1;display:flex;flex-wrap:wrap;align-items:stretch}
+.who{flex:1 1 380px;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;width:min(700px,100%,max(380px,(100vh - 200px)*.865));aspect-ratio:640/740}
+.stage>*{position:absolute;inset:0;width:100%;height:100%}
+.stage text{font-family:inherit;font-weight:700;font-size:18px;fill:var(--ink)}
+.stage .sub{font-weight:400;font-size:16px;fill:var(--mute)}
+.stage .state{font-size:21px}
+.stage .ask-you{fill:var(--am)}
+#over{pointer-events:none}
+.hi{inset:16% 24% 10%;width:auto;height:auto;border:0;border-radius:45%;background:none}
+.sorry{display:grid;place-items:center;margin:0;padding:25%;text-align:center}
+.talk{flex:1.2 1 400px;display:flex;flex-direction:column;gap:30px;padding:36px 56px 32px 16px}
+.talk p{margin:0;max-width:640px}
+#chat{display:grid;gap:26px}
+.ask{color:var(--mute);font-size:18px;overflow-wrap:anywhere}
+.talk .ans{font-size:23px;margin-top:8px}
+.ans i{font-style:normal;transition:opacity .2s}
+.steps{list-style:none;margin:12px 0 0;padding:0;font-size:20px;display:grid;gap:10px;color:var(--mute)}
+.steps .now{color:var(--ink);font-weight:700}
+.okay{max-width:640px;border:2px solid var(--am);border-radius:14px;background:var(--pan);padding:24px 28px}
+.okay h2{margin:0 0 6px;font-size:26px;line-height:1.25}
+.okay div{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.okay button{min-height:48px;padding:0 24px;border-radius:8px;border:2px solid var(--ink);background:none;font-weight:700}
+.okay button:first-child{background:var(--am);border-color:var(--am);color:#1a1305}
+.say{margin-top:auto;max-width:720px;display:flex;gap:8px;padding:8px 8px 8px 20px;border-radius:14px;background:var(--pan)}
+.say:focus-within{outline:3px solid var(--cy);outline-offset:3px}
+.say input{flex:1;height:48px;border:0;outline:0;background:none;font-size:18px}
+.say input::placeholder{color:var(--mute);opacity:1}
+.say button{height:48px;padding:0 24px;border:0;border-radius:8px;background:var(--cy);color:#062028;font-weight:700}
+.note{color:var(--mute);font-size:15px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(max-width:860px){
+ #dome{display:none}
+ .back{bottom:auto;height:760px} /* a fixed height, so a longer chat never redraws the sky */
+ .shade{background:linear-gradient(transparent 40%,#101316d9 72%,#101316)}
+ .app header{padding:8px 20px;gap:0 20px}
+ .talk{padding:12px 20px 24px;gap:22px}
+ .stage{width:min(460px,100%)}
+ .stage text{font-size:25px}.stage .sub{font-size:23px}.stage .state{font-size:29px}
+}
+@media(max-width:600px){
+ /* two rows that scroll sideways, fading out where there is more */
+ .try{padding:4px 0;gap:0}
+ #states,.looks{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;width:100%;overflow-x:auto;scrollbar-width:none;padding:4px 12px;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+ :is(#states,.looks)::after{content:'';flex:0 0 40px}
+ .looks fieldset{flex:none;flex-wrap:nowrap;padding-right:9px;margin-right:5px;border-right:1px solid #47535b}
+ .try button{flex:none}
+ .try legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .app header span:not(.on){display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="try" role="group" aria-label="Try him out">
+<fieldset id="states"><legend>He is</legend></fieldset>
+<div class="looks">
+<fieldset id="faces"><legend>Face</legend></fieldset>
+<fieldset id="skies"><legend>Background</legend></fieldset>
+<button type="button" id="hold" aria-pressed="false">Hold still</button>
+</div>
+</div>
+<main class="app" id="app">
+<div class="back" id="back" aria-hidden="true">
+<canvas id="sky"></canvas>
+<svg id="dome" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"></svg>
+<div class="shade"></div>
+</div>
+<header><h1>Orion</h1><span>My day</span><span class="on">Conversation</span><span>Reminders</span><span>Memory</span><span>System</span></header>
+<div class="cols">
+<section class="who" aria-label="Orion">
+<div class="stage" id="stage">
+<svg id="ring" viewBox="0 0 640 740" aria-hidden="true"></svg>
+<canvas id="face" role="img" aria-label="Orion's face"></canvas>
+<svg id="over" viewBox="0 0 640 740" aria-hidden="true"></svg>
+<button type="button" class="hi" id="hi" aria-label="Get Orion's attention"></button>
+</div>
+<p class="vh" id="status" role="status"></p>
+</section>
+<section class="talk" aria-label="Conversation">
+<div id="chat"><div><p class="ask">What do my notes say about watering the garden?</p><p class="ans">Water the raised beds every two days in summer, early in the morning. The herbs only need it twice a week.</p></div></div>
+<form class="say" id="say"><input id="msg" aria-label="Message Orion" placeholder="Type and he looks at it" autocomplete="off" maxlength="300"><button>Send</button></form>
+<p class="note">A moving mock-up: the menu and the chats are made up, and no assistant is connected. He follows your pointer, not a camera. Press his face to get his attention.</p>
+<noscript><p class="note">His face needs JavaScript.</p></noscript>
+</section>
+</div>
+</main>
+<script src="face.js"></script>
+<script src="sky.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
