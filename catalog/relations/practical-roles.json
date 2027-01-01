@@ -789,6 +789,15 @@
       "inspected_source_blob": "29114f10ab44cf4d00ee8231531a7089b734b2b1",
       "role": "graphics_study",
       "observed": "Focused scroll-driven star flight with a reusable module and short text; not a complete website."
+    },
+    "praxis:examples:beacon-island-diorama": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "b6bb080567b63ee721c4ae10d0ded35fa390a00b",
+      "catalog_source_path": "catalog/examples/beacon-island-diorama/index.html",
+      "inspected_source_path": "catalog/examples/beacon-island-diorama/index.html",
+      "inspected_source_blob": "2f32ceb8081e86252c4307744598dbdf873e7887",
+      "role": "graphics_study",
+      "observed": "One landing-page hero with a 3D island to turn, three light settings and a full view; no further page sections."
     }
   }
 }

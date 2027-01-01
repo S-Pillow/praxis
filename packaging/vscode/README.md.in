@@ -10,7 +10,7 @@ This extension adds the Praxis skill to GitHub Copilot chat, plus four commands 
 
 - **AIPF v8.12**, the framework for scope, authorization, evidence and release decisions, complete and unchanged.
 - **Five specialists:** UI/UX, Architecture, Security & Privacy, QA & Engineering Quality, and DevOps & Reliability.
-- **A design catalog** of 5,557 records with 38 runnable samples and templates, from 3D scenes to complete websites.
+- **A design catalog** of 5,558 records with 39 runnable samples and templates, from 3D scenes to complete websites.
 - **Shared guidance** on motion and graphics, mobile, mobile AI and health, documentation and writing.
 - The complete source at one pinned commit, with licenses and third-party notices.
 

@@ -1272,6 +1272,20 @@
         "webgl2"
       ],
       "observation": "ES modules using the Three.js r182 WebGLRenderer, which requires WebGL2, with GLSL points and lines. The text stays readable without WebGL2 or JavaScript."
+    },
+    "praxis:examples:beacon-island-diorama": {
+      "source_repo": "S-Pillow/praxis",
+      "source_ref": "b6bb080567b63ee721c4ae10d0ded35fa390a00b",
+      "catalog_source_path": "catalog/examples/beacon-island-diorama/index.html",
+      "inspected_source_path": "catalog/examples/beacon-island-diorama/index.html",
+      "inspected_source_blob": "2f32ceb8081e86252c4307744598dbdf873e7887",
+      "technologies_present": [
+        "html",
+        "css",
+        "javascript",
+        "canvas2d"
+      ],
+      "observation": "Classic scripts that draw 3D shapes on a 2D canvas in software. No WebGL and no library; the text stays readable without JavaScript."
     }
   }
 }

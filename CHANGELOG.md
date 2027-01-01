@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New sample: BEACON ISLAND, a landing-page hero with a 3D island to turn, in day, sunset and night. It needs no WebGL and no library. The catalog now has 5,558 records and 39 bundled samples.
+
 ## v1.7.0 — 2026-12-31
 
 See the [release notes](docs/releases/1.7.0.md) and the [work log](docs/V17-WORK-LOG.md).

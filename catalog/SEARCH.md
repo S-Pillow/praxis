@@ -1,6 +1,6 @@
 # Read-only catalog search
 
-The unified catalog contains **5,557 source-preserving records** and supports concise retrieval without loading all entries into an AI context.
+The unified catalog contains **5,558 source-preserving records** and supports concise retrieval without loading all entries into an AI context.
 
 ### Agent-initiated shortlist (preferred for normal UI requests)
 

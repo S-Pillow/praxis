@@ -1,0 +1,64 @@
+[
+  {
+    "catalog_id": "praxis:examples:beacon-island-diorama",
+    "entry_type": "example",
+    "original_name": "BEACON ISLAND",
+    "normalized_name": "BEACON ISLAND 3D diorama hero without WebGL",
+    "description": "Reusable landing page hero with a toy 3D island to turn: lighthouse, cottage, pines and tugboat on a cut-away block of sea, in day, sunset and night looks that recolor the whole page. Drawn by a small software renderer on a 2D canvas with sun shadows, so it needs no WebGL and no library, and opens straight from disk. Adaptable to a miniature diorama, isometric scene, low-poly illustration, or a travel, harbor, coastal or product hero.",
+    "source_repo": "S-Pillow/praxis",
+    "source_url": "https://github.com/S-Pillow/praxis/blob/b6bb080567b63ee721c4ae10d0ded35fa390a00b/catalog/examples/beacon-island-diorama/index.html",
+    "source_path_or_key": "catalog/examples/beacon-island-diorama/index.html",
+    "source_ref": "b6bb080567b63ee721c4ae10d0ded35fa390a00b",
+    "verified_at": "2026-12-31",
+    "source_license": "Apache-2.0 original Praxis code",
+    "license_evidence_url": "https://github.com/S-Pillow/praxis/blob/b6bb080567b63ee721c4ae10d0ded35fa390a00b/LICENSE",
+    "asset_license_status": "clear",
+    "redistribution_status": "approved_for_bundle",
+    "attribution_requirements": "Keep the Praxis LICENSE and NOTICE with copied code.",
+    "upstream_dependencies": [],
+    "design_tokens": null,
+    "preview_reference": "catalog/examples/beacon-island-diorama/index.html",
+    "compatibility_restrictions": [
+      "Needs JavaScript and a 2D canvas; without JavaScript the words stay and the controls are hidden",
+      "The processor draws every picture: suits a small still scene of flat colors, not textures, reflections or constant motion",
+      "No perspective camera and no edge smoothing",
+      "Checked in desktop browsers, including phone-sized windows; no physical phone, Safari or screen reader claim"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "keywords": [
+      "lighthouse",
+      "island",
+      "diorama",
+      "miniature",
+      "toy",
+      "low poly",
+      "isometric",
+      "3d hero",
+      "3d illustration",
+      "hero",
+      "landing page",
+      "no webgl",
+      "canvas 2d",
+      "software renderer",
+      "day and night",
+      "sunset",
+      "time of day",
+      "harbor",
+      "coast",
+      "sea",
+      "travel",
+      "drag to rotate",
+      "turntable"
+    ],
+    "related_entry_ids": [
+      "praxis:examples:filament-procedural-lamp",
+      "praxis:examples:section-geometric-cutaway"
+    ],
+    "review_notes": "Observed 2026-12-31: three times of day, no shadow stripes on flat faces, quick drafts while dragging and a sharp picture after, stillness when nothing changes, keyboard, full view and return, About dialog, WebGL refused, no JavaScript, and 320, 390, 844 and 1100 px layouts.",
+    "evidence_status": "source_inspected",
+    "specialist_use": "build",
+    "optional_diagnostic": false
+  }
+]
