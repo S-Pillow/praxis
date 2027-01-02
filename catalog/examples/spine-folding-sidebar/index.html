@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>SPINE · A sidebar that folds without moving its icons</title>
+<link rel="stylesheet" href="../shared-type/fonts.css">
+<link rel="stylesheet" href="sidebar.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<aside class="sb" id="sidebar">
+<a class="sb-row sb-brand" href="#today"><span class="sb-icon" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M3 27V14C3 7.5 8.4 3 15 3s12 4.5 12 11v13z"/><path d="M15 3v24M3 15h24"/><path d="M9 27V9.5c0-3 2.5-6.5 6-6.5s6 3.5 6 6.5V27"/></svg></span><span class="sb-text"><span class="sb-words"><span class="sb-label">Palmhouse</span></span></span></a>
+<nav class="sb-scroll" aria-label="Main">
+<h2 class="sb-title"><span>The collection</span></h2>
+<ul>
+<li><a class="sb-row" href="#today"><span class="sb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path data-move="draw" pathLength="1" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/></svg><i class="sb-dot"></i></span><span class="sb-text"><span class="sb-words"><span class="sb-label">Today</span></span></span></a></li>
+<li><a class="sb-row" href="#notes"><span class="sb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path data-move="swing" d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg><i class="sb-dot"></i></span><span class="sb-text"><span class="sb-words"><span class="sb-label">Notes</span><span class="sb-count">3<span class="sb-hint"> unread</span></span></span></span></a></li>
+<li><button type="button" class="sb-row" aria-expanded="true" aria-controls="houses" data-open><span class="sb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><g data-move="grow"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0"/><path d="M7 16v6"/></g><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg><i class="sb-dot"></i></span><span class="sb-text"><span class="sb-words"><span class="sb-label">Houses</span><svg class="sb-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></span></button>
+<div class="sb-group" id="houses"><ul>
+<li><a class="sb-child" href="#palms"><i class="sb-bead"></i><span class="sb-text"><span class="sb-words"><span class="sb-label">Palm house</span></span></span></a></li>
+<li><a class="sb-child" href="#ferns"><i class="sb-bead"></i><span class="sb-text"><span class="sb-words"><span class="sb-label">Fern gallery</span></span></span></a></li>
+<li><a class="sb-child" href="#desert"><i class="sb-bead"></i><span class="sb-text"><span class="sb-words"><span class="sb-label">Desert room</span><span class="sb-count">2<span class="sb-hint"> to water</span></span></span></span></a></li>
+</ul></div></li>
+<li><a class="sb-row" href="#climate"><span class="sb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path data-move="hop" d="M12 2v2"/><path d="M12 8a4 4 0 0 0-1.645 7.647"/><path d="M2 12h2"/><path d="M20 14.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/><path d="m4.93 4.93 1.41 1.41"/><path d="m6.34 17.66-1.41 1.41"/></svg><i class="sb-dot"></i></span><span class="sb-text"><span class="sb-words"><span class="sb-label">Climate</span></span></span></a></li>
+</ul>
+<h2 class="sb-title"><span>The work</span></h2>
+<ul>
+<li><a class="sb-row" href="#watering"><span class="sb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path data-move="hop" d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"/><path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg><i class="sb-dot"></i></span><span class="sb-text"><span class="sb-words"><span class="sb-label">Watering</span></span></span></a></li>
+<li><a class="sb-row" href="#seeds"><span class="sb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><g data-move="grow"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/></g><path d="M5 21h14"/></svg><i class="sb-dot"></i></span><span class="sb-text"><span class="sb-words"><span class="sb-label">Seed bank</span><span class="sb-tag">New</span></span></span></a></li>
+<li><a class="sb-row" href="#visitors"><span class="sb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><g data-move="swing"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></g></svg><i class="sb-dot"></i></span><span class="sb-text"><span class="sb-words"><span class="sb-label">Visitors</span></span></span></a></li>
+</ul>
+</nav>
+<div class="sb-foot">
+<button type="button" class="sb-row" id="light" hidden><span class="sb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><g data-move="turn"><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></g></svg><i class="sb-dot"></i></span><span class="sb-text"><span class="sb-words"><span class="sb-label">Evening</span></span></span></button>
+<button type="button" class="sb-row sb-fold" hidden><span class="sb-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg><i class="sb-dot"></i></span><span class="sb-text"><span class="sb-words"><span class="sb-label">Fold</span></span></span></button>
+</div>
+</aside>
+<main>
+<canvas id="scene" aria-hidden="true"></canvas>
+<section id="today" aria-labelledby="h-today"><h1 id="h-today" tabindex="-1">Today</h1><p class="lead">Doors open at ten. Three jobs stand between you and the public.</p>
+<ul class="jobs"><li><label><input type="checkbox" checked><span>Open the roof vents in the palm house</span></label></li><li><label><input type="checkbox"><span>Sweep the spiral stair</span></label></li><li><label><input type="checkbox"><span>Turn the orchids a quarter to the left</span></label></li></ul></section>
+<section id="notes" aria-labelledby="h-notes"><h1 id="h-notes" tabindex="-1">Notes</h1><p class="lead">Left on the bench since yesterday.</p>
+<ul class="said"><li><b>Tomas</b> The titan arum is 9 cm taller than on Monday. Nobody stand downwind on Thursday.</li><li><b>Ruth</b> Someone has been talking to the staghorn fern. It is working. Carry on.</li><li><b>Ade</b> Found the missing trowel. It was in the cactus. Please send tweezers.</li></ul></section>
+<section id="palms" aria-labelledby="h-palms"><h1 id="h-palms" tabindex="-1">Palm house</h1><p class="lead">The tallest thing here was planted in 1848 and is two leaves from the glass.</p>
+<dl class="facts"><div><dt>Air</dt><dd>24 °C</dd></div><div><dt>Damp</dt><dd>81%</dd></div><div><dt>To the roof</dt><dd>1.3 m</dd></div></dl></section>
+<section id="ferns" aria-labelledby="h-ferns"><h1 id="h-ferns" tabindex="-1">Fern gallery</h1><p class="lead">Older than flowers, and a little smug about it.</p>
+<dl class="facts"><div><dt>Air</dt><dd>17 °C</dd></div><div><dt>Damp</dt><dd>92%</dd></div><div><dt>New fronds</dt><dd>46</dd></div></dl></section>
+<section id="desert" aria-labelledby="h-desert"><h1 id="h-desert" tabindex="-1">Desert room</h1><p class="lead">Nothing happens for eleven months. Then it all flowers on a Tuesday.</p>
+<p class="thirst" role="status">Two old men cacti have not been watered since November.</p><button type="button" class="act" id="water">Water them both</button></section>
+<section id="climate" aria-labelledby="h-climate"><h1 id="h-climate" tabindex="-1">Climate</h1><p class="lead">Three rooms, three continents, one boiler.</p>
+<table><thead><tr><th scope="col">House</th><th scope="col">Air</th><th scope="col">Damp</th></tr></thead><tbody><tr><th scope="row">Palm house</th><td>24 °C</td><td>81%</td></tr><tr><th scope="row">Fern gallery</th><td>17 °C</td><td>92%</td></tr><tr><th scope="row">Desert room</th><td>29 °C</td><td>18%</td></tr></tbody></table></section>
+<section id="watering" aria-labelledby="h-watering"><h1 id="h-watering" tabindex="-1">Watering</h1><p class="lead">Rain tank first. The ferns can taste the tap.</p>
+<ul class="jobs"><li><label><input type="checkbox" checked><span>Ferns, by hand, twice</span></label></li><li><label><input type="checkbox"><span>Palms, slow hose, twenty minutes</span></label></li><li><label><input type="checkbox"><span>Desert room, only if the label says so</span></label></li></ul></section>
+<section id="seeds" aria-labelledby="h-seeds"><h1 id="h-seeds" tabindex="-1">Seed bank</h1><p class="lead">A cold cupboard with a forest in it.</p>
+<dl class="facts"><div><dt>Drawers</dt><dd>212</dd></div><div><dt>Kept at</dt><dd>−18 °C</dd></div><div><dt>Oldest</dt><dd>1931</dd></div></dl></section>
+<section id="visitors" aria-labelledby="h-visitors"><h1 id="h-visitors" tabindex="-1">Visitors</h1><p class="lead">Saturday is nearly full. The school party has been warned about the cactus.</p>
+<dl class="facts"><div><dt>Booked</dt><dd>318</dd></div><div><dt>Inside now</dt><dd>0</dd></div><div><dt>Prams</dt><dd>12</dd></div></dl></section>
+</main>
+<script src="sidebar.js"></script>
+<script src="glasshouse.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

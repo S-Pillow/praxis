@@ -1,0 +1,122 @@
+/* SPINE: an app sidebar that folds to a rail, and becomes a bar on a phone.
+   Adapted from "Sidebar nav" in Motion Brew, MIT License, Copyright (c) 2026 Md Eftakher. See LICENSE-MOTION-BREW.txt.
+   Change the look with the tokens in the first rule. */
+.sb {
+  --sb-paper: #f5f8f4; --sb-ink: #10261f; --sb-soft: #4b6159; --sb-line: #c9d5ce;
+  --sb-chosen: #17463a; --sb-on-chosen: #f1f7ef; --sb-hover: #e1eae4; --sb-mark: #f4b92f; --sb-on-mark: #2a1d00;
+  --sb-wide: 264px; --sb-slim: 64px; --sb-row: 42px; --sb-child: 34px; --sb-pace: 450ms;
+  --sb-glide: cubic-bezier(.22, 1, .36, 1);
+  box-sizing: border-box; flex: none; display: flex; flex-direction: column; width: calc(var(--sb-wide) + env(safe-area-inset-left, 0px)); padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); height: 100vh; height: 100dvh;
+  position: sticky; top: 0; overflow: hidden; isolation: isolate; z-index: 5;
+  background: var(--sb-paper); color: var(--sb-ink); transition: width var(--sb-pace) var(--sb-glide);
+}
+.sb *, .sb *::before, .sb *::after { box-sizing: border-box; }
+.sb ul { list-style: none; margin: 0; padding: 0; }
+.sb-scroll { flex: 1; min-height: 0; overflow: hidden auto; padding: 0 12px 12px; scrollbar-width: none; isolation: isolate; }
+.sb-foot { padding: 10px 12px 14px; isolation: isolate; }
+
+/* A row: a 40px slot for the icon that never moves, then the words, which keep their width while the edge passes over them. */
+.sb-row, .sb-child {
+  position: relative; display: block; width: 100%; height: var(--sb-row); margin: 0; padding: 0; border: 0; border-radius: 12px;
+  background: none; color: var(--sb-soft); font: inherit; font-weight: 560; text-align: left; text-decoration: none; cursor: pointer;
+  transition: color .2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.sb-row:hover, .sb-child:hover { color: var(--sb-ink); }
+.sb-row:focus-visible, .sb-child:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.sb-icon { position: absolute; z-index: 1; left: 0; top: 0; width: 40px; height: 100%; display: grid; place-items: center; }
+.sb-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.sb-text { position: absolute; z-index: 1; inset: 0 0 0 40px; overflow: hidden; }
+.sb-words { display: flex; align-items: center; gap: 8px; width: calc(var(--sb-wide) - 64px); height: 100%; padding: 0 10px 0 4px; white-space: nowrap;
+  transition: opacity .32s var(--sb-glide), filter .32s var(--sb-glide), translate .4s var(--sb-glide); transition-delay: calc(60ms + var(--i, 0) * 18ms); }
+.sb-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sb-count, .sb-tag { flex: none; min-width: 22px; padding: 0 7px; border-radius: 11px; font-size: .8em; line-height: 22px; text-align: center; background: var(--sb-mark); color: var(--sb-on-mark); }
+.sb-tag { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; line-height: 20px; }
+.sb-hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sb-dot { position: absolute; z-index: 2; left: 25px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--sb-mark); box-shadow: 0 0 0 2px var(--sb-paper); scale: 0; transition: scale .3s var(--sb-glide); }
+.sb-chevron { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .35s var(--sb-glide); }
+[aria-expanded=false] .sb-chevron { rotate: -90deg; }
+
+.sb-brand { flex: none; margin: 12px 12px 4px; width: auto; height: 44px; color: var(--sb-ink); }
+.sb-brand .sb-icon svg { width: 30px; height: 30px; }
+.sb-brand .sb-label { font-size: 1.2em; font-weight: 720; letter-spacing: -.01em; }
+
+/* Section titles shrink to hairlines in the same height, so nothing below them shifts. */
+.sb-title { position: relative; height: 38px; margin: 0; padding: 12px 0 0 10px; font: inherit; font-size: .84em; font-weight: 560; line-height: 22px; white-space: nowrap; color: var(--sb-soft); }
+.sb-title span { display: block; transition: opacity .3s, filter .3s; }
+.sb-title::after { content: ""; position: absolute; left: 10px; top: 24px; width: 20px; height: 2px; border-radius: 1px; background: var(--sb-line); scale: 0 1; transform-origin: left; transition: scale .4s var(--sb-glide); }
+
+/* One pill for the chosen page and a lighter one for the pointer. sidebar.js moves the same two elements from row to row. */
+.sb-pill, .sb-hover { position: absolute; z-index: 0; inset: 0; border-radius: 12px; pointer-events: none; }
+.sb-pill { background: var(--sb-chosen); }
+.sb-hover { z-index: -1; background: var(--sb-hover); transition: opacity .2s; }
+.sb-row.is-chosen { color: var(--sb-on-chosen); }
+
+/* Pages inside a group hang on a thread. Each keeps its bead on the rail, so the group still fills the same height. */
+.sb-group { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .4s var(--sb-glide), visibility .4s; }
+.sb-group > ul { position: relative; min-height: 0; overflow: hidden; }
+.sb-group.is-closed { grid-template-rows: 0fr; visibility: hidden; }
+.sb-group > ul::before { content: ""; position: absolute; left: 19px; top: 4px; bottom: 17px; width: 2px; border-radius: 1px; background: var(--sb-line); }
+.sb-child { height: var(--sb-child); font-size: .95em; }
+.sb-child[aria-current] { color: var(--sb-ink); font-weight: 680; }
+.sb-bead { position: absolute; z-index: 1; left: 16px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--sb-line); box-shadow: 0 0 0 2px var(--sb-paper); transition: background .2s, scale .2s; }
+.sb-child:hover .sb-bead { background: var(--sb-soft); scale: 1.25; }
+.sb-child.has-count .sb-bead { background: var(--sb-mark); }
+.sb-tick { position: absolute; z-index: 2; left: 17px; top: 7px; width: 6px; height: 20px; border-radius: 3px; background: var(--sb-chosen); pointer-events: none; }
+
+/* Folded */
+.sb.is-folded { width: calc(var(--sb-slim) + env(safe-area-inset-left, 0px)); }
+.is-folded .sb-words { opacity: 0; filter: blur(5px); translate: -6px 0; transition-delay: 0ms; }
+.is-folded .sb-title span { opacity: 0; filter: blur(4px); }
+.is-folded .sb-title::after { scale: 1; }
+.is-folded .has-count:not([aria-expanded=true]) .sb-dot, .has-count[aria-expanded=false] .sb-dot { scale: 1; }
+.sb-fold .sb-icon path:last-child { transition: d .3s, rotate .4s var(--sb-glide); transform-origin: 14.5px 12px; }
+.is-folded .sb-fold .sb-icon path:last-child { rotate: 180deg; }
+
+/* The name of a folded row. One element slides from row to row. */
+.sb-tip { position: fixed; z-index: 20; left: 0; top: 0; padding: 6px 11px; border-radius: 9px; background: #10261f; color: #f1f7ef; font-weight: 560; font-size: .95em; line-height: 20px; white-space: nowrap; pointer-events: none;
+  opacity: 0; visibility: hidden; transition: opacity .16s, visibility .16s, translate .26s var(--sb-glide, cubic-bezier(.22, 1, .36, 1)); }
+.sb-tip.is-on { opacity: 1; visibility: visible; }
+
+/* Icons: mark any part of any icon with data-move. It plays when its row is pointed at or chosen. */
+.sb-icon [data-move] { transform-box: fill-box; transform-origin: center; }
+@keyframes sb-draw { from { stroke-dashoffset: 1; opacity: 0 } 20% { opacity: 1 } to { stroke-dashoffset: 0 } }
+@keyframes sb-hop { 35% { translate: 0 -3px } 70% { translate: 0 1px } }
+@keyframes sb-swing { 25% { rotate: -10deg } 60% { rotate: 8deg } }
+@keyframes sb-grow { from { scale: 1 .35 } 60% { scale: 1 1.12 } }
+@keyframes sb-turn { to { rotate: 90deg } }
+.sb-row:is(:hover, .is-played) [data-move=draw] { stroke-dasharray: 1; animation: sb-draw .55s ease-out; }
+.sb-row:is(:hover, .is-played) [data-move=hop] { animation: sb-hop .5s ease-in-out; }
+.sb-row:is(:hover, .is-played) [data-move=swing] { animation: sb-swing .5s ease-in-out; }
+.sb-row:is(:hover, .is-played) [data-move=grow] { transform-origin: bottom; animation: sb-grow .5s ease-out; }
+.sb-row:is(:hover, .is-played) [data-move=turn] { animation: sb-turn .6s var(--sb-glide); }
+
+/* Phone: the same rows as a bar along the bottom that swipes sideways. */
+.sb-sheet { display: none; }
+@media (max-width: 639.98px) {
+  .sb, .sb.is-folded { --sb-bar: 64px; position: fixed; inset: auto 0 0; width: auto; height: auto; flex-direction: row; align-items: flex-start; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; padding: 0 6px env(safe-area-inset-bottom); border-top: 1px solid var(--sb-line); transition: none; }
+  .sb::-webkit-scrollbar, .sb-brand, .sb-title, .sb-fold { display: none; }
+  .sb-scroll, .sb-foot { flex: none; display: flex; overflow: visible; padding: 0; isolation: auto; }
+  .sb-scroll > ul { display: flex; }
+  .sb-row { width: clamp(66px, 18.2vw, 92px); height: var(--sb-bar); }
+  .sb .sb-icon { inset: 7px 0 auto; width: auto; height: 30px; }
+  .sb .sb-text { inset: 36px 0 auto; height: 22px; }
+  .sb .sb-words { width: auto; padding: 0 3px; opacity: 1; filter: none; translate: none; transition: none; }
+  .sb-row .sb-label { text-align: center; font-size: 12.5px; line-height: 20px; }
+  .sb-row :is(.sb-count, .sb-tag, .sb-chevron) { position: absolute; width: 1px; height: 1px; min-width: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .sb-dot { left: calc(50% + 8px); top: 9px; }
+  .has-count .sb-dot { scale: 1; }
+  .sb-pill { inset: 7px 14px auto; height: 30px; border-radius: 15px; }
+  .sb-hover, .sb-tip { display: none; }
+  .sb-row.is-chosen { color: var(--sb-ink); }
+  .sb-row.is-chosen .sb-icon { color: var(--sb-on-chosen); transition: color .2s; }
+  /* A group opens as a sheet above the bar. */
+  .sb .sb-group { display: none; }
+  .sb-sheet.is-on { --sb-child: 48px; display: block; position: fixed; z-index: 6; inset: auto 10px calc(74px + env(safe-area-inset-bottom)); padding: 8px; border-radius: 18px; background: var(--sb-paper, #f5f8f4); color: var(--sb-ink); box-shadow: 0 12px 40px #06201873; animation: sb-rise .32s cubic-bezier(.22, 1, .36, 1); }
+  .sb-sheet ul { position: relative; list-style: none; margin: 0; padding: 0; }
+  .sb-sheet ul::before { content: ""; position: absolute; left: 19px; top: 22px; bottom: 22px; width: 2px; background: var(--sb-line); }
+  .sb-sheet .sb-words { width: auto; filter: none; opacity: 1; }
+  .sb-sheet .sb-tick { top: 14px; }
+}
+@keyframes sb-rise { from { translate: 0 14px; opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .sb, .sb *, .sb *::before, .sb *::after, .sb-tip, .sb-sheet, .sb-sheet * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .sb-pill, .sb-tick, .sb-dot { background: Highlight; forced-color-adjust: none; } .sb-row.is-chosen { color: HighlightText; } }

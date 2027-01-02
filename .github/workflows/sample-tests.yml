@@ -74,6 +74,9 @@ jobs:
           node --check catalog/examples/orion-living-face/face.js
           node --check catalog/examples/orion-living-face/sky.js
           node --check catalog/examples/orion-living-face/page.js
+          node --check catalog/examples/spine-folding-sidebar/sidebar.js
+          node --check catalog/examples/spine-folding-sidebar/glasshouse.js
+          node --check catalog/examples/spine-folding-sidebar/page.js
           node --check catalog/examples/nave-light-shafts/scene.mjs
           node --check catalog/examples/meld-distance-sculpture/scene.mjs
           node --check catalog/examples/seachange-environment-transition/scene.mjs
@@ -85,7 +88,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, firefox]
-        suite: [browser, objects-browser, audio-browser, typography, components, tare-browser, physics.browser, motion-browser, environments-browser, adit-browser, outbound-browser, beacon-browser, orion-browser, every-sample]
+        suite: [browser, objects-browser, audio-browser, typography, components, tare-browser, physics.browser, motion-browser, environments-browser, adit-browser, outbound-browser, beacon-browser, orion-browser, spine-browser, every-sample]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
